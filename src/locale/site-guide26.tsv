@@ -1,0 +1,46 @@
+将车辆导入游戏	Import a vehicle into the game
+安装前请备份存档	Back up your save before installing
+退出游戏和启动器	Close the game and launcher
+确认使用平时试车的启动配置	Check that you are using your usual test profile
+一键导入	One-click import
+确认首页的游戏环境已就绪	Check that the game setup is ready on the home screen
+在网页版点	On the web, select
+版的	version’s
+载入	Load
+核对编号后点	Check the ID, then select
+相同编号会更新已有车辆	A matching ID updates the existing car
+用首页的	On the home screen, use
+直接打开下方步骤导出的替换	to open the replacement exported in the steps below
+核对目标车型和冲突后	After checking the target vehicle and any conflicts
+若	If
+尚未打开	is not open
+手动点	Manually click
+进入游戏	Enter the game
+找独立新车	to find new add-on vehicles
+替换车按原车名查找	Find replacements under the stock name
+独立车请暂时避开改装店	For now, avoid mod shops with add-on vehicles
+以免闪退	to prevent a crash
+手动导入	Manual import
+仅适用于已启用	Only for profiles with
+流式加载的单机环境和纯模型替换包	streaming enabled in single-player mode and model-only replacement packages
+独立车的	An add-on vehicle’s
+请按上方步骤使用	Follow the steps above to use
+和目标车型	and the target vehicle
+解压	Extract
+若含	If it contains a
+贴图目录	texture folder
+请改用上方的	Use the method above with
+在当前配置的	In the current profile, locate
+所在目录打开	and open the following folder beside it
+先检查有无同名模型	First check for models with the same name
+如有冲突就停止	Stop if there is a conflict
+将包内	From the package’s
+下的车型文件夹连同三份	folder, take the vehicle folder with all three
+复制到这里	Copy them here
+以	Using
+为例	as an example
+手动启动游戏	Start the game manually
+按原车名找车	Look for the stock car by name
+要恢复原车	To restore the stock car
+退出游戏和启动器后	After closing the game and launcher
+只移出本次添加的车型文件夹	Move out only the vehicle folder you added

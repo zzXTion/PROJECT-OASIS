@@ -1,0 +1,51 @@
+安装时建立独立进出位置	Create private entry points at installation
+左右前门同步校准	Both front doors calibrated together
+人物进出位置超出范围	Entry point out of range
+运行时观察	Drive observations
+在本机记录坐姿	Record seating locally
+门轴与前灯位置	door pivots and light positions
+拟合	Fit
+轴心位移	Pivot drift
+误差	Residual
+等待开门	Awaiting motion
+请先在独立配置安装或升级工坊菜单	Install or update the workshop menu in your isolated profile
+正在等待读取本次日志	Waiting for this drive log
+观察已停止	Observation stopped
+已保留本次样本	Recorded samples are available
+等待游戏载入观察脚本	Waiting for the game to load the observer
+驾驶已启用的车辆	Drive an enabled car
+停稳两秒后上下车	Stop for two seconds and exit
+人物原点和相机均为车体相对高度	Root and camera heights are vehicle-relative
+再驾驶参考车可比较人物高度	Drive the donor too for a root-height comparison
+与成品不同	Mismatch
+运行布局	Live layout
+定位点	Locator
+座底	Seat base
+人物原点	Player root
+人物原点与参考车之差	Root vs donor
+成品定位点	Exported locator
+独立动画高度偏移	Animation Z offset
+前灯原点偏差	Headlight origin error
+导出观察记录	Export observations
+独立布局相关表已挂载	Private tables mounted
+门角由实测轨迹拟合	Door angles are fitted to observed motion
+人物原点不代表头顶高度	Player root does not measure head clearance
+光束方向请对墙检查	Check beam aim against a wall
+人物进出位置	Entry points
+为前门设置独立入口	Use private front entry points
+以参考车入口为起点	Start at the donor entry
+左右同步	Mirror left and right
+标记表示入口坐标	Markers show entry coordinates
+实际动作请进游戏检查	Check the actual motion in game
+恢复参考车入口	Reset to donor entry
+使用游戏默认入口	Use the game default
+启用后可对齐参考车的专属入口并手动微调	Enable to align with the donor-specific entry and fine-tune it
+中点选标记处	Select the marker
+人物伸手	Reaching
+上下车姿势与开门时序仍由参考车动画控制	Entry and exit poses and door timing still follow the donor animation
+车辆包大小无效	Invalid package size
+试车骨架与安装包不一致	The test rig does not match the package
+独立乘员或进出位置无法验证	Could not verify private seating or entry points
+请检查游戏版本或重新制作车包	Check the game version or rebuild the package
+运行观察目录有其他文件	Unexpected files in the observer folder
+或更新版本安装并核对运行日志	or later to install and check the run log

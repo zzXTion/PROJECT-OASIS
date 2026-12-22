@@ -1,0 +1,34 @@
+# Keep downloadable builds in GitHub Releases.
+*.zip
+*.exe
+*.dpapi
+*.key
+*.pem
+*.pfx
+local/
+dist/
+node_modules/
+desktop/vendor/
+site/public/*
+!site/public/desk.png
+*.dll
+*.asi
+*.pdb
+*.glb
+*.oasis
+*.p12
+*.snk
+*.cer
+.env
+.env.*
+__pycache__/
+*.pyc
+
+# Keep private development files out of the distribution.
+tests/
+*.test.*
+*-smoke.*
+*.bundle
+*.viwork
+*.vicar
+*.log

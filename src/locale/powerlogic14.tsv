@@ -1,0 +1,7 @@
+前进挡数须为 1–10，前进挡和倒挡齿比须为 0.1–15。	Use 1–10 forward gears and ratios of 0.1–15 for forward and reverse.
+扭矩曲线需要 3–32 个点，首点为零，转速递增至最高转速，扭矩比例为 0–1 且不能全为零。	Use 3–32 torque points from (0, 0) to maximum RPM. Increase RPM with each point. Use torque fractions from 0 to 1 with at least one nonzero value.
+动力设置包含未知字段。	Unknown powertrain settings.
+发动机功率须为 10–3000 kW。	Engine power must be between 10 and 3000 kW.
+最高转速须为 2000–16000 rpm。	Use a maximum speed of 2000–16000 rpm.
+前轮动力比例须为 0–1。	Front drive bias must be between 0 and 1.
+终传比须为 -1 或 0.5–10。	Use -1 for automatic final drive or set a ratio of 0.5–10.

@@ -1,0 +1,340 @@
+'use strict';
+// The editor manipulates anchors. The component catalogue needs a separate
+// station at every lit position, even when all LEDs share one control.
+// Work on the original emitter before any LOD reduction, in vehicle metres.
+const primary=/^(headlight|taillight)_[lr]$/;
+function suitable(name,p){
+  const label=(p.name+' '+p.material).replace(/[ _-]+/g,'');
+  // Dedicated secondary emitters get their own fill. Do not flood a
+  // shared running light when only reverse or the turn signal is active.
+  const role=/revers(e|ing)|backup|倒车/i.test(label)?'reversinglight':
+    /brake|stoplight|刹车|制动灯/i.test(label)?'brakelight':
+    /indicator|turnsignal|blinker|转向灯/i.test(label)?'indicator':
+    /highbeam|headlighthi|远光/i.test(label)?'headlight_hi':null;
+  return role?name.startsWith(role+'_'):primary.test(name)&&!/foglamp|foglight|雾灯/i.test(label);
+}
+const dist2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
+const mix=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t);
+const det=(a,b,c)=>(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]);
+const limit=4096;
+function surface(lamps,parts,name,anchors){
+  if(!lamps.parents[name]||!anchors?.length||anchors.length>32)return;
+  const p=parts.find(p=>p.id===lamps.surfaces[name]);
+  if(!p?.lampCore||p.sourceLens||p.pane||p.lampDuplicate||p.indices.length>3*limit)return;
+  if(!suitable(name,p))return;
+  const side=/_l[fr]?$/.test(name)?-1:1,dir=/^(headlight|indicator_[lr]f)/.test(name)?1:-1;
+  const faces=[],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  const src=p.lampUV??p.uv;
+  let projected=0;
+  for(let i=0;i<p.indices.length;i+=3){
+    const tri=[0,1,2].map(k=>{
+      const j=p.indices[i+k],v=p.positions,u=src?.[2*j],w=src?.[2*j+1];
+      return [v[3*j],v[3*j+1],v[3*j+2],Number.isFinite(u)?u:.5,Number.isFinite(w)?w:.5];
+    });
+    if(tri.some(q=>q[0]*side<-.0001||q[1]*dir<=0||Math.abs(q[1])>3.995))continue;
+    const d=det(...tri);
+    if(Math.abs(d)<1e-10)continue;
+    if(d*dir>0)[tri[1],tri[2]]=[tri[2],tri[1]];
+    for(const v of tri)for(let k=0;k<3;k++){
+      lo[k]=Math.min(lo[k],v[k]);hi[k]=Math.max(hi[k],v[k]);
+    }
+    projected+=Math.abs(d)/2;
+    faces.push(tri);
+  }
+  const span=hi.map((x,i)=>x-lo[i]),axis=span[0]>=span[2]?0:2;
+  if(!faces.length||span[axis]<.06||span[axis]>1.6||span[1]>.85||
+    projected<.00004||projected>.07||projected/span[axis]>.11)return;
+  return {faces,lo,hi,axis,dir};
+}
+// Intersect the actual triangles with equally spaced planes. Each connected
+// interval gets its own centre. In a thick lens choose the outermost surface,
+// never the back wall, and never bridge empty space between separate arms.
+function sample(mesh,anchors,pitch=mesh.dir<0?.0055:.008){
+  const {faces,lo,hi,axis,dir}=mesh,points=[],cuts=new Map();
+  let work=0;
+  function sweep(k,second){
+    const cross=2-k,count=Math.ceil((hi[k]-lo[k])/pitch);
+    if(!count)return true;
+    const rows=Array.from({length:count},()=>[]),step=(hi[k]-lo[k])/count;
+    for(const tri of faces){
+      const x=tri.map(q=>q[k]);
+      const start=Math.max(0,Math.floor((Math.min(...x)-lo[k])/step));
+      const end=Math.min(count-1,Math.floor((Math.max(...x)-lo[k])/step));
+      if((work+=end-start+1)>120000)return false;
+      for(let i=start;i<=end;i++){
+        const plane=lo[k]+(i+.50001)*step,edges=[];
+        for(let j=0;j<3;j++){
+          const a=tri[j],b=tri[(j+1)%3];
+          if((a[k]<plane)===(b[k]<plane))continue;
+          edges.push(mix(a,b,(plane-a[k])/(b[k]-a[k])));
+        }
+        if(edges.length!==2)continue;
+        if(edges[0][cross]>edges[1][cross])edges.reverse();
+        const [a,b]=edges;
+        if(b[cross]-a[cross]>1e-8)rows[i].push({tri,a,b});
+      }
+    }
+    for(const row of rows){
+      row.sort((a,b)=>a.a[cross]-b.a[cross]);
+      for(let i=0;i<row.length;){
+        const left=row[i].a[cross];
+        let right=row[i].b[cross],end=i+1;
+        while(end<row.length&&row[end].a[cross]<=right+1e-6)right=Math.max(right,row[end++].b[cross]);
+        // A broad section may be a nearly vertical stretch of an LED.
+        // The perpendicular sweep follows it without leaving a long gap.
+        if(right-left<.055){
+          const centre=(left+right)/2;
+          let hit,owner;
+          for(let j=i;j<end;j++){
+            const {a,b,tri}=row[j];
+            if(a[cross]>centre||b[cross]<centre)continue;
+            const t=(centre-a[cross])/(b[cross]-a[cross]);
+            const q=mix(a,b,Math.max(.001,Math.min(.999,t)));
+            if(!hit||dir*q[1]>dir*hit[1]){hit=q;owner=tri}
+          }
+          const separation=second?.93:anchors?0:.55;
+          if(hit&&(!separation||!points.some(q=>dist2(hit,q)<(separation*pitch)**2))){
+            if(points.length>=512)return false;
+            if(!cuts.has(owner))cuts.set(owner,[]);
+            cuts.get(owner).push({q:hit,index:points.length});
+            points.push(hit.slice(0,3));
+          }
+        }
+        i=end;
+      }
+    }
+    return true;
+  }
+  if(!sweep(axis,false)||!sweep(2-axis,true)||points.length<(anchors?6:2))return;
+  // A manual light moved away from its LED is an explicit point. A point
+  // placed on the back or edge of the same housing can still guide a strip.
+  if(anchors&&!anchors.every(a=>points.some(p=>dist2(a,p)<.035**2)||
+    faces.some(tri=>tri.some(q=>dist2(a,q)<.008**2))))return;
+  return {points,cuts};
+}
+// Insert each station as a vertex in its source triangle. Reuse the same
+// tessellation for every tier. No billboard or luminous line crosses a gap.
+function tessellate(mesh,samples,offset=mesh.dir*.0025){
+  const {faces,dir}=mesh,{points,cuts}=samples;
+  const positions=[],normals=[],indices=[],stations=[],uv=[];
+  let area=0;
+  const bound=new Map();
+  for(const tri of faces){
+    const pieces=[tri];
+    for(const {q,index} of cuts.get(tri)??[]){
+      const j=pieces.findIndex(t=>t.every((a,i)=>dir*det(a,t[(i+1)%3],q)<=1e-12));
+      if(j<0)return;
+      const [a,b,c]=pieces[j];
+      pieces[j]=[a,b,q];pieces.push([b,c,q],[c,a,q]);bound.set(q,index);
+    }
+    for(const t of pieces){
+      const [a,b,c]=t,x=b.map((v,i)=>v-a[i]),y=c.map((v,i)=>v-a[i]);
+      const n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+      const size=Math.hypot(...n);
+      if(size<1e-12)continue;
+      area+=size/2;
+      for(const v of t){
+        if(!bound.has(v)){
+          let best=Infinity,pick=0;
+          for(let k=0;k<points.length;k++){
+            const d=dist2(v,points[k]);
+            if(d<best){best=d;pick=k}
+          }
+          bound.set(v,pick);
+        }
+        indices.push(stations.length);stations.push(bound.get(v));
+        positions.push(v[0],v[1]+offset,v[2]);normals.push(n[0]/size,n[1]/size,n[2]/size);
+        uv.push(v[3],v[4]);
+      }
+    }
+  }
+  if(new Set(stations).size!==points.length)return;
+  return {points:points.map(([x,y,z])=>[x,y+offset,z]),positions:Float32Array.from(positions),
+    normals:Float32Array.from(normals),indices:Uint32Array.from(indices),stations,lampUV:Float32Array.from(uv),
+    faces:indices.length/3,areaMm2:Math.round(area*1e6)};
+}
+// A hand-drawn patch is already offset. Project it into its own camera
+// frame so the same strip sampler works for side lights and tilted views.
+// Broad panels and conflicting views retain the area sampler.
+function centerline(triangles,view,pitch){
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const [x,y,z]=view,h=Math.hypot(x,y);
+  const u=h>1e-8?[y/h,-x/h,0]:[1,0,0],w=[u[1]*z,-u[0]*z,u[0]*y-u[1]*x];
+  const basis=[u,view,w],lo=[Infinity,Infinity,Infinity],hi=lo.map(v=>-v);
+  const faces=triangles.map(tri=>tri.map(p=>{
+    const q=basis.map((v,k)=>{
+      const t=dot(v,p);
+      lo[k]=Math.min(lo[k],t);hi[k]=Math.max(hi[k],t);
+      return t;
+    });
+    return [...q,.5+p[0]/9,.5-p[2]/9];
+  }));
+  const axis=hi[0]-lo[0]>=hi[2]-lo[2]?0:2;
+  if(hi[axis]-lo[axis]<2*pitch||faces.some(t=>det(...t)>1e-10))return;
+  const mesh={faces,lo,hi,axis,dir:1},samples=sample(mesh,null,pitch);
+  if(!samples)return;
+  const fill=tessellate(mesh,samples,0);
+  if(!fill)return;
+  const restore=(v,i=0)=>{
+    const a=v[i],b=v[i+1],c=v[i+2];
+    for(let k=0;k<3;k++)v[i+k]=a*u[k]+b*view[k]+c*w[k];
+  };
+  for(const p of fill.points)restore(p);
+  for(const v of [fill.positions,fill.normals])for(let i=0;i<v.length;i+=3)restore(v,i);
+  return fill;
+}
+// For a deeply recessed projector, a single point near its centre may
+// still sit behind a thin lip. Rank real corners of the same emitter from
+// several oblique directions. Never move the mesh or fabricate a free point.
+function projector(fill,dir,occluders){
+  const src=fill.positions,origin=fill.points[0],candidates=[origin],seen=new Set();
+  const step=3*Math.max(1,Math.ceil(src.length/(3*256)));
+  for(let j=0;j<src.length;j+=step){
+    const q=Array.from(src.subarray(j,j+3)),key=q.join('/');
+    // Do not jump to a separate reflector or move the beam across the car.
+    const d=dist2(q,origin);
+    if(!seen.has(key)&&d>.0001**2&&d<.04**2){seen.add(key);candidates.push(q)}
+  }
+  if(candidates.length===1)return;
+  const views=[[0,0],[0,.65],[0,.5],[0,1]];
+  for(const x of [-.6,-.3,.3,.6])views.push([x,.5],[x,.85]);
+  const mask=new Uint16Array(candidates.length);
+  for(const [bit,[dx,dz]] of views.entries()){
+    const rays=candidates.map(([x,y,z],i)=>({u:x-dx*dir*y,v:z-dz*dir*y,d:dir*y,i})).sort((a,b)=>a.u-b.u);
+    const left=rays[0].u,right=rays.at(-1).u;
+    const low=Math.min(...rays.map(r=>r.v)),high=Math.max(...rays.map(r=>r.v)),near=Math.min(...rays.map(r=>r.d));
+    for(const {v,ids} of occluders){
+      for(let j=0;j<ids.length;j+=3){
+        const a=3*ids[j],b=3*ids[j+1],c=3*ids[j+2];
+        const da=dir*v[a+1],db=dir*v[b+1],dc=dir*v[c+1];
+        if(Math.max(da,db,dc)<=near+.0005)continue;
+        const ax=v[a]-dx*da,bx=v[b]-dx*db,cx=v[c]-dx*dc;
+        if(Math.min(ax,bx,cx)>right||Math.max(ax,bx,cx)<left)continue;
+        const az=v[a+2]-dz*da,bz=v[b+2]-dz*db,cz=v[c+2]-dz*dc;
+        if(Math.min(az,bz,cz)>high||Math.max(az,bz,cz)<low)continue;
+        const det=(bx-ax)*(cz-az)-(cx-ax)*(bz-az);
+        if(Math.abs(det)<1e-12)continue;
+        for(const r of rays){
+          if(mask[r.i]&(1<<bit))continue;
+          const u=((r.u-ax)*(cz-az)-(r.v-az)*(cx-ax))/det;
+          const w=((r.v-az)*(bx-ax)-(r.u-ax)*(bz-az))/det;
+          if(u>=-1e-7&&w>=-1e-7&&u+w<=1.0000001&&da+(db-da)*u+(dc-da)*w>r.d+.0005)mask[r.i]|=1<<bit;
+        }
+      }
+    }
+  }
+  // Prefer the straight-on view. Otherwise maximise angular coverage and
+  // keep the centre unless another position is visibly less occluded.
+  let best=Infinity;
+  for(const [i,q] of candidates.entries()){
+    const score=((mask[i]&1)?32:0)+views.reduce((n,_,j)=>n+((mask[i]>>j)&1),0)+
+      (i&&mask[i]?1:0)+Math.min(.5,dist2(q,origin));
+    if(score<best){
+      best=score;fill.points[0]=q;fill.visible[0]=!(mask[i]&3);
+    }
+  }
+}
+// A corona can show through opaque bodywork even when the emissive mesh
+// itself is correctly depth tested. Check both a level and elevated sight
+// line. Batch lights on the same side and test only rays in each face span.
+function expose(items,parts,coords){
+  const groups=new Map(),occluders=[];
+  for(const item of items){
+    const {fill,view}=item;
+    const weights=view.map(Math.abs),axis=weights.indexOf(Math.max(...weights)),sign=Math.sign(view[axis]);
+    const x=axis===0?1:0,z=3-axis-x,key=sign*(axis+1);
+    if(!groups.has(key))groups.set(key,{axis,sign,x,z,rays:[]});
+    const {rays}=groups.get(key);
+    item.front=[];
+    fill.visible=fill.points.map(()=>true);
+    fill.points.forEach((p,i)=>rays.push({u:p[x],v:p[z],d:p[axis]*sign,item,i}));
+  }
+  if(!groups.size)return;
+  for(const {rays} of groups.values())rays.sort((a,b)=>a.u-b.u);
+  for(const p of parts){
+    if(p.sourceLens||p.lampCore||p.role==='车灯'||p.role==='玻璃'||p.alphaMode==='BLEND'||p.alphaMode==='MASK'||p.edit?.hidden)continue;
+    const src=p.positions,ids=p.indices,v=coords?new Float64Array(src.length):src;
+    if(coords)for(let i=0;i<src.length;i+=3)v.set(coords.convert([src[i],src[i+1],src[i+2]]),i);
+    occluders.push({v,ids});
+    for(const {rays,axis,sign,x,z} of groups.values()){
+      const slope=axis===2?0:.65;
+      for(let i=0;i<ids.length;i+=3){
+        const a=3*ids[i],b=3*ids[i+1],c=3*ids[i+2],ax=v[a+x],bx=v[b+x],cx=v[c+x];
+        const min=Math.min(ax,bx,cx),max=Math.max(ax,bx,cx);
+        if(max<rays[0].u||min>rays.at(-1).u)continue;
+        let lo=0,hi=rays.length;
+        while(lo<hi){const mid=(lo+hi)>>1;if(rays[mid].u<min)lo=mid+1;else hi=mid}
+        for(let j=lo;j<rays.length&&rays[j].u<=max;j++){
+          const r=rays[j],da=v[a+axis]*sign-r.d,db=v[b+axis]*sign-r.d,dc=v[c+axis]*sign-r.d;
+          if(Math.max(da,db,dc)<=.0005)continue;
+          const blocked=s=>{
+            const az=v[a+z]-r.v-s*da,bz=v[b+z]-r.v-s*db,cz=v[c+z]-r.v-s*dc;
+            const det=(bx-ax)*(cz-az)-(cx-ax)*(bz-az);
+            if(Math.abs(det)<1e-12)return false;
+            const u=((r.u-ax)*(cz-az)+az*(cx-ax))/det;
+            const w=((ax-r.u)*(bz-az)-az*(bx-ax))/det;
+            return u>=-1e-7&&w>=-1e-7&&u+w<=1.0000001&&da+(db-da)*u+(dc-da)*w>.0005;
+          };
+          if(!r.flat&&blocked(0))r.flat=true;
+          if(!r.high&&blocked(slope))r.high=true;
+        }
+      }
+    }
+  }
+  for(const {rays} of groups.values())for(const r of rays){
+    r.item.fill.visible[r.i]=!r.flat&&!r.high;
+    if(!r.flat)r.item.front.push(r.i);
+  }
+  for(const {fill,front,view} of items){
+    const {points,visible}=fill;
+    const keep=visible.flatMap((ok,i)=>ok?[i]:[]);
+    // A recessed projector needs one real anchor, not a row of coronas
+    // shining through the hood. Keep its full selected luminous surface.
+    if(!keep.length){
+      const center=[0,1,2].map(k=>points.reduce((s,q)=>s+q[k],0)/points.length);
+      const options=front.length?front:points.map((_,i)=>i);
+      keep.push(options.reduce((a,b)=>dist2(points[a],center)<dist2(points[b],center)?a:b));
+    }
+    if(keep.length===points.length)continue;
+    fill.points=keep.map(i=>points[i]);fill.visible=keep.map(i=>visible[i]);
+    const remap=points.map(p=>{
+      let best=Infinity,index=0;
+      for(let i=0;i<keep.length;i++){
+        const d=dist2(p,fill.points[i]);
+        if(d<best){best=d;index=i}
+      }
+      return index;
+    });
+    fill.stations=fill.stations.map(i=>remap[i]);
+    if(keep.length===1&&Math.abs(view[1])>.8)projector(fill,Math.sign(view[1]),occluders);
+  }
+}
+function fit(lamps,parts,name,anchors,queue){
+  const mesh=surface(lamps,parts,name,anchors);
+  if(!mesh)return;
+  const samples=sample(mesh,anchors);
+  const fill=samples&&tessellate(mesh,samples);
+  if(fill){
+    const item={fill,view:[0,mesh.dir,0]};
+    if(queue)queue.push(item);
+    else expose([item],parts);
+  }
+  return fill;
+}
+function attach(lamps,parts){
+  let available=16384-Object.values(lamps.points).reduce((n,v)=>n+v.length,0),budget=6000;
+  const queue=[],list=Object.keys(lamps.surfaces).map(name=>[name,lamps.points[name],fit(lamps,parts,name,lamps.points[name],queue)]);
+  expose(queue,parts);
+  for(const [name,anchors,fill] of list){
+    if(!fill||fill.faces>budget||fill.points.length>available+anchors.length)continue;
+    budget-=fill.faces;available+=anchors.length-fill.points.length;
+    if(!lamps.fills)Object.defineProperty(lamps,'fills',{value:{}});
+    lamps.fills[name]=fill;
+    // Dense emitter meshes do not need an extra synthetic glass joint.
+    // A real cover imported from the GLB is separate and stays intact.
+    if(lamps.lenses)delete lamps.lenses[name];
+    (lamps.strips??={})[name]={anchors,faces:fill.faces,areaMm2:fill.areaMm2,stations:fill.points.length};
+    lamps.points[name]=fill.points;
+  }
+}
+module.exports={attach,fit,centerline,expose};

@@ -1,0 +1,10 @@
+#nv-door-tools {margin:12px 0}
+#nv-door-tools [hidden]{display:none}
+.nv-door-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.nv-door-actions button{background:#26303b;color:#e5e9ee;border-radius:7px;cursor:pointer;min-height:34px;border:1px solid #424e5a;font:inherit;font-size:13px;padding:5px}
+#nv-door-preview{background:#ff956b;color:#181c22;border-color:#ff986e;font-weight:600}
+.nv-door-actions button:hover{filter:brightness(1.17)}
+#nv-door-live {background:#11171e;border-radius:8px;padding:9px 12px}
+#nv-door-degrees {float:right;color:#ffb08f}
+.nv #nv-door-angle{accent-color:#ff936b;height:25px;padding:0;cursor:pointer}
+#nv-door-info{color:#d0d8e1;font-size:12px;line-height:1.65;white-space:pre-line;font-variant-numeric:tabular-nums}

@@ -1,0 +1,18 @@
+.cs-panel{display:grid;gap:9px}
+.cs-panel .g-row{margin:0}
+.cs-panel>.g-row>label{display:flex;gap:5px;align-items:center;font-size:12px;cursor:pointer;white-space:nowrap}
+.cs-panel input[type="checkbox"]{width:14px;min-width:14px;height:14px;accent-color:#bd4b23;margin:0}
+.cs-panel .g-axis-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.cs-panel .g-axis-modes button{min-width:0;padding:5px 3px;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+
+.cs-reading{padding:7px 9px;border-radius:7px;font-size:12px;line-height:1.55;font-variant-numeric:tabular-nums;color:#176044;background:#e4f5ec}
+.cs-reading.cs-alert{color:#8b3e13;background:#fff0e3}
+.cs-pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cs-pos label{display:grid;gap:4px;font-size:12px}
+.cs-pos input{min-width:0;width:100%;padding:6px;background:white;border-radius:6px;border:1px solid #d3dce7;font:inherit;color:inherit}
+.cs-panel p.g-small{margin:0}
+.cs-height{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.cs-height strong{font-size:14px;color:#243247;font-variant-numeric:tabular-nums}
+.cs-height small{margin-left:auto;font-weight:500}
+.cs-panel .g-row button{white-space:normal;line-height:1.3;min-width:0}
+.cs-panel .cs-transfer{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}

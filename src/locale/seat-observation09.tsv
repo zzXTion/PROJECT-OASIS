@@ -1,0 +1,25 @@
+驾驶位定位点相对滑轨	Driver locator relative to rail
+成品位置	Exported position
+缺少成品基准	No exported reference
+最近有效位置	Latest valid position
+未见持续偏差	No sustained deviation
+最近偏差	Latest deviation
+持续偏差峰值	Peak sustained deviation
+同一次驾驶中	On the same drive
+连续两次相对成品的偏差均达到	two consecutive deviations from the exported position of at least
+且方向相近时记录	in a similar direction count as sustained
+定位点无法确认人物头部高度或是否发生碰撞	The locator cannot confirm head height or a collision
+未测得	Unavailable
+驾驶员骨骼与方向盘	Driver bones and steering wheel
+角色模型	Character model
+有效骨骼采样	Valid bone samples
+头骨	Head bone
+骨盆	Pelvis
+以下依次使用驾驶位定位点	References in order are the seat locator
+左门轴	left hinge
+右门轴和方向盘支点作为参照	right hinge and steering pivot
+头骨相对高度	Relative head bone height
+连续驾驶中最大高度变化	Largest height change per reference
+只显示最近一次驾驶采样的车体坐标	Positions use the latest driving sample in vehicle coordinates
+高度变化从同一次驾驶的首个有效样本算起	Height changes start at the first valid sample of each continuous drive
+头骨位置无法确定头顶净空	The head bone cannot establish clearance above the head

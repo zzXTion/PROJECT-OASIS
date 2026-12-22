@@ -1,0 +1,114 @@
+/* Dock beside the modelling canvas, leaving the original inspector accessible. */
+.ai-launch{position:relative;white-space:nowrap}
+.ai-launch i{display:none}
+.ai-launch:is(.va-on,.va-unread) i{display:block;position:absolute;width:8px;height:8px;background:#30b98d;box-shadow:0 0 0 2px var(--dark);border-radius:50%;right:2px;top:1px}
+.ai-launch.va-unread i{background:#ff884c}
+.ai-launch[aria-expanded=true],.guiding .editing .ai-launch[aria-expanded=true]{background:#fff0e9;color:#ab381b;border-color:#f7bb9e}
+#vishva-ai{--brand:#c44820;--soft:#f4f6f8;--edge:#e1e6ec;--text:#1c2938;--quiet:#53657a;position:fixed;z-index:7;inset:0 auto 0 0;width:min(356px,100%);display:flex;flex-flow:column;background:#fff;border-right:1px solid var(--edge);box-shadow:5px 0 24px #0f24300d;color:var(--text);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;text-align:left;overflow:hidden}
+#vishva-ai :is(p,div,pre,small,h3){overflow-wrap:anywhere}
+#vishva-ai .va-heading,#vishva-ai .va-tabs,#vishva-ai .va-line,#vishva-ai .va-controls,#vishva-ai .va-buttons,#va-sharebox{display:flex;align-items:center;gap:9px}
+#vishva-ai .va-heading{background:#18232f;color:white;padding:11px 15px;min-height:64px}
+#vishva-ai .va-mark{background:#fff2ec;color:#c54a1d;padding:9px;display:grid;border-radius:11px}
+#vishva-ai .va-heading strong{font-size:15px}
+#vishva-ai .va-heading small{color:#b4c4d6;max-width:215px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vishva-ai .va-b{display:inline-flex;gap:5px;align-items:center;justify-content:center;line-height:1.4;min-height:33px;background:white;border:1px solid var(--edge);color:#334459;border-radius:8px;font-size:12px;cursor:pointer;padding:7px 11px;font-weight:600;flex-shrink:0}
+#vishva-ai .va-b:hover:not(:disabled){background:#f1f4f8;color:#1a2837}
+#vishva-ai .va-close{margin-left:auto;border:0;color:white;background:transparent}
+#vishva-ai .va-tabs{border-bottom:1px solid var(--edge);padding:0 16px;gap:16px}
+#vishva-ai .va-tabs .va-b{background:none;border:0;border-bottom:2px solid transparent;padding:11px 2px;font-size:13px;border-radius:0}
+#vishva-ai .va-tabs .va-b[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}
+#va-link{margin-left:auto;color:#12725b;font-size:12px;font-weight:600}
+#vishva-ai .va-line{justify-content:space-between}
+#vishva-ai .va-controls{padding:10px 16px 0}
+#vishva-ai .va-controls select{background:var(--soft);width:auto;max-width:215px;flex:1;font-weight:600;font-size:13px}
+#vishva-ai .va-controls .va-b{border:0;margin-left:auto;color:var(--quiet)}
+#va-chat,#va-connect{min-height:0;flex:1}
+#va-chat{display:flex;flex-direction:column}
+#va-log,#va-connect{overflow-y:auto;overscroll-behavior:contain;padding:8px 16px;scrollbar-width:thin}
+#va-log{flex:1;display:flex;flex-flow:column;gap:12px;padding-bottom:22px}
+#vishva-ai h3{font-size:15px;font-weight:650;line-height:1.4;margin:0 0 6px}
+#vishva-ai p{margin:3px 0 7px;font-size:13px;line-height:1.65;color:var(--quiet)}
+#vishva-ai small{display:block;color:var(--quiet);font-size:11.5px;font-weight:400}
+#vishva-ai .va-intro{padding:clamp(12px,5vh,50px) 2px 10px}
+#vishva-ai .va-intro>svg{color:var(--brand);margin-bottom:9px}
+#vishva-ai .va-intro h3{font-size:18px}
+#vishva-ai .va-intro p{margin-bottom:18px}
+#vishva-ai .va-example{justify-content:space-between;flex-direction:row-reverse;font-weight:500;min-height:39px;text-align:left;width:100%;margin:4px 0}
+#vishva-ai .va-example svg{color:var(--brand)}
+#vishva-ai .va-row{font-size:13px;line-height:1.65;min-width:0}
+#vishva-ai .va-row>small{margin-bottom:3px}
+#vishva-ai .va-user{align-self:flex-end;max-width:92%;background:#233347;color:white;padding:9px 13px;border-radius:12px 12px 3px 12px}
+#vishva-ai .va-user>small{display:none}
+#vishva-ai :is(.va-message,.va-user)>div{white-space:pre-wrap}
+#vishva-ai .va-operation{padding:11px 12px;border:1px solid var(--edge);border-radius:10px;background:#fafbfd}
+#vishva-ai .va-wait{background:#fff8f3;border-color:#f4bb99}
+#vishva-ai .va-tag{font-size:11px;white-space:nowrap;border-radius:6px;background:#e1f2ed;color:#146856;padding:2px 6px}
+#vishva-ai .va-wait .va-tag{background:#ffe4d4;color:#9b3419}
+#vishva-ai .va-buttons{margin-top:8px;flex-wrap:wrap}
+#vishva-ai details{margin:6px 0}
+#vishva-ai summary{font-size:12px;color:var(--quiet);cursor:pointer}
+#vishva-ai pre,#vishva-ai #va-config{margin:6px 0;font:12px/1.55 Consolas,monospace;white-space:pre-wrap;padding:8px;background:#edf1f6;max-height:180px;overflow:auto;border-radius:6px}
+#vishva-ai img{display:block;width:100%;aspect-ratio:16/9;border-radius:7px;background:linear-gradient(#fff,#dae3ed)}
+#vishva-ai .va-config-actions{margin:4px 0 10px}
+#vishva-ai .va-config-actions button{flex:1 0 auto}
+#vishva-ai #va-config{color:var(--text);width:100%}
+#vishva-ai .va-line [data-ai=send]{margin-left:auto}
+#vishva-ai .va-values label{display:grid;grid-template-columns:1fr 54px 78px 30px;gap:5px;align-items:center;margin:4px 0;font-size:12px;font-variant-numeric:tabular-nums}
+#vishva-ai .va-values label span{color:var(--quiet);text-align:right}
+#vishva-ai .va-values :is(b,input){font-size:13px;text-align:right;padding:5px 6px}
+#vishva-ai #va-asset{width:100%;font-size:12px}
+#va-compose{border-top:1px solid var(--edge);padding:12px 14px;background:#fff}
+#vishva-ai .va-input{border:1px solid #c8d1db;border-radius:12px;padding:9px 11px;margin-bottom:7px}
+#vishva-ai .va-input:focus-within{border-color:#d06641;box-shadow:0 0 0 2px #ed703420}
+#vishva-ai #va-message{border:0;resize:none;padding:0;box-shadow:none;max-height:120px;font-size:13px}
+#vishva-ai .va-b.va-primary,#vishva-ai .va-b.va-primary:hover:not(:disabled){background:var(--brand);border-color:var(--brand);color:white}
+#vishva-ai .va-b:disabled{opacity:.5;cursor:default}
+#vishva-ai :is(.va-red,.va-error),#va-error{color:#a33113}
+#va-error{background:#fff4ed;font-size:12px;padding:9px 14px}
+#vishva-ai .va-section{padding:12px 0 20px}
+#vishva-ai .va-section+.va-section{border-top:1px solid var(--edge);padding-top:22px}
+#vishva-ai .va-field{display:block;font-size:12px;font-weight:600;margin:10px 0}
+#vishva-ai .va-field :is(input,select){display:block;margin-top:4px;font-weight:400;font-size:13px}
+#vishva-ai .va-check{font-size:12px;color:#40526b;display:flex;gap:5px;align-items:center;margin:4px 0;white-space:nowrap}
+#vishva-ai input[type=checkbox]{width:14px;height:14px;accent-color:var(--brand);margin:0}
+#vishva-ai .va-wide{width:100%;margin:3px 0 10px;background:var(--soft)}
+#vishva-ai [data-ai=mcp]{background:#1e3043;color:white}
+@media(min-width:980px){
+  .va-open{--assistant-width:clamp(310px,26vw,356px)}
+  .va-open #vishva-ai{width:var(--assistant-width)}
+  .va-open #app.guiding .stage{margin-left:var(--assistant-width)}
+  .va-open #app.guiding #panel.guide-rail{padding-left:calc(var(--assistant-width) + 8px)}
+  .va-open #app.guiding .editing{padding-left:calc(var(--assistant-width) + 12px);gap:5px}
+  .va-open #app.guiding .editing .divider,.va-open #app.guiding .editing .brand{display:none}
+}
+@media(min-width:980px) and (max-width:1450px){
+  .va-open .g-track button+button:before{display:none}
+  .va-open #app .g-track button{font-size:12px;gap:4px;padding:0 2px}
+}
+@media(min-width:980px) and (max-width:1330px){
+  .va-open #app .g-track button{flex:1 1 auto;flex-direction:column;white-space:normal;gap:2px;font-size:11px;line-height:1.1}
+  .va-open #app .g-track i{width:19px;height:19px}
+  .va-open #app.guiding #guide-hud{padding:12px;gap:5px 0}
+  .va-open #guide-hud .g-model{grid-column:1/-1;grid-row:1;flex-direction:row;align-items:center}
+  .va-open #guide-hud .g-model b{display:none}
+  .va-open #guide-hud .g-view-tools{grid-column:1/-1;grid-row:2;align-items:flex-start;gap:3px}
+  .va-open #guide-hud .g-view .button{padding-inline:5px;font-size:11px;min-height:24px}
+  .va-open #guide-hud .g-direct{top:auto;bottom:60px;left:12px;grid-auto-flow:column;transform:none}
+  .va-open #guide-hud .g-direct hr{height:75%;width:1px}
+  .va-open #guide-hud .g-direct .button{min-height:35px;padding:3px}
+  .va-open #va-compose{padding-inline:10px}
+  .va-open #va-sharebox{gap:6px}
+  .va-open #va-sharebox .va-check{font-size:11px}
+  .va-open #va-compose .va-b{padding-inline:7px}
+}
+@media(max-width:1210px){
+  .bar .ai-launch span{display:none}
+}
+@media(max-width:1399px){
+  .va-open #app.guiding .editing #guide-save{display:none}
+  #app.guiding .editing .ai-launch span{display:none}
+}
+@media(max-width:1080px){
+  #app.guiding .editing .brand,#app.guiding .editing .divider{display:none}
+  #app.guiding .editing{padding-inline:8px;gap:5px}
+}

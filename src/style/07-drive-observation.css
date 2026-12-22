@@ -1,0 +1,8 @@
+#desk .dw-observe .dw-measure{border-top:1px solid #ffffff1c;margin-top:18px;padding-top:14px;font-variant-numeric:tabular-nums}
+#desk .dw-observe .dw-measure h4{margin:16px 0 8px;font-size:14px}
+#desk .dw-measure dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:6px 22px;margin:8px 0}
+#desk .dw-measure dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;background:#ffffff06;border-radius:6px;padding:8px 10px}
+#desk .dw-measure dt,#desk .dw-measure dd{font-size:13px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+#desk .dw-measure dt,#desk .dw-observe small{color:#aeb8ca}
+#desk .dw-measure dd .dw-tag{padding:1px 5px;margin-right:4px}
+#desk .dw-observe small{display:block;margin-top:10px;line-height:1.55}

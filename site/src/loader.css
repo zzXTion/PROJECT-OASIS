@@ -1,0 +1,25 @@
+.rendering{
+  position:absolute;
+  inset:0;
+  z-index:14;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(ellipse at 50% 54%,#171744 0%,#0b0c2c 46%,#060720 85%);
+  color:#fff0d9;
+  letter-spacing:.12em;
+  font:600 clamp(14px,2cqh,19px)/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  pointer-events:auto;
+}
+.rendering img{width:min(76cqw,89cqh,530px);aspect-ratio:274/46;display:block}
+.rendering span{margin-top:clamp(22px,5cqh,48px)}
+.rendering span::after{
+  content:"";display:block;margin:.82em auto 0;height:4px;width:100%;
+  background:linear-gradient(90deg,#ff620b,#ffb43f 43%,#514668 43%) 80% 0/200% 100%;
+  mask-image:repeating-linear-gradient(90deg,#000 0 8%,transparent 8% 10%);
+  animation:loadingStripe 1.45s ease-in-out infinite alternate;
+}
+@keyframes loadingStripe{from{background-position:80% 0}to{background-position:0 0}}
+
+@media(prefers-reduced-motion:reduce){.stage .rendering,.rendering span::after{animation:none}}

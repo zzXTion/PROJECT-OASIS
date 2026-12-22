@@ -1,0 +1,471 @@
+替换原车	Replace stock vehicle
+点	Click
+按分类选择替换目标	Choose a replacement by class
+选择原车	Choose stock vehicle
+可随时更换	Change at any time
+导出前会再次核对身份	The identity will be checked again before export
+原车目录无此名称	No matching stock vehicle
+请核对目标槽位	Check the target slot
+内部名	Model ID
+未设置	Not set
+车型标识	Vehicle ID
+未与本机	No conflict with the
+个原车名冲突	stock vehicle names on this PC
+仍需检查其他模组	Check for conflicts with other mods
+找到对应的原车身份	Stock identity verified
+车型	Vehicle
+车型设置	Vehicle settings
+从文件夹更换模型	Change model from folder
+一键识别车辆文件夹	Scan vehicle folder
+导入源模型	Import source model
+点击更换模型	Click to change model
+支持内嵌资源的静态	Supports static files with embedded assets
+显示名称	Display name
+分类选择参考车	Choose a donor by class
+例如	e.g.
+参考车内部名	Donor ID
+按车名	Search by name
+品牌或原型查找	brand or real-world model
+也可直接填写内部名	or enter a model ID
+制作并检查安装	Build and check installation
+编辑分件	Edit parts
+进入编译	Go to build
+已有原生资源	Existing game assets
+载入练习车	Load practice car
+已识别	Identified
+原型对应	Based on
+选用	Use
+根据文件名推荐	Suggested from the filename
+你也可以选择任意其他原车	You can choose any other stock vehicle
+当前目标由你选择	Your selection takes priority
+原型仅供参考	Real-world matches are suggestions
+替换目标	Replace
+分类	Class
+模型信息	Model info
+分件	Parts
+三角面	Triangles
+材质	Materials
+纹理	Textures
+宽	Width
+高	Height
+长	Length
+尺寸使用源模型坐标单位	Dimensions use source model units
+按	Using
+计算	as the scale
+可先创建工程	Start with an empty project
+再导入源模型或原生文件	then import a source model or game files
+制作路径	Build mode
+替换路线读取所选原车的骨架与轮位	Replacement uses the stock rig and wheel positions
+新增编译会读取所选参考车并单独注册车型	Add-on mode uses a donor to register a separate vehicle
+已有成品	Already have game files
+时	when available
+可从	Open
+原生	Game files
+预检打包	Check and package
+个分件	parts
+面	faces
+已隐藏	Hidden
+已编辑	Edited
+没有符合条件的分件	No matching parts
+选择部件	Select a part
+点击车辆表面或左侧列表中的分件	Click the vehicle or select a part on the left
+可修改用途	Edit its role
+颜色和位置	color and position
+橙色高亮只用于选中提示	Orange marks the selection
+点击空白区域可看实际颜色	Click empty space to see the actual color
+已修改	Modified
+导出	Export
+原材质	Original material
+无	None
+部件用途	Part role
+可手动修正归属	You can change the assigned role
+材质基色	Base color
+基色会与贴图相乘	The texture is multiplied by the base color
+仅用于	Only used for
+取消选中可查看实际颜色	Clear the selection to see the actual color
+参与车身喷漆与投影	Include in paint and projection
+位移	Offset
+源模型单位	Source units
+显示分件	Show part
+隐藏分件	Hide part
+恢复该分件	Reset part
+时将省略此分件	will omit this part
+工程保留原件	The project keeps the original
+位移应介于	Offset must be between
+和	and
+之间	inclusive
+模型分件	Model parts
+搜索部件	Search parts
+全部	All
+换模型	Change model
+导入	Import
+涂装	Livery
+车标	Badges
+外观检查	Appearance check
+载入模型	Load model
+对照车标	Compare badges
+灯组和漆面分区	lights and paint zones
+已有	Existing
+的涂装坐标可在	livery coordinates are on the
+页查看	tab
+车灯	Lights
+检查源模型漆面	Check source paint
+勾选需要参与涂装的部件	Select the parts that receive the livery
+点击灯具核对分件和贴图	Click a lamp to inspect parts and textures
+实际光束和控制在游戏中检查	Check beams and controls in the game
+选中标识或点击模型上的任意部件	Select a badge or any part on the model
+可下载原图	Download the original image
+或只给所选分件替换底色图	or replace the base texture for this part only
+条纹横移	Stripe offset
+此页尚未读取对应车型的完整原厂漆色和可选图案	Full stock paint colors and livery options are unavailable here
+可在原生模型中检查已有涂装坐标	Inspect existing livery coordinates in the game model
+查看原生模型与坐标	Inspect model and UVs
+记录实车灯光效果	Log in-game lighting
+关闭预览	Close preview
+显示校准条纹	Show test stripes
+点亮当前分件	Light selected part
+高亮所有车标	Highlight badges
+候选	Candidates
+未识别到对应部件	No corresponding parts found
+在	In
+中指定用途	assign a role
+用途	Role
+当前分件底色贴图	Selected base texture
+该分件没有可读取的底色图	No readable base texture on this part
+下载源底色图	Download original texture
+替换本分件贴图	Replace texture
+编辑部件用途	Edit part role
+聚焦分件	Focus part
+贴图更换会写入工程的	The replacement is stored in the project's
+副本	copy
+保留同材质的其他分件	Other parts with this material are unchanged
+请确认原	Check the original
+区域	region
+选择一个部件	Select a part
+从左侧或车身直接选择	Choose it from the list or on the vehicle
+可切换线框检查遮挡	Toggle wireframe to check obstructions
+辅助高亮	Highlights
+试灯和校准条纹只在此页显示	light tests and test stripes appear only on this screen
+车标以外的替换图片仅随源模型保存	Replacements outside badges are saved with the source model only
+请先点选要模拟发光的灯面	Select a lamp surface to preview
+图片上限	Image limit
+更新后模型上限	Updated model limit
+外观	Appearance
+原生编译	Game build
+三档游戏模型	Three game model tiers
+实验版	Experimental
+先载入	First load
+源文件	source file
+参考车	Donor
+独立新增	Add as new
+请选择已验证的新增参考车	Select a verified add-on donor
+选择参考车	Choose donor
+改选其他原车	Change stock vehicle
+分类选择原车	Browse stock vehicles
+使用自备三档底车	Use custom donor tiers
+编译时核对原车身份与骨架	Build checks the stock ID and rig
+填写车型信息	Enter vehicle details
+源模型车头方向	Source front direction
+默认	Default
+保留源轮组	Keep source wheels
+可能重叠	May overlap
+跨部件涂装	Cross-panel livery
+制作时写入当前图案与贴图	Include current design and textures in the build
+回到	Back to
+引导制作	Guided build
+车漆	Paint
+可在车上调整	Adjust directly on the car
+按车身曲面生成连续坐标	Generate continuous UVs from the body curves
+可在	Use
+添加自定义图案	to add custom artwork
+生成独立操控表及绑定	Create separate handling and bindings
+本机游戏数据	Local game data
+已确认的游戏目录会自动提供下方资源	The confirmed game folder provides the required files
+选择游戏目录的	Choose from the game folder
+自动读取	Auto-detect
+三档模板	Three donor tiers
+仅按需读取	Read on demand
+不写回游戏	Game files are read-only
+检查游戏位置	Check game folder
+取消自备模板	Remove custom donor
+自备三档底车	Custom donor tiers
+使用已完成的原生模型	Use finished game model
+已选	Selected
+选择	Choose
+编译并回读三档模型	Build and verify all three tiers
+检查已生成的模型	Check generated models
+输出范围	Build contents
+按所选底车生成三档模型	Generate three tiers using the selected donor
+已开启车标写入	Badge export enabled
+制作后检查彩色图	Check the color texture
+法线和三档依赖	normal map and all three dependencies
+已关闭车标图案写入	Badge export disabled
+或	or
+中开启	to enable
+请在十步引导中设置内饰	Set up the interior in the guided build
+灯点和外壳形变	along with lights and body damage
+成品预览	Game preview
+核对写入结果	Verify output
+模板决定基础的碰撞	The donor provides base collisions
+驾驶位和原生关联	driver position and native bindings
+轮距	Track width
+车窗	Windows
+开门及损伤需实测	Test door motion and damage in game
+新增资源仍需本机启动资源和注册支持	Add-ons require local startup files and registration
+生成文件不等同于游戏已识别新车	Check in the game to confirm registration
+上次编译	Last build
+当前源模型与编译记录一致	Source matches the build record
+源模型或配置已改变	Source model or settings changed
+需要重新编译	Rebuild required
+单独下载操控表	Download handling separately
+操控表仅供本机使用	Handling is for local use only
+未包含在发布包和工程存档	Excluded from shared packages and projects
+勿直接覆盖已有多车表	Do not overwrite a multi-vehicle table
+底车已通过预检	Donor passed preflight
+根骨骼	bones
+此处应选择	Select
+已生成模型与绑定	Models and bindings generated
+请返回	Go back to
+编译	Build
+单独下载本机操控表	Download local handling table
+准备构建	Ready to build
+已回读	Verified
+个绘制组	draw groups
+正反转仅检查干涉	Reverse motion checks clearance only
+实际行程请进游戏核对	Confirm actual travel in game
+成品转轴	Built pivot
+静止	At rest
+隐藏转轴	Hide axis
+检查转动	Check motion
+成品转动角度	Built rotation angle
+恢复静止	Reset pose
+原生资源	Game assets
+选择原生文件	Choose game files
+可多选三档	Select multiple tiers
+配套	Matching
+索引	Index
+只读原文件	Originals are read-only
+必需文件	Required files
+设置车型内部名	Set model ID
+查看原生模型	Inspect game model
+选择精度档	Choose tier
+文件内层级	File hierarchy
+精度层	Detail level
+成品涂装	Built livery
+组	groups
+查看成品涂装	View built livery
+取自当前层的实际几何和车包图集	Uses geometry from this level and the package atlas
+基础车漆为示意色	Base paint is illustrative
+成品车标	Built badges
+回读分件	Verified parts
+定位成品车标	Find built badges
+重新预检	Recheck
+移除全部	Remove all
+查看全部	Show all
+份文件	files
+预检结果	Preflight results
+返回源模型	Back to source
+原生模型检查	Game model check
+在左侧载入	Load on the left
+后可选中绘制组	then select a draw group
+查看	View
+平移或回写纹理坐标	shift or write UVs
+支持已识别的未压缩	Supports recognized uncompressed
+布局	layout
+只回写匹配的	Only writes compatible
+通道	channels
+保留几何与骨架	Preserves geometry and rig
+查看交付选项	View export options
+绘制组与	Draw groups and
+绘制组	Draw groups
+选择分件	Choose part
+涂装候选	Livery candidates
+该组没有可安全编辑的通道	No editable channel in this group
+请选其他组	Select another group
+纹理坐标	UV coordinates
+辅助	Overlay
+车标图集	Badge atlas
+基础图	Base image
+叠加参考图	Overlay reference
+水平	Horizontal
+垂直	Vertical
+相对原始坐标的偏移	Offset from the original UVs
+为整张图宽或高	is the full width or height
+仅调整当前绘制组	Only affects this draw group
+应用位移	Apply offset
+另存当前	Save current
+同拓扑	Matching topology
+交换	exchange
+导出分件	Export part
+模板	Template
+回写模板并下载	Apply template and download
+只接收本版本	Accepts only this version's
+同一绘制组的模板	template for the same draw group
+回写生成独立文件	Writes a separate file
+不替换工程	The project stays unchanged
+导出此层几何	Export this level's geometry
+请输入	Enter
+到	to
+之间的偏移	as the offset
+顶点	vertices
+个在图外	outside the image
+可能是重复采样	May be texture tiling
+参考图请小于	Reference image must be under
+已回读验证	Verified after writing
+可另存	Save a copy
+或打包原生资源	or package game assets
+模板体积过大	Template too large
+模板回读通过	Template verified
+仅写出所选	Only export selected
+操控参数	Handling
+参考范围	Suggested range
+仅适用于此模板	For this template only
+调节	Adjust
+恢复模板值	Restore defaults
+调校方案	Tuning preset
+使用模板	Use template
+当前车型	Current vehicle
+试车时仅改变一项	Change one setting per drive
+保持路线	Keep the route
+初速和刹车点相同	start speed and braking point constant
+发动机惯量不代表极速	Engine inertia does not set top speed
+保存参数方案	Save preset
+导入参数方案	Import preset
+原生操控文件	Game handling file
+新增车型	Add-on vehicle
+读取本机文件生成独立副本	Create a separate copy from local files
+不写入游戏目录	The game directory stays unchanged
+从	From
+创建单车表	Create single-car table
+读取并编辑本车记录	Read and edit this vehicle
+已读取	Loaded
+个独立配置	profiles
+编辑后可另存副本	Save a copy after editing
+另存修改后的表	Save edited table as
+将新车追加到已有表	Append vehicle to existing table
+生成绑定	Build binding
+有其他新车时	If other cars are present
+请选追加	choose Append
+保留兼容记录	Keep compatible entries
+车型已在表中时	If already listed
+先读取再编辑	read before editing
+表	table
+绑定和定义需配套	Bindings and definitions must match
+勿用单车表覆盖多车表	Do not overwrite a multi-car table with a single-car file
+当前仅保存方案	Only the preset is saved
+若要生成独立操控文件	To build a separate handling file
+请用添加路线并明确选择	choose Add as new and select
+不自动修改其他底车	Other donors stay unchanged
+查看车型设置	View vehicle settings
+超出模板范围	Outside template range
+请选择本工具导出的参数	Select a preset exported by this tool
+不匹配的调校方案	Incompatible preset
+仅支持	Supports only
+独立新增车型	Standalone add-on
+参数回读不一致	Parameter verification failed
+已停止	Stopped
+操控表已通过五项回读	All five handling values verified
+仍需配套绑定和启动注册	Bindings and startup registration still required
+文件超出已支持的操控目录大小	Handling table exceeds supported size
+已追加	Appended
+副本共含	The copy contains
+台新增车	add-ons
+请另行配套绑定	Create a matching binding separately
+已载入操控表副本	Handling copy loaded
+工程保存五项参数	The project stores five parameters
+原表不随工程分发	The original table stays on this PC
+操控	Handling
+检查	Check
+离线检查	Offline checks
+原生预检	Game file checks
+检查本次资源	Check assets
+查看已选文件	View selected files
+选择资源	Choose assets
+运行日志	Session log
+选择同一场游戏的	Select files from the same session
+逐份分析最近会话	Check the latest session in each log
+读取本次启动日志	Load current session log
+选择日志	Choose log
+日志只保留在本次窗口	Logs stay in this window only
+车标显色	Badge colors
+灯光和维修效果需要进游戏观察	Check lights and repairs in game
+填写试车记录	Log test drive
+试车	Test drive
+实机验收	In-game checks
+建议在同一配置中逐项观察	Use the same profile for all tests
+异常	Issue
+可查看排查方法	for troubleshooting
+再点同一项可取消	Click again to clear
+正常	Pass
+略过	Skip
+返回	Back
+调整	Adjust
+修订	Revision
+试车记录	Test log
+通过	Passed
+待测	Pending
+修改车型	Changing vehicle
+模型	Model
+操控或原生文件会重置本版试车结论	Handling or game files will reset the test results
+改动前请保存当前工程	Save your project before making changes
+复现步骤与备注	Steps and notes
+环境	Environment
+操作顺序	steps
+预期与实际表现	expected and actual behavior
+记入我的车库	Save to garage
+导出诊断记录	Export diagnostics
+报告包含备注	The report includes notes
+车型名	vehicle name
+源摘要和检查标题	source digest and check titles
+分享前请检查个人信息	Check for personal information before sharing
+导出与交付	Export and delivery
+检查并安装到车库	Check and install in garage
+车辆包	Vehicle package
+可编辑工程	Editable project
+保留源模型	Keep source model
+分件修改	part edits
+原生文件	game files
+操控方案和试车结果	handling presets and test results
+保存	Save
+模型与制作资料	Model and build files
+项目配方	Project recipe
+编辑后的模型和待编译清单	Edited model and build checklist
+供继续制作	For further editing
+不能直接安装	Cannot be installed directly
+导出修改后的	Export edited
+制作资料	Build files
+试车诊断记录	Test drive diagnostics
+核对已编译的三档模型和新增定义	Check the three tiers and add-on definition
+输出资源与独立索引	Export assets and a separate index
+仍需匹配的启动目录和注册	Matching startup catalog and registration still required
+按已编译或导入的三档原生模型和已应用的	Use the three built or imported model tiers and applied
+变更	changes
+生成	Generate
+目录	directory
+预检并生成	Check and build
+新增暂存包	Staged add-on
+替换模型包	Replacement package
+只保存文件	Save files only
+几何改动需要重新编译	Geometry changes require a rebuild
+独立贴图	Separate textures
+额外组件和本机操控表未合入原生包	Extra components and local handling tables are excluded
+交付范围	Export contents
+源模型修改	Source edits
+个部件	parts
+原生输入	Game input
+份	files
+项	items
+独立定义	Standalone definition
+用本机	Use local
+的	of
+生成所选参考车的独立定义	Generate a standalone definition from this donor
+另存后在	After saving use
+页加入工程	to add it to the project
+生成车辆定义	Build definition
+管理原生资源	Manage game assets
+工程及本机生成文件可能包含游戏素材	Projects and locally built files may contain game assets
+仅供本机测试	For local testing only
+请勿直接分发	Do not distribute directly
+请选择可独立新增的参考车	Select a supported add-on donor
+发现未通过项	Some checks failed
+请先核对原生文件	Check the game files first

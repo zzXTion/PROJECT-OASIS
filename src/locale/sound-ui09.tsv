@@ -1,0 +1,61 @@
+游戏默认声浪	Default game sound
+录音会叠加在游戏原声上。用 Windows 版安装工坊 F4 菜单，从工坊启动并保持工坊运行。	The recording plays over the original game audio. Install the F4 menu on Windows. Launch the game from the workshop and keep the workshop open.
+录音会叠加在游戏原声上	The recording plays over the original game audio
+版安装工坊	install the workshop
+原车声浪请进游戏试听。没有发动机或独立音效的车型可能无声或沿用默认声浪。	Test this sound in game. Vehicles with no engine or dedicated audio may be silent or use a default sound.
+原车声浪请进游戏试听	Test this sound in game
+没有发动机或独立音效的车型可能无声或沿用默认声浪	Vehicles with no engine or dedicated audio may be silent or use a default sound
+发动机声浪	Engine sound
+这款载具引用其他音效记录	This vehicle refers to another audio record
+可能没有独立的发动机声	It may not have its own engine sound
+请进游戏试听	Listen in game
+这款载具引用其他音效记录，可能没有独立的发动机声。请进游戏试听。	This vehicle refers to another audio record and may not have its own engine sound. Listen in game.
+录音	Recording
+未指定声音来源	No sound override
+恢复默认	Reset
+选择原车声浪	Game sounds
+换一段录音	Replace clip
+导入录音	Import audio
+试听与调整音量	Preview and adjust volume
+可搜索全部	Search all
+款游戏载具	game vehicles
+或用一段自己的录音制作循环声浪	or make a loop from a single recording
+搜索声浪来源	Search for a sound source
+车辆类别	Vehicle class
+使用这款声浪	Use this sound
+从列表中选择声浪来源	Select a vehicle to use its sound
+款载具	vehicles
+制作循环声浪	Create an engine loop
+选一段转速稳定的声音。点击波形定位，接缝会自动淡化。	Pick a steady engine note. Click the waveform to set the start. The loop ends blend automatically.
+选一段转速稳定的声音	Pick a steady engine note
+点击波形定位	Click the waveform to set the start
+接缝会自动淡化	The loop ends blend automatically
+起点	Start
+片段长度	Length
+试听转速	Preview RPM
+录音音量	Volume
+保存音量	Save volume
+使用录音	Use recording
+停止试听	Stop
+循环试听	Play loop
+无法播放录音	Unable to play audio
+请检查音频输出	Check your audio output
+请选择不超过 32 MB 的录音。	Choose a recording up to 32 MB.
+的录音	recording
+无法读取录音。请尝试 WAV 或 MP3 文件。	Could not decode audio. Try a WAV or MP3 file.
+无法读取录音	Could not decode audio
+请尝试	Try
+录音长度应在 1 到 180 秒之间。	Recordings must be between 1 and 180 seconds long.
+录音长度应在	Recordings must be between
+秒之间	seconds long
+请选择 1 到 12 秒的连续片段。	Choose a continuous segment between 1 and 12 seconds long.
+秒的连续片段	second segment
+这段录音接近静音	This segment is nearly silent
+请换一个片段	Select another segment
+驾驶手感与声浪	Handling and sound
+设置声浪与操控	Engine sound and handling
+单独选择发动机声音，保留当前参考车、车身和驾驶设置。	Choose an engine sound without changing your reference vehicle, body or handling.
+单独选择发动机声音	Choose an engine sound
+保留当前参考车	Keep the current reference
+车身和驾驶设置	body and handling
+手感与声浪	Drive & audio

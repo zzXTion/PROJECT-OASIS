@@ -1,0 +1,8 @@
+刷新后，已启用的新增车会移除默认追踪器，使用自定义排气的车辆还会清理参考车尾管。无需重新导入车包。	Refresh to remove factory trackers from enabled add-ons and donor tailpipes from vehicles with custom exhausts. You do not need to reimport the packages.
+刷新后	After refreshing
+已启用的新增车会移除默认追踪器	Enabled add-ons will have their factory trackers removed
+使用自定义排气的车辆还会清理参考车尾管	Donor tailpipes are also removed on vehicles with custom exhausts
+刷新部件绑定	Refresh part bindings
+已刷新新增车的部件绑定	Add-on part bindings refreshed
+车辆模型和工程保持不变	Vehicle models and projects are unchanged
+已刷新新增车的部件绑定，车辆模型和工程保持不变。	Add-on part bindings refreshed. Your models and projects are unchanged.

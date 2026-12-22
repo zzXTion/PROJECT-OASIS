@@ -1,0 +1,9 @@
+轮位	Wheel
+轮辋半径	Rim radius
+胎宽	Tyre width
+轮缘余量	Lip gap
+轮缘采样	Lip samples
+轮组尺寸校验	Wheel fit check
+余量按轮缘和设定胎宽计算	Gap is measured from the nominal tyre edge
+采样统计近景中伸出胎宽的轮缘区段	Samples count near-view rim sectors beyond it
+实际胎壁请进游戏检查	Check the actual sidewall in game

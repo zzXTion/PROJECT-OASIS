@@ -1,0 +1,35 @@
+请等待当前操作完成	Wait for the current operation to finish
+请等待车库操作完成	Wait for the garage operation to finish
+请保存作品并完成车库操作后再更新	Save your project and finish garage operations before updating
+更新包	Update package
+安装路径或程序身份不符合要求	Unexpected installation path or application identity
+请先关闭此目录中的其他	Close other instances in this folder
+窗口和	windows and
+客户端	clients
+更新助手响应超时	Update helper timed out
+无法启动更新助手	Could not start the update helper
+启动未确认	Startup was not confirmed
+关闭新版	Close the new version of
+后将恢复原版	to restore the previous version
+新版未能正常启动	The new version did not finish starting
+仍在运行	is still running
+已取消更新	Update cancelled
+未能完整恢复	Could not fully restore
+旧文件保留在	Previous files remain in
+已保留原版	The previous version was retained
+正在更新	Updating
+更新的签名	Update signature
+版本或文件校验未通过	Version or file verification failed
+可用版本已改变	The available release changed
+请重新检查更新	Check for updates again
+下载更新失败	Update download failed
+请检查网络和可用空间后重试	Check your connection and free space, then retry
+更新包、安装路径或程序身份不符合要求。	Unexpected package, installation path or application identity.
+请先关闭此目录中的其他 OASIS 窗口和 MCP 客户端。	Close other OASIS windows and MCP clients using this installation.
+启动未确认。关闭新版 OASIS 后将恢复原版。	Close the unresponsive new OASIS to restore the previous version.
+OASIS 仍在运行，已取消更新。	OASIS is still running. Update cancelled.
+更新失败，已保留原版。	Update failed. The previous version was retained.
+OASIS 正在更新，请稍候。	OASIS is updating. Please wait.
+更新的签名、版本或文件校验未通过。	The update failed signature, version or file verification.
+可用版本已改变，请重新检查更新。	The available release changed. Check for updates again.
+下载更新失败，请检查网络和可用空间后重试。	Update download failed. Check your connection and free space, then retry.

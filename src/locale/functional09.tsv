@@ -1,0 +1,73 @@
+排气方向无效	Invalid exhaust direction
+尾管	Tailpipe
+灯组数	Light groups
+未测到灯面形变	No stock deformation detected for
+灯组和排气点够用	Match lights and outlets
+更换参考车会重置轮距	Changing the reference resets track widths
+乘员与转轴设置	occupants and pivots
+是否继续	Continue
+更换参考车会重置轮距、排气、后牌、乘员与转轴设置。是否继续？	Changing the reference resets track widths, exhaust, rear plate, occupants and pivots. Continue?
+个灯点	light points
+后牌高度超出范围	Rear plate height is out of range
+后牌调整未写入	The rear plate could not be moved
+请改变高度或恢复原位	Change the height or restore the original position
+成品形变区域与顶点绑定不一致	Final deformation cells do not match vertex bindings
+无驾驶座	No driver seat
+顶高待核	Roof height unknown
+座位至外顶约	Seat to outer roof ≈
+无双前门	Front door pair missing
+特殊门	Special doors
+常规门	Standard doors
+形变待核	Damage coverage unknown
+形变范围约	Damage bounds ≈
+缺	Missing
+副驾约	Passenger ≈
+方向盘偏差约	Wheel offset ≈
+铰链偏差约	Hinge offset ≈
+无主动尾翼	No active wing
+有外挂尾管	External pipes
+排气偏差约	Outlet offset ≈
+综合适配优先	Best overall fit
+外顶高度含车顶厚度	Roof height includes the roof panel
+形变范围按外壳采样与底车区域包围盒估算	Damage estimates use sampled shell points and donor cell bounds
+以成品回读为准	Check the final files for actual coverage
+综合比较尺寸	Compare size
+排气和车损	exhaust and damage
+综合比较尺寸、座舱、活动部件、灯光、排气和车损。	Compare dimensions, cabin, moving parts, lights, exhaust and damage.
+外顶高度含车顶厚度。形变范围按外壳采样与底车区域包围盒估算，以成品回读为准。	Height includes the roof panel. Damage bounds are estimates. Check actual coverage in the final preview.
+朝正后方	Point rearward
+镜像到另一侧	Mirror to other side
+烟雾与回火方向	Smoke and backfire direction
+正值向右或向上	Positive angles point right or up
+左右角度	Yaw
+上下角度	Pitch
+后牌与管口投影重叠	The rear plate overlaps the outlet in rear view
+请检查喷射路径	Check the exhaust path
+后牌下移避让	Move plate below
+后牌上移避让	Move plate above
+原生后牌高度偏移	Native rear plate offset
+恢复后牌原位	Reset rear plate
+位置与方向会写入游戏挂点	The game socket stores position and direction
+动态烟雾和回火由游戏触发	The game triggers smoke and backfire
+后牌调整优先于源牌定位	This offset overrides source plate placement
+原生后牌中心	Rear plate center
+喷射路径穿过车牌	Path intersects the plate
+喷射路径穿过模型	Path intersects the body
+前方半米内未发现遮挡	First 0.5 m clear
+箭头来自成品挂点	Arrows show compiled socket directions
+橙色表示中心线碰到车身或牌框	Orange marks a centerline crossing the body or plate
+请从侧面检查	Check the side view
+烟雾与回火需试车验证	Test smoke and backfire in game
+按每个视角最外层表面估算	Estimated from the outermost visible surfaces in each view
+包含玻璃	including glass
+模拟局部撞击	Simulate an impact
+撞击位置	Impact position
+控制点位移	Control point displacement
+显示形变覆盖	Show damage coverage
+按成品形变单元模拟挤压	The simulation uses the exported deformation cells
+实际碰撞力度	Check impact strength
+断裂和脱落需试车验证	breakage and detachment in game
+检查排气路径	Check exhaust paths
+核对未重建灯组	Review inherited lights
+检查头部空间	Check headroom
+检查刚性门板	Check rigid doors

@@ -1,0 +1,10 @@
+座底相对滑轨	Seat base vs rail
+定位点相对座底	Locator vs seat base
+左门轴相对支撑	Left hinge vs support
+右门轴相对支撑	Right hinge vs support
+未见持续跳变	No sustained jump
+样本不足	Insufficient samples
+近期驾驶中的相对位置跳变	Relative position jumps during recent driving
+仅比较同一次驾驶中跳变前后各两次稳定采样	Requires two steady samples before and after a jump on the same drive
+门轴仅在关门时比较	Hinges are checked with the door closed
+无法单凭位移确认撞击	A shift alone does not prove impact

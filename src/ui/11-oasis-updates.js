@@ -1,0 +1,158 @@
+// Only the desktop host can verify a release or supply an installation candidate.
+(()=>{
+ 'use strict';
+ const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
+ const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
+ const history=[
+   ['0.16.8',t('试车依赖','Test drive requirements'),
+    t('Windows 版试车需要本机已有的 VODKA 0.7.7。未检测到时，请在「启动配置」中选择与游戏匹配的启动器目录。OASIS 不提供 VODKA 下载或安装。','Test drives on Windows require an existing local copy of VODKA 0.7.7. If it is not detected, select the launcher folder for your game in Launch settings. OASIS does not download or install VODKA.')],
+   ['0.16.7',t('第一人称取点','First-person placement'),
+    t('顶部视角栏新增「第一人称」。在「座舱」选择座位或方向盘，点「在模型取点」，就能在车内拖动环视、单击取点。坐高预览改为「杰森」和「露西亚」。','Choose First person next to Top. In Cabin, select a seat or the steering wheel and choose Pick surface. Drag to look around and click to place the anchor. The two seated height previews are now labeled Jason and Lucia.')],
+   ['0.16.6',t('更新与公告','Updates and release notes'),
+    t('首页可直接查看中英文公告。Windows 版会检查正式版，发现新版本后可一键更新并重启。已有作品和车库无需重新配置。','Read release notes on the home screen. On Windows, check for stable releases and update in one click. Your projects and garage settings carry over.')],
+   ['0.16.5',t('车辆生成引擎','Vehicle generation'),
+    t('操作指南和「检查与交付」加入引擎标识。已有车包仍可使用。','The guide and Check & deliver now show the engine branding. Existing vehicle packages remain compatible.')],
+   ['0.16.4',t('连续灯面与点阵灯','Light strips and individual LEDs'),
+    t('在灯光面板切换灯效，圈选后可调灯珠间距。旧车要应用新灯效，请重新生成并入库。','Switch lighting styles and adjust LED spacing. Rebuild and add an existing car to the garage again to apply the new lights.')],
+   ['0.16.3',t('本机车辆预览','Local vehicle previews'),
+    t('从本机游戏生成最多 327 张原车预览，优先加载当前可见的车辆。','Generate up to 327 previews from local game files. Cars in view load first.')]
+ ];
+ let host=false,checking=false,installing=false,status='',failure='',offer=null,percent=0;
+ let read=false,auto=true,currentNotes='';
+ try{read=localStorage.getItem('oasis.news.read')===V.version;auto=localStorage.getItem('oasis.news.auto')!=='off'}catch{}
+ function mount(root){
+   root.innerHTML=`<div class="on-version"><b>NEW</b><span></span></div>
+    <div class="on-links"><button type="button" id="os-bulletin" aria-haspopup="dialog">${t('查看公告','Release notes')} ${icon('arrow-right')}</button>
+    ${V.desktop.available?'<button type="button" id="os-update"></button>':
+      `<button type="button" id="os-import-guide" aria-haspopup="dialog">${icon('book-open')}${t('导入教程','Import guide')}</button>`}</div>`;
+   $('#os-bulletin').onclick=show;
+   if($('#os-import-guide'))$('#os-import-guide').onclick=V.ui.gameImportGuide;
+   if($('#os-update'))$('#os-update').onclick=()=>{
+     const next=offer;
+     show();
+     if(next)install(next);else check(true);
+   };
+   refresh();
+ }
+ function refresh(){
+   const strip=$('#os-news');
+   if(strip){
+     strip.querySelector('b').hidden=read&&!offer;
+     strip.querySelector('.on-version span').textContent='OASIS '+(offer?.version||V.version);
+     const button=$('#os-update');
+     if(button){
+       button.disabled=checking||installing||!host;
+       button.innerHTML=offer?icon('download')+t('一键更新','Update now'):
+         icon('refresh-cw')+ (checking?t('检查中','Checking'):t('检查更新','Check updates'));
+       button.title=offer?t('下载并重启 OASIS','Download and restart OASIS'):t('检查正式版','Check for a stable release');
+     }
+   }
+   const panel=$('#dialog[open] .os-updates');
+   if(!panel)return;
+   const state=panel.querySelector('[role=status]'),action=panel.querySelector('[data-news-install]');
+   const label={empty:t('暂未发布可安装的正式版。','No signed release is available yet.'),
+     unavailable:t('无法获取或验证更新，请稍后重试。','Could not retrieve or verify the release. Please retry later.'),
+     current:t('当前已是最新版本。','You’re up to date.'),
+     available:t('安装后将自动重启 OASIS。','OASIS will restart after installation.')};
+   if(state){
+     state.textContent=failure||(installing?progressText():checking?t('正在检查更新…','Checking for updates…'):label[status]||'');
+     state.classList.toggle('on-error',!!failure||status==='unavailable');
+   }
+   const box=panel.querySelector('.on-offer');
+   box.hidden=!offer;
+   if(offer){
+     box.querySelector('strong').textContent='OASIS '+offer.version;
+     box.querySelector('time').textContent=offer.date+'   ·   '+(offer.size/1e6).toFixed(1)+' MB';
+     box.querySelector('p').textContent=en?offer.notesEn:offer.notes;
+   }
+   const current=panel.querySelector('.on-current');
+   if(currentNotes)current.querySelector('p').textContent=currentNotes;
+   if(!current.dataset.initialized){
+     current.open=!offer;
+     current.dataset.initialized='yes';
+   }
+   if(!action)return;
+   action.hidden=!offer;
+   action.disabled=checking||installing;
+   action.innerHTML=icon('download')+t('一键更新','Update now');
+   panel.querySelector('[data-news-check]').disabled=checking||installing||!host;
+   panel.querySelector('input').disabled=installing;
+   panel.querySelector('progress').hidden=!installing;
+   $('#dialog header button').disabled=installing;
+ }
+ function show(){
+   read=true;
+   try{localStorage.setItem('oasis.news.read',V.version)}catch{}
+   const log=history.map(([ver,title,notes],i)=>`<details class="${i?'':'on-current'}">
+     <summary><span>${ver}</span>${esc(title)}</summary><p>${esc(notes)}</p></details>`).join('');
+   modal(t('更新公告','Release notes'),`<div class="os-updates" translate="no">
+     ${V.ui.oasisEngineBrand()}
+     <div class="on-heading"><h3>${t('更新公告','Release notes')}</h3><span>${t('当前版本','Installed')}　${V.version}</span></div>
+     <div class="on-offer" hidden><div><strong></strong><time></time></div><p></p></div>
+     <div class="on-log">${log}</div>
+     <footer>${V.desktop.available?`<progress max="100" value="0" hidden></progress>
+       <div role="status" aria-live="polite"></div>
+       <div class="on-actions"><label><input type="checkbox" ${auto?'checked':''}> ${t('每天自动检查','Check daily')}</label>
+       <button class="button light" data-news-check type="button">${icon('refresh-cw',15)}${t('检查更新','Check now')}</button>
+       <button class="button primary" data-news-install type="button" hidden></button></div>`:
+       `<div class="on-actions"><span>${t('离线网页版 · 一键更新仅限 Windows 版','Offline web app · One-click updates require Windows')}</span></div>`}</footer>
+    </div>`);
+   const d=$('#dialog'),checkBtn=d.querySelector('[data-news-check]');
+   if(checkBtn){
+     checkBtn.onclick=()=>check(true);
+     d.querySelector('[data-news-install]').onclick=()=>install(offer);
+     d.querySelector('input').onchange=e=>{
+       auto=e.target.checked;
+       try{localStorage.setItem('oasis.news.auto',auto?'on':'off')}catch{}
+     };
+   }
+   refresh();
+ }
+ async function check(manual){
+   if(!host||checking||installing)return;
+   checking=true;failure='';refresh();
+   try{
+     const r=await V.desktop.call('update.check',{manual});
+     status=r.state;
+     offer=status==='available'?r:null;
+     if(status==='current'&&r.version===V.version)currentNotes=en?r.notesEn:r.notes;
+   }catch{status='unavailable';offer=null}
+   finally{checking=false;refresh()}
+ }
+ function progressText(){
+   if(percent===100)return t('已验证更新包，正在重启…','Update verified. Restarting…');
+   return percent?t('正在下载更新','Downloading update')+'  '+percent+'%':t('正在验证版本信息…','Verifying release…');
+ }
+ function progress(n){
+   if(!installing)return;
+   percent=Math.max(0,Math.min(100,n));
+   const bar=$('.os-updates progress');
+   if(bar){bar.value=percent;$('.os-updates [role=status]').textContent=progressText()}
+ }
+ async function install(next){
+   if(!host||!next||next!==offer||checking||installing||V.app.editing()||!$('#os-news'))return;
+   const d=$('#dialog'),prevent=e=>e.preventDefault();
+   d.addEventListener('cancel',prevent);
+   installing=true;failure='';percent=0;refresh();progress(0);
+   try{
+     try{localStorage.setItem('oasis.news.pending',next.version)}catch{}
+     await V.desktop.call('update.install',{version:next.version});
+     progress(100);
+   }catch(e){
+     try{localStorage.removeItem('oasis.news.pending')}catch{}
+     installing=false;failure=e.message||t('更新失败，请重试。','Update failed. Please retry.');
+     d.removeEventListener('cancel',prevent);
+     refresh();
+   }
+ }
+ function start(){
+   host=true;
+   try{
+     const pending=localStorage.getItem('oasis.news.pending');
+     localStorage.removeItem('oasis.news.pending');
+     if(pending===V.version)V.ui.toast(t('已更新至 OASIS ','Updated to OASIS ')+V.version);
+   }catch{}
+   if(auto)check(false);else refresh();
+ }
+ V.ui.releases={mount,progress,start};
+})();

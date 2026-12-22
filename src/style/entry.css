@@ -1,0 +1,7 @@
+.g-entry{margin:10px 0;padding:10px 12px;border:1px solid #d8e2ed;border-radius:10px;font-size:13px;color:#243955;background:#f7f9fc}
+.g-entry summary{cursor:pointer;font-weight:650;line-height:1.6}
+.g-entry[open] summary{margin-bottom:10px}
+.g-entry input{accent-color:#ca5023}
+.g-entry label.g-entry-axis{display:grid;grid-template-columns:4em minmax(60px,1fr) 5em;gap:5px;align-items:center;margin:8px 0;font-size:12px}
+.g-entry-axis input{width:100%;min-width:0}
+.g-entry-axis output{text-align:right;font-variant-numeric:tabular-nums}

@@ -1,0 +1,43 @@
+/* English labels need variable space. Keep each step number and name together. */
+html:lang(en) .drag .workshop-start:after{content:"Drop to open the vehicle"}
+html:lang(en) .choice[data-over=true] .art::after{content:"Drop to find vehicles"}
+html:lang(en) .entry-copy h1{font-size:clamp(32px,3.4vw,52px);letter-spacing:-.025em}
+html:lang(en) .g-track{align-items:stretch;justify-content:space-between}
+html:lang(en) .g-track button{flex:1 0 auto;gap:6px;padding-inline:5px}
+html:lang(en) .g-track i{flex:none}
+html:lang(en) .g-track button+button:before{width:clamp(0px,calc(7vw - 82px),32px)}
+html:lang(en) .g-content :is(h2,h3,p),html:lang(en) .dw-body{word-break:normal;overflow-wrap:anywhere}
+html:lang(en) .g-content h2{letter-spacing:-.025em;line-height:1.24}
+html:lang(en) .g-buttons .button{padding-inline:10px}
+html:lang(en) .g-chip,html:lang(en) .g-content .button{line-height:1.35}
+html:lang(en) .setup-home button{overflow-wrap:anywhere}
+html:lang(en) .g-tire-hud{grid-template-columns:1fr 2fr 2fr 1.3fr;width:min(740px,calc(100% - 175px));right:18px;left:auto;transform:none;gap:8px}
+html:lang(en) .g-tire-head{white-space:nowrap}
+html:lang(en) .g-tire-spec{padding-left:8px;overflow-wrap:anywhere}
+html:lang(en) .g-tire-read{grid-template-columns:auto 1fr 1fr;padding-left:8px;column-gap:4px}
+@media(max-width:1230px){
+  html:lang(en) .g-tire-hud{font-size:11px;gap:6px;width:calc(100% - 155px);padding-inline:8px}
+  html:lang(en) .g-tire-read .g-link svg{display:none}
+  html:lang(en) .g-tire-read .button.g-link{font-size:11px}
+}
+@media(max-width:1080px){
+  html:lang(en) .g-tire-hud{width:calc(100% - 24px);right:12px}
+  html:lang(en) .g-tire-hud~.g-camera{position:absolute;bottom:106px;left:12px}
+}
+@media(max-width:1150px){
+  html:lang(en) .g-track button{padding-inline:3px;gap:4px;font-size:12px}
+  html:lang(en) .g-track button+button:before{display:none}
+  html:lang(en) .guiding .editing{gap:8px}
+  html:lang(en) .g-view .button{padding-inline:7px}
+}
+html:lang(en) #vw-proof .pf-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:lang(en) #vw-proof .pf-modes .button{padding-inline:5px}
+@media(max-width:950px){
+  html:lang(en) .g-track button{flex:1 1 auto;justify-content:center;flex-direction:column;white-space:normal;font-size:11px;gap:2px}
+  html:lang(en) .g-track i{width:19px;height:19px}
+  html:lang(en) .guiding .editing .brand{display:none}
+  html:lang(en) .g-view .button{padding-inline:5px;font-size:11px}
+}
+@media(max-width:670px){
+  html:lang(en) .entry-copy h1{font-size:30px}
+}

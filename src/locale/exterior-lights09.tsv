@@ -1,0 +1,21 @@
+已清除未连接的原车外灯点位	Removed unassigned exterior lamp points from the donor
+未接入新灯面的外灯不会保留原车灯点	Exterior lights without new emitters lose their donor points
+尚未接入发光面	No emitters are connected
+原车灯点会保留	Donor points will be retained
+请先选中灯面并指定灯组	Select an emitter and assign a light group first
+将保留原车点位	Donor points to keep
+将清除未连接的可编辑灯组	Unassigned editable groups to remove
+缺少的功能请在车灯步骤指定发光面	Assign missing emitters in Lights
+保留原车外灯点位	Original exterior light points retained
+可能与新灯重叠	They may overlap the new lights
+前灯光束保留原车位置	Headlight beams still use the donor positions
+请在车灯步骤核对灯面和左右出光点	Check the emitters and both beam origins in Lights
+仍有原车光束	Some beams still use the donor positions
+请在车头取点或指定前灯面	Pick beam origins or assign headlight surfaces
+清除未接入的原车外灯点位	Remove unused donor exterior lights
+至少接入一组新灯后生效	Requires at least one new emitter group
+请把刹车灯	Assign brake lights
+倒车灯和转向灯分别指定到发光面	reversing lights and turn signals to their own surfaces
+未重建灯点	Light points have not been rebuilt
+已清除	Removed
+可编辑灯组	Editable lamp groups

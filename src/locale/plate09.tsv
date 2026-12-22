@@ -1,0 +1,81 @@
+车牌碰撞量化范围不符	Plate collision bounds do not match
+牌位名称表长度不匹配	Unexpected mount name table length
+牌位名称表越界	Mount name table out of bounds
+牌位名称表格式不符	Invalid mount name table
+牌位名称表未终止	Unterminated mount name
+牌位关节索引容量异常	Invalid mount index capacity
+牌位关节索引已满	Mount index full
+牌位关节索引与原车不一致	Mount index differs from the reference
+牌位关节索引数量不符	Mount index count mismatch
+无法为停用车牌分配独立名称	No distinct name available for a disabled mount
+共享名称不能单独修改	Cannot edit a shared name in isolation
+未能核对原生牌位名称与关节	Could not verify mount names and joints
+牌位名称与前缀表不一致	Mount name does not match the prefix table
+牌位碰撞编号不匹配	Mount collision ID mismatch
+车牌碰撞槽范围无效	Invalid plate collision slot range
+牌位碰撞槽与关节不符	Mount collision slot does not match its joint
+牌位碰撞掩码不一致	Inconsistent mount collision masks
+停用车牌后关节回读不符	Joint verification failed after the mount was disabled
+牌位车损定位格式无效	Invalid plate deformation anchor
+牌照灯与其他活动件共用支架	Plate light shares a bracket with a moving part
+无法独立移动	Cannot move independently
+牌照灯位置与牌面偏移不一致	Plate light offset does not match the plate
+前灯机构与灯面绑定回读不符	Headlight linkage verification failed
+没有可用的原生安装点或坐标无效	Mount unavailable or invalid coordinates
+请检查参考车	Check your reference vehicle
+调整未写入	Could not apply the change
+请改变位置或恢复原位	Choose a different position or reset
+三档原生牌位已核对	Plate mount verified at all three detail levels
+已同步参考车牌照灯	Reference plate lights moved with the plate
+按指定位置安装	Mounted at the selected position
+牌框可能与车身重叠	The plate frame may overlap the body
+请在成品预览检查	Check the built preview
+牌面可能悬空	The plate may float above the surface
+保留单独指定的牌照灯位置	Custom plate light positions preserved
+请核对灯光与牌面距离	Check the gap between the lights and plate
+或牌照灯超出原车形变区域	or its light is outside the deformation area
+已改为随父部件刚性运动	Now moves rigidly with its parent
+成品仍有启用的车牌关节	The output still contains an active plate mount
+三档原生牌位	Plate mounts at all three detail levels
+及专用牌照灯	and dedicated lights
+固定前灯	Fixed headlights
+三档已移除翻盖驱动名称	Removed pop-up animation targets at all three detail levels
+保留前灯控制节点	Headlight controls retained
+请在游戏中切换远近光	Switch between high and low beams in game
+检查固定灯面和光束方向	Check that the lenses stay in place and the beams point forward
+车牌安装位置无效	Invalid plate position
+前灯安装方式无效	Invalid headlight mount
+调整后牌位置	Adjust rear plate
+分别设置前后牌	Configure each end separately
+点选车身安装车牌	Click the body to position the plate
+或选择不安装	or leave it off
+分别设置前后牌。点选车身安装车牌，或选择不安装。	Choose each end separately. Click the body to place a plate or leave it off.
+隐藏模型牌	Hide model plate
+这里调整源模型的分件	These controls edit the source parts
+游戏号码由参考车提供	The reference vehicle supplies the game plate number
+可选择不安装游戏车牌或直接在车上选点	hide the game plate or pick a point on the vehicle
+参考车此侧没有独立游戏车牌	The reference has no separate game plate at this end
+安装游戏牌	Game plate
+返回游戏车牌	Back to game plate
+编辑源模型分件	Edit source parts
+这侧不生成游戏车牌	No game plate at this end
+已归入这侧的模型牌也会隐藏	Assigned source plates at this end will also be hidden
+请先校准车辆朝向和轮位	Calibrate the vehicle orientation and wheel positions first
+在车上点选安装位置	Pick position on vehicle
+点击车身表面	Click the body surface
+选定车牌中心	to set the plate centre
+浅色框显示游戏牌位与尺寸	The light outline shows the game plate size and position
+检查游戏牌位	Preview game plate
+请在当前车牌所在的一端选点	Pick a point on the selected end of the vehicle
+请输入整数毫米	Enter whole millimetres
+浅色框为参考位置	The light outline shows the reference position
+制作时会自动贴合	The position will be fitted at build time
+点选安装位置可指定准确坐标	Pick a point to set an exact position
+贴合车身表面	Fit to body surface
+附近没有可贴合的车身表面	No nearby body surface found
+这侧未安装车牌	No plate at this end
+取消参考车翻盖	disable pop-up motion
+保留灯光开关和灯点	Light controls and light points are preserved
+模型需要翻灯时请取消勾选	Clear this to retain pop-up headlights
+固定前灯，取消参考车翻盖	Keep headlights fixed
+请先点「在车上点选安装位置」。	Choose “Pick position on vehicle” first.

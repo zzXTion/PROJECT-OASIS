@@ -1,0 +1,45 @@
+#vw-regions{width:min(1650px,97vw);height:min(1010px,95vh);max-width:100vw;max-height:100vh;overflow:hidden;border-radius:14px;background:#fff;padding:0;color:var(--ink)}
+#vw-regions[open]{display:grid;grid-template-rows:56px minmax(0,1fr)}
+#vw-regions [hidden]{display:none!important}
+#vw-regions header{background:var(--dark);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 18px;border:0}
+#vw-regions header strong{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:16px}
+#vw-regions header strong svg{color:#ff884a}
+#vw-regions header span{color:#c5cfdb;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,27vw,392px);min-height:0}
+.rg-scene{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#fff 0,#f4f7fa 55%,#d6dde4 100%)}
+.rg-scene canvas{width:100%;height:100%;display:block;touch-action:none}
+.rg-path,.rg-brush{pointer-events:none;position:absolute;z-index:1;inset:0;width:100%;height:100%}
+.rg-path polyline{stroke:#ff5a19;stroke-width:2.2;fill:#ff762730;stroke-linecap:round;stroke-linejoin:round}
+.rg-path circle{fill:white;stroke:#eb551e;stroke-width:2}
+.rg-brush{border:2px solid white;box-shadow:0 0 0 1px #d34120,0 0 6px #121b2850;background:#ff7a2820;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.rg-scene canvas:hover~.rg-brush{display:block}
+.rg-views,.rg-tools{display:flex;gap:4px;flex-wrap:wrap;position:absolute;z-index:2;justify-content:center;left:50%;transform:translateX(-50%);padding:4px;background:#ffffffee;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 10px #17334b09;width:max-content;max-width:96%}
+.rg-views{top:18px}.rg-tools{bottom:18px}
+.rg-key{position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:2px;background:#213347ef;border-radius:7px;color:white;padding:7px 12px;pointer-events:none;font-size:12px}
+.rg-key b{color:#ffac7a}.rg-key span{color:#dae4ed}
+#vw-regions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:white;color:#36485b;font-size:13px;line-height:1.4;font-weight:600;min-height:33px}
+#vw-regions header button{background:transparent;color:#fff;border-color:#ffffff50;white-space:nowrap}
+#vw-regions .rg-scene button{border-color:transparent;background:transparent}
+#vw-regions button:enabled:hover,#vw-regions button[aria-pressed=true]{background:var(--tint);color:#bc3916;border-color:#f17c54}
+#vw-regions .rg-views button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}
+#vw-regions button:disabled{opacity:.43;cursor:default}
+.rg-panel{border-left:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.rg-scroll{overflow:auto;flex:1;min-height:0;padding:16px 19px 12px;scrollbar-width:thin}
+.rg-panel h3{font-size:15px;margin:0 0 10px;color:var(--ink)}
+.rg-panel h3:not(:first-child){border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.rg-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rg-row button{flex:auto;overflow-wrap:anywhere}
+.rg-panel .rg-modes{display:grid;grid-template-columns:repeat(4,1fr)}
+#vw-regions .rg-edit button,#vw-regions .rg-modes button{padding:6px 4px}
+.rg-panel p,.rg-status{font-size:12px;color:#53657b;margin:8px 0 12px;line-height:1.65}
+.rg-status:not(:empty){border-left:3px solid #33978c;background:#e8f6f3;color:#20625e;border-radius:5px;padding:8px 10px}
+.rg-status.warn:not(:empty){background:var(--tint);border-color:var(--accent);color:#a13717}
+.rg-stats{font-size:13px;font-weight:600;color:#9c421f;background:#fff4ed;border-radius:6px;padding:10px 12px;margin:12px 0 9px}
+#vw-regions .rg-extra button:first-child{color:#006456;background:#dcf5ef;border-color:#69cbb6}
+.rg-panel label{display:flex;gap:10px;align-items:center;margin:10px 0;color:#42556b;font-size:13px;font-weight:600}
+.rg-panel label input,.rg-panel label select{flex:1;min-width:0;width:0;accent-color:var(--accent)}
+.rg-panel footer{position:static;display:block;height:auto;background:white;padding:14px 18px;border-top:1px solid var(--line)}
+#vw-regions footer button{background:var(--accent);color:white;border-color:transparent;width:100%;height:43px;font-size:14px}
+#vw-regions footer button:enabled:hover{background:#b83515;color:white}
+@media(max-width:1110px){.rg-key{top:76px}.rg-body{grid-template-columns:minmax(0,1fr) 335px}}
+@media(max-width:740px){#vw-regions[open]{grid-template-rows:48px minmax(0,1fr)}.rg-body{grid-template-columns:1fr;grid-template-rows:43% 57%}.rg-panel footer{padding:7px 12px}.rg-scroll{padding:12px}.rg-key{display:none}.rg-views{top:5px}.rg-tools{bottom:5px}#vw-regions .rg-scene button{font-size:11px;min-height:28px;padding:3px 6px}#vw-regions .rg-scene button svg{display:none}}

@@ -1,0 +1,50 @@
+请选择指向同一游戏目录的原	Select your original launcher for this game folder
+或重新检测已有来源	or scan for the existing source again
+含键位	including key bindings
+项现有设置与原配置不同	existing settings differ from the source
+继续使用试车中的值	The test drive values will be kept
+独立车库会复制所选目录中的	The separate garage will copy the selected folder's
+运行文件	runtime files
+原目录保持不变	The original folder stays unchanged
+独立车库会复制所选目录中的 VODKA 运行文件，原目录保持不变。	The separate garage will copy the VODKA runtime files from the selected folder. The original folder stays unchanged.
+试车需要本机已有的	Test drives require a local copy of
+旁点	click next to
+选择与游戏匹配的启动器目录	Select the launcher folder that matches your game
+试车需要本机已有的 VODKA 0.7.7。请在「VODKA 启动器」旁点「更改」，选择与游戏匹配的启动器目录。	Test drives require an existing VODKA 0.7.7 profile on this PC. Click Change next to VODKA launcher and select the launcher folder for this game.
+选择原启动器继承存档	Select the original launcher to import a save
+请选择存档方式	Choose how to start
+新建存档	New save
+上次启动	Last launch
+着色器命中	Shader hits
+未命中	Misses
+管线复用	Pipelines reused
+新建	Created
+暂无匹配本次配置的启动记录	No launch log matches this configuration
+尚不能确认缓存命中	Cache hits are unconfirmed
+未检测到可复用文件	No reusable files detected
+两种存档方式都会沿用可识别的个人设置	Both options keep supported personal settings
+预热缓存可单独选择	Choose your warm-up cache separately
+原缓存	Original cache
+核对来源与设置	Review source and settings
+试车缓存	Test drive cache
+原配置中识别到	The original profile contains
+项启动器设置与	launcher settings and
+项游戏设置	game settings
+已找到独立键位文件	Found a separate bindings file
+未找到可复制的键位文件	No eligible bindings file found
+没有找到完整存档	No complete save found
+请核对原启动器与存档目录	Check your original launcher and save folder
+或选择新建存档	or start a new save
+确认后记住此来源	Confirm to remember this source
+可再点	then choose
+将下载并核验	Download and verify
+将下载并核验 VISE 0.9.0 和 Direct3D 12，在新车库启用原生模组并安装 F4 菜单。	PROJECT OASIS will download and verify VISE 0.9.0 and Direct3D 12, enable native mods and install the F4 menu in the new garage.
+在新车库启用原生模组并安装	The new garage will enable native mods and install the
+关联来源并应用选择	Link source and apply choices
+可复制原进度	Copy your original progress
+也可以从新游戏开始	or start a new game
+选择新建存档	Start a new save
+或更改原启动器目录	or change your original launcher folder
+只保存原启动配置	Save original launcher only
+先选择继承原存档或从新游戏开始	Choose between importing your save and starting a new game
+再准备独立车库	before setting up your own garage

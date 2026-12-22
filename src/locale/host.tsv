@@ -1,0 +1,1153 @@
+请将车辆包保存到本机后打开	Save the vehicle package locally before opening it
+传输范围无效	Invalid transfer range
+未知游戏资源	Unknown game asset
+游戏目录已更改	The game folder has changed
+没有待导入的车辆	No vehicles are waiting to be imported
+车辆包无效或过大	The vehicle package is invalid or too large
+车辆包传输中断	Vehicle package transfer interrupted
+请重试	Try again
+请重新读取车辆包	Reload the vehicle package
+预览需要此车的原生图集	Preview requires this vehicle’s native texture atlas
+预览文件发生了变化	The preview file has changed
+请先在	First, open
+中确认游戏和启动器	and confirm the game and launcher
+请重新选择车辆包	Select the vehicle package again
+未支持的工坊操作	Unsupported PROJECT OASIS action
+其他工坊窗口正在工作	Another PROJECT OASIS window is busy
+请稍后重试	Try again shortly
+资源长度已改变	The asset size has changed
+请重新选择游戏目录	Select the game folder again
+资源读取中断	Asset read interrupted
+车型记录格式错误	Invalid vehicle record format
+车库中的新增车型参考车未知	Unknown donor for an add-on vehicle in My Garage
+车库记录已损坏	Garage data is corrupted
+无法继续	Unable to continue
+新增车辆集合包含未支持的文件	The add-on vehicle collection contains unsupported files
+车库待注册索引格式不正确	Invalid pending registration index in My Garage
+车库内车型重复或状态错误	Duplicate model or invalid vehicle status in My Garage
+流式安装目录已变更	The streaming installation folder has changed
+缺少已安装的新增资源记录	Installation records for add-on assets are missing
+请恢复原设置再管理已启用的车	Restore the previous settings before managing active vehicles
+请关闭游戏	Close the game
+确认原独立配置后重试	Check the original Test profile and try again
+请先退出游戏	Exit the game first
+流式安装目录变更	The streaming installation folder has changed
+请先恢复原目录	Restore the original folder first
+请先停用当前车辆或更换车型代号	Disable the active vehicle or choose another model code
+车辆资源和菜单索引已暂存	Vehicle assets and menu index staged
+等待宿主注册	Waiting for host registration
+已安装并核对新增资源	Add-on assets installed and verified
+请进游戏确认注册和生成结果	Check registration and spawning in the game
+已存入车库	Saved to My Garage
+尚未启用	Not yet enabled
+已更新	Updated
+并核对三档模型文件	and verified all three model detail levels
+请在游戏中试车	Test the vehicle in the game
+已安装车辆图集与三档贴图依赖	Installed the vehicle atlas and texture dependencies for all three detail levels
+需进游戏检查显色	Check the colors in the game
+已停用本工坊安装的车辆	Disabled vehicles installed by this PROJECT OASIS
+已停用本车库安装的全部车辆	Disabled all vehicles installed from My Garage
+和存档保持不变	and save files are unchanged
+请刷新车库后重新选择车辆	Refresh My Garage and select the vehicle again
+已导出	Exported
+试车说明应为	Test notes must contain
+至	to
+个字符	characters
+当前车辆已启用	This vehicle is enabled
+已启用新增资源	Add-on assets enabled
+等待游戏内确认	Waiting for in-game confirmation
+已启用并核对三档模型	Enabled and verified all three model detail levels
+当前车辆已停用	This vehicle is disabled
+没有可供恢复的上一版本	No previous version to restore
+已恢复上一版本的暂存资源	Restored staged assets from the previous version
+已恢复上一版本	Restored the previous version
+已卸载并从车库移除	Uninstalled and removed from My Garage
+不支持的车库操作	Unsupported garage action
+模型材质或依赖目录不匹配	Model materials or dependency folders do not match
+请重新制作车辆	Rebuild the vehicle
+区间异常	Invalid range
+读取未确认	Read unconfirmed
+部分读取	Partially read
+已读全	Fully read
+本次车标依赖组件未启用	The badge dependency module was inactive during this test
+最近试车	Last test drive
+依赖不匹配	Dependency mismatch
+依赖已展开	Dependencies unpacked
+档	levels
+法线	Normals
+外观待确认	Appearance pending review
+车标记录格式错误	Invalid badge record format
+车标路径无效	Invalid badge path
+不同车辆使用了同一车标编号	Multiple vehicles use the same badge ID
+无法同时启用	They cannot be enabled together
+同时启用的带图案车辆超过加载器的	The number of active vehicles with custom graphics exceeds the loader limit of
+辆上限	vehicles
+车标目录含外部文件	The badge folder contains unrelated files
+已保留现有内容	Existing contents were preserved
+车标资源已被更改	Badge assets have changed
+缺失或与现有文件重名	Missing or conflicting file names
+未覆盖	Nothing was overwritten
+无法核对	Could not verify
+的贴图组件	texture module
+当前环境无法检查独立试车配置	Cannot check the Test profile in this environment
+车标恢复清单无效	Invalid badge recovery manifest
+工坊内置车标组件缺失	Built-in badge module missing
+车标文件落盘验证失败	Could not verify saved badge files
+车辆包的车标编号已变化	The badge ID in the vehicle package has changed
+未能准备全部车标文件	Could not prepare all badge files
+车标文件已改变	Badge files have changed
+取消安装	Installation canceled
+车标安装回读失败	Could not verify the installed badges
+车标恢复记录无效	Invalid badge recovery record
+外部修改阻止了车标回退	External changes prevented badge rollback
+已保留备份	Backup retained
+车标备份已变化	The badge backup has changed
+无法安全恢复	Cannot restore safely
+外部已修改车标备份	Another program modified the badge backup
+已保留	Preserved
+车标暂存副本不完整	The staged badge copy is incomplete
+原生车辆目录的布局或回读结果不符	The native vehicle catalog layout or verification result does not match
+已中止	Aborted
+新增车辆需要先在设置中确认游戏目录	Confirm the game folder in Game setup before adding vehicles
+需要原始	Requires the original
+版	version
+中的车辆目录	vehicle catalog
+新增启动资源数量超出此版支持范围	Too many startup assets for this version
+启动资源名只支持	Startup asset names must use
+位小写英文字母和数字	lowercase letters and digits
+启动资源名已被原车或其他新增车辆占用	A stock or add-on vehicle already uses this startup asset name
+车型组件表与参考车不符或回读失败	The component table does not match the donor or could not be verified
+原始	Original
+新增组件表最多支持	The add-on component table supports up to
+辆车	vehicles
+请选择支持的参考车	Select a supported donor vehicle
+新车的名称或车型编号重复	Duplicate vehicle name or model ID
+新车模型与其他车型的精度档冲突	A model detail level conflicts with another vehicle
+车辆灯点表与参考车不符	The light point table does not match the donor
+或包含其他车型的改动	or includes changes to another vehicle
+原始资源重新制作	rebuild using the original assets
+独立车型主定义	Add-on model definition
+部件或车壳回读失败	Could not verify components or body shell
+请核对游戏	Check the game
+此参考车缺少经核验的车型主定义或车壳	This donor lacks a verified model definition or body shell
+参考车的车型定义与流式部件关联不匹配	The donor model definition does not match the linked streaming components
+未写入游戏	No changes were written to the game
+新增车辆的内部部件编号与其他车辆冲突	Internal component IDs conflict with another vehicle
+请更换车型代号	Choose another model code
+已生成并核对车型	Spawned and verified model
+载具目录尚未就绪	Vehicle catalog is not ready
+车型未注册	Model not registered
+已取消生成	Spawn canceled
+游戏拒绝生成	The game refused to spawn the vehicle
+未能确认生成的车型	Could not confirm the spawned model
+生成未通过核验	Spawn verification failed
+游戏尚未识别车型	The game does not yet recognize the model
+游戏已识别车型	The game recognizes the model
+该编号未识别为载具	This ID is not recognized as a vehicle
+名称或作者信息格式不正确	Invalid name or author details
+车库仅支持本机目录	My Garage only supports local folders
+车库不会读写链接或重定向目录	My Garage cannot access linked or redirected folders
+配置文件超过预期大小	The configuration file is larger than expected
+车辆包存在重复	The vehicle package contains duplicate
+空白	empty
+压缩格式不符或体积异常的项目	incorrectly compressed or unusually sized entries
+车辆包缺少	The vehicle package is missing
+车辆包文件超出大小限制	The vehicle package exceeds the size limit
+压缩包声明的文件大小不正确	The declared file size in the archive is incorrect
+车辆清单格式不正确	Invalid vehicle manifest format
+只接受工坊导出的普通数据包	Only standard data packages exported by PROJECT OASIS are supported
+不支持嵌套安装程序	Nested installers are unsupported
+加密或拼接文件	encrypted or concatenated files
+缩略图必须是小于	Thumbnails must be smaller than
+像素的	pixels in
+请将车辆缩略图缩小至	Resize the vehicle thumbnail to
+像素以内	pixels or less
+工程与车辆包身份不一致	The project and vehicle package IDs do not match
+工程索引摘要错误	Invalid project index checksum
+工程与车辆包的新增索引不一致	The project and package add-on indexes differ
+工程车标与成品不一致	Project badges differ from the finished vehicle
+工程灯点表与成品不一致	The project light point table differs from the finished vehicle
+工程中包含非车辆文件	The project contains unrelated files
+工程素材类型或摘要错误	Invalid project asset type or checksum
+新增车辆的菜单身份与模型定义不一致	The add-on menu ID does not match the model definition
+新增资源清单不完整或编号错误	Incomplete add-on asset manifest or invalid ID
+仅支持第	Only version
+版车辆包	vehicle packages are supported
+车辆包制作方式无效	Invalid vehicle package build method
+仅能导入标准车辆数据	Only standard vehicle data can be imported
+包内含未列出的文件或可疑路径	The package contains unlisted files or suspicious paths
+资源摘要清单不完整	Incomplete asset checksum manifest
+资源摘要校验未通过	Asset checksum verification failed
+不同精度模型的骨架不一致	Skeletons differ across model detail levels
+车标文件摘要不符	Badge file checksum mismatch
+车辆包说明含无效字符	The package description contains invalid characters
+请提供有效的	Provide a valid
+数据包或工坊替换包	data package or PROJECT OASIS replacement package
+车辆包在确认后已变化	The vehicle package has changed since confirmation
+车辆文件已改变	Vehicle files have changed
+请重新打开车库	Reopen My Garage
+导出文件回读失败	Could not verify the exported file
+车库中的资源包发生变化	The asset package in My Garage has changed
+车辆包没有可编辑的源工程	The vehicle package has no editable source project
+车库写入后验证失败	Could not verify the saved garage data
+新增车辆只在工坊独立试车配置中启用	Add-on vehicles can only be enabled in the Workshop Test profile
+请先在设置中创建	Create one in Launch settings first
+新增车辆流式注册当前仅支持	Streaming registration of add-on vehicles currently supports only
+找不到独立配置的游戏数据	Could not find game data for the Test profile
+新增车需要	Add-on vehicles require
+的原车目录	stock vehicle catalog
+新增车数量超出菜单容量	Too many add-on vehicles for the menu
+此注册方式沿用参考车操控	This registration method uses the donor’s handling
+请取消独立操控绑定并重新制作	Unlink custom handling and rebuild
+或先暂存	or stage the vehicle for now
+新增车型组件表编号冲突	Add-on component table ID conflict
+已启用的替换车正在使用同一组件表	An active replacement uses the same component table
+请先停用该替换车或取消其自定义灯点	Disable that replacement or remove its custom light points first
+车辆定义重名	Duplicate vehicle definition name
+请更换新车代号	Choose another code for the new vehicle
+新增资源回读不一致	Add-on asset verification mismatch
+未找到流式部件表的车型归属	No matching model found for the streaming component table
+车辆定义超出已核对的单车型模板	The vehicle definition exceeds the verified single-model template
+或原厂关联已改变	or the original links have changed
+请选用支持的新增参考车重新制作	Rebuild with a supported donor for add-on vehicles
+新增车辆的骨架与车型定义不属于同一参考车	The add-on skeleton and model definition come from different donors
+新增列表为空	The add-on list is empty
+启动资源超出大小限制	Startup assets exceed the size limit
+启动资源与车型不匹配	Startup assets do not match the model
+新增车型与车库记录的参考车不一致	The add-on model does not match the donor recorded in My Garage
+启动资源的三档骨架不一致	Startup asset skeletons differ across the three detail levels
+合并菜单与已启用车辆不一致	The merged menu does not match the active vehicles
+车型代号不合法	Invalid model code
+替换目标不在当前版本的	The replacement target is missing from this version’s
+辆原车目录里	stock vehicles
+新车代号与原车或已有模型的精度档冲突	The new code conflicts with a stock or existing model detail level
+车辆资源结构或内部身份不符合当前游戏版本	Vehicle asset structure or internal ID is incompatible with this game version
+请重新编译	Recompile
+原始目录	Original catalog
+原始表长度有变化	The original table length has changed
+无法合并	Cannot merge
+车库记录缺失	Missing garage record
+时最多可同时启用	supports up to
+辆新增车	active add-on vehicles
+新增车的代号或模型与	The add-on code or model conflicts with
+或其他车辆冲突	or another vehicle
+原始车辆目录与核验版本不一致	The original vehicle catalog differs from the verified version
+合并贴图所需的文件缺失	Files required to merge textures are missing
+版本不同或存在链接	versions differ or links are present
+未启动	Launch canceled
+缺少试车配置目录	Missing Test profile folder
+合并贴图组件位置已被占用	The texture merge module location is occupied
+请检查上一次试车是否正常结束	Check that the last test drive ended normally
+工坊内置的合并贴图组件缺失或校验失败	The built-in texture merge module is missing or failed verification
+部件启动名称与游戏资源编号不符	The component startup name does not match the game asset ID
+无法为	Cannot assign
+分配启动资源名	a startup asset name
+原配置有固定校验清单	The original profile uses a fixed verification manifest
+请使用独立试车配置安装车辆	Install vehicles using the Test profile
+流式覆盖配置已核对	Streaming overrides verified
+配置项重复	Duplicate configuration entry
+请先核对	Check first
+配置目录不明确	Ambiguous configuration folder
+工坊仅管理当前启动器下的独立	PROJECT OASIS manages only a separate profile under the current launcher for
+插件目录在启动器外	The plugin folder is outside the launcher directory
+存在两份	Found two copies of
+流式配置	streaming configuration
+无法确定实际加载目录	Cannot determine the active loading folder
+流式文件数限制无效	Invalid streaming file limit
+流式覆盖已关闭	Streaming overrides are disabled
+请先在启动器启用	Enable them in the launcher first
+启动器缺少已启用的	The launcher has no active
+此版本仅核对过	This version was tested only with
+和游戏	and game
+无法确认流式安装配置	Cannot verify the streaming installation settings
+检测到额外目录	Unexpected folder found
+保留当前文件	Current files preserved
+工坊安装的车辆已在外部更改	Vehicles installed by PROJECT OASIS have been modified externally
+请先备份并核对	Back up and verify the files first
+未覆盖任何文件	No files were overwritten
+安装位置已被占用	The installation path is occupied
+流式目录过大	The streaming folder is too large
+无法安全核查冲突	Cannot safely check for conflicts
+流式目录中存在链接	The streaming folder contains links
+无法确认冲突	Cannot verify conflicts
+占用同一资源	use the same asset
+无法同时加载	They cannot load together
+流式资源数量可能超过	The streaming asset count may exceed the
+限制	limit
+新车仍需本机启动目录	New vehicles still need a local startup catalog
+组件关联和宿主注册	component links and host registration
+可先存到车库	You can save to My Garage for now
+暂时无法进入游戏试车	In-game testing is unavailable for now
+新车菜单最多容纳	The add-on menu supports up to
+个项目	items
+新增车辆与车库已有的资源编号或文件重名	An asset ID or file name conflicts with another vehicle in My Garage
+暂存车辆的身份发生变化	The staged vehicle ID has changed
+请先在设置中确认启动器	Confirm the launcher in Launch settings first
+新增安装记录与车库状态不匹配	The add-on installation record differs from the garage status
+上一次安装未完成	The last installation did not finish
+请关闭游戏后重新打开车库	Close the game and reopen My Garage
+自动恢复之前的状态	to restore the previous state automatically
+独立操控表还需要专用启动目录	Custom handling requires a dedicated startup catalog
+可先保存到车库	You can save to My Garage for now
+暂不能启用新增车辆	Cannot enable add-on vehicles yet
+备份清单已改变	The backup manifest has changed
+无效的车库包编号	Invalid garage package ID
+归档副本验证失败	Archived copy verification failed
+已存车辆包被改动	A saved vehicle package has changed
+请检查车库	Check My Garage
+部分旧备份被改动或占用	Some older backups have been modified or are in use
+安装记录不完整	Incomplete installation record
+检测到外部更改	External changes detected
+已停止清理工坊临时文件	PROJECT OASIS temporary file cleanup stopped
+请退出正在运行的游戏再管理车辆	Exit the game before managing vehicles
+上次安装的	The previously installed
+路径已改变	path has changed
+请恢复当时的配置再打开车库	Restore the previous settings before opening My Garage
+外部修改阻止了自动恢复	External changes prevented automatic recovery
+备份或安装目录在外部更改	The backup or installation folder was changed externally
+无法自动恢复	Cannot restore automatically
+车辆注册文件已更新	Vehicle registration files updated
+已补齐独立车型主定义	Restored missing add-on model definitions
+流式部件及车壳	streaming components and body shells
+已修复新增载具注册	Add-on vehicle registration repaired
+请从车库打开游戏	Launch the game from My Garage
+中生成车辆	to spawn vehicles
+检测到流式目录发生变化	The streaming folder has changed
+请先恢复安装时的目录	Restore the original installation folder first
+车辆文件已被外部修改	Vehicle files were modified externally
+为避免丢失改动	To preserve your changes
+未写入	No changes were written
+新增资源回读不完整	Add-on asset verification was incomplete
+原安装保持不变	The original installation is unchanged
+新增资源集合含意外文件	Unexpected files in the add-on asset set
+安装包与车辆身份不符	The installation package does not match the vehicle ID
+待安装文件回读失败	Could not verify files before installation
+安装前检测到	Before installation, detected a change to
+配置变化	settings
+原文件备份与记录不符	The original backup differs from the installation record
+安装后文件回读不一致	Installed files failed verification
+合并试车需要工坊原有的流式目录	Combined testing requires the original PROJECT OASIS streaming folder
+缺少合并车辆的原始安装记录	Missing original installation records for merged vehicles
+联合车辆记录目录异常	Invalid combined vehicle records folder
+联合车辆记录损坏	Combined vehicle record corrupted
+联合车辆安装记录已变更	Combined vehicle installation record has changed
+联合车辆资源有变化	Combined vehicle assets have changed
+请关闭游戏和启动器后重试	Close the game and launcher, then try again
+新增车文件已在外部变更	Add-on vehicle files were changed externally
+新增载具索引与车库不一致	The add-on vehicle index differs from My Garage
+请先检查已安装的车辆	Check installed vehicles first
+已安装的新增车文件有变化	Installed add-on vehicle files have changed
+已保留当前试车配置	Current Test profile preserved
+原车辆资源位置已被占用	The original vehicle asset path is occupied
+未找到完整的合并前资源	The complete set of original assets could not be found
+已保留现场	Everything has been left in place
+合并前资源已被外部更改	Original assets were changed externally
+合并资源已在外部更改	Merged assets were changed externally
+联合贴图组件异常	Invalid combined texture module
+联合暂存文件异常	Invalid staged files for combined testing
+已有合并操作	A merge is already in progress
+需先还原上次试车文件	Restore the files from the previous test first
+未合并	Nothing was merged
+工坊贴图车辆超过数量限制	Too many PROJECT OASIS vehicles with custom textures
+合并前车辆资料与安装记录不符	Vehicle data before merging differs from installation records
+联合试车暂存位置已被占用	The staging path for combined testing is occupied
+联合资源未能通过写入检查	Could not verify saved combined assets
+联合试车数据回读不一致	Combined test data failed verification
+工坊目录包含链接或不在本地磁盘	The PROJECT OASIS folder contains links or is on a remote drive
+独立试车	Test profile
+独立配置的存档	The Test profile save
+缓存或模组目录已改动	cache or mod folder has changed
+请检查工坊试车目录	Check the PROJECT OASIS test folder
+无法读取启动器设置或	Could not read the launcher settings or
+清单	manifest
+部分本地文件无法读取	Some local files could not be read
+请检查文件夹权限	Check folder permissions
+请选择包含游戏文件的目录	Select the folder containing game files
+和匹配的	and matching
+资源	assets
+请选择包含	Select the folder containing
+启动器和运行程序的目录	the launcher and runtime
+请在启动器中确认游戏目录和运行程序	Check the game folder and runtime in the launcher
+未找到匹配的	No match found for
+此配置有固定的文件校验	This profile uses fixed file verification
+请先创建独立试车环境	Create a Test profile first
+原配置将保留	The original profile will be preserved
+请先确认独立试车环境	Confirm the Test profile first
+发现未登记的	Found an unregistered
+贴图组件	texture module
+请先核对来源	Check its source first
+选择含	Select the folder containing
+游戏目录	Game folder
+的启动器目录	launcher folder
+请选择本机磁盘上的普通文件夹	Select a regular folder on a local drive
+所选文件夹中没有	The selected folder does not contain
+请先选定	Select first
+的完整游戏目录	full game folder
+启动器尚未正确指向该游戏	The launcher does not yet point to this game
+中保存路径后重新检测	save the path and check again
+存档或缓存位置已改变	The save or cache location has changed
+请先确认配置再保存	Confirm the profile before saving
+游戏正在运行或选择已变化	The game is running or the selection has changed
+请先选择兼容的游戏目录	Select a compatible game folder first
+或使用已有配置	or use an existing profile
+未能核验新试车配置	Could not verify the new Test profile
+试车配置已切换	Test profile switched
+请刷新车库后重新确认	Refresh My Garage and confirm again
+检测结果已更新	Check results updated
+请重新选择启动器	Select the launcher again
+请确认当前选择的目录	Confirm the selected folder
+不支持的本地配置操作	Unsupported local configuration action
+下载文件已变更	The downloaded file has changed
+缺少试车组件或长度异常	A test component is missing or has an unexpected size
+试车目录已改变	The test folder has changed
+试车组件回读失败	Could not verify the test components
+请检查磁盘空间	Check free disk space
+请先选择已安装的完整	Select a complete installation of
+游戏目录已变更	The game folder has changed
+请先退出游戏并关闭启动器	Exit the game and close the launcher
+再创建独立试车环境	before creating a Test profile
+请预留至少	Allow at least
+磁盘空间	of free disk space
+试车目录过长或包含链接	The test folder path is too long or contains links
+无法安全写入	Cannot write safely
+试车环境目录已存在	The test folder already exists
+请重新操作	Try again
+着色器文件不完整	Shader files are incomplete
+试车环境或运行状态已变更	The Test profile or running status has changed
+请关闭游戏和启动器后重新检测	Close the game and launcher, then check again
+新试车环境回读未通过	The new Test profile failed verification
+保留原有启动配置	Original launch settings preserved
+不能向链接目录写入试车文件	Cannot write test files to a linked folder
+试车目录已变更	The test folder has changed
+无法安全复制	Cannot copy safely
+试车目录存在链接	The test folder contains links
+副本核验失败	Copy verification failed
+存档目录为链接	The save folder is a link
+存档中有链接或未知格式	Save data contains links or unknown formats
+请先检查游戏存档	Check your game saves first
+未知的存档文件	Unknown save file
+未创建副本	No copy was created
+无法创建独立试车环境	Cannot create a Test profile
+着色器目录是链接	The shader folder is a link
+着色器目录异常	Invalid shader folder
+新试车配置不能继承原配置	The new Test profile cannot inherit the original profile
+便携版启动配置缺失	Portable launch settings are missing
+原有的独立试车环境不完整	The existing Test profile is incomplete
+请先检查配置	Check the profile first
+请先选定已配置的	Select a configured version of
+便携版与	portable and
+试车环境已经创建	The Test profile already exists
+运行时文件异常或磁盘空间不足	Invalid runtime files or insufficient disk space
+空间	of free space
+检测到游戏活动或存档变动	Game activity or save changes detected
+请退出游戏后重试	Exit the game and try again
+独立试车环境未通过回读核验	The Test profile failed verification
+保留之前的启动配置	Previous launch settings preserved
+请确认已保存的启动配置	Confirm the saved launch settings
+请先保存与游戏目录匹配的	Save the matching settings for the game folder in
+配置	settings
+再打开启动器	before opening the launcher
+已检测到运行中的游戏	The game is already running
+请先退出游戏再试	Exit the game and try again
+这个配置有专用启动流程	This profile has a dedicated launch process
+请通过原入口启动	Use the original shortcut
+或选择工坊独立试车配置	or choose the Workshop Test profile
+请先关闭当前启动器	Close the current launcher first
+再从车库打开	then reopen it from My Garage
+以读取最新的车辆菜单	to load the latest vehicle menu
+另一套启动器正在运行	Another launcher is running
+请先关闭它	Close it first
+未能打开	Could not open
+已检测到此配置的游戏进程	The game is running with this profile
+请在游戏中检查车辆	Check the vehicle in the game
+游戏尚未启动	The game has not started yet
+游戏进程已退出	The game has exited
+请记录试车结果	Record your test drive results
+启动器已关闭或未能打开	The launcher closed or failed to open
+可以从车库重新打开	You can reopen it from My Garage
+正在等待	Waiting for
+启动器打开	launcher to open
+需要工坊独立试车配置	Requires the Workshop Test profile
+车库索引路径异常	Invalid garage index path
+菜单索引异常	Invalid menu index
+独立车型代号与	The add-on model code conflicts with
+重复	duplicate
+菜单条目过多	Too many menu entries
+菜单目录不可用	Menu folder unavailable
+菜单索引回读失败	Menu index verification failed
+车库菜单路径已改变	The garage menu path has changed
+未知的原配置车型	Unknown vehicle in the original profile
+车辆资源缺失或路径异常	Missing vehicle asset or invalid path
+文件与	The file does not match manifest
+号清单不一致	version
+不能核对链接目录	Cannot verify linked folders
+流式目录过大或包含链接	The streaming folder is too large or contains links
+已有车辆占用了	Another vehicle already uses
+请先停用冲突车辆	Disable the conflicting vehicle first
+车型选择无效	Invalid model selection
+目标已被其他文件占用	Another file occupies the target path
+未替换	Nothing was replaced
+无法识别中断记录	Unrecognized recovery record
+状态记录不匹配	Status record mismatch
+请先核对车库	Check My Garage first
+发现同名资源	An asset with the same name was found
+找不到中断记录	Recovery record missing
+已恢复原配置车辆上一次完整提交的状态	Restored original profile vehicles to the last saved state
+无效的车辆操作	Invalid vehicle action
+状态有变化	The status has changed
+当前贴图组件版本不匹配	Texture module version mismatch
+试车状态变化	Test status has changed
+请退出后恢复	Exit before restoring
+进入游戏后请在运行日志查看实际加载结果	After entering the game, check the runtime log to see what loaded
+其他车辆与存档保持不变	Other vehicles and saves are unchanged
+独立车型	Add-on vehicle
+来源记录异常	Invalid source record
+原配置车辆状态损坏	Corrupted vehicle status in the original profile
+独立配置的流式目录或配置文件不匹配	The Test profile streaming folder or configuration file does not match
+需要启用当前工坊配置的	Enable the current PROJECT OASIS profile’s
+流式加载	streaming
+原	Original
+号清单不存在或版本不符	manifest is missing or has a different version
+请先恢复	Restore first
+并开启原生模组	and enable native mods
+再启用	before enabling
+车辆安装目录被占用或包含链接	The vehicle installation folder is occupied or contains links
+已有同名资源	An asset with this name already exists
+停用目录存在未登记的文件	The disabled folder contains unregistered files
+缺少车辆启用时间	Missing vehicle activation time
+中选择	select
+使用	Uses
+号车辆定义	vehicle definitions
+模型及贴图	models and textures
+未继承	Not inherited
+当前底包是	Current base package
+启用后由	When enabled, overridden by
+版三档模型覆盖	models at all three detail levels
+启用后用	When enabled, replaced with
+版三档模型替换	models at all three detail levels
+启用后会合并已核验的工坊车辆目录	Enabling merges the verified PROJECT OASIS vehicle catalog
+会出现在新版	Appears in the updated
+上次车辆切换中断	The last vehicle switch was interrupted
+请在关闭游戏和启动器后恢复	Close the game and launcher before restoring
+上次原车切换未完成	The last stock vehicle switch did not finish
+请先在车库恢复	Restore it in My Garage first
+请先启用已继承的	First enable the inherited
+启动器或游戏设置刚刚发生变化	Launcher or game settings have just changed
+请关闭游戏与	Close the game and
+再重新检测设置	then check settings again
+设置目录包含链接或格式异常	The settings folder contains links or is invalid
+设置文件包含链接或过大	The settings file is linked or too large
+未进行同步	Settings were not synced
+设置文件不是有效的文本	The settings file is not valid text
+含有无法确认的键位格式	Unrecognized key binding format
+未复制	Nothing was copied
+设置文件回读失败	Settings verification failed
+设置备份目录异常	Invalid settings backup folder
+设置备份回读失败	Settings backup verification failed
+请先确认工坊独立试车配置	Confirm the Workshop Test profile first
+没有找到匹配的原启动器	No matching original launcher found
+现有设置已保留	Existing settings preserved
+原启动器版本或路径已改变	The original launcher version or path has changed
+启动器配置不完整	Incomplete launcher configuration
+合并后的设置过大	The merged settings file is too large
+请检查配置	Check the configuration
+试车设置是只读文件	The test settings file is read-only
+保留现有配置	Existing configuration preserved
+可补齐	Can restore
+项游戏设置与	game settings and
+项启动器设置	launcher settings
+含主题	including theme
+将保留试车中已有的值	Existing test settings will be preserved
+没有缺少的设置	No missing settings
+已保留当前试车选项	Current test options preserved
+当前	Current
+开关仍保持关闭	switch remains off
+无需补齐	Nothing to restore
+已补齐	Restored
+项设置	settings
+旧设置已备份至	Previous settings backed up to
+请先恢复上次中断的操作	Recover the interrupted operation first
+不认识这个	Unrecognized
+脚本版本	script version
+已保留现有文件	Existing files preserved
+工坊缺少	PROJECT OASIS is missing
+后备箱更新	trunk update
+工坊内置的	Built-in PROJECT OASIS
+后备箱更新未通过核验	trunk update failed verification
+车辆状态已改变	Vehicle status has changed
+原版备份位置被占用或含有链接	The original backup path is occupied or contains links
+原版备份核验失败	Original backup verification failed
+未覆盖已有文件	Existing files were not overwritten
+脚本或运行状态发生变化	The script or running status has changed
+未更新	No update applied
+后备箱脚本更新后核验失败	Updated trunk script failed verification
+此组件没有可用的下载页	No download page available for this component
+已打开官方发布页	Opened the official release page
+不支持的下载项目	Unsupported download
+下载位置不可用	Download location unavailable
+下载目录已有同名文件且校验不符	An existing file with this name in Downloads failed verification
+请先在下载目录核对	Check the file in Downloads first
+下载地址不在允许的发布站点中	The download URL is outside the approved release sites
+下载响应异常	Unexpected download response
+下载文件超过大小限制	The download exceeds the size limit
+下载校验失败	Download verification failed
+请到官网核对版本	Check the version on the official website
+下载重定向次数过多	Too many download redirects
+下载失败	Download failed
+请检查网络	Check your network connection
+或使用官网链接	or use the official link
+已校验并打开下载目录	Download verified and folder opened
+请按官方说明配置	Follow the official setup instructions
+完成后重新检测	Check again when finished
+游戏资源	Game assets
+已匹配	Matched
+和制作资源	and build assets
+选择已安装的	Select the installed
+工坊不提供游戏本体	PROJECT OASIS does not include the game
+便携版	Portable
+请选择本机已有的	Select your local
+请选择与游戏目录匹配的本机	Select the local profile that matches your game folder
+独立试车需要	A separate test profile requires
+已关联游戏目录	Game folder linked
+流式加载与贴图组件已找到	Streaming and texture modules found
+的流式与贴图组件	streaming and texture modules
+使用启动器配置	Configure using the launcher
+勿直接覆盖已有模组	Avoid overwriting existing mods
+列表随启用车辆更新	The list updates as vehicles are enabled
+先确认游戏与启动器	Confirm the game and launcher
+再创建独立试车配置	then create a Test profile
+请先在启动器中开启原生模组和菜单	Enable native mods and the menu in the launcher first
+旧菜单只列出	The old menu lists only
+更新后保留个人设置	Personal settings will be preserved after updating
+内置中文菜单和已核验的	Built-in bilingual menu and verified
+可离线安装	can be installed offline
+已核验	Verified
+工坊内置	Included with PROJECT OASIS
+随	with
+一起安装	installed together
+官网下载包中的菜单不包含工坊扩展	The official menu download lacks the Workshop extension
+当前界面已使用	This interface already uses
+加载	loaded
+此版本缺少内置菜单组件	The built-in menu module is missing in this version
+内置组件校验失败	Built-in component verification failed
+配置已更改	The profile has changed
+只能升级已核验的原版工坊菜单	Only verified original Workshop menus can be upgraded
+其他版本会保留	Other versions will be preserved
+升级文件核验失败	Update verification failed
+升级回读失败	Installed update failed verification
+备份位于	Backup location
+菜单安装回读失败	Menu installation failed verification
+工坊菜单已就绪	Workshop menu ready
+下次从车库启动后	Next time you launch from My Garage
+查看新增载具	to view Add-on vehicles
+此扩展名已有其他程序关联	Another app already handles this file type
+打开方式	Open with
+选择 PROJECT OASIS	choose PROJECT OASIS
+请先在系统设置中清除旧版工坊的文件关联	Clear the old PROJECT OASIS file association in system settings first
+无法确认	Cannot confirm
+文件关联	file association
+已向当前	Registered for the current
+用户注册	user
+若系统询问打开方式	If Windows asks which app to use
+请先确认启动器目录	Confirm the launcher folder first
+无法创建车库快捷方式	Cannot create a My Garage shortcut
+请检查桌面是否已有同名入口	Check for an existing desktop shortcut with this name
+直接打开原	Open the original
+不运行额外辅助程序	without running additional tools
+无法创建	Cannot create
+桌面已有入口均已保留	Existing desktop shortcuts preserved
+打开 PROJECT OASIS 已确认的	Open the launcher confirmed by PROJECT OASIS for
+使用原	Use the original
+无额外辅助程序	No additional tools
+独立配置中的车辆贴图库与	The Test profile vehicle texture library does not match
+不匹配	mismatch
+工坊已保留现有文件	PROJECT OASIS preserved the existing files
+请检查冲突或停用	Check for conflicts or disable
+游戏目录中的车辆贴图库缺失或版本不符	The vehicle texture library in the game folder is missing or has a different version
+请核对	Check
+号游戏目录	game folder
+或先停用	or disable first
+车辆贴图目录含有链接或同名文件	The vehicle texture folder contains links or conflicting file names
+请检查试车配置	Check the Test profile
+独立试车目录空间不足	Insufficient space in the test folder
+请腾出至少	Free up at least
+会在独立配置中复制约	The Test profile will copy about
+车辆贴图库	vehicle texture library
+贴图库已核对	Texture library verified
+进游戏后生成	In the game, spawn
+工坊会检查彩色和法线贴图的实际读取记录	PROJECT OASIS checks which color and normal map data the game reads
+车标贴图需要检查	Badge textures need attention
+无法准备独立车辆贴图库	Cannot prepare the separate vehicle texture library
+请检查剩余空间和目录占用	Check available space and whether the folder is in use
+请选择路径匹配的便携版	Select a matching portable version of
+仅支持工坊创建的独立试车配置	Only PROJECT OASIS-created Test profiles are supported
+来源配置的路径已变更	The source profile path has changed
+请改选已有的独立配置核对	Select and verify an existing Test profile instead
+请退出游戏并关闭	Exit the game and close
+试车配置已变更	The Test profile has changed
+存档或配置刚刚发生变化	Saves or settings have just changed
+请重新检测并确认	Check again and confirm
+请选择可用的存档	Select an available save
+请选择可用的预热方式	Select an available warm-up method
+目录已存在	The folder already exists
+存档为空或大小异常	The save is empty or an unexpected size
+来源存档已经更新	The source save has changed
+试车配置不完整	The Test profile is incomplete
+存档清单已改变	The save manifest has changed
+未切换目录	The folder was not switched
+试车期间配置或进度已变更	Settings or progress changed during the test
+请退出后重新检测	Exit and check again
+无法确认试车配置	Cannot confirm the Test profile
+已保留旧目录	Previous folder preserved
+车标贴图未加载	Badge textures did not load
+贴图插件找不到游戏目录	The texture plugin cannot find the game folder
+退出游戏和	Exit the game and
+从新版车库重新打开启动器	Reopen the launcher from the updated My Garage
+工坊会自动检查并补齐车辆贴图库	PROJECT OASIS will check and restore missing vehicle textures automatically
+贴图插件处于待机状态	The texture plugin is on standby
+日志	log
+游戏目录不匹配	Game folder mismatch
+贴图插件使用了其他游戏目录	The texture plugin used another game folder
+请核对车库配置	Check My Garage settings
+车标贴图目录不匹配	Badge texture folder mismatch
+贴图插件读取的目录与当前试车配置不同	The texture plugin is reading a different folder from the current Test profile
+车标贴图不完整	Incomplete badge textures
+车辆贴图库缺少	The vehicle texture library is missing
+彩色和法线贴图	color and normal maps
+彩色贴图	color map
+法线贴图	normal map
+等待贴图挂载	Waiting for textures to mount
+尚未确认当前目录的车辆贴图库已挂载	Vehicle texture library mount not yet confirmed for this folder
+已挂载	Mounted
+等待读取	Waiting for the game to read
+请在游戏中生成	In the game, spawn
+靠近车头和两侧车标	Move closer to the front and side badges
+已读入两张贴图	Both textures loaded
+彩色和法线贴图均已读全	Color and normal maps fully read
+请在游戏中确认车标的显示效果	Check the badges in the game
+车标贴图读取记录不完整	Incomplete badge texture read records
+本次日志尚未记录两张贴图的全部数据	The current log does not yet show a full read of both textures
+请靠近	Move closer to
+后再次查看	and check again
+本次只挂载了	This session only mounted
+本次游戏未注册	The game did not register
+游戏识别到	The game recognized
+挂载记录不完整	Incomplete mount records
+资源已挂载	Assets mounted
+尚无游戏注册确认	In-game registration pending
+请先退出游戏并关闭	Exit the game and close
+菜单文件不存在或路径含有链接	Menu file missing or path contains links
+菜单文件带有链接或大小异常	The menu file is linked or has an unexpected size
+读取菜单文件失败	Could not read the menu file
+菜单文件版本与	Menu file version differs from
+号不同	version
+启动器版本或原生	Launcher version or native
+目录不匹配	folder mismatch
+启动器设置不完整	Incomplete launcher settings
+未找到已确认的原配置	No verified original profile found
+无法从本机恢复	Cannot restore locally
+号菜单	menu
+来源不是已核对的	The source does not match the verified
+号配置	profile
+不能自动恢复菜单	Cannot restore the menu automatically
+原菜单的语言或打开键已自定义	The original menu language or shortcut key was customized
+未复制个人设置	Personal settings were not copied
+请先保存并切换到工坊独立试车配置	Save and switch to the Workshop Test profile first
+停用目录不可核对	Cannot verify the disabled folder
+独立目录已有脚本	The test folder already contains scripts
+未改动现有配置	Existing settings unchanged
+独立目录已有其他原生模组	The test folder already contains other native mods
+请先核对冲突	Check for conflicts first
+无法确认独立目录的现有插件	Cannot verify existing plugins in the test folder
+独立目录已有其他插件	The test folder already contains other plugins
+不能同时恢复菜单	Cannot restore the menu alongside them
+发现其他菜单组件或自定义设置	Other menu modules or custom settings detected
+目标菜单路径不是普通文件	The menu destination is not a regular file
+独立	Separate
+目录为只读	folder is read-only
+发现部分菜单文件	Some menu files are already present
+请检查独立目录	Check the test folder
+当前为其他版本的	A different version is installed for
+不能直接升级	Direct upgrade unavailable
+试车目录已发生变化	The test folder has changed
+菜单副本回读失败	Menu copy verification failed
+试车目录已被占用	The test folder is in use
+请先关闭游戏及启动器并检查目录	Close the game and launcher, then check the folder
+仅在已保存的独立试车配置中恢复	Restore only in the saved Test profile
+此配置已停用原生模组或菜单	Native mods or the menu are disabled in this profile
+中检查开关	check the switches
+此版本的新增列表只支持	This version’s add-on list only supports
+升级可读取工坊已启用的车型	Upgrade to list vehicles enabled in PROJECT OASIS
+本次试车已加载	Loaded for this test drive
+本次试车尚未确认加载	Loading not yet confirmed for this test drive
+可离线安装内置的中文	Install the built-in bilingual version offline
+停用或存在冲突	Disabled or conflicting
+请先重新检测	Check again first
+来源配置已变更	The source profile has changed
+试车配置已变化	The Test profile has changed
+已恢复	Restored
+号中文	bilingual
+下次从车库进入游戏后按	Next time you launch from My Garage, press
+复制期间源缓存发生变化	The source cache changed during copying
+新缓存回读不一致	New cache verification failed
+请检查磁盘	Check the drive
+请使用独立的空缓存目录	Use a separate empty cache folder
+没有支持的着色器缓存	No supported shader cache found
+或文件数超过限制	or too many files
+复制着色器缓存所需空间不足	Not enough space to copy the shader cache
+可关闭缓存复用后继续	You can disable cache reuse to continue
+当前缓存没有匹配的着色器或管线数据	The cache has no matching shaders or pipeline data
+无法完成缓存复制	Could not finish copying the cache
+当前工程尚未保存	The current project has unsaved changes
+确定退出吗	Exit anyway?
+无法启动界面	Cannot open the interface
+是否从微软下载官方安装程序	Download the official installer from Microsoft?
+下载后请手动运行	Run it manually after downloading
+请访问	Visit
+下载运行库	to download the runtime
+已停用本车库安装的全部车辆，其他 MOD 和存档保持不变。	Disabled all vehicles installed from My Garage. Other mods and saves are unchanged.
+试车说明应为 1 至 2000 个字符。	Test notes must contain 1 to 2,000 characters.
+/3 档	/3 levels
+同时启用的带图案车辆超过加载器的 32 辆上限。	The loader supports up to 32 active vehicles with custom graphics.
+无法核对 Roma 75 的贴图组件。	Cannot verify the Roma 75 texture module.
+需要原始 1.0.2.1 版 packs.rpf 中的车辆目录。	Requires the stock vehicle catalog from the original packs.rpf in version 1.0.2.1.
+启动资源名只支持 1 至 14 位小写英文字母和数字。	Startup asset names must contain 1 to 14 lowercase letters or digits.
+车型组件表与参考车不符或回读失败，请检查 1.0.2.1 原始 levels.rpf。	The component table differs from the donor or failed verification. Check the original levels.rpf for version 1.0.2.1.
+新增组件表最多支持 256 辆车，请选择支持的参考车。	The add-on component table supports up to 256 vehicles. Select a supported donor.
+车辆灯点表与参考车不符，或包含其他车型的改动。请使用 1.0.2.1 原始资源重新制作。	The light point table differs from the donor or includes changes to other vehicles. Rebuild using original 1.0.2.1 assets.
+独立车型主定义、部件或车壳回读失败，请核对游戏 1.0.2.1 的 packs.rpf。	The add-on model definition, components or body shell failed verification. Check packs.rpf for game version 1.0.2.1.
+F4 · 已生成并核对车型	F4 · Model spawned and verified
+F4 · 载具目录尚未就绪	F4 · Vehicle catalog not ready
+F4 · 车型未注册，已取消生成	F4 · Model not registered. Spawn canceled.
+F4 · 游戏拒绝生成	F4 · Game refused to spawn vehicle
+F4 · 未能确认生成的车型	F4 · Could not confirm spawned model
+F4 · 生成未通过核验	F4 · Spawn verification failed
+F4 · 游戏尚未识别车型	F4 · Game does not yet recognize model
+F4 · 游戏已识别车型	F4 · Game recognizes model
+F4 · 该编号未识别为载具	F4 · ID not recognized as a vehicle
+缩略图必须是小于 4096 像素的 PNG。	Thumbnails must be PNG files under 4096 pixels.
+请将车辆缩略图缩小至 2048 像素以内。	Resize the vehicle thumbnail to 2048 pixels or less.
+仅支持第 1 版车辆包。	Only version 1 vehicle packages are supported.
+请提供有效的 .viCAR 数据包或工坊替换包。	Provide a valid .viCAR data package or a PROJECT OASIS replacement package.
+新增车辆流式注册当前仅支持 VODKA 0.7.7。	Streaming registration for add-on vehicles currently requires VODKA 0.7.7.
+新增车需要 1.0.2.1 的原车目录。	Add-on vehicles require the stock 1.0.2.1 vehicle catalog.
+替换目标不在当前版本的 327 辆原车目录里。	The replacement target is missing from this version’s catalog of 327 stock vehicles.
+缺少 Roma 75 原始目录。	The original Roma 75 catalog is missing.
+Roma 75 原始表长度有变化，无法合并	The original Roma 75 table size has changed. Cannot merge
+启用 Roma 75 时最多可同时启用 252 辆新增车。	Up to 252 add-on vehicles can be active alongside Roma 75.
+新增车的代号或模型与 Roma 75 或其他车辆冲突。	The add-on code or model conflicts with Roma 75 or another vehicle.
+Roma 75 原始车辆目录与核验版本不一致，无法合并。	Cannot merge. The original Roma 75 vehicle catalog differs from the verified version.
+VISE 0.9.0 流式覆盖配置已核对。	VISE 0.9.0 streaming overrides verified.
+VISE 配置目录不明确。	Ambiguous VISE configuration folder.
+工坊仅管理当前启动器下的独立 MOD 目录。	PROJECT OASIS manages only the separate mod folder under this launcher.
+VISE 插件目录在启动器外。	The VISE plugin folder is outside the launcher directory.
+存在两份 VISE 流式配置，无法确定实际加载目录。	Two VISE streaming configurations were found. Cannot determine the active folder.
+VISE 流式文件数限制无效。	Invalid VISE streaming file limit.
+VISE 流式覆盖已关闭，请先在启动器启用。	Streaming overrides are disabled in VISE. Enable them in the launcher first.
+，请检查 VISE 安装。	. Check the VISE installation.
+此版本仅核对过 VISE 0.9.0 和游戏 1.0.2.1。	This version was tested only with VISE 0.9.0 and game version 1.0.2.1.
+已有 MOD 占用同一资源，无法同时加载。	Another mod uses the same asset. They cannot load together.
+流式资源数量可能超过 VISE 限制。	The number of streaming assets may exceed the VISE limit.
+新车菜单最多容纳 256 个项目。	The add-on menu supports up to 256 entries.
+上次安装的 VISE 路径已改变，请恢复当时的配置再打开车库。	The VISE path has changed since installation. Restore the previous settings before opening My Garage.
+已修复新增载具注册。请从车库打开游戏，在 F4 中生成车辆。	Add-on vehicle registration repaired. Launch the game from My Garage and press F4 to spawn a vehicle.
+安装前检测到 VISE 配置变化，请重试。	VISE settings changed before installation. Try again.
+新增车文件已在外部变更，未启用 Roma。	Add-on vehicle files were modified externally. Roma was not enabled.
+无法读取启动器设置或 VISE 清单。	Could not read the launcher settings or VISE manifest.
+需要 1.0.2.1 和匹配的 levels、packs、data 资源。	Requires game version 1.0.2.1 and matching levels, packs and data assets.
+请选择包含 VODKA 启动器和运行程序的目录。	Select the folder containing the VODKA launcher and runtime.
+未找到匹配的 VISE 0.9.0 和流式加载组件。	Could not find matching VISE 0.9.0 and streaming modules.
+发现未登记的 Roma 贴图组件，请先核对来源。	Unregistered Roma texture module detected. Verify its source first.
+选择含 levels.rpf 的 GTA6 游戏目录	Select the GTA6 game folder containing levels.rpf
+选择含 vodka-launcher.exe 的启动器目录	Select the launcher folder containing vodka-launcher.exe
+请先选定 1.0.2.1 的完整游戏目录。	Select the complete game folder for version 1.0.2.1 first.
+启动器尚未正确指向该游戏，请在 VODKA 中保存路径后重新检测。	The launcher does not point to this game. Save the path in VODKA and check again.
+请先选择已安装的完整 1.0.2.1 游戏目录。	Select the folder containing a complete installation of game version 1.0.2.1 first.
+请预留至少 512 MB 磁盘空间。	Allow at least 512 MB of free disk space.
+试车目录过长或包含链接，无法安全写入 F4 菜单。	Cannot write the F4 menu safely. The test folder path is too long or contains links.
+VODKA 0.7.7 着色器文件不完整。	VODKA 0.7.7 shader files are incomplete.
+VODKA 便携版启动配置缺失。	Launch settings for portable VODKA are missing.
+请先选定已配置的 VODKA 便携版与 VISE 0.9.0。	Select a configured portable VODKA installation and VISE 0.9.0 first.
+运行时文件异常或磁盘空间不足，请预留至少 1 GB 空间。	Invalid runtime files or insufficient space. Allow at least 1 GB of free disk space.
+请先保存与游戏目录匹配的 VODKA 配置，再打开启动器。	Save the VODKA profile matching the game folder before opening the launcher.
+未能打开 VODKA 启动器。	Could not open the VODKA launcher.
+VODKA 启动器已打开。	VODKA launcher opened.
+正在等待 VODKA 启动器打开。	Waiting for the VODKA launcher to open.
+独立车型代号与 Roma 75 重复。	This add-on model code is already used by Roma 75.
+F4 菜单目录不可用。	F4 menu folder unavailable.
+F4 菜单索引回读失败。	F4 menu index verification failed.
+文件与 75 号清单不一致：	File differs from the version 75 manifest
+Divo 14 · 替换 Thrax	Divo 14 · Replaces Thrax
+Roma 75 · 独立车型	Roma 75 · Add-on vehicle
+需要启用当前工坊配置的 mods/stream 流式加载。	Enable mods/stream streaming in the current PROJECT OASIS profile.
+原 75 号清单不存在或版本不符。	The original version 75 manifest is missing or has a different version.
+请先恢复 ViceMenu 并开启原生模组，再启用 Roma。	Restore ViceMenu and enable native mods before enabling Roma.
+在 ViceMenu 中选择 Thrax。	Select Thrax in ViceMenu.
+使用 75 号车辆定义、模型及贴图，在 ViceMenu 中选择 Roma。	Uses version 75 vehicle definitions, models and textures. Select Roma in ViceMenu.
+当前底包是 Divo 08。启用后由 14 版三档模型覆盖。	The current base package is Divo 08. Enabling this vehicle replaces all three detail levels with version 14 models.
+启用后用 14 版三档模型替换 Thrax。	Enabling this vehicle replaces all three Thrax detail levels with version 14 models.
+启用后会合并已核验的工坊车辆目录，Roma 会出现在新版 F4 的「新增载具」。	Enabling merges the verified PROJECT OASIS catalog. Press F4 in the updated menu to find Roma under Add-on vehicles.
+请先启用已继承的 Roma。	Enable the inherited Roma first.
+请关闭游戏与 VODKA 启动器，再重新检测设置。	Close the game and the VODKA launcher, then check settings again.
+bindings.ini 含有无法确认的键位格式，未复制。	Unrecognized key bindings in bindings.ini. The file was not copied.
+当前 MFG 开关仍保持关闭。	MFG remains off.
+不认识这个 RomaFinish 脚本版本，已保留现有文件。	Unrecognized RomaFinish script version. Existing files preserved.
+工坊缺少 Roma 后备箱更新。	The Roma trunk update is missing from PROJECT OASIS.
+工坊内置的 Roma 后备箱更新未通过核验。	The built-in Roma trunk update failed verification.
+Roma 车辆状态已改变，请刷新车库。	Roma’s status has changed. Refresh My Garage.
+Roma 原版备份位置被占用或含有链接。	The original Roma backup path is occupied or contains links.
+Roma 原版备份核验失败，未覆盖已有文件。	The original Roma backup failed verification. Existing files were preserved.
+Roma 脚本或运行状态发生变化，未更新。	The Roma script or running status has changed. No update applied.
+Roma 后备箱脚本更新后核验失败。	The updated Roma trunk script failed verification.
+已匹配 1.0.2.1 和制作资源。	Version 1.0.2.1 and build assets detected.
+选择已安装的 1.0.2.1 游戏目录，工坊不提供游戏本体。	Select the folder containing game version 1.0.2.1. PROJECT OASIS does not include the game.
+请选择本机已有的 VODKA 0.7.7 配置。	Select an existing VODKA 0.7.7 profile on this PC.
+请选择与游戏目录匹配的本机 VODKA 配置。	Select a local VODKA profile matching the game folder.
+独立试车需要 Microsoft Agility SDK 1.620.2。	A separate test profile requires Microsoft Agility SDK 1.620.2.
+需要 0.9.0 的流式与贴图组件。使用启动器配置，勿直接覆盖已有模组。	Requires streaming and texture modules from version 0.9.0. Use the launcher to configure them and keep existing mods intact.
+按 F4 打开「新增载具」，列表随启用车辆更新。	Press F4 to open Add-on vehicles. The list updates as you enable vehicles.
+旧菜单只列出 Roma。更新后保留个人设置。	The old menu lists only Roma. Updating preserves personal settings.
+内置中文菜单和已核验的 ViceHook，可离线安装。	Install the built-in bilingual menu and verified ViceHook offline.
+0.9.1 已核验。	Version 0.9.1 verified.
+工坊内置 0.9.1，随 F4 一起安装。官网下载包中的菜单不包含工坊扩展。	PROJECT OASIS includes 0.9.1 with the F4 menu. The official download lacks the Workshop extension.
+F4 工坊菜单	F4 Workshop menu
+升级 F4 菜单	Update F4 menu
+安装 F4 菜单	Install F4 menu
+当前界面已使用 WebView2 加载。	This interface is running in WebView2.
+F4 菜单安装回读失败。	F4 menu installation failed verification.
+F4 工坊菜单已就绪。下次从车库启动后，按 F4 查看新增载具。	The F4 Workshop menu is ready. Next time you launch from My Garage, press F4 to view Add-on vehicles.
+VI 车辆包	VI vehicle package
+无法确认 .viCAR 文件关联。	Could not confirm the .viCAR file association.
+已向当前 Windows 用户注册 .viCAR。若系统询问打开方式，请选择 PROJECT OASIS。	Registered .viCAR for the current Windows user. If asked which app to use, choose PROJECT OASIS.
+「GTA6 - 我的车库」已就绪。	“GTA6 - My Garage” is ready.
+「GTA6 - 原有配置」直接打开原 VODKA，不运行额外辅助程序。	“GTA6 - Original profile” opens the original VODKA directly without additional tools.
+无法创建「GTA6 - 原有配置」，桌面已有入口均已保留。	Cannot create “GTA6 - Original profile”. Existing desktop shortcuts preserved.
+打开 PROJECT OASIS 已确认的 VODKA 配置	Open the VODKA profile confirmed by PROJECT OASIS
+使用原 VODKA 配置，无额外辅助程序	Use the original VODKA profile without additional tools
+独立配置中的车辆贴图库与 Roma 75 不匹配。工坊已保留现有文件，请检查冲突或停用 Roma。	The Test profile vehicle texture library does not match Roma 75. Existing files preserved. Check for conflicts or disable Roma.
+游戏目录中的车辆贴图库缺失或版本不符。请核对 75 号游戏目录，或先停用 Roma。	The game’s vehicle texture library is missing or has a different version. Check the version 75 game folder or disable Roma.
+独立试车目录空间不足。请腾出至少 197 MiB 再打开启动器，或先停用 Roma。	Insufficient space in the test folder. Free up at least 197 MiB before opening the launcher or disable Roma.
+下次从车库打开启动器时，会在独立配置中复制约 197 MiB 车辆贴图库。	Next time you open the launcher from My Garage, PROJECT OASIS will copy about 197 MiB of vehicle textures to the Test profile.
+进游戏后生成 Roma，工坊会检查彩色和法线贴图的实际读取记录。	Spawn Roma in the game. PROJECT OASIS will check whether the game reads the color and normal maps.
+请选择路径匹配的便携版 VODKA 和 VISE。	Select portable VODKA and VISE installations with matching paths.
+请退出游戏并关闭 VODKA 启动器，再重新检测。	Exit the game and close the VODKA launcher, then check again.
+贴图插件找不到游戏目录。退出游戏和 VODKA 后，从新版车库重新打开启动器，工坊会自动检查并补齐车辆贴图库。	The texture plugin cannot find the game folder. Exit the game and VODKA, then reopen the launcher from the updated My Garage. PROJECT OASIS will check and restore missing vehicle textures.
+贴图插件处于待机状态，请检查 VISE 日志。	The texture plugin is on standby. Check the VISE log.
+，请检查 Roma 资源。	. Check the Roma assets.
+请在游戏中生成 Roma，靠近车头和两侧车标。	Spawn Roma in the game and move closer to the front and side badges.
+本次日志尚未记录两张贴图的全部数据，请靠近 Roma 后再次查看。	The log does not yet show a full read of both textures. Move closer to Roma and check again.
+本次已挂载 Divo 三档模型	All three Divo detail levels mounted this session
+/3 档 Divo 模型	/3 Divo detail levels
+本次游戏未注册 Roma	The game did not register Roma this session
+本次游戏已确认 Roma 为可用车型	The game confirmed Roma is available this session
+游戏识别到 Roma，挂载记录不完整	The game recognizes Roma, but mount records are incomplete
+Roma 资源已挂载，尚无游戏注册确认	Roma assets mounted. In-game registration pending.
+请先退出游戏并关闭 VODKA 启动器，再重新检测。	Exit the game and close the VODKA launcher, then check again.
+菜单文件版本与 75 号不同，已保留现有文件。	Menu files differ from version 75. Existing files preserved.
+启动器版本或原生 MOD 目录不匹配。	Launcher version or native mod folder mismatch.
+未找到已确认的原配置，无法从本机恢复 75 号菜单。	No verified original profile found. Cannot restore the version 75 menu locally.
+来源不是已核对的 75 号配置，不能自动恢复菜单。	The source is not the verified version 75 profile. Cannot restore the menu automatically.
+独立 MOD 目录为只读。	The separate mod folder is read-only.
+当前为其他版本的 ViceMenu，已保留，不能直接升级。	A different version of ViceMenu is installed. It was preserved and cannot be upgraded directly.
+仅在已保存的独立试车配置中恢复 75 号菜单。	Restore the version 75 menu only in the saved Test profile.
+此配置已停用原生模组或菜单，请在 VODKA 中检查开关。	This profile has native mods or the menu disabled. Check the switches in VODKA.
+此版本的新增列表只支持 Roma。升级可读取工坊已启用的车型。	This version lists only Roma. Upgrade to show vehicles enabled in PROJECT OASIS.
+本次试车已加载 ViceMenu。	ViceMenu loaded for this test drive.
+已安装 ViceMenu，本次试车尚未确认加载。	ViceMenu installed. Loading not yet confirmed for this test drive.
+可离线安装内置的中文 ViceMenu 和 ViceHook 0.9.1。	Install the built-in bilingual ViceMenu and ViceHook 0.9.1 offline.
+已恢复 75 号中文 ViceMenu。下次从车库进入游戏后按 F4 打开。	Version 75 of the bilingual ViceMenu restored. Next time you launch from My Garage, press F4 to open it.
+已确认的	confirmed
+请访问 https://developer.microsoft.com/microsoft-edge/webview2/ 下载运行库。	Visit https://developer.microsoft.com/microsoft-edge/webview2/ to download the runtime.
+游戏目录已更改，请重新选择。	The game folder has changed. Select it again.
+车辆包传输中断，请重试。	Vehicle package transfer interrupted. Try again.
+请先在「设置」中确认游戏和启动器。	Confirm the game and launcher in Launch settings first.
+其他工坊窗口正在工作，请稍后重试。	Another PROJECT OASIS window is busy. Try again shortly.
+资源长度已改变，请重新选择游戏目录。	The asset size has changed. Select the game folder again.
+车库记录已损坏，无法继续。	Garage data is corrupted. Cannot continue.
+流式安装目录已变更，请恢复原设置再管理已启用的车。	The streaming installation folder has changed. Restore the previous settings before managing active vehicles.
+请关闭游戏，确认原独立配置后重试。	Close the game, check the original Test profile and try again.
+流式安装目录变更，请先恢复原目录。	The streaming installation folder has changed. Restore the original folder first.
+车辆资源和菜单索引已暂存，等待宿主注册。	Vehicle assets and menu index staged. Waiting for host registration.
+已安装并核对新增资源，请进游戏确认注册和生成结果。	Add-on assets installed and verified. Check registration and spawning in the game.
+已存入车库，尚未启用。	Saved to My Garage. Not yet enabled.
+并核对三档模型文件，请在游戏中试车。	and verified all three model detail levels. Test the vehicle in the game.
+已安装车辆图集与三档贴图依赖，需进游戏检查显色。	Installed the vehicle atlas and texture dependencies for all three detail levels. Check the colors in the game.
+已启用新增资源，等待游戏内确认。	Add-on assets enabled. Waiting for in-game confirmation.
+车标图集、模型材质或依赖目录不匹配，请重新制作车辆。	Badge atlas, model materials or dependency folder mismatch. Rebuild the vehicle.
+最近试车 ·	Last test drive ·
+· 彩色	· Color
+· 法线	· Normals
+· 外观待确认	· Appearance pending review
+不同车辆使用了同一车标编号，无法同时启用。	Vehicles with the same badge ID cannot be enabled together.
+车标目录含外部文件，已保留现有内容。	The badge folder contains unrelated files. Existing contents preserved.
+车标资源已被更改、缺失或与现有文件重名，未覆盖	Badge assets have changed, are missing or have conflicting names. Skipped
+车标文件已改变，取消安装。	Badge files have changed. Installation canceled.
+外部修改阻止了车标回退，已保留备份。	External changes prevented badge rollback. Backup retained.
+车标备份已变化，无法安全恢复。	The badge backup has changed. Cannot restore safely.
+外部已修改车标备份，已保留。	The badge backup was modified externally and has been preserved.
+车标暂存副本不完整，已保留。	The staged badge copy is incomplete and has been preserved.
+原生车辆目录的布局或回读结果不符，已中止。	Verification stopped. The native vehicle catalog layout or contents do not match.
+参考车的车型定义与流式部件关联不匹配，未写入游戏。	The donor model definition does not match the streaming component links. No changes were written to the game.
+新增车辆的内部部件编号与其他车辆冲突，请更换车型代号。	Internal component IDs conflict with another vehicle. Choose another model code.
+车辆包存在重复、空白、压缩格式不符或体积异常的项目。	The package contains duplicate, empty, incorrectly compressed or unusually sized entries.
+只接受工坊导出的普通数据包，不支持嵌套安装程序、加密或拼接文件。	Only standard PROJECT OASIS data packages are supported. Nested installers and encrypted or concatenated files are unsupported.
+仅能导入标准车辆数据，包内含未列出的文件或可疑路径。	Only standard vehicle data can be imported. This package contains unlisted files or suspicious paths.
+车辆包在确认后已变化，请重新检查。	The vehicle package has changed since confirmation. Check again.
+车辆文件已改变，请重新打开车库。	Vehicle files have changed. Reopen My Garage.
+车库中的资源包发生变化，请重新导入。	The asset package in My Garage has changed. Import it again.
+新增车辆只在工坊独立试车配置中启用，请先在设置中创建。	Add-on vehicles require a Workshop Test profile. Create one in Launch settings first.
+此注册方式沿用参考车操控。请取消独立操控绑定并重新制作，或先暂存。	This registration method uses the donor’s handling. Unlink custom handling and rebuild, or stage the vehicle for now.
+。请先停用该替换车或取消其自定义灯点。	. Disable that replacement or remove its custom light points first.
+车辆定义重名，请更换新车代号。	Duplicate vehicle definition name. Choose another model code.
+车辆定义超出已核对的单车型模板，或原厂关联已改变。请选用支持的新增参考车重新制作。	The definition exceeds the verified single-model template or the original links have changed. Rebuild with a supported donor for add-on vehicles.
+车辆资源结构或内部身份不符合当前游戏版本，请重新编译。	Vehicle asset structure or internal ID is incompatible with this game version. Recompile.
+合并贴图所需的文件缺失、版本不同或存在链接，未启动：	Launch canceled. Texture merge files are missing, linked or have incompatible versions.
+合并贴图组件位置已被占用，请检查上一次试车是否正常结束。	The texture merge module path is occupied. Check that the last test drive ended normally.
+分配启动资源名，请更换车型代号。	a startup asset name. Choose another model code.
+原配置有固定校验清单。请使用独立试车配置安装车辆。	The original profile uses a fixed verification manifest. Install vehicles using a Test profile.
+配置项重复，请先核对	Duplicate configuration entry. Check
+检测到额外目录，保留当前文件。	Unexpected folder detected. Current files preserved.
+工坊安装的车辆已在外部更改，请先备份并核对，未覆盖任何文件。	PROJECT OASIS vehicles have been modified externally. Back up and verify the files first. No files were overwritten.
+安装位置已被占用，请先检查	The installation path is occupied. Check
+流式目录过大，无法安全核查冲突。	The streaming folder is too large to check for conflicts safely.
+流式目录中存在链接，无法确认冲突。	Cannot verify conflicts because the streaming folder contains links.
+新车仍需本机启动目录、组件关联和宿主注册。可先存到车库，暂时无法进入游戏试车。	In-game tests require a local startup catalog, component links and host registration. You can save to My Garage for now.
+上一次安装未完成，请关闭游戏后重新打开车库，自动恢复之前的状态。	The last installation did not finish. Close the game and reopen My Garage to restore the previous state automatically.
+独立操控表还需要专用启动目录。可先保存到车库。	Separate handling tables require a dedicated startup catalog. You can save to My Garage for now.
+已存车辆包被改动，请检查车库。	A saved vehicle package has changed. Check My Garage.
+部分旧备份被改动或占用，已保留。	Some older backups were modified or in use and have been preserved.
+安装记录不完整，请检查车库。	Incomplete installation record. Check My Garage.
+检测到外部更改，已停止清理工坊临时文件。	External changes detected. PROJECT OASIS stopped clearing temporary files.
+外部修改阻止了自动恢复，已保留备份。	External changes prevented automatic recovery. Backup retained.
+备份或安装目录在外部更改，无法自动恢复。	The backup or installation folder was changed externally. Cannot restore automatically.
+车辆注册文件已更新，请刷新车库。	Vehicle registration files updated. Refresh My Garage.
+已补齐独立车型主定义、流式部件及车壳，等待游戏确认。	Restored missing model definitions, streaming components and body shells for add-on vehicles. Waiting for in-game confirmation.
+检测到流式目录发生变化，请先恢复安装时的目录。	The streaming folder has changed. Restore the original installation folder first.
+车辆文件已被外部修改，为避免丢失改动，未写入。	Vehicle files were modified externally. Nothing was written to preserve those changes.
+新增资源回读不完整，原安装保持不变。	Add-on asset verification was incomplete. Original installation unchanged.
+联合车辆资源有变化，请关闭游戏和启动器后重试。	Combined vehicle assets have changed. Close the game and launcher, then try again.
+新增载具索引与车库不一致，请先检查已安装的车辆。	The add-on vehicle index differs from My Garage. Check installed vehicles first.
+已安装的新增车文件有变化，已保留当前试车配置。	Installed add-on files have changed. Current Test profile preserved.
+未找到完整的合并前资源，已保留现场。	Original assets are incomplete. All files left in place.
+合并资源已在外部更改，未覆盖。	Merged assets were changed externally. Nothing was overwritten.
+联合贴图组件异常，已保留现场。	Invalid combined texture module. All files left in place.
+已有合并操作，需先还原上次试车文件。	A merge is already in progress. Restore files from the previous test first.
+已安装的新增车文件有变化，未合并。	Installed add-on files have changed. Merge canceled.
+我的车库 · 独立试车	My Garage · Test profile
+独立配置的存档、缓存或模组目录已改动，请检查工坊试车目录。	The save, cache or mod folder in the Test profile has changed. Check the PROJECT OASIS test folder.
+部分本地文件无法读取，请检查文件夹权限。	Some local files could not be read. Check folder permissions.
+请在启动器中确认游戏目录和运行程序，再重新检测。	Confirm the game folder and runtime in the launcher, then check again.
+此配置有固定的文件校验。请先创建独立试车环境，原配置将保留。	This profile uses fixed file verification. Create a Test profile first. The original profile will be preserved.
+存档或缓存位置已改变。请先确认配置再保存。	The save or cache location has changed. Confirm the profile before saving.
+游戏正在运行或选择已变化，请重新检测。	The game is running or the selection has changed. Check again.
+请先选择兼容的游戏目录，或使用已有配置。	Select a compatible game folder or use an existing profile.
+试车配置已切换，请刷新车库后重新确认。	Test profile switched. Refresh My Garage and confirm again.
+检测结果已更新，请重新选择启动器。	Check results updated. Select the launcher again.
+下载文件已变更，请重试。	The downloaded file has changed. Try again.
+缺少试车组件或长度异常。请检查	A test component is missing or has an unexpected size. Check
+试车组件回读失败，请检查磁盘空间。	Test component verification failed. Check free disk space.
+游戏目录已变更，请重新检测。	The game folder has changed. Check again.
+请先退出游戏并关闭启动器，再创建独立试车环境。	Exit the game and close the launcher before creating a Test profile.
+试车环境目录已存在，请重新操作。	The test folder already exists. Try again.
+试车环境或运行状态已变更，请关闭游戏和启动器后重新检测。	The Test profile or running status has changed. Close the game and launcher, then check again.
+新试车环境回读未通过，保留原有启动配置。	The new Test profile failed verification. Original launch settings preserved.
+副本核验失败，请检查磁盘空间。	Copy verification failed. Check free disk space.
+存档目录为链接，无法安全复制。	The save folder is a link and cannot be copied safely.
+存档中有链接或未知格式，请先检查游戏存档。	Save data contains links or unknown formats. Check your game saves first.
+未知的存档文件，未创建副本。	Unknown save file. No copy created.
+无法创建独立试车环境，缺少	Cannot create a Test profile. Missing
+原有的独立试车环境不完整，请先检查配置。	The existing Test profile is incomplete. Check the profile first.
+试车环境已经创建，请重新检测。	The Test profile already exists. Check again.
+检测到游戏活动或存档变动，请退出游戏后重试。	Game activity or save changes detected. Exit the game and try again.
+独立试车环境未通过回读核验，保留之前的启动配置。	The Test profile failed verification. Previous launch settings preserved.
+已检测到运行中的游戏。请先退出游戏再试。	The game is already running. Exit and try again.
+这个配置有专用启动流程，请通过原入口启动，或选择工坊独立试车配置。	This profile uses a dedicated launch process. Use the original shortcut or choose the Workshop Test profile.
+请先关闭当前启动器，再从车库打开，以读取最新的车辆菜单。	Close the current launcher and reopen it from My Garage to load the latest vehicle menu.
+另一套启动器正在运行，请先关闭它，以免使用错误的存档。	Another launcher is running. Close it first to avoid using the wrong saves.
+已检测到此配置的游戏进程。请在游戏中检查车辆。	The game is running with this profile. Check the vehicle in the game.
+游戏进程已退出，请记录试车结果。	The game has exited. Record your test drive results.
+启动器已关闭或未能打开。可以从车库重新打开。	The launcher closed or failed to open. You can reopen it from My Garage.
+车辆资源缺失或路径异常：	Missing vehicle assets or invalid path
+，请先停用冲突车辆。	. Disable the conflicting vehicle first.
+已有同名资源，未覆盖：	An asset with this name already exists. Skipped
+已启用 · 待试车	Enabled · Awaiting test drive
+上次车辆切换中断，请在关闭游戏和启动器后恢复。	The last vehicle switch was interrupted. Close the game and launcher before restoring.
+上次原车切换未完成，请先在车库恢复。	The last stock vehicle switch did not finish. Restore it in My Garage first.
+目标已被其他文件占用，未替换。	Another file occupies the target path. Nothing was replaced.
+状态记录不匹配，请先核对车库。	Status record mismatch. Check My Garage first.
+发现同名资源，请先核对车库。	An asset with the same name was found. Check My Garage first.
+状态有变化，请重新检测。	The status has changed. Check again.
+当前贴图组件版本不匹配，请先核对车库。	Texture module version mismatch. Check My Garage first.
+试车状态变化，请退出后恢复。	Test status has changed. Exit before restoring.
+已启用。进入游戏后请在运行日志查看实际加载结果。	enabled. Check the runtime log after entering the game to see what loaded.
+已停用。其他车辆与存档保持不变。	disabled. Other vehicles and saves are unchanged.
+启动器或游戏设置刚刚发生变化，请关闭游戏和启动器后重新检测。	Launcher or game settings have just changed. Close the game and launcher, then check again.
+设置文件包含链接或过大，未进行同步。	The settings file is linked or too large. Sync canceled.
+没有找到匹配的原启动器，现有设置已保留。	No matching original launcher found. Existing settings preserved.
+原启动器版本或路径已改变，请先检查。	The original launcher version or path has changed. Check it first.
+合并后的设置过大，请检查配置。	The merged settings file is too large. Check the configuration.
+试车设置是只读文件，保留现有配置。	The test settings file is read-only. Existing settings preserved.
+（含主题）	(including theme)
+。将保留试车中已有的值。	. Existing test settings will be preserved.
+没有缺少的设置，已保留当前试车选项。	No missing settings. Current test options preserved.
+没有缺少的设置，无需补齐。	No missing settings. Nothing to restore.
+项设置。旧设置已备份至	settings. Previous settings backed up to
+下载目录已有同名文件且校验不符，已保留。请先在下载目录核对	An existing file in Downloads failed verification and has been preserved. Check
+下载校验失败，请到官网核对版本。	Download verification failed. Check the version on the official website.
+下载失败，请检查网络，或使用官网链接。	Download failed. Check your connection or use the official link.
+已校验并打开下载目录。请按官方说明配置，完成后重新检测。	Download verified and folder opened. Follow the official setup instructions and check again.
+先确认游戏与启动器，再创建独立试车配置。	Confirm the game and launcher before creating a Test profile.
+配置已更改，请重新检测。	The profile has changed. Check again.
+只能升级已核验的原版工坊菜单。其他版本会保留。	Only verified original Workshop menus can be upgraded. Other versions will be preserved.
+升级回读失败，备份位于	Update verification failed. Backup saved to
+此扩展名已有其他程序关联。请使用「打开方式」选择 PROJECT OASIS。	Another app handles this file type. Use “Open with” and choose PROJECT OASIS.
+无法创建车库快捷方式。请检查桌面是否已有同名入口。	Cannot create the My Garage shortcut. Check for a desktop shortcut with the same name.
+车辆贴图目录含有链接或同名文件，未写入。请检查试车配置。	The vehicle texture folder contains links or conflicting file names. Nothing was written. Check the Test profile.
+贴图库已核对，待试车	Texture library verified. Awaiting test drive.
+无法准备独立车辆贴图库，请检查剩余空间和目录占用。	Cannot prepare the separate vehicle texture library. Check available space and whether the folder is in use.
+来源配置的路径已变更。请改选已有的独立配置核对。	The source profile path has changed. Select and verify an existing Test profile.
+试车配置已变更，请重新检测。	The Test profile has changed. Check again.
+存档或配置刚刚发生变化，请重新检测并确认。	Saves or settings have just changed. Check again and confirm.
+目录已存在，请重试。	The folder already exists. Try again.
+来源存档已经更新，请重新检测。	The source save has changed. Check again.
+存档清单已改变，未切换目录，请重新检测。	The save manifest has changed. The folder was not switched. Check again.
+试车期间配置或进度已变更，未切换目录，请退出后重新检测。	Settings or progress changed during the test. The folder was not switched. Exit and check again.
+无法确认试车配置，已保留旧目录。	Cannot confirm the Test profile. Previous folder preserved.
+贴图插件使用了其他游戏目录，请核对车库配置。	The texture plugin used another game folder. Check My Garage settings.
+已挂载，等待读取	Mounted · Waiting for game to read
+彩色和法线贴图均已读全。请在游戏中确认车标的显示效果。	Color and normal maps fully read. Check the badges in the game.
+原菜单的语言或打开键已自定义，未复制个人设置。	The original menu language or shortcut was customized. Personal settings were not copied.
+独立目录已有脚本，未改动现有配置。	The test folder already contains scripts. Existing settings preserved.
+独立目录已有其他原生模组，请先核对冲突。	The test folder already contains other native mods. Check for conflicts first.
+独立目录已有其他插件，不能同时恢复菜单。	The test folder already contains other plugins. Cannot restore the menu alongside them.
+发现其他菜单组件或自定义设置，已保留现有文件。	Other menu modules or custom settings detected. Existing files preserved.
+发现部分菜单文件，未覆盖，请检查独立目录。	Some menu files are already present. Nothing was overwritten. Check the test folder.
+试车目录已被占用，请先关闭游戏及启动器并检查目录。	The test folder is in use. Close the game and launcher, then check the folder.
+菜单已安装、停用或存在冲突，请先重新检测。	The menu is installed, disabled or in conflict. Check again.
+来源配置已变更，请重新检测。	The source profile has changed. Check again.
+试车配置已变化，请重新检测。	The Test profile has changed. Check again.
+复制期间源缓存发生变化，请关闭游戏和启动器后重试。	The source cache changed during copying. Close the game and launcher, then try again.
+新缓存回读不一致，请检查磁盘。	The new cache failed verification. Check the drive.
+没有支持的着色器缓存，或文件数超过限制。	No supported shader cache found or too many files.
+复制着色器缓存所需空间不足。可关闭缓存复用后继续。	Not enough space to copy the shader cache. Disable cache reuse to continue.
+当前工程尚未保存，确定退出吗？	The current project has unsaved changes. Exit anyway?
+内置双语菜单和已核验的	Built-in bilingual menu and verified
+可离线安装内置的双语	Install the built-in bilingual version offline
+号双语	bilingual
+内置双语菜单和已核验的 ViceHook，可离线安装。	Install the built-in bilingual menu and verified ViceHook offline.
+可离线安装内置的双语 ViceMenu 和 ViceHook 0.9.1。	Install the built-in bilingual ViceMenu and ViceHook 0.9.1 offline.
+已恢复 75 号双语 ViceMenu。下次从车库进入游戏后按 F4 打开。	Version 75 of the bilingual ViceMenu restored. Next time you launch from My Garage, press F4 to open it.
+无法启动界面，请检查 Microsoft Edge WebView2 Runtime。	Cannot open the interface. Check the Microsoft Edge WebView2 Runtime.
+是否从微软下载官方安装程序？下载后请手动运行。	Download the official installer from Microsoft? Run it manually after downloading.
+双语菜单	Bilingual menu
+升级后菜单默认跟随系统语言，保留个人设置。	After updating, the menu follows the system language by default. Personal settings are preserved.
+内置中英文菜单和已核验的 ViceHook，可离线安装。	Install the built-in English and Chinese menu and verified ViceHook offline.
+升级后可查看新增载具，菜单默认跟随系统语言。	Upgrade to see Add-on vehicles. The menu follows the system language by default.
+可离线安装内置的中英文 ViceMenu 和 ViceHook 0.9.1。	Install the built-in English and Chinese ViceMenu and ViceHook 0.9.1 offline.
+已恢复 75 号 ViceMenu。下次从车库进入游戏后按 F4 打开。	ViceMenu version 75 restored. Next time you launch from My Garage, press F4 to open it.
+升级后菜单默认跟随系统语言	After updating, the menu follows the system language by default
+保留个人设置	Personal settings are preserved
+内置中英文菜单和已核验的	Built-in bilingual menu and verified
+升级后可查看新增载具	Upgrade to see Add-on vehicles
+菜单默认跟随系统语言	The menu follows the system language by default
+可离线安装内置的中英文	Install the built-in English and Chinese version offline

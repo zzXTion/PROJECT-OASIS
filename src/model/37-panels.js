@@ -1,0 +1,140 @@
+// Find assemblies across material boundaries. A name is only useful when
+// its geometry also fits on one side. All coordinates here are car-relative.
+(()=>{
+  'use strict';
+  const M=globalThis.VW.model;
+  const doorName=/door|车门|[左右][前后]门/i;
+  const fixed=/jamb|frame|sill|threshold|pillar|fender|rocker|belt|hinge|mirror|skirt|chassis|wheel|floor|dashboard|speakergrilleframe|门槛|门框|铰链|后视镜|立柱|轮胎|底盘/i;
+  const nonPanel=/^(玻璃|车灯|车轮|车标|后视镜|车牌|底盘)$/;
+  const side=i=>i.c[0]<0?'l':'r';
+  const oneSide=i=>i.b[0]*i.b[3]>0;
+  const tag=i=>(i.part.name||'').replace(/[ ._-]/g,'');
+  const key=(i,rear)=>'door_'+side(i)+(rear?'r':'f');
+  function namedDoor(i,cabin){
+    if(!oneSide(i)||Math.abs(i.c[1])>.33||Math.abs(i.c[0])<.11||i.d[1]>.53||i.part.role==='车灯')return;
+    const name=tag(i);
+    if(fixed.test(name)||(!doorName.test(name)&&i.part.role!=='车门'))return;
+    const rear=/rear|door(?:card|handle|trim|panel)?(?:lr|rr|rl)|后门/i.test(name);
+    if(rear&&cabin==='coupe')return;
+    return key(i,rear);
+  }
+  function reflected(a,b){
+    return Math.abs(a.c[0]+b.c[0])<.024&&Math.abs(a.c[1]-b.c[1])<.012&&Math.abs(a.c[2]-b.c[2])<.032&&
+      a.d.every((v,k)=>Math.abs(v-b.d[k])<(.023+.09*v));
+  }
+  function doorSize(i){
+    return oneSide(i)&&Math.abs(i.c[0])>.29&&Math.abs(i.c[0])+i.d[0]/2>.36&&i.d[0]<.215&&
+      Math.abs(i.c[1])<.175&&i.d[1]>.14&&i.d[1]<.435&&i.d[2]>.245&&i.d[2]<.825&&
+      i.b[2]<.015&&i.b[5]>-.06&&i.b[1]>-.32&&i.b[4]<.32;
+  }
+  function likelyWindow(i){
+    return (i.part.role==='玻璃'||i.part.alphaMode==='BLEND'&&i.part.alpha<.75||/glass|window|车窗/i.test(tag(i)))&&
+      oneSide(i)&&Math.abs(i.c[0])>.18&&Math.abs(i.c[1])<.235&&i.d[1]>.075&&i.d[1]<.4&&i.d[2]>.055&&i.c[2]>.055;
+  }
+  function overlaps(a,b){
+    return Math.max(0,Math.min(a.b[4],b.b[4])-Math.max(a.b[1],b.b[1]))/Math.min(a.d[1],b.d[1]);
+  }
+  function envelope(list){
+    const b=[1,1,1,-1,-1,-1];
+    for(const i of list)for(let j=0;j<3;j++){b[j]=Math.min(b[j],i.b[j]);b[j+3]=Math.max(b[j+3],i.b[j+3])}
+    return {b,c:b.slice(0,3).map((x,j)=>(x+b[3+j])/2),d:b.slice(0,3).map((x,j)=>b[3+j]-x)};
+  }
+  function neighbours(items,options,assigned,keys){
+    // Check true point-to-triangle distance, not just box overlap. Restrict
+    // attachment to one hop so a strip of trim can't absorb the whole car.
+    const budget={left:28000000},unit=options.dim[1],radius=.014*unit;
+    for(const target of keys){
+      const skin=items.filter(i=>assigned.get(i)===target),{b}=envelope(skin);
+      if(!skin.length)continue;
+      for(const i of items){
+        if(budget.left<=0)return;
+        if(assigned.has(i)||!oneSide(i)||nonPanel.test(i.part.role)||fixed.test(tag(i))||/seat|steer|座椅|方向盘/i.test(tag(i)))continue;
+        if(i.b[0]<b[0]-.012||i.b[3]>b[3]+.012||i.b[1]<b[1]-.006||i.b[4]>b[4]+.006||
+          i.b[2]<b[2]-.022||i.b[5]>b[5]+.022)continue;
+        const d=options.index.distances(i,skin,radius,budget);
+        if(!d)break;
+        if(d[d.length>>1]<(unit*.0032)**2&&d[Math.floor(d.length*.875)]<radius*radius)assigned.set(i,target);
+      }
+    }
+  }
+  function panelGroups(items,o,assigned,extras=new Map()){
+    const keys=new Set([...assigned.values()].filter(k=>k.startsWith('door_')));
+    function add(i,k){if(k&&!assigned.has(i)){assigned.set(i,k);keys.add(k)}}
+    for(const i of items)add(i,namedDoor(i,o.cabin));
+
+    // Some exports label only materials. Search for a symmetric pair of
+    // isolated outer frames whose side windows meet at matching mesh edges.
+    const joined=new Set();
+    if(!keys.size&&o.cabin==='coupe'){
+      const doors=o.index.doors(o.front,true);
+      for(const [field,k] of [['leftDoor','door_lf'],['rightDoor','door_rf']]){
+        const faces=new Map(Object.entries(doors[field]).map(([id,f])=>[id,new Set(f)]));
+        for(const i of items)if(faces.get(i.part.id)?.has(i.faces[0])&&!fixed.test(tag(i))){
+          add(i,k);joined.add(k);
+        }
+      }
+    }
+    const windows=items.filter(i=>likelyWindow(i)&&!M.roofInsert(i,o));
+    const pieces=[];
+    // A real crease loop in an otherwise welded exterior can separate a
+    // panel. Leave the source intact when the visible line is texture only.
+    for(const i of items){
+      if(assigned.has(i)||nonPanel.test(i.part.role)||i.part.role==='内饰'||fixed.test(tag(i))||
+         i.n<8||i.d[1]<.13||i.d[2]<.0006||!(i.d[1]>.24||i.d[0]>.38))continue;
+      const cuts=M.seamPanels(i,o,keys);
+      if(cuts?.length)pieces.push({i,cuts});
+    }
+    const regions=items.slice();
+    for(const {i,cuts} of pieces){
+      const used=new Set();
+      for(const {patch,group} of cuts){
+        if(group.startsWith('door_'))add(patch,group);
+        else assigned.set(patch,group);
+        regions.push(patch);
+        for(const f of patch.faces)used.add(f);
+      }
+      const rest=i.faces.filter(f=>!used.has(f));
+      if(rest.length)regions[+i.id]={...i,n:rest.length,faces:rest};
+      else regions[+i.id]=null;
+    }
+    for(let i=regions.length-1;i>=0;i--)if(!regions[i])regions.splice(i,1);
+    // Separate side skins can have no name and no common vertices with
+    // their glass. Pair opposite sides and rank by exterior reach and
+    // agreement with a cabin window. Reject fixed pillars and sill strips.
+    const candidates=items.filter(i=>!assigned.has(i)&&!pieces.some(q=>q.i===i)&&!nonPanel.test(i.part.role)&&
+      i.part.role!=='内饰'&&!fixed.test(tag(i))&&doorSize(i));
+    if(candidates.length<=256){
+      const pairs=[];
+      for(const i of candidates)if(i.c[0]<0){
+        const j=candidates.find(b=>b.c[0]>0&&reflected(i,b));
+        if(!j)continue;
+        const pane=windows.find(w=>side(w)===side(i)&&overlaps(i,w)>.57&&Math.abs(i.b[5]-w.b[2])<.18);
+        if(!pane&&!(i.d[0]<.075&&i.d[1]>.17&&i.d[2]>.31&&i.d[2]<.68&&Math.abs(i.c[0])>.36))continue;
+        const score=(pane?1:0)+Math.abs(i.c[0])+i.d[1]-.2*Math.abs(i.c[1])+.06*i.d[2];
+        pairs.push({i,j,score});
+      }
+      for(const {i,j} of pairs.sort((a,b)=>b.score-a.score)){
+        const rear=o.cabin!=='coupe'&&i.c[1]<-.025;
+        if(keys.has(key(i,rear))||keys.has(key(j,rear)))continue;
+        for(const p of [i,j]){add(p,key(p,rear));joined.add(key(p,rear))}
+      }
+    }
+    // Side glass follows its panel. Fixed quarter lights and windscreens
+    // remain selectable in the glass group.
+    for(const k of keys){
+      const panels=regions.filter(i=>assigned.get(i)===k);
+      const env=envelope(panels);
+      if(env.d[1]<.11)continue;
+      for(const w of windows){
+        if(assigned.has(w)||side(w)!==k[5]||overlaps(w,env)<.8||w.d[1]>.39||w.b[1]<env.b[1]-.028||w.b[4]>env.b[4]+.025)continue;
+        if(/quarter|windshield|windscreen|pillar|三角窗|风挡/i.test(tag(w)))continue;
+        if(w.b[2]-env.b[5]>.075)continue;
+        add(w,k);
+      }
+    }
+    if(joined.size)neighbours(regions,o,assigned,joined);
+    M.assignDoorExtras(regions,o,assigned,keys,extras);
+    return regions;
+  }
+  M.panelGroups=panelGroups;
+})();

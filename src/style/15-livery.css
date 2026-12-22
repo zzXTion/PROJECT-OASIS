@@ -1,0 +1,14 @@
+.g-ink{margin-top:17px}
+.g-ink .ink-head,.g-ink .ink-colour,.g-ink .ink-row{display:flex;align-items:center;gap:6px;margin:10px 0}
+.g-ink .ink-head{justify-content:space-between;font-size:13px}
+.g-ink .ink-head small{color:#21705c;font-size:12px}
+.g-ink .ink-row .button{flex:1;min-width:0;padding:8px 3px;font-size:12px;white-space:nowrap}
+.g-ink .ink-row .g-link,.g-ink .ink-head .g-link{min-height:26px;padding:3px 0}
+.g-ink .ink-colour{border-bottom:1px solid #e1e7ef;gap:10px;padding-bottom:12px;font-size:13px}
+.g-ink .ink-colour span{margin-left:auto;font-size:12px;color:#5d6d83}
+.g-ink .ink-colour input{width:42px;height:28px;padding:2px;border:1px solid #c3cedd;border-radius:6px;background:white}
+.g-ink .ink-range{display:grid;grid-template-columns:auto 1fr 44px;align-items:center;gap:10px;font-size:13px;margin:12px 0}
+.g-ink .ink-range output{font-variant-numeric:tabular-nums;text-align:right;color:#425977}
+.g-ink .ink-range input{min-width:0;width:100%;margin:0;padding:0;accent-color:var(--hot-text)}
+.g-ink .ink-note{color:#52677f;font-size:12px;line-height:1.65;margin:7px 0}
+.ink-proof{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);border-radius:8px;padding:7px 12px;background:#172839ee;color:white;font-size:12px;pointer-events:none}

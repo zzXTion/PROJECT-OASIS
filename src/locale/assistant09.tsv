@@ -1,0 +1,120 @@
+已拒绝	Declined
+请求已过期	Request expired
+已有操作正在进行	Another action is in progress
+没有可用的历史记录	Nothing to undo or redo
+请先打开工程	Open a project first
+请缩小查询范围后重试	Please narrow your request
+助手	assistant
+兼容接口或本地模型	Compatible or local model
+读取当前工程	Read project
+分件与材质	Parts and materials
+读取表面坐标	Read geometry
+检查分组	Inspect groups
+匹配参考车	Rank reference cars
+检查骨架和坐姿	Inspect rig and seating
+修改工程	Edit project
+更改撤销记录	Undo or redo
+制作并回读成品	Build and inspect
+检查成品	Inspect game files
+导出到本机	Export locally
+分享本车试驾摘要	Share driving summary
+外部消息	External messages
+打开工作区	Show workspace
+调整乘员坐姿	Adjust seating
+调整前后轮距	Adjust track widths
+对齐轮胎外沿	Align tire edges
+拆分零件	Split part
+拆分表面	Separate surfaces
+组合零件	Group parts
+调整排气	Adjust exhaust
+调整旋转轴	Adjust pivot
+设置声浪	Change engine sound
+调整操控	Adjust handling
+调整车牌	Adjust plates
+调整车窗	Change window binding
+调整涂装	Adjust livery
+调整贴图坐标	Adjust texture mapping
+对话	Chat
+连接	Connect
+工程摘要	Project context
+附上视图	Attach view
+发送	Send
+停止	Stop
+内置聊天	Built-in chat
+服务商	Provider
+完整接口地址	Full endpoint URL
+模型名称	Model ID
+个人密钥	API key
+清除密钥	Forget key
+返回对话	Back to chat
+连接外部助手	External assistant
+允许直接修改当前工程	Allow direct edits to this project
+客户端配置	Client configuration
+复制配置	Copy configuration
+外部助手	External assistant
+带上你的助手	Bring your own assistant
+设置连接	Set up a connection
+从这辆车开始	Start with this car
+检查头部空间和方向盘握位	Check headroom and reach
+对齐前后轮胎外沿	Align both axles to the original tires
+已开启	On
+断开连接	Disconnect MCP
+开启本工程连接	Enable MCP for this project
+正在分析	Thinking
+给外部助手留言	Leave a message for your client
+想调整哪里	What would you like to change
+在连接页开启外部助手	Enable MCP in Connect
+仅发送对话	Sends chat only
+及当前视图	 plus current view
+撤销上一步	Undo last change
+重做上一步	Redo last change
+层模型	model layers
+未执行	Failed
+处理中	Working
+无需修改	No change
+完成	Done
+拒绝	Decline
+确认执行	Approve
+撤销此次编辑	Undo edit
+请先填写模型和个人连接信息	Enter your model and connection settings first
+已复制配置	Configuration copied
+使用你自己的服务和额度	Use your own account and quota
+密钥仅在本次运行中使用	The key is only used in this session
+仅本机可用非加密连接	Only loopback connections may use HTTP
+修改地址会清除密钥	Changing the address clears the key
+在你自己的客户端里工作	Use your own client
+开启后	When enabled
+本机同一账户的客户端可读取当前工程	Local clients under the same account can read the project
+几何和模型视图	Geometry and model renders
+离开工程自动断开	Disconnects when leaving the project
+默认逐次审阅	Review each action by default
+切换参考车	Switch reference car
+导出和读取试驾摘要仍需确认	Export and driving summaries require approval
+安装由你操作	You control installation
+将这一项合并到客户端配置	Merge this entry into your client configuration
+保留已有服务	Keep existing services
+开启连接后刷新客户端工具列表	Refresh client tools after connecting
+一次连接一个客户端	Connect one client at a time
+先配置个人服务	Connect your provider
+再打开工程与助手共同编辑	Then open a project to edit together
+也可以只问制作方法	You can also just ask for advice
+描述想改的地方	Describe your desired change
+或让助手先检查	Or ask for an inspection
+编辑可在主界面调整和撤销	Review and undo edits in the main window
+检查车门支点	Check the door hinges
+先不要修改	Do not edit yet
+消息留在本机	Messages stay local
+外部助手调用	The client calls
+时读取	to read
+将发送对话	Sends chat
+工程摘要和查询到的零件数据	Project summary and requested part data
+将向外部助手发送本车的坐姿	Share seat measurements for this car
+车门和灯光测量结果	Door and light readings
+将重置原有的座椅	Resets previous seats
+门轴和其他参考车定位	Hinges and other donor calibration
+数据已变化	Data changed
+请重新生成成品	Rebuild the game files
+选择本地素材	Choose a local file
+联动座椅	Move with seat
+预计头顶余量	Estimated headroom
+需检查	Check

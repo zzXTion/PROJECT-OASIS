@@ -1,0 +1,15 @@
+.choice-foot{flex-wrap:wrap;gap:7px}
+.choice-foot .primary{min-width:0}
+.choice-foot .button{padding-inline:12px}
+.choice[data-over=true]{border-color:var(--accent);box-shadow:0 0 0 3px #ed54272b}
+.choice[data-over=true] .art::after{content:"松开以识别车辆";position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:18px;background:#fff5ecdf}
+.vehicle-match{padding:16px 0;border-top:1px solid var(--line)}
+.vehicle-match:first-child{border-top:0}
+.match-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.match-line strong,.drop,.match-info{overflow-wrap:anywhere}
+.match-line>svg{color:var(--accent)}
+.vehicle-match select{margin-top:10px;font-size:12px}
+.match-info{font-size:12px;color:var(--muted);margin-top:6px}
+#empty .folder-start{display:flex;margin:0 auto 7px}
+@media(max-width:1050px){.choice-foot .button{font-size:12px;padding-inline:8px}.choice-foot{padding-inline:15px}}
+@media(max-width:450px){.choice-foot .primary{width:100%}.choice-foot{justify-content:space-between}}

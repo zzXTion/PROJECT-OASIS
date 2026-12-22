@@ -1,0 +1,51 @@
+发光贴图	Emissive texture
+原生声浪	Engine audio
+搜索声浪	Find audio
+车型或	Vehicle or
+个匹配车型	 matching vehicles
+选择后生效	Select a vehicle to apply
+动力与传动	Powertrain
+请选择原车目录中的声浪	Choose engine audio from the stock list
+峰值功率	Peak power
+最高转速	Maximum rpm
+前进挡数	Forward gears
+前轮占比	Front share
+涡轮增压	Turbo
+回火火焰	Exhaust flame
+后轮驱动	Rear-wheel drive
+四轮驱动	All-wheel drive
+前轮驱动	Front-wheel drive
+随原车特效	Use vehicle VFX
+运动原色	Sport
+蓝色	Blue
+红色	Red
+白色	White
+高性能	Performance
+转速	Engine speed
+扭矩比例	Torque ratio
+无改装	Stock
+原生车辆特效组	Vehicle VFX set
+火焰需要排气口	Flames require an outlet
+游戏决定回火时机	The game controls when backfire occurs
+特效组也会影响其他车辆特效	VFX sets also affect other vehicle effects
+动力参数	Powertrain settings
+沿用工坊默认值	Workshop defaults
+独立调校	Custom tuning
+扭矩曲线	Torque curve
+转速上限取曲线末点	The last point sets the end of the rev range
+调整上限会等比缩放各点转速	Changing it rescales all rpm values
+添加曲线点	Add point
+重置曲线	Reset curve
+变速箱	Transmission
+倒挡齿比	Reverse ratio
+终传设定	Final drive
+自动	Auto
+终传比	Final ratio
+动力分配	Power distribution
+驱动方式	Drivetrain
+移除曲线点	Remove point
+挡	Gear
+请检查增压和回火选项	Check the turbo and exhaust options
+四驱的前轮占比应大于	AWD front share must exceed
+且小于	and be less than
+启用回火火焰前，请至少设置一个排气口。	Set at least one outlet before enabling exhaust flames.

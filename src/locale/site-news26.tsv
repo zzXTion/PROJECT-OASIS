@@ -1,0 +1,72 @@
+杰森	Jason
+露西亚	Lucia
+切换角色只改变预览	Changing characters only affects the preview
+单击模型表面取点	Click a surface to set the anchor
+取消取点	Cancel picking
+版本与公告	Releases and updates
+公告与导入教程	Release notes and import guide
+引擎根据 GLB 和制作设置生成三档模型、骨架和碰撞体，无需原车模板。	The engine builds three model tiers, a skeleton and collision shapes from your GLB and settings. No donor car is required.
+引擎根据	The engine uses
+和制作设置生成三档模型	and your settings to build three model tiers
+骨架和碰撞体	a skeleton and collision shapes
+无需原车模板	No donor car is required
+第一人称取点	First-person placement
+顶部视角栏新增「第一人称」。在「座舱」选择座位或方向盘，点「在模型取点」，就能在车内拖动环视、单击取点。坐高预览改为「杰森」和「露西亚」。	Choose First person next to Top. In Cabin, select a seat or the steering wheel and choose Pick surface. Drag to look around and click to place the anchor. The two seated height previews are now labeled Jason and Lucia.
+顶部视角栏新增	The view toolbar now includes
+选择座位或方向盘	Select a seat or the steering wheel
+就能在车内拖动环视	Drag to look around the cabin
+单击取点	Click to place the anchor
+坐高预览改为	The seated height previews are now labeled
+更新与公告	Updates and release notes
+首页可直接查看中英文公告。Windows 版会检查正式版，发现新版本后可一键更新并重启。已有作品和车库无需重新配置。	Read release notes on the home screen. On Windows, check for stable releases and update in one click. Your projects and garage settings carry over.
+首页可直接查看中英文公告	Read release notes in Chinese or English on the home screen
+版会检查正式版	version checks for stable releases
+发现新版本后可一键更新并重启	When a new version is available, update and restart in one click
+已有作品和车库无需重新配置	Your projects and garage settings carry over
+车辆生成引擎	Vehicle generation
+操作指南和「检查与交付」加入引擎标识。已有车包仍可使用。	The guide and Check & deliver now show the engine branding. Existing vehicle packages remain compatible.
+操作指南和	The guide and
+加入引擎标识	now show the engine branding
+已有车包仍可使用	Existing vehicle packages remain compatible
+连续灯面与点阵灯	Light strips and individual LEDs
+在灯光面板切换灯效，圈选后可调灯珠间距。旧车要应用新灯效，请重新生成并入库。	Switch lighting styles and adjust LED spacing. Rebuild and add an existing car to the garage again to apply the new lights.
+在灯光面板切换灯效	Switch lighting styles in the lighting panel
+圈选后可调灯珠间距	Adjust LED spacing after selecting an area
+旧车要应用新灯效	To apply the new lights to an existing vehicle
+请重新生成并入库	rebuild it and add it to the garage again
+本机车辆预览	Local vehicle previews
+从本机游戏生成最多 327 张原车预览，优先加载当前可见的车辆。	Generate up to 327 previews from local game files. Cars in view load first.
+从本机游戏生成最多	Generate up to
+张原车预览	stock vehicle previews from local game files
+优先加载当前可见的车辆	Cars in view load first
+查看公告	Release notes
+导入教程	Import guide
+一键更新	Update now
+检查中	Checking
+检查更新	Check updates
+下载并重启	Download and restart
+检查正式版	Check for a stable release
+暂未发布可安装的正式版	No signed release is available yet
+无法获取或验证更新	Could not retrieve or verify the release
+当前已是最新版本	You’re up to date
+安装后将自动重启 OASIS。	OASIS will restart after installation.
+安装后将自动重启	Restart automatically after installation
+正在检查更新	Checking for updates
+更新公告	Release notes
+当前版本	Installed
+每天自动检查	Check daily
+离线网页版 · 一键更新仅限 Windows 版	Offline web app · One-click updates require Windows
+离线网页版	Offline web app
+一键更新仅限	One-click updates require
+已验证更新包	Update verified
+正在重启	Restarting
+正在下载更新	Downloading update
+正在验证版本信息	Verifying release
+更新失败	Update failed
+已更新至	Updated to
+试车依赖	Test drive requirements
+版试车需要本机已有的	test drives require a local copy of
+未检测到时	If it is not detected
+中选择与游戏匹配的启动器目录	select the launcher folder for your game
+不提供	does not provide
+下载或安装	download or installation

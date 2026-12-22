@@ -1,0 +1,69 @@
+/* Windows home only. Keep the importer and the file picker above setup. */
+#start-main:has(.setup-home){padding-block:clamp(16px,3vh,48px)}
+.setup-home{margin-top:14px;padding:13px 20px 16px;border:1px solid #ffffff1f;border-radius:14px;background:#171c22db;color:#e1e7ee;font-size:13px}
+.setup-heading,.setup-actions,.setup-name,.setup-home button{display:flex;align-items:center}
+.setup-heading{gap:6px 14px;flex-wrap:wrap}
+.setup-heading h2{font-size:15px;white-space:nowrap}
+.setup-summary{color:#aab7c6;font-size:12px;overflow-wrap:anywhere}
+.setup-summary.attention{color:#ffc28e}
+.setup-actions{gap:4px;flex-wrap:wrap}
+.setup-heading>.setup-actions{margin-left:auto}
+.setup-home button{justify-content:center;gap:6px;min-height:30px;border-radius:7px;padding:5px 9px;font-size:12px;line-height:1.35;color:#cad4df}
+.setup-home button:hover{background:#303844;color:white}
+.setup-first [data-setup=settings]{background:#492e23;color:#ffbf9c}
+.setup-first [data-setup=settings]:hover{background:#603828;color:#ffe2d4}
+.setup-home [aria-expanded=true] svg{transform:rotate(180deg)}
+#setup-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 0;border-top:1px solid #ffffff14;list-style:none;padding:13px 0 0;margin:9px 0 0}
+.setup-row{min-width:0;overflow-wrap:anywhere;padding:0 14px;border-left:1px solid #ffffff17}
+.setup-row:first-child{padding-left:0;border-left:none}
+.setup-row:last-child{padding-right:0}
+.setup-name{gap:7px;font-weight:600}
+.setup-name svg,.setup-state{color:#ffc28e}
+.setup-row.ready svg{color:#74d4aa}
+.setup-row.optional svg,.setup-row.ready .setup-state,.setup-row.optional .setup-state{color:#a8b6c6}
+.setup-state{display:block;padding:2px 0 0 23px;font-size:12px;font-variant-numeric:tabular-nums}
+.setup-row .setup-actions{margin-top:7px}
+.setup-row button{border:1px solid #414957;background:#222934;min-width:0}
+.setup-row [data-setup=install],.setup-row [data-setup=download]{color:#ffbb9d;border-color:#83513d;background:#35261f}
+.setup-row [data-setup=install]:hover,.setup-row [data-setup=download]:hover{color:#ffdece;background:#522e22}
+.setup-home .setup-hint{margin:12px 0 0;font-size:12px;color:#bcc8d6}
+.setup-home.expanded #setup-items{display:block;padding:0}
+.setup-home.expanded .setup-row{display:grid;grid-template-columns:minmax(144px,16%) minmax(84px,10%) 1fr auto;align-items:center;gap:6px 14px;border:0;border-bottom:1px solid #ffffff14;padding:10px 0}
+.setup-home.expanded .setup-row:last-child{border-bottom:0;padding-bottom:0}
+.setup-home.expanded .setup-row .setup-actions{margin:0}
+.setup-home.expanded .setup-state{padding:0}
+.setup-row p{font-size:12px;line-height:1.65}
+@media(max-height:800px) and (min-width:671px){
+  #start-main:has(.setup-home){padding-block:14px}
+  .start:has(.setup-home) .start-body{min-height:clamp(310px,47vh,390px)}
+  .start:has(.setup-home) .entry-copy{padding-block:26px}
+  .start:has(.setup-home) .entry-foot{margin-top:10px}
+  .setup-home{margin-top:10px}
+}
+@media(min-width:1081px){
+  .setup-extra #setup-items{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .setup-extra .setup-row:not(:first-child):not(:last-child){padding-inline:9px}
+}
+@media(max-width:1080px){
+  #setup-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .setup-row:nth-child(3n+1){padding-left:0;border-left:none}
+  .setup-row:nth-child(3n){padding-right:0}
+  .setup-home.expanded .setup-row{grid-template-columns:minmax(140px,1fr) minmax(72px,auto) auto}
+  .setup-home.expanded .setup-row p{grid-row:2;grid-column:1/-1}
+}
+@media(max-width:670px){
+  .setup-home{padding:12px 14px 15px}
+  .setup-heading>.setup-actions{margin-left:-6px;width:100%}
+  .setup-home button{padding-inline:6px}
+  .setup-home.expanded .setup-row{grid-template-columns:1fr auto}
+  .setup-home.expanded .setup-actions{grid-column:1/-1}
+}
+@media(max-width:530px){
+  #setup-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .setup-home:not(.expanded) .setup-row{padding:0 8px 0 0;border:0}
+}
+@media(max-width:370px){
+  .setup-heading .setup-actions svg{display:none}
+  .setup-heading .setup-actions{gap:1px}
+  .setup-row .setup-name{font-size:12px;gap:4px}
+}

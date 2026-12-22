@@ -1,0 +1,61 @@
+前灯出光点或角度无效。	Invalid headlight origin or angle.
+当前参考车不支持固定光束。请先固定翻盖前灯或恢复光束设置。	Lock the pop-up headlights in place or reset the beams before rebuilding.
+请把出光点放在车头对应侧的灯面上。	Pick a point on the matching headlight at the front.
+成品缺少前灯出光节点。	The compiled vehicle has no matching headlight emitter.
+前灯位置或方向与预览不符，已停止制作。	Build stopped because the saved headlight position or direction differs from the preview.
+固定前灯 · 三档已停用灯壳翻转	Fixed headlights · Pop-up motion disabled in all three levels
+前灯出光点与方向已逐档回读	Verified headlight origins and directions at every level
+安装时将按成品骨架同步独立车型的远景投射。	Installation syncs distant beams to the add-on’s compiled rig.
+替换车已写入出光骨骼，远景投射表仍由原车控制。	Replacement emitters are saved. Distant beams use the original vehicle’s projector table.
+部分前灯缺少指定灯面，出光点保留参考车位置。可在车头点选出光点。	Headlights without an assigned lens keep the donor origin. Click the front of the vehicle to set it.
+出光点超出原车变形区域，已随父节点刚性运动。	An emitter outside the deformation area will move rigidly with its parent.
+前灯出光点、方向或三档骨架不一致，请重新制作。	Inconsistent headlight origins, directions or rig levels. Rebuild the vehicle.
+按灯面校准前灯光束	Align beams to the lenses
+前灯光束	Headlight beams
+手动取点	Manual
+贴合灯面	On lens
+左灯	Left
+右灯	Right
+在车头取点	Pick on car
+镜像到右灯	Mirror right
+镜像到左灯	Mirror left
+点选左灯或右灯的出光中心，工坊会识别左右。	Click the centre of either headlight. The side is detected automatically.
+蓝色箭头显示出光方向。正值向上或向外，负值向下或向内。	Blue arrows show beam directions. Positive values point up or out, negative values down or in.
+左右张角	Spread per side
+恢复自动出光点和水平朝向	Reset origins and aim
+替换车的远景投射仍由原车控制。	Replacement vehicles keep the original distant beams.
+前灯出光骨骼	Compiled beam origins and pitch
+取自成品静止姿态。翻灯车辆开灯后方向会改变。	Measured at rest. Pop-up beams rotate when switched on.
+侧看出光方向	View beams from the side
+在工坊独立试车配置安装时同步替换车的远景投射。	The workshop syncs distant beams for this replacement in its isolated test drive profile.
+请用新版 Windows 工坊安装到独立试车配置。单独复制模型会缺少远景投射。	Install in an isolated test drive profile using the updated Windows workshop. Copying models alone will omit the distant beams.
+此车型没有通过核对的远景灯组。	No verified distant headlight group is available for this model.
+前灯出光点或角度无效	Invalid headlight origin or angle
+当前参考车不支持固定光束	This donor cannot use fixed beams
+请先固定翻盖前灯或恢复光束设置	Lock the pop-up headlights or reset the beams
+请把出光点放在车头对应侧的灯面上	Pick a point on the matching headlight at the front
+成品缺少前灯出光节点	The compiled vehicle has no matching headlight emitter
+前灯位置或方向与预览不符	The saved headlight position or direction differs from the preview
+三档已停用灯壳翻转	Pop-up motion disabled in all three levels
+安装时将按成品骨架同步独立车型的远景投射	Installation syncs distant beams to the add-on’s compiled rig
+在工坊独立试车配置安装时同步替换车的远景投射	The workshop syncs distant beams for this replacement in its isolated test drive profile
+替换车已写入出光骨骼	Replacement emitters are saved
+远景投射表仍由原车控制	Distant beams use the original vehicle’s projector table
+部分前灯缺少指定灯面	Some headlights have no assigned lens
+出光点保留参考车位置	The emitters keep their donor positions
+可在车头点选出光点	Click the front of the vehicle to set an emitter
+出光点超出原车变形区域	An emitter lies outside the donor deformation area
+已随父节点刚性运动	It will move rigidly with its parent
+工坊安装到独立试车配置	workshop to install in an isolated test drive profile
+单独复制模型会缺少远景投射	Copying models alone will omit the distant beams
+此车型没有通过核对的远景灯组	No verified distant headlight group is available for this model
+点选左灯或右灯的出光中心	Click the centre of either headlight
+工坊会识别左右	The side is detected automatically
+蓝色箭头显示出光方向	Blue arrows show beam directions
+正值向上或向外	Positive values point up or out
+负值向下或向内	Negative values point down or in
+替换车的远景投射仍由原车控制	Replacement vehicles keep the original distant beams
+取自成品静止姿态	Measured at rest
+翻灯车辆开灯后方向会改变	Pop-up beams rotate when switched on
+前灯出光点	Headlight origins
+方向或三档骨架不一致	inconsistent directions or rig levels

@@ -1,0 +1,27 @@
+name: Bug report
+description: Tell us what went wrong in OASIS.
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Windows app
+        - Web editor
+        - OASIS lobby
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OASIS version and operating system or browser
+      placeholder: "0.16.8 on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: What did you try, what did you expect and what happened instead? Omit personal paths, saved games, keys and game files.
+    validations:
+      required: true

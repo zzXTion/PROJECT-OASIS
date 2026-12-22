@@ -1,0 +1,511 @@
+新增车辆	Add a vehicle
+独立制作	Build independently
+从模型生成骨架	Generate a skeleton from the model
+碰撞和独立车型定义	collision shapes and an independent vehicle definition
+无需参考车	No reference vehicle required
+正式版	Release
+兼容模式	Legacy workflow
+使用参考车制作	Build with a reference vehicle
+新增车辆 · 独立制作	Add a vehicle · Independent build
+从模型生成骨架、碰撞和独立车型定义，无需参考车。	Use your model to generate a skeleton, collision shapes and vehicle definition. No reference vehicle required.
+兼容模式 · 使用参考车制作	Legacy workflow with a reference vehicle
+自动识别	Auto-detect
+随座舱选择	Match cabin
+紧凑型	Compact
+经典跑车	Sports classic
+驾驶侧前门	Front door on the driver's side
+乘客侧前门	Front passenger door
+驾驶侧后门	Rear door on the driver's side
+乘客侧后门	Rear passenger door
+返回车型选择	Back to vehicle selection
+独立新增车辆	Add an independent vehicle
+音效未验证	Audio unverified
+点选部件	Select a part
+点选部件 · 拖动旋转 · 滚轮缩放	Click to select · Drag to rotate · Scroll to zoom
+车辆设置	Vehicle setup
+从当前模型生成独立资源	Build independent resources from this model
+不读取游戏内车辆	No game vehicle is loaded
+从当前模型生成独立资源，不读取游戏内车辆。	Build resources directly from this model without loading a game vehicle.
+独立车型 ID	Vehicle ID
+车头方向	Forward axis
+比例	Scale
+双门双座	2 doors, 2 seats
+四门四座	4 doors, 4 seats
+四座	4 seats
+四座 SUV	4-seat SUV
+驾驶侧	Driving side
+左舵	Left-hand drive
+右舵	Right-hand drive
+动画未验证	Animations unverified
+右舵 · 动画未验证	Right-hand drive · Animations unverified
+质量	Mass
+质量 (kg)	Mass (kg)
+碰撞精度	Collision detail
+标准	Standard
+精细轮廓	Detailed contour
+分件与绑定	Part bindings
+三维点选或从列表选择	Pick a part in 3D or choose from the list
+拆开不相连的网格	Split disconnected meshes
+撤销上次拆分	Undo last split
+转向角	Steering lock
+转向角 (rad)	Steering lock (rad)
+引擎惯量	Engine inertia
+悬挂偏移	Ride height offset
+悬挂偏移 (m)	Ride height offset (m)
+座椅与铰链坐标	Seat and hinge coordinates
+单位为米	Units are metres
+原点在车身包围盒中心	The origin is at the centre of the vehicle's bounding box
+每行填三个坐标	Enter three coordinates per line
+用逗号分隔	separated by commas
+留空时按几何估算	Leave blank to estimate from the geometry
+单位为米，原点在车身包围盒中心，X 向右、Y 向前、Z 向上。每行填三个坐标，用逗号分隔。留空时按几何估算。	Coordinates are in metres from the centre of the vehicle's bounding box. X points right, Y forward and Z up. Enter three comma-separated numbers per line or leave blank to estimate from the geometry.
+保存设置	Save settings
+载入设置	Load settings
+生成并检查三档模型	Build and check all three tiers
+导出独立车辆包	Export independent bundle
+验证操控表	Check handling catalogue
+可选 · 用 data.rpf 验证操控表	Optional · Check handling with data.rpf
+独立车辆组	Independent vehicles
+启用独立车辆组	Enable group
+停用独立车辆组	Disable group
+本组车辆各有独立车型	Each vehicle in this group has its own
+整组启用后可在	After enabling the group, select a car from
+本组车辆各有独立车型 ID，无需参考车。整组启用后可在 F4「新增载具」中选择。	Each vehicle has its own ID and needs no donor. Enable this group to select a vehicle in F4 → Add-on vehicles.
+暂时无法切换独立车辆组	Cannot switch the independent vehicle group right now
+请检查当前配置和登记状态	Check the active profile and registration status
+变更其他车辆前建议先停用本组	Disable this group before changing other vehicles
+菜单或车型目录变化后需重新合并	Changes to the menu or vehicle catalogue require a new merge
+停用兼容车包	Disable legacy packages
+将停用全部兼容车包	This disables all legacy packages
+独立车辆组可能需要重新合并	Independent vehicles may need a new merge
+核对车头方向和比例	Check the forward axis and scale
+分别绑定四个轮位	bind all four wheel positions individually
+生成后查看三档四层模型	Preview all four layers across three detail tiers
+请保留源	Keep the original
+和设置文件	and the settings file
+中管理已登记的独立车辆组	to manage registered independent vehicles
+从车库启动游戏	Launch the game from My Garage
+不会自动安装	does not install it automatically
+在「我的车库」中管理已登记的独立车辆组。从车库启动游戏，按 F4 打开「新增载具」。导出 ZIP 不会自动安装。	Manage registered independent vehicles in My Garage. Launch from there and press F4 to open Add-on vehicles. Exporting a ZIP does not install it.
+无需参考车。核对车头方向和比例，分别绑定四个轮位。生成后查看三档四层模型，导出独立车辆包。请保留源 GLB 和设置文件。	No reference vehicle is required. Check the forward axis and scale, then bind all four wheel positions. Inspect all four layers across three detail tiers and export the independent bundle. Keep the original GLB and settings file.
+替换原车与兼容模式	Replacements and legacy workflow
+兼容模式可按尺寸与轮位挑选已验证的参考车	In the legacy workflow, choose a verified reference vehicle by dimensions and wheel positions
+兼容模式还需要匹配的	The legacy workflow also requires a matching
+请在桌面版中检查	Use the desktop version to check
+独立制作使用本车的操控记录	Independent builds use their own handling records
+包含模型资源和制作设置	includes generated resources and build settings
+请另存源	Keep the original
+便于日后修改	for future edits
+导出和注册预演不会安装车辆	Export and registration checks leave the garage unchanged
+车库可管理已登记的独立车辆组	Manage registered independent vehicles in My Garage
+的入口不适用于此	cannot open this
+打开我的车库	Open My Garage
+返回制作	Back to editor
+车辆组文件与登记不符	The vehicle group files do not match their registration
+车库目录或菜单已变化	The garage catalogue or menu has changed
+请重新合并独立车辆组	Merge the independent vehicles again
+车辆组文件与登记不符，已保留现有内容。	The vehicle group files do not match their registration. Existing content was preserved.
+车库目录或菜单已变化，请重新合并独立车辆组。	The garage catalogue or menu has changed. Merge the independent vehicles again.
+主驾座位	Driver's seat
+副驾座位	Front passenger seat
+方向盘中心	Steering wheel centre
+左前门轴	Front left hinge
+右前门轴	Front right hinge
+驾驶侧门把手	Driver's door handle
+乘客侧门把手	Front passenger door handle
+主驾侧后座	Seat behind the driver
+副驾侧后座	Seat behind the front passenger
+左后门轴	Rear left hinge
+右后门轴	Rear right hinge
+驾驶侧后门把手	Rear door handle on the driver's side
+乘客侧后门把手	Rear passenger door handle
+在模型上取点	Pick a point on the model
+选择位置	Select an anchor
+在模型上取点 · 选择位置	Pick on model · Select an anchor
+点击模型表面	Click the model surface
+该网格只有一个相连区域	This mesh has only one connected region
+无法显示	Unable to display
+仍可用列表编辑	You can still edit from the list
+无法显示 3D，仍可用列表编辑	The 3D view is unavailable. You can still edit from the list.
+坐标无效	Invalid coordinates
+请填写三个数字	Enter three numbers
+坐标无效，请填写三个数字。	Invalid coordinates. Enter three numbers.
+每根转轴需要	Each hinge requires
+两点	two points
+每根转轴需要 A、B 两点。	Each hinge needs both points A and B.
+设置文件太大	Settings file is too large
+设置与当前模型不匹配	Settings do not match this model
+分件绑定无效	Invalid part binding
+三档模型已回读	All three tiers passed readback
+碰撞体	Collision shapes
+车损单元	Damage cells
+主碰撞体长度	Main hull length
+仅分块	Detail only
+待检查项目	Items to review
+正在验证操控表	Checking handling catalogue
+操控表内存回读通过	Handling catalogue passed in-memory readback
+个独立组件	private components
+中景 1	Middle 1
+中景 2	Middle 2
+三角面顺序回读失败	The decoded triangle order differs from the source
+成品顶点解码误差超过	Decoded vertex error exceeds
+铰链轴不一致	Hinge axes do not match
+读取源模型与分件	Reading the source model and parts
+生成并回读	Building and checking
+核对车壳	Checking the hull
+车型定义与操控关联	vehicle definition and handling link
+核对车壳、车型定义与操控关联	Checking the hull, vehicle definition and handling link
+碰撞使用分块近似	Collision shapes approximate sections of the model
+未验证实时载荷	Live loads are unverified
+人物姿态	Occupant poses
+车损和实际材质	damage and in-game materials
+碰撞使用分块近似。未验证实时载荷、人物姿态、灯光、车损和实际材质。	Collision shapes approximate sections of the model. Live loads, occupant poses, lights, damage and in-game materials remain unverified.
+当前生成模型用于离线回读	The generated models are for offline inspection
+未生成可安装的车库包	No installable garage package was created
+未写入游戏或存档	Game files and saves are unchanged
+当前生成模型用于离线回读。未生成可安装的车库包，未写入游戏或存档。	The generated models are for offline inspection. No installable garage package was created. Game files and saves are unchanged.
+原生车辆数据未通过检查	Native vehicle data failed validation
+数据不匹配	Data mismatch
+数据意外相同	Values unexpectedly match
+读取结果与写入数据不一致	The decoded data differs from the written data
+无效的十六进制字节串	Invalid hexadecimal byte string
+未支持的文本编码	Unsupported text encoding
+缓冲区大小超限	Buffer exceeds the size limit
+期望二进制数组	Expected a byte array
+不支持的二进制文本编码	Unsupported binary text encoding
+位整数越界	bit integer out of range
+64 位整数越界	64-bit integer out of range
+整数越界	Integer out of range
+网页制作需要传入本地模型内容	Select a local model file to build in the browser
+请在桌面环境核验原始乘员字典	Use the desktop app to verify the original occupant dictionary
+模块缺失	Missing module
+需要匹配的	Requires a compatible
+需要匹配的 1.0.2.1 data.rpf。	Select the data.rpf file from version 1.0.2.1.
+无效或已占用的车型	Invalid or reserved vehicle
+无效或已占用的车型 ID。	The vehicle ID is invalid or already in use.
+与通用操控类冲突	conflicts with the base handling class
+车型 ID 与通用操控类冲突。	The vehicle ID conflicts with the base handling class.
+不接受参考车参数	Reference vehicle options are unsupported. Remove
+不在试验范围	is outside the supported test range
+独立操控名称发生冲突	The handling name is already in use
+操控子记录越界或仍引用旧车	A handling subrecord is out of bounds or still points to an existing vehicle
+操控记录意外共享	Two vehicles unexpectedly share a handling record
+操控表回读不一致	The decoded handling catalogue differs from the generated data
+共享操控表与受支持的版本不符	The shared handling catalogue does not match the supported version
+布局身份不匹配	Occupant layout ID mismatch
+布局已存在于全局字典	This layout already exists in the global dictionary
+座位或入口引用与前排配置不符	A seat or entry reference differs from the front seat configuration
+座位切换方向错误	Invalid seat transfer direction
+车门与座位关联不一致	Door and seat links do not match
+缺少原生动画或入口记录	Missing native animation or entry record
+私有布局包含未授权的额外字段	The private layout contains unexpected fields
+的本地乘员数据	local occupant data
+需要 1.0.2.1 的本地乘员数据	Local occupant data from version 1.0.2.1 is required
+本机乘员表目录与开发版本不匹配	The local occupant catalogue does not match the development version
+未找到全局乘员布局	Global occupant layout not found
+缺少座位	Missing seat
+入口或动画数据	entry or animation data
+缺少座位、入口或动画数据	Missing seat, entry or animation data
+重复的乘员关节键	Duplicate occupant joint key
+缺少关节	Missing joint
+布局中座位或门入口不唯一	Expected one seat and one door entry for
+未相互关联	are missing a reciprocal link
+未关联	is not linked to
+未直接挂接	is not a direct child of
+缺少同侧门支架	has no matching door support on the same side
+后排座位与当前动画布局不匹配	Rear seats do not match the animation layout
+未验证此驾驶侧的原生上下车动画	Native entry and exit animations are unverified for this driving side
+未验证此驾驶侧的原生上下车动画 right	Native entry and exit animations remain unverified for right-hand drive.
+关节不在预期驾驶侧或缺少横向位置	Joint on the wrong side or missing its lateral position
+后排座位前后顺序异常	Check the front and rear seat order for
+未核验的共享乘员布局	Unverified shared occupant layout
+骨骼名称表存在重叠或越界	Bone names overlap or exceed the name table
+压缩关节名称越界	Compressed joint name out of bounds
+关节名树指向错误槽位	The joint name tree points to an incorrect slot
+关节名树存在重复项	Duplicate joint name tree entry
+关节名与骨架不一致	Joint name does not match the skeleton
+名称树叶节点未指向关节	A name tree leaf does not point to a joint
+名称树有缺失或重叠的节点	The name tree contains missing or overlapping nodes
+关节键冲突	Joint key conflict
+关节目录键或编号错误	Invalid joint index key or number
+关节目录不可达	Joint index is unreachable
+原生骨架地址越界	Native skeleton address out of bounds
+关节计数不一致	Joint count mismatch
+骨架标识与内容不一致	Skeleton ID does not match its contents
+子树标志不一致	Subtree flag mismatch
+相邻骨骼跳转错误	Invalid sibling bone link
+关节动画标签错误	Invalid joint animation tag
+关节位置与输入不一致	Joint position differs from the input for
+转轴未与输入对齐	Hinge axis misaligned with the input for
+旋转限位与骨架不一致	Rotation limits do not match the skeleton
+旋转限位不含闭合姿态	Rotation limits exclude the closed pose
+旋转限位不一致	Rotation limits do not match
+辅助空间体归属错误	Incorrect owner of an auxiliary volume
+辅助空间姿态无效	Invalid auxiliary volume pose
+轮胎辅助圆柱轴向错误	Incorrect axis for the auxiliary tyre cylinder
+辅助区域没有对应的关节	An auxiliary volume has no matching joint
+三角面列长度错误	Invalid triangle array length
+辅助区域顶点越界	Auxiliary volume vertex out of bounds
+辅助区域坐标异常	Invalid auxiliary volume coordinates
+无效动画标签	Invalid animation tag
+四轮骨架必须以	A four-wheel skeleton requires
+为根	as its root
+四轮骨架必须以 chassis 为根	A four-wheel skeleton requires chassis as its root
+非法或重名关节	Invalid or duplicate joint
+无效父关节	Invalid parent joint
+骨骼子树必须连续排列	Bone subtrees must be contiguous for
+无效关节位置	Invalid joint position
+无效旋转	Invalid rotation
+铰链轴必须是三元向量	A hinge axis requires a three-component vector
+铰链轴转换失败	Hinge axis conversion failed
+非法角度范围	Invalid angle range
+重复的压缩名称	Duplicate compressed name
+名称树超出带符号的	The name tree exceeds the signed
+位偏移范围	bit offset range
+名称树超出带符号的 16 位偏移范围	The name tree exceeds the signed 16-bit offset range
+关节名称键冲突	Joint name key conflict
+缓冲区过短	Buffer too short
+drawable 缓冲区过短	The drawable buffer is too short
+请先设置方向和比例	Set the forward axis and scale first
+驾驶侧应为布尔值	The right-hand drive setting must be true or false
+请选择未占用的新车	Choose an unused vehicle
+请选择未占用的新车 ID	Choose an unused vehicle ID
+作为车头	as the forward axis
+请核对导入方向	Check the model orientation
+按 +Z 作为车头，请核对导入方向。	The model is assumed to face +Z. Check the orientation.
+的旧工程倾角未导入	was imported without the previous project's tilt
+请核对模型单位和比例	Check model units and scale
+车辆坐标须在	Vehicle coordinates must stay within
+米内	metres
+请核对模型单位和比例，车辆坐标须在 ±4 米内。	Check model units and scale. Vehicle coordinates must stay within ±4 metres.
+不能绑定到该车轮	cannot be bound to that wheel
+请核对方位	Check the wheel position
+并先拆分跨侧网格	and split meshes spanning multiple sides first
+不能绑定到该车轮，请核对方位，并先拆分跨侧网格。	cannot be bound to that wheel. Check the wheel position and split any mesh spanning multiple sides first.
+跨侧车轮需手动拆分	Manually split the wheel mesh spanning multiple sides
+缺少可确认的	Cannot identify the
+请先标记四个独立轮组或提供	Mark four separate wheel assemblies or provide
+车轮，请先标记四个独立轮组或提供 bindings。	wheel. Mark four separate wheel assemblies or provide bindings.
+轮组左右或前后次序不符	Check the left, right, front and rear wheel assignments
+位于错误一侧或超出车身范围	is on the wrong side or outside the vehicle
+未识别的座舱类型	Unknown cabin type
+右舵几何已镜像	Geometry is mirrored for right-hand drive
+右舵乘员动画和进出路径尚未验证	Right-hand drive occupant animations and entry and exit paths remain unverified
+右舵几何已镜像，右舵乘员动画和进出路径尚未验证。	Geometry is mirrored for right-hand drive. Occupant animations and entry and exit paths remain unverified.
+铰链轴长度异常	Invalid hinge axis length
+未标记铰链	has no marked hinge
+采用几何估计	estimated from the geometry
+未标记铰链，采用几何估计。	has no marked hinge. Its position was estimated from the geometry.
+门把手为几何估计	door handle position was estimated from the geometry
+须检查伸手位置	Check the hand position
+门把手为几何估计，须检查伸手位置。	door handle position was estimated from the geometry. Check that the occupant can reach it.
+座位超出车身	The seat is outside the vehicle
+需指定	Specify
+坐标	Coordinates
+座位超出车身，需指定 seats 坐标。	The seat is outside the vehicle. Specify its coordinates in seats.
+座椅为估计位置	seat position is an estimate
+须核对坐垫和头部净空	Check the seat cushion and headroom
+座椅为估计位置，须核对坐垫和头部净空。	seat position is an estimate. Check the seat cushion and headroom.
+后排座位须位于前排之后	Rear seats must be behind the front seats
+后排座椅或门轴为估计位置	rear seat or door hinge position is an estimate
+的旧车门标记与几何相反	had a door marker on the opposite side of the model
+按几何侧绑定	assigned according to the geometry
+的旧车门标记与几何相反，按几何侧绑定。	had a door marker on the opposite side of the model. The actual mesh position was used.
+窗	Window
+后门	Rear door
+未知骨骼	Unknown bone
+指定的分件不存在	Part not found
+尚未分配独立网格	has no separate mesh assigned
+缺少可确认的 lf 车轮，请先标记四个独立轮组或提供 bindings。	Cannot identify the front left wheel (lf). Mark four separate wheel assemblies or provide bindings.
+缺少可确认的 rf 车轮，请先标记四个独立轮组或提供 bindings。	Cannot identify the front right wheel (rf). Mark four separate wheel assemblies or provide bindings.
+缺少可确认的 lr 车轮，请先标记四个独立轮组或提供 bindings。	Cannot identify the rear left wheel (lr). Mark four separate wheel assemblies or provide bindings.
+缺少可确认的 rr 车轮，请先标记四个独立轮组或提供 bindings。	Cannot identify the rear right wheel (rr). Mark four separate wheel assemblies or provide bindings.
+只读预演车辆注册	Check vehicle registration without writing files
+正在核对本机共享表	Checking local catalogues
+请先在桌面设置中选择完整的游戏目录	Choose a complete game directory in desktop settings
+注册预演通过	Registration preview passed
+项资源	resources
+乘客侧	Passenger side
+与受支持的	must match the supported
+版本不匹配	Version mismatch
+与受支持的 1.0.2.1 版本不匹配。	does not match the supported version 1.0.2.1.
+请选择本机 1.0.2.1 的 packs.rpf	Select the local packs.rpf file from version 1.0.2.1
+片段校验失败	failed the segment integrity check
+解压片段长度异常	has an unexpected decompressed segment length
+解压内容校验失败	failed the integrity check after decompression
+需要四个经过核验的启动短名	Four verified startup aliases are required
+启动短名与车型不一致	The startup alias does not match this vehicle
+缺少原始共享表或启动名称	The original shared catalogues or startup aliases are missing
+浏览器乘员表索引与桌面目录不一致	Browser and desktop occupant indexes differ for
+浏览器缺少本地解压能力	This browser cannot decompress local data
+乘员记录解压超出索引范围	The decompressed occupant record exceeds its indexed size
+乘员记录索引越界	Occupant record index out of bounds
+乘员记录读取不完整	Incomplete occupant record for
+乘员记录解压失败	Failed to decompress the occupant record for
+乘员记录长度异常	Unexpected occupant record length for
+无法核对本地乘员数据摘要	Unable to verify the local occupant data checksum
+乘员数据与原始版本不一致	Occupant data differs from the original version for
+桌面版默认在生成后加入车库	The desktop app adds new builds to My Garage by default
+更新相同	updating the same
+的独立车	independent vehicle
+关闭自动入库可仅生成模型	Turn off automatic installation to build only
+桌面版默认在生成后加入车库，更新相同 ID 的独立车。关闭自动入库可仅生成模型。从车库启动游戏，按 F4 打开「新增载具」。	The desktop app adds builds to My Garage by default and updates independent vehicles with the same ID. Turn off automatic installation to build only. Launch from My Garage and press F4 → Add-on vehicles.
+菜单名称	Menu display name
+留空沿用已有名称或车型	Leave blank to keep the current name or vehicle
+生成后自动加入车库	Add to My Garage after building
+将启用独立车辆组并更新相同	Enables the independent group and updates the same
+打开启动器	Open launcher
+生成并加入车库	Build and add to garage
+重试加入车库	Retry adding to garage
+将成品加入车库	Add this build to garage
+模型已生成	Model built
+入库未完成	Garage update incomplete
+成品可直接加入车库	This build is ready to install
+正在加入车库	Adding to garage
+请缩短菜单名称	Shorten the display name
+字节	bytes
+未收到车库启用回执	No matching enable receipt
+请核对我的车库	Check My Garage
+已更新并启用	Updated and enabled
+已加入车库并启用	Added to garage and enabled
+请在启动器点击	Click in the launcher
+进游戏按	Once in game, press
+本次预演只读	This check is read-only
+车库共享表读取不完整	Only part of the shared garage table could be read
+车库共享表校验失败	The shared garage table failed its integrity check
+自动入库需要	Automatic installation requires
+桌面版	desktop app
+自动入库需要 Windows 桌面版。	Automatic installation requires the Windows desktop app.
+另一辆车正在入库	Another vehicle is being added to My Garage
+正在核对正式车库和游戏目录	Checking My Garage and the game directory
+车库共享表类型不匹配	Unexpected shared garage table type
+正在合并车型目录	Merging the vehicle catalog
+操控和车轮数据	handling and wheel data
+正在合并车型目录、操控和车轮数据…	Merging the vehicle catalog, handling data and wheel data…
+正在传输车辆资源	Transferring vehicle files
+正在写入并复核正式车库	Saving and verifying My Garage
+请在我的车库核对车辆启用状态	Check whether the vehicle is enabled in My Garage
+车库写入会话已失效	The garage update session has expired
+请重新加入	Try adding the vehicle again
+车库写入会话已失效，请重新加入。	The garage update session has expired. Try adding the vehicle again.
+车库共享表读取范围无效	The requested data is outside the shared garage table
+车辆资源传输已开始	The vehicle file transfer has already started
+车辆包为空	The vehicle package is empty
+车库已变化	My Garage has changed
+车库已变化，请重新加入。	My Garage has changed. Try adding the vehicle again.
+独立车辆组已达到	The independent vehicle group has reached
+独立车辆组已达到 32 辆上限。	The independent vehicle group already contains the maximum of 32 vehicles.
+与原车库冲突	is already in use in the existing garage
+请更换独立车型	Choose a different independent vehicle
+车辆 ID 与原车库冲突，请更换独立车型 ID。	This vehicle ID is already in use in My Garage. Choose a different ID for the independent vehicle.
+请先在设置中保存正式车库配置	Save the main garage profile in Settings first
+后备箱盖	Trunk lid
+左后门	Rear left door
+右后门	Rear right door
+前灯带	Front light bar
+尾灯带	Rear light bar
+其他车灯	Other lights
+左前座	Front left seat
+右前座	Front right seat
+后排座椅	Rear seats
+自动归类大件	Group major parts
+先确认车头方向	Check the forward axis first
+座舱和驾驶侧	cabin and driving side
+归类会保留手工绑定	Manual bindings are preserved
+撤销自动分组	Undo grouping
+高亮大件	Highlight group
+整组绑定到	Bind whole group to
+撤销分组会还原归类前的分件和绑定	Undo to restore the previous parts and bindings
+解锁车头方向	unlock the forward axis
+此分件归属	Move this part to
+单件绑定到	Bind this part to
+全部分件	All parts
+多种绑定	Mixed bindings
+正在归类	Grouping
+分组与车辆设置不匹配	The groups do not match the vehicle setup
+挡风	Windscreen
+氛围灯	Ambient light
+阅读灯	Reading light
+内饰灯	Interior light
+顶棚	Headliner
+转向柱	Steering column
+踏板	Pedal
+后灯	Rear light
+制动灯	Brake light
+示宽灯	Position light
+雨刷	Wiper
+机舱	Engine bay
+行李厢地板	Trunk floor
+坐垫	Seat cushion
+座垫	Seat cushion
+头枕	Headrest
+倒车镜	Rear-view mirror
+后排	Rear row
+后座	Rear seat
+发动机盖	Hood
+前备箱	Front trunk
+尾门	Tailgate
+行李厢盖	Trunk lid
+模型过于复杂	The model is too complex
+无法自动归类	Automatic grouping is unavailable
+模型过于复杂，无法自动归类。请先简化模型。	This model is too complex for automatic grouping. Simplify the model first.
+大件归类记录无效	Invalid part grouping data
+请重新归类	Group the parts again
+大件归类记录无效，请重新归类。	The saved groups are invalid. Group the parts again.
+请先核对车头方向	Check the forward axis first
+再归类大件	then group the major parts
+请先核对车头方向，再归类大件。	Check the forward axis before grouping the major parts.
+中置前灯	Centre front lamp
+中置尾灯	Centre rear lamp
+车门缺少有效的转动范围。	The door has no valid rotation range.
+活动件的父关节不匹配。	The moving part has the wrong parent joint.
+活动件顶点没有跟随对应关节。	Vertices on the moving part are bound to the wrong joint.
+已绑定的活动件在减面后没有可转动的网格，请检查分件与绑定。	A bound part has no movable mesh after simplification. Check its part bindings.
+转向轴	Steering shaft
+拨杆	Control stalk
+返回分件与绑定	Review part bindings
+旧版报告缺少活动件检查记录	This older report has no moving part checks
+请核对分件绑定	Review the bindings
+没有独立的可动网格	has no separate moving mesh
+无法随关节运动	cannot move with the joint
+可先自动归类大件或手动绑定	Group major parts or bind them manually
+再重新生成	then rebuild
+若模型本来就没有这些部件	If the model omits these parts
+可以继续入库	you can add it anyway
+刚性绑定	Rigid binding
+无独立可动网格	No separate moving mesh
+活动件回读	Moving part checks
+各层绑定顶点数	Bound vertices per layer
+远	Far
+近	Near
+及车门转动范围	and door limits
+游戏内动作仍需试车确认	Test movement in game
+仍然加入车库	Add to garage anyway
+尚未加入车库	Not yet added to your garage
+侧窗碰撞检查	Side window collisions
+车门遮挡	Door blocked
+其他遮挡	Other blockers
+关门时从正侧方采样	Side rays with the doors closed
+显示先命中玻璃的比例	Share of rays that hit glass first
+实际破碎效果请在游戏内确认	Check breakage in game
+侧向检测未能直接命中玻璃	No side rays hit the glass first
+请检查车门	Check the door
+车身与窗框分件	body and window frame parts
+轮胎来源	Tyres
+游戏轮胎	Game tyres
+模型轮毂	Model rims
+模型整轮	Complete model wheels
+车漆处理	Paint finish
+游戏主漆	Game paint
+保留其他原色	Keep source details
+全部保留原色图集	Use the source atlas throughout
+高亮主漆范围	Highlight paint
+此分件的车漆	Paint for this part
+加入主漆	Use game paint
+保留原色	Keep source colour
+取消高亮	Clear highlight
+主漆范围	Game paint
+主漆范围与模型不匹配	Paint selection does not match this model
+已回退	Fallback
+轮胎由游戏装配	The game fits the tyres
+离线预览生成的模型时只显示轮毂	Offline previews of the built model show only the rims

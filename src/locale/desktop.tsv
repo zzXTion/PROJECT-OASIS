@@ -1,0 +1,201 @@
+正在复查缓存和存档清单…	Rechecking cache and save files…
+此操作需要 Windows 版 PROJECT OASIS。	This action requires PROJECT OASIS for Windows.
+本机文件读取不完整。	Could not read the entire local file.
+游戏资源范围不正确。	Invalid game resource range.
+车辆包车标资源长度异常。	Invalid badge data size in the vehicle package.
+请稍候…	Please wait…
+正在检查配置…	Checking profile…
+请拖入一个 .viCAR 车辆包。	Drop a .viCAR vehicle package here.
+正在确认本机配置…	Checking local setup…
+正在读取…	Reading…
+请先选择与游戏匹配的便携版 VODKA，确认 VISE 和游戏资源齐全。	Choose a portable VODKA build that matches the game. Check that VISE and the game files are present.
+不继承，从头开始	Start a new game
+（空存档）	(empty save)
+切换进度时保留已有的个人设置。	Switching saves keeps your personal settings.
+默认沿用原配置的画面、键位和启动器偏好。试车环境单独保存，原配置保持原样。	The test profile uses your existing graphics, key bindings and launcher preferences by default. It saves changes separately and leaves your original profile untouched.
+未找到匹配的原配置，暂时不能从原配置复制。	No matching original profile found. Copying is unavailable.
+VODKA 启动器	VODKA launcher
+，再点「重新检测」。	, then click Check again.
+请先退出游戏和 VODKA 启动器，再点「重新检测」。	Close the game and the VODKA launcher, then click Check again.
+请先退出游戏和VODKA 启动器，再点「重新检测」。	Close the game and the VODKA launcher, then click Check again.
+请先退出游戏，再点「重新检测」。	Close the game, then click Check again.
+请先退出VODKA 启动器，再点「重新检测」。	Close the VODKA launcher, then click Check again.
+本次不更换缓存。	Keep the current cache.
+保留试车环境。原配置暂无可复用缓存。	Keep the test environment. The original profile has no reusable cache.
+复制着色器和管线缓存，可能需要数 GB 空间和几分钟。	Copying shader and pipeline caches may take several minutes and require several GB of disk space.
+从车库启动时沿用 75 号的着色器绑定设置。	Launching from My Garage uses the shader bindings from profile 75.
+两套环境上次的着色器标识不同，仍可能重新预热。	The profiles last used different shader IDs. Another warm-up may be needed.
+不兼容或缺失的部分仍需预热。	Missing or incompatible shaders still need to warm up.
+下次从空缓存开始预热，首次进入游戏可能较慢。	The next launch starts with an empty cache and may take longer.
+旧缓存会保留。	The old cache will be kept.
+未找到可复制的原缓存。	No original cache to copy.
+切回上一次使用的缓存，保留当前缓存。	Switch to the previous cache and keep the current one.
+继续当前试车进度，不同步原存档。	Continue your test drive without syncing the original save.
+当前试车进度更新。	Your current test save is newer.
+复制一次原进度，之后分开保存。画面设置单独保留。	Copy the original save once. Further progress is saved separately. Your graphics settings are preserved.
+可切回当前进度。	You can switch back to the current save.
+切换到空存档，原存档和当前进度均保留。	Start with an empty save. Keep both the original save and your current progress.
+试车将从新游戏开始，原存档不变。	Start a new test game and keep the original save.
+切回上一份试车进度，当前进度会保留。	Switch to the previous test save and keep the current one.
+请先重新检测试车配置。	Check the test profile again first.
+切换或更新独立试车配置？	Switch or update the separate test profile?
+创建独立试车配置？	Create a separate test profile?
+保留原进度与缓存，应用后可切回上一份。	Your progress and cache will be kept. You can switch back after applying the changes.
+不改动原存档，之后试车进度独立保存。	Your original save will remain unchanged. Test drives will use a separate save.
+正在复制并核对预热缓存，可能需要几分钟…	Copying and verifying the shader cache. This may take a few minutes…
+正在核对试车环境和存档…	Checking test environment and saves…
+本次已挂载 Divo 三档模型	All three Divo detail levels mounted this session
+本次游戏已确认 Roma 为可用车型	The game confirmed Roma is available this session
+下次从车库打开启动器时，工坊会自动准备贴图目录。	The next time you open the launcher from My Garage, PROJECT OASIS will prepare the texture directory.
+下次从工坊打开启动器时，会备份旧脚本并启用原生交互。	The next time you open the launcher from PROJECT OASIS, it will back up the old script and enable native interactions.
+下次启用 Roma 时会自动更新后备箱脚本。	The trunk script will update automatically the next time you enable Roma.
+启用后由游戏处理后备箱和物品交互。	Once enabled, the game handles trunk and item interactions.
+由游戏处理开关和取物。尚未读取到新版脚本的启动记录。	The game handles trunk access and item retrieval. No launch log for the new script yet.
+开合记录已暂停，游戏仍自行处理交互。	Trunk logging is paused. The game still handles interactions.
+最近一次试车采样　Roma ·	Latest test drive · Roma ·
+已启用原生交互。坐稳后下车，走到车尾开关后盖，可在这里查看记录。	Native interactions enabled. Sit in the car, get out, then open and close the trunk. Check the log here.
+已启用，待测试	Enabled, awaiting test
+显示最近一次试车日志。退出游戏后保留上次结果。	Shows the latest test drive log. The results remain available after you exit the game.
+单独管理，不影响工坊安装的车辆。	Managed separately from vehicles installed by PROJECT OASIS.
+请先退出游戏和 VODKA 启动器，再刷新车库，即可更改车辆。	Close the game and the VODKA launcher, then refresh My Garage to change vehicles.
+无法读取原配置车辆。	Could not read vehicles from the original profile.
+请刷新车库，检查当前车辆状态。	Refresh My Garage to check vehicle status.
+Divo 只涉及三档模型文件。	Divo only uses model files for three detail levels.
+Roma 包含本机 75 号原配置中已校验的插件和脚本。	Roma includes verified plugins and scripts from local profile 75.
+它们将安装到独立车库并随游戏加载，请仅在信任来源时继续。	These will be installed in the separate garage and loaded with the game. Continue only if you trust the source.
+停用只影响独立车库中的副本。	Disabling only affects the copy in the separate garage.
+后备箱使用工坊内置的 RomaFinish 75.1，由游戏处理开合和取物。	The trunk uses the bundled RomaFinish 75.1. The game handles trunk access and item retrieval.
+工坊安装的其他车辆会保留，不会更改存档或原始配置。	Other PROJECT OASIS vehicles, saves and the original profile will remain unchanged.
+恢复上次中断前的原配置车辆状态？	Restore the original profile’s vehicles to their state before the interruption?
+· 受保护	· Protected
+欢迎使用 PROJECT OASIS	Welcome to PROJECT OASIS
+确认你平时使用的启动器和存档。工坊会记住这里的选择。	Confirm your usual launcher and save. PROJECT OASIS will remember your choices.
+切换启动配置后，工坊会加载对应的车库和游戏资源。	Switching profiles loads the corresponding garage and game files.
+VISE 车辆加载组件	VISE vehicle loader
+请在启动器内检查 VISE 和流式加载组件	Check VISE and the streaming components in the launcher
+版本与三份游戏资源匹配，制作时将自动读取	This version matches all three game resources. PROJECT OASIS will load them when building.
+需要 1.0.2.1 及对应的游戏文件	Requires version 1.0.2.1 and the matching game files
+未检测到存档。首次游戏可能尚未保存。	No save detected. The game may have yet to create its first save.
+「GTA6 - 我的车库」会打开当前车库对应的 VODKA 启动器，请在里面手动点击「开始游戏」。原有快捷方式保留。	“GTA6 - My Garage” opens the VODKA launcher for this garage. Click Start Game in the launcher. Existing shortcuts are kept.
+另建的「GTA6 - 原有配置」会打开原启动器并保留原有 MOD。	The separate “GTA6 - Original Profile” shortcut opens the original launcher with your existing mods.
+此配置有独立校验。请先创建工坊试车环境，再设置快捷方式。	This profile has its own verification process. Create a PROJECT OASIS test environment before setting up shortcuts.
+双击 .viCAR 文件先查看车辆信息，确认后才安装。	Double-click a .viCAR file to review vehicle details. Installation requires your confirmation.
+关联 .viCAR 文件	Associate .viCAR files
+试车配置已就绪 ·	Test profile ready ·
+可以开始制作。安装前请在设置中选择独立试车配置。	You can start building. Before installing, choose a separate test profile in Settings.
+为当前 Windows 用户注册工坊以打开 .viCAR 车辆包？	Set PROJECT OASIS as the app for .viCAR vehicle packages for this Windows user?
+在桌面创建「GTA6 - 我的车库」和「GTA6 - 原有配置」两个入口？	Create desktop shortcuts for “GTA6 - My Garage” and “GTA6 - Original Profile”?
+为已保存的配置创建「GTA6 - 我的车库」桌面快捷方式？	Create a “GTA6 - My Garage” desktop shortcut for the saved profile?
+将先备份当前设置。不会更换存档、缓存或车库。继续吗？	PROJECT OASIS will back up your settings first. Your save, cache and garage will stay unchanged. Continue?
+安装 F4 菜单	Install F4 menu
+正在检查本机…	Checking this PC…
+打开「启动配置」，选择本机已有的 VODKA 0.7.7 配置。	Open Launch settings and select an existing VODKA 0.7.7 profile on this PC.
+打开「启动配置」，确认本机游戏和启动器目录。	Open Launch settings to confirm your local game and launcher folders.
+请先退出游戏和启动器，再重新检测。	Close the game and launcher, then check again.
+请在「启动配置」中选择或创建独立试车配置，再安装 F4 菜单。	In Launch settings, choose or create a separate test profile before installing the F4 menu.
+工坊已内置 F4 菜单和 ViceHook，可一起离线安装。	The F4 menu and ViceHook are bundled with PROJECT OASIS. You can install both offline.
+无法读取本机配置，请重新检测。	Could not read the local profile. Check again.
+正在核验 VISE 和 Direct3D 12，准备独立试车环境…	Verifying VISE and Direct3D 12 and preparing the test profile…
+在当前独立试车配置中安装或更新 F4 工坊菜单和 ViceHook？	Install or update the F4 Workshop menu and ViceHook in the current test profile?
+这些插件会随游戏加载。工坊会备份旧版，保留现有 INI 设置。	These plugins load with the game. PROJECT OASIS will back up older versions and keep your current INI settings.
+正在核验下载文件…	Verifying downloaded files…
+正在下载并核验文件…	Downloading and verifying files…
+正在安装 F4 工坊菜单…	Installing F4 Workshop menu…
+正在打开官网…	Opening official website…
+可升级	Upgrade available
+已安装，待游戏验证	Installed, awaiting in-game check
+ViceMenu 刷车菜单	ViceMenu vehicle spawner
+请在游戏启动后查看运行日志。	Check the log after the game starts.
+将内置的中英文	Install the bundled bilingual
+升级 F4 菜单	Upgrade F4 menu
+恢复 ViceMenu	Restore ViceMenu
+将内置的中英文 F4 菜单与 ViceHook 安装到当前独立试车配置？已有的旧版工坊菜单将备份，个人设置保持不变。	Install the bundled Chinese and English F4 menu and ViceHook in the current test profile? PROJECT OASIS will back up the old menu and keep your personal settings.
+从原配置复制已核验的 ViceHook.dll 和 ViceMenu.asi 到当前独立试车环境？	Copy the verified ViceHook.dll and ViceMenu.asi from the original profile to this test environment?
+这是会随游戏加载的本机插件。仅在信任原配置时继续。不会复制原车模组和脚本，也不会启动游戏。	These local plugins load with the game. Continue only if you trust the original profile. PROJECT OASIS will leave the game closed and skip copying the original vehicle mods and scripts.
+在独立车库中启用	Enable in the separate garage
+在独立车库中停用	Disable in the separate garage
+独立新增 ·	Add-on vehicle ·
+车辆作者（可留空）。分享包只包含车辆资源和预览图，不包含编辑工程。请先确认拥有分发权限。	Author (optional). Shared packages contain vehicle assets and previews only. The editable project stays private. Check that you have permission to share.
+正在检查分享包…	Checking shared package…
+源模型 · 拖动旋转，滚轮缩放。请切回安装包模型核对车标。	Source model · Drag to rotate and scroll to zoom. Switch back to the packaged model to check badges.
+已回读车身涂装 ·	Verified livery sets ·
+，包含车标图案	, including badges
+。基础车漆为示意色，光照和反射请试车确认。	. The base paint color is approximate. Check lighting and reflections in game.
+安装包中的高精度模型 · 已读到	High-detail model from the package · Verified
+组内饰表面。实际光照请试车核对。	interior surface sets. Check lighting in game.
+安装包中的高精度模型 · 仅核对真实几何。材质和灯光效果需实机查看。	High-detail model from the package · Geometry only. Check materials and lighting in game.
+轮胎按成品静态位置与尺寸显示，轮毂造型为示意。	Tires show the built vehicle’s stationary position and size. Rim designs are approximate.
+请先检查 VISE	Check VISE first
+车辆包预览图仅供识别，最终外观需进入游戏确认。	Use the preview to identify the vehicle. Check its final appearance in game.
+定位成品车标	Find badges on the built model
+VISE 加载设置	VISE loading settings
+使用同一份灯光文件的车包只能同时启用一份。切换前请先停用原车包。	Only one package using the same lighting file can be active at a time. Disable the current package before switching.
+内饰、车标与涂装贴图	Interior, badge and livery textures
+彩色、法线和三档依赖已核对	Color maps, normal maps and dependencies verified at all three detail levels
+仅在独立试车配置安装。工坊会启用内置贴图加载组件，首次可能复制约 197 MiB 的原车贴图库。停用最后一辆带贴图的车会移除该组件。	Install only in a separate test profile. PROJECT OASIS will enable its texture loader and may copy about 197 MiB of stock textures on first use. Disabling the last vehicle with textures removes the loader.
+车库已包含此车型。更新前将保存上一版。	This vehicle is already in My Garage. PROJECT OASIS will save the current version before updating.
+在设置中选择预热方式和存档，确认后会自动重新检查此车。	Choose a shader warm-up option and save file in Settings. PROJECT OASIS will check the vehicle again when you confirm.
+新增车沿用所选参考车的操控与零件关联。安装会重建独立配置的启动目录和菜单，刷车和驾驶仍需进游戏验证。	Add-ons inherit handling and part assignments from the selected donor. Installation rebuilds the test profile’s launch directory and menu. Test spawning and driving in game.
+安装后请在首页安装或升级 F4 工坊菜单，再从车库启动试车。	After installation, install or upgrade the F4 Workshop menu on the home screen, then launch a test drive from My Garage.
+VODKA 启动器已在运行。请先退出启动器，再点「重新检查」，以便加载新安装的车辆。	VODKA is already running. Close the launcher and click Recheck to load newly installed vehicles.
+安装后将打开 VODKA 启动器，请在里面手动点击「开始游戏」。	The VODKA launcher will open after installation. Click Start Game there.
+只存入当前车库，不启用	Save to this garage without enabling
+存入车库，等待注册	Save to garage pending registration
+存入车库，暂不启用	Save to garage without enabling
+当前无法展示几何。	Geometry unavailable.
+请选择工坊车辆包，最大 768 MiB。	Choose a PROJECT OASIS vehicle package up to 768 MiB.
+正在核对车辆和工程…	Verifying vehicle and project…
+请先选择要制作的汽车。	Choose a vehicle to build first.
+请在制作设置中确认可用的参考车。	Confirm an available donor in Build settings.
+未找到游戏资源，请在设置中确认游戏目录。	Game files missing. Check the game folder in Settings.
+正在制作车辆…	Building vehicle…
+安装条件已改变，请重新检查。	Installation requirements changed. Check again.
+正在保存车辆与工程…	Saving vehicle and project…
+正在备份、安装并核对文件…	Backing up, installing and verifying files…
+正在读取车辆包…	Reading vehicle package…
+请检查游戏配置。	Check the game profile.
+灯光文件 ·	Lighting file ·
+外观与内饰图集 ·	Exterior and interior texture atlases ·
+旧版缺少车型主定义，需修复注册。	The old version lacks a vehicle definition. Repair its registration.
+车型主定义、部件和车壳已安装，等待游戏确认。	Vehicle definition, parts and body installed. Awaiting in-game confirmation.
+每套启动配置有独立的车辆、存档位置和试车记录。	Each launch profile has its own vehicles, save location and test drive log.
+·　工坊车辆	· PROJECT OASIS vehicles
+辆，已启用	, enabled
+此配置的 VODKA 启动器已打开。请切回启动器，手动点击「开始游戏」。如果刚更新过车辆，请先退出启动器，刷新车库后重新打开。	The VODKA launcher for this profile is open. Switch to it and click Start Game. If you just updated a vehicle, close the launcher, refresh My Garage and reopen it.
+另一套 VODKA 启动器正在运行。请先退出它，刷新车库后再打开当前配置，以免使用错误的存档。	Another VODKA launcher is running. To avoid loading the wrong save, close it, refresh My Garage and open this profile.
+旧版新增车缺少车型主定义。	Older add-ons are missing their vehicle definitions.
+请退出游戏和启动器后刷新车库。	Close the game and launcher, then refresh My Garage.
+可以立即补齐，或在下次从车库启动时自动修复。	Repair now or let PROJECT OASIS repair them the next time you launch from My Garage.
+无需重新导入车包。	You don’t need to reimport the packages.
+请退出游戏和启动器，在首页安装或升级 F4 工坊菜单。再从车库启动，按 F4 打开「新增载具」。	Close the game and launcher. On the home screen, install or upgrade the F4 Workshop menu. Launch from My Garage and press F4 to open Add-on vehicles.
+选择模型制作一辆车，或导入别人分享的车辆包。这里只管理工坊安装的车辆。	Build a vehicle from a model or import a shared package. My Garage only manages vehicles installed by PROJECT OASIS.
+打开 VODKA 后，请手动点击「开始游戏」	After VODKA opens, click Start Game
+打开 VODKA 启动器	Open VODKA launcher
+将停用工坊安装的全部车辆。原配置车辆、其他 MOD 和存档不受影响。继续吗？	Disable all PROJECT OASIS vehicles? Vehicles from the original profile, other mods and saves will stay unchanged.
+切换到上一版本并保留当前版本？	Switch to the previous version and keep the current one?
+将同时移除车库中的工程入口和试车记录。请先导出要保留的内容，确定卸载吗？	Uninstalling also removes the project link and test drive log from My Garage. Export anything you want to keep first. Uninstall?
+写下你在游戏中看到的结果，供下一次修改参考。	Record what you saw in game to help with your next edit.
+例如，右侧车门关上后与车身有缝隙	For example, the right door leaves a gap when closed
+工坊只打开 VODKA 启动器。请切换到启动器窗口，手动点击「开始游戏」。	PROJECT OASIS opens the VODKA launcher. Switch to the launcher and click Start Game.
+请从「我的车库」打开 VODKA 启动器。	Open the VODKA launcher from My Garage.
+游戏进程状态和游戏内车辆效果需要分别确认。	Check the game process and the vehicle’s in-game appearance separately.
+本次还没有新日志。	No new logs this session.
+车库安装文件已改变，请先在我的车库中检查。	Installed vehicle files have changed. Check My Garage first.
+这套配置有专用启动步骤。请从原入口进入，或在设置中创建独立试车配置。	This profile has a special launch procedure. Use its original shortcut or create a separate test profile in Settings.
+正在补齐旧版车型主定义、部件和车壳，核验后打开 VODKA…	Restoring vehicle definitions, parts and bodies for older add-ons. VODKA will open after verification…
+正在核对车辆资源和贴图库，完成后打开 VODKA…	Verifying vehicle assets and textures before opening VODKA…
+打开你下载的工坊车辆包。只读本机文件，安装前会逐项检查。	Open a downloaded PROJECT OASIS package. PROJECT OASIS reads the files locally and checks each one before installation.
+把 .viCAR 车辆包拖到这里	Drop .viCAR packages here
+也可以选择含多个车辆包的目录。工坊不会执行包内脚本。	You can also select a folder containing multiple packages. PROJECT OASIS never runs scripts from packages.
+请先填写试车结果。	Enter your test drive results first.
+请刷新车库。	Refresh My Garage.
+此车辆包没有源工程。可以检查三档原生模型并编辑纹理坐标。	This package has no source project. You can inspect the native models at all three detail levels and edit UV coordinates.
+分享前请确认拥有分发权限。导出的分享包会移除可编辑工程和私人试车笔记。继续吗？	Confirm that you have permission to share. The exported package will exclude the editable project and private test drive notes. Continue?
+这个包属于其他车型，请选择	This package is for a different vehicle. Choose the update for
+当前目录没有 .viCAR 车辆包。	No .viCAR packages in this folder.
+尚未读取到 VISE 记录。请从车库打开 VODKA 启动器，在启动器中手动点击「开始游戏」。	No VISE log yet. Open VODKA from My Garage, then click Start Game in the launcher.
+正常	OK
+异常	Issue
+略过	Skipped
+请先填写实测结果。	Enter your in-game results first.
+已保存到车库的试车记录。	Saved to the test drive log in My Garage.

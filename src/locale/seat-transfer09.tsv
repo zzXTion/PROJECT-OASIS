@@ -1,0 +1,52 @@
+独立坐姿动画仅适用于新增车型	Independent seat animation is available for add-on vehicles only
+座椅联动回读不一致	Linked seat readback failed
+座椅联动	Link seat
+独立动画 · 实验	Animation · Experimental
+偏移在桌面版安装时写入独立动画，骨架保持原位。请试车验证。	Installing with the desktop app applies this offset to a private animation and keeps the original rig. Verify it in the game.
+优先联动座底和靠背，遇到共享座椅会单独调整乘员定位点。	The seat base and back move together where possible. Shared seats use the occupant locator alone.
+乘员偏移	Occupant offset
+独立动画偏移	Independent animation offset
+三档骨架保持原位	All three rigs retain their original positions
+动画偏移待试车	Verify animation in game
+座椅联动与车损锚点已回读	Linked seat and damage anchors verified
+滑轨受车身形变区限制，已在座椅局部补足位移。	The track reached the edge of the body deformation region. The seat takes up the rest of the offset.
+座位缺少可独立移动的骨架，已单独调整乘员定位点。	Seat rig cannot move independently. Only the occupant locator was adjusted.
+独立坐姿动画将在桌面版安装时写入。请试车核对驾驶员与副驾的实际坐姿。	The desktop installer applies the private seat animation. Verify driver and passenger positions in the game.
+请试车检查坐高、握位和第一人称视角。	Check seat height, hand positions and first-person view in the game.
+动画目标为成品骨架位置加独立偏移。实际坐姿请试车确认。	The estimated animation target combines the finished rig with the private offset. Verify the pose in the game.
+查看驾驶员	Show driver
+查看副驾	Show passenger
+滑轨受车身形变区限制	Seat track constrained by the chassis deformation region
+已在座椅局部补足位移	The seat takes up the remaining offset
+座位缺少可独立移动的骨架	Seat rig cannot move independently
+已单独调整乘员定位点	Only the occupant locator was adjusted
+独立坐姿动画将在桌面版安装时写入	The desktop installer applies the private seat animation
+请试车核对驾驶员与副驾的实际坐姿	Check driver and passenger positions in the game
+请试车检查坐高	Check seat height
+握位和第一人称视角	hand positions and first-person view in the game
+独立动画	Independent animation
+实验	Experimental
+偏移在桌面版安装时写入独立动画	The desktop installer applies this offset to a private animation
+骨架保持原位	Keep original rig
+请试车验证	Verify in game
+优先联动座底和靠背	Link seat base and back when possible
+遇到共享座椅会单独调整乘员定位点	Shared seats use the occupant locator alone
+动画目标为成品骨架位置加独立偏移	The estimated animation target combines the finished rig with the private offset
+实际坐姿请试车确认	Verify the pose in the game
+座椅车损区域无法从上级车身复原	The seat deformation region could not be reconstructed from its parent
+请重新制作车辆	Rebuild the vehicle
+座椅行程	Seat travel
+乘员补偿	Occupant adjustment
+座椅行程受车身限制	Seat travel is limited by the body
+已保留设定的乘员位置	The requested occupant position was retained
+请检查坐垫和握姿	Check the cushion and hand placement
+座底和靠背在车身允许的范围内联动	The base and back move together within the body limits
+剩余偏移由乘员定位点承担	The occupant locator takes the remaining offset
+共享座椅只调整乘员	For shared seats only the occupant moves
+旧座椅绑定可能在碰撞后复位	The old seat bindings may reset after an impact
+要修复编辑副本吗	Repair the editor copy
+已安装的车辆保持不变	The installed vehicle will stay unchanged
+已修复副本中的座椅绑定	Seat bindings repaired in this copy
+请导出车包并更新同一辆车	Export and update the same car to test
+无法确认座椅绑定	Could not confirm the seat bindings
+保留原车包数据	Opening original package data unchanged

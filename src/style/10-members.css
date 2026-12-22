@@ -1,0 +1,22 @@
+/* Selection and inspection are visually separate from a permanent binding. */
+.g-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.g-pick .button{padding-inline:4px}
+.g-content .button:disabled{cursor:default;opacity:.54}
+.g-content .g-fill[aria-pressed=true]{background:#f1f8f6;color:#226f55}
+.g-content .g-members ul{margin:8px 0 0;padding:0;list-style:none;max-height:235px;overflow:auto;scrollbar-width:thin}
+.g-members li{display:flex;align-items:center;padding:5px 0;gap:5px;border-bottom:1px solid var(--hairline);font-size:12px}
+.g-member{background:transparent;color:#253445;border:0;text-align:left;display:grid;min-width:0;padding:5px;flex:1;cursor:pointer}
+.g-member:hover{background:#edf6fc}
+.g-member b,.g-member small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;line-height:1.7}
+.g-members li>.button{flex:none}
+#g-hover{position:absolute;bottom:64px;left:22px;padding:7px 12px;max-width:66%;font-size:12px;border-radius:6px;background:#163952e8;color:white;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#g-hover:empty{display:none}
+.g-content .g-tune output{color:var(--hot-text)}
+.g-content input[type=range]{width:100%}
+.g-view{flex-wrap:wrap}
+.g-model.inside b{color:white;text-shadow:0 1px 6px #000b}
+.g-camera span{padding:4px 8px;border-radius:5px;background:#ffffffcb}
+.g-ledger{font-size:13px;line-height:1.8;color:#34475d;border:1px solid #d9e3e9;border-radius:9px;padding:12px 14px}
+.g-ledger strong{display:block;margin-bottom:6px}
+.g-ledger p{margin:8px 0 0;font-size:12px}
+@media(max-width:1100px){.g-track button{font-size:12px;gap:4px}.g-track button+button:before{display:none}}

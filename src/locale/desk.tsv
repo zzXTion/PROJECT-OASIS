@@ -1,0 +1,528 @@
+正在复制并核对预热缓存	Copying and verifying the shader cache
+正在复查缓存和存档清单	Rechecking cache and save files
+此操作需要	This requires
+本机文件读取不完整	Incomplete local read
+游戏资源范围不正确	Game resource range is invalid
+车辆包车标资源长度异常	Invalid badge asset size
+我的车库	My Garage
+社区车辆	Community
+设置	Settings
+返回制作	Back to editor
+返回首页	Home
+请稍候	Please wait
+正在检查配置	Checking profile
+请拖入一个	Drop a
+正在确认本机配置	Checking local setup
+正在读取	Reading
+试车环境	Test environment
+请先选择与游戏匹配的便携版	Choose a compatible portable build of
+确认	Confirm
+和游戏资源齐全	and all game files are available
+启动预热	Shader warm-up
+保留当前试车缓存	Keep current cache
+优先复用原配置缓存	Reuse original cache
+重新预热	Warm up again
+切回上一次的缓存	Restore previous cache
+游戏存档	Game saves
+保留当前试车进度	Keep current progress
+继承原配置存档	Copy original save
+不继承	Start fresh
+从头开始	New game
+切回上一份进度	Restore previous progress
+空存档	Empty save
+试车存档	Test save
+尚无进度	No progress yet
+预热缓存	Shader cache
+已检测到	Detected
+尚未生成	Not built yet
+切换进度时保留已有的个人设置	Keep personal settings when switching saves
+默认沿用原配置的画面	Copy display settings
+键位和启动器偏好	key bindings and launcher preferences
+试车环境单独保存	Test settings are saved separately
+原配置保持原样	Original profile unchanged
+试车预热与存档	Test cache and saves
+来源	Source
+原存档	Original save
+未找到进度	No progress found
+未找到匹配的原配置	No matching original profile
+暂时不能从原配置复制	Cannot copy from the original profile yet
+请先退出	Close
+游戏	the game
+启动器	launcher
+再点	then click
+重新检测	Check again
+应用试车设置	Apply test settings
+使用已有试车配置	Use existing test profile
+创建独立试车配置	Create separate test profile
+本次不更换缓存	Keep the cache
+保留试车环境	Keep the test profile
+原配置暂无可复用缓存	No reusable cache found
+复制着色器和管线缓存	Copy shader and pipeline caches
+可能需要数	May take several
+空间和几分钟	of space and a few minutes
+从车库启动时沿用	Launching from the garage uses
+号的着色器绑定设置	shader bindings
+两套环境上次的着色器标识不同	The two shader IDs differ
+仍可能重新预热	Warm-up may run again
+不兼容或缺失的部分仍需预热	Missing or incompatible items still need warm-up
+下次从空缓存开始预热	Start with an empty cache next time
+首次进入游戏可能较慢	First launch may take longer
+旧缓存会保留	Previous cache retained
+未找到可复制的原缓存	No original cache to copy
+切回上一次使用的缓存	Restore the previous cache
+保留当前缓存	Keep this cache
+继续当前试车进度	Continue the current test save
+不同步原存档	Original save will not sync
+当前试车进度更新	Your test save is newer
+复制一次原进度	Copy original progress once
+之后分开保存	Future saves stay separate
+画面设置单独保留	Display settings are stored separately
+可切回当前进度	You can return to this save
+切换到空存档	Switch to an empty save
+原存档和当前进度均保留	Both saves will be kept
+试车将从新游戏开始	Test drives start a new game
+原存档不变	Original save unchanged
+切回上一份试车进度	Return to the previous test save
+当前进度会保留	Current progress will be kept
+请先重新检测试车配置	Check the test profile again
+切换或更新独立试车配置	Switch or update test profile
+预热	Warm-up
+存档	Saves
+将复制	Copy
+的存档	save
+保留原进度与缓存	Preserve previous progress and cache
+应用后可切回上一份	You can restore the previous version
+不改动原存档	Original save stays unchanged
+之后试车进度独立保存	Test progress will be saved separately
+可能需要几分钟	This may take a few minutes
+正在核对试车环境和存档	Checking test environment and saves
+已加载	Loaded
+本次已加载	Loaded this session
+本次已挂载	Mounted this session
+三档模型	three model tiers
+本次游戏已确认	The game recognized
+为可用车型	as a vehicle
+请检查	Check required
+启动时将准备贴图目录	Texture directory will be prepared on launch
+下次从车库打开启动器时	Next time you launch from the garage
+工坊会自动准备贴图目录	the workshop will prepare the texture directory
+车辆贴图	Vehicle textures
+待确认	Unconfirmed
+待更新	Update pending
+已安装	Installed
+闭合	Closed
+已抬起	Raised
+完全打开	Fully open
+后盖损坏	Trunk damaged
+读数不一致	Readings disagree
+未记录	No record
+下次从工坊打开启动器时	Next time you launch from the workshop
+会备份旧脚本并启用原生交互	the old script will be backed up and game controls enabled
+下次启用	Next time you enable
+时会自动更新后备箱脚本	the trunk script will update
+启用后由游戏处理后备箱和物品交互	The game will handle the trunk and items
+由游戏处理开关和取物	The game handles opening and item access
+尚未读取到新版脚本的启动记录	No start record for the new script yet
+开合记录已暂停	Trunk logging paused
+游戏仍自行处理交互	The game still handles interactions
+最近一次试车采样	Last test sample
+已启用原生交互	Game controls active
+坐稳后下车	Exit after sitting down
+走到车尾开关后盖	Open and close the trunk at the rear
+可在这里查看记录	Check the readings here
+后备箱交互	Trunk controls
+恢复上次状态	Restore previous state
+刷新车库	Refresh garage
+停用	Disable
+重新启用	Enable again
+启用	Enable
+已启用	Enabled
+待测试	Awaiting test
+未启用	Disabled
+原配置车辆	Original vehicles
+来自	From
+显示最近一次试车日志	Latest test log
+退出游戏后保留上次结果	Last result kept after exit
+单独管理	Managed separately
+不影响工坊安装的车辆	PROJECT OASIS vehicles are unaffected
+恢复两辆	Restore both
+请先退出游戏和	Exit the game and
+再刷新车库	then refresh the garage
+即可更改车辆	to manage vehicles
+无法读取原配置车辆	Could not read original vehicles
+请刷新车库	Refresh the garage
+检查当前车辆状态	Check vehicle status
+在独立车库中	In the separate garage
+只涉及三档模型文件	Only the three model files are affected
+包含本机	Includes local
+号原配置中已校验的插件和脚本	verified plugins and scripts from the original profile
+它们将安装到独立车库并随游戏加载	Installed in the test garage and loaded with the game
+请仅在信任来源时继续	Continue only if you trust the source
+停用只影响独立车库中的副本	Disabling affects only the test copy
+后备箱使用工坊内置的	Trunk control uses the built-in
+由游戏处理开合和取物	The game handles the lid and items
+工坊安装的其他车辆会保留	Other workshop vehicles are retained
+不会更改存档或原始配置	Saves and the original profile are unaffected
+恢复上次中断前的原配置车辆状态	Restore original vehicles to their state before the interruption
+尚未找到	Not found
+更改	Change
+受保护	Protected
+未找到存档	No save found
+欢迎使用	Welcome to
+游戏与启动设置	Game and launcher settings
+确认你平时使用的启动器和存档	Check your usual launcher and save
+工坊会记住这里的选择	The workshop will remember your choice
+切换启动配置后	When you switch profiles
+工坊会加载对应的车库和游戏资源	the matching garage and game files load
+本机环境	Local setup
+选择启动配置	Choose profile
+手动选择	Choose manually
+车辆加载组件	Vehicle loader
+请在启动器内检查	Check the launcher for
+和流式加载组件	and streaming plugins
+游戏版本	Game version
+版本与三份游戏资源匹配	Version and three game archives match
+制作时将自动读取	Read automatically during builds
+需要	Requires
+及对应的游戏文件	and matching game files
+本地存档	Local save
+最近写入	Last saved
+未检测到存档	No save detected
+首次游戏可能尚未保存	The game may not have saved yet
+沿用个人设置	Personal settings
+补齐原设置	Copy missing settings
+一键准备试车环境	Set up for test drives
+仅用于制作	Build only
+开始使用	Get started
+保存启动配置	Save profile
+先试用编辑器	Try the editor
+取消	Cancel
+快速访问	Quick access
+会打开当前车库对应的	opens the selected garage in
+请在里面手动点击	Click
+开始游戏	Start game
+原有快捷方式保留	Existing shortcuts will stay
+另建的	The separate
+原有配置	Original profile
+会打开原启动器并保留原有	opens the original launcher with its existing
+更新车库快捷方式	Update garage shortcut
+创建车库快捷方式	Create garage shortcut
+此配置有独立校验	This profile has separate verification
+请先创建工坊试车环境	Create a workshop test profile first
+再设置快捷方式	then set up shortcuts
+双击	Double-click
+文件先查看车辆信息	to review vehicle details
+确认后才安装	Confirm before installing
+已注册车辆包入口	Package association active
+关联	Associate
+文件	file
+游戏运行中	Game running
+本机读取	Read locally
+等待配置	Awaiting setup
+试车配置已就绪	Test profile ready
+从新游戏开始	Start a new game
+可以开始制作	Ready to build
+安装前请在设置中选择独立试车配置	Select a test profile in Settings before installing
+已保存游戏位置	Game location saved
+为当前	For this
+用户注册工坊以打开	user to open
+在桌面创建	Create on desktop
+两个入口	two shortcuts
+为已保存的配置创建	Create for the saved profile
+桌面快捷方式	desktop shortcut
+菜单与	menu and
+菜单已安装	Menu installed
+将先备份当前设置	Back up current settings first
+不会更换存档	No changes to saves
+缓存或车库	cache or garage
+继续吗	Continue
+已就绪	Ready
+未检测到	Not found
+可更新	Update available
+待配置	Setup needed
+可选	Optional
+未确认	Unconfirmed
+安装	Install
+菜单	Menu
+打开下载目录	Open downloads
+下载	Download
+官网	Website
+正在检查本机	Checking this PC
+项待处理	items pending
+选择本机已有的	Select your local
+打开	Open
+启动配置	Launch settings
+确认本机游戏和启动器目录	Confirm your local game and launcher folders
+请先退出游戏和启动器	Close the game and launcher
+再重新检测	then check again
+请在	In
+中选择或创建独立试车配置	select or create a separate test profile
+再安装	then install
+工坊已内置	The workshop includes the
+菜单和	menu and
+可一起离线安装	for offline installation
+游戏环境	Game setup
+收起详情	Hide details
+查看详情	Show details
+无法读取本机配置	Cannot read local settings
+请重新检测	Check again
+正在核验	Verifying
+准备独立试车环境	Preparing test environment
+在当前独立试车配置中安装或更新	Install or update in this test profile
+工坊菜单和	Workshop menu and
+这些插件会随游戏加载	These plugins load with the game
+工坊会备份旧版	The previous version will be backed up
+保留现有	Keep current
+正在核验下载文件	Verifying download
+正在下载并核验文件	Downloading and verifying
+正在安装	Installing
+工坊菜单	Workshop menu
+正在打开官网	Opening official website
+仅	Only
+缺少组件	Missing components
+已停用	Disabled
+有冲突	Conflict
+待游戏验证	Awaiting game check
+刷车菜单	Vehicle spawner
+请在游戏启动后查看运行日志	Check the session log after starting the game
+升级	Update
+恢复	Restore
+将内置的中文	Use the built-in
+安装到当前独立试车配置	Install in this test profile
+已有的旧版工坊菜单将备份	The previous workshop menu will be backed up
+个人设置保持不变	Personal settings are preserved
+从原配置复制已核验的	Copy the verified files from the original profile
+到当前独立试车环境	to this test environment
+这是会随游戏加载的本机插件	This local plugin loads with the game
+仅在信任原配置时继续	Only continue if you trust that profile
+不会复制原车模组和脚本	Vehicle mods and scripts will not be copied
+也不会启动游戏	The game will not start
+替换	Replace
+车辆作者	Author
+可留空	Optional
+分享包只包含车辆资源和预览图	Shared packages include vehicle assets and a preview only
+不包含编辑工程	The editable project is excluded
+请先确认拥有分发权限	Confirm you have permission to share
+已请求保存	Save requested
+正在检查分享包	Checking shared package
+车辆包预览	Package preview
+未附预览图	No preview included
+车辆包模型	Packaged model
+源模型	Source model
+拖动旋转	Drag to rotate
+滚轮缩放	Scroll to zoom
+请切回安装包模型核对车标	Switch to the packaged model to check badges
+已回读车身涂装	Livery verified
+包含车标图案	Badge artwork included
+光照和反射请试车确认	Check lighting and reflections in game
+安装包中的高精度模型	High-detail model in this package
+已读到	Found
+组车标图案和	badge designs and
+组内饰表面	interior surfaces
+实际光照请试车核对	Check actual lighting in game
+仅核对真实几何	Geometry check only
+材质和灯光效果需实机查看	Check materials and lights in game
+轮胎按成品静态位置与尺寸显示	Tires show their built size and resting position
+轮毂造型为示意	Rim design is illustrative
+原配置受保护	Original profile protected
+等待游戏退出	Waiting for game to exit
+加载目录已变更	Load folder changed
+请先检查	Check first
+请处理下方冲突	Resolve the conflicts below
+车辆已准备就绪	Vehicle ready
+检查车辆包	Check vehicle package
+未署名	Unknown author
+车辆包预览图仅供识别	Preview for identification only
+最终外观需进入游戏确认	Check the final look in game
+查看安装包模型	View packaged model
+导出分享	Export to share
+安装前检查	Preflight
+车辆数据与文件清单	Vehicle data and file list
+检查通过	Checks passed
+游戏状态	Game status
+请先关闭游戏	Close the game first
+未检测到游戏进程	Game not running
+加载设置	Loading settings
+流式加载已开启	Streaming enabled
+加载未就绪	Loader unavailable
+本机启动器	Local launcher
+安装检查	Installation checks
+未发现阻止安装的冲突	No blocking conflicts
+游戏内测试	In-game tests
+待试车	Awaiting test
+灯光文件	Lighting file
+使用同一份灯光文件的车包只能同时启用一份	Only one package per lighting file can be active
+切换前请先停用原车包	Disable the current package first
+内饰	Interior
+车标与涂装贴图	badge and livery textures
+彩色	Color maps
+法线和三档依赖已核对	normal maps and all three tiers verified
+仅在独立试车配置安装	Install only in a test profile
+工坊会启用内置贴图加载组件	The built-in texture loader will be enabled
+首次可能复制约	First setup may copy about
+的原车贴图库	of stock vehicle textures
+停用最后一辆带贴图的车会移除该组件	Disabling the last textured car removes the loader
+三档已回读的修改	Changes verified across three tiers
+车库已包含此车型	Already in your garage
+更新前将保存上一版	The current version will be backed up
+选择独立试车配置	Choose test profile
+在设置中选择预热方式和存档	Choose cache and save options in Settings
+确认后会自动重新检查此车	This car will be rechecked after confirmation
+新增车沿用所选参考车的操控与零件关联	Add-ons inherit donor handling and part bindings
+安装会重建独立配置的启动目录和菜单	Installation rebuilds the test profile catalog and menu
+刷车和驾驶仍需进游戏验证	Check spawning and driving in game
+安装后请在首页安装或升级	After installation use Home to install or update
+再从车库启动试车	then launch from the garage
+启动器已在运行	Launcher already running
+请先退出启动器	Close the launcher
+重新检查	Recheck
+以便加载新安装的车辆	to load newly installed cars
+安装后将打开	After installation open
+安装并打开启动器	Install and launch
+仅更新	Update only
+仅安装	Install only
+只存入当前车库	Save to garage only
+不启用	Keep disabled
+存入车库	Save to garage
+等待注册	Await registration
+暂不启用	Leave disabled
+检查游戏配置	Check game setup
+返回修改	Back to editing
+包含可编辑工程	Editable project included
+仅车辆数据	Vehicle data only
+当前无法展示几何	Geometry preview unavailable
+正在检查车辆包	Checking vehicle package
+请选择工坊车辆包	Choose a workshop package
+最大	Maximum
+正在核对车辆和工程	Checking vehicle and project
+请先选择要制作的汽车	Select a vehicle to build
+请在制作设置中确认可用的参考车	Verify your donor in build settings
+未找到游戏资源	Game files not found
+请在设置中确认游戏目录	Check the game folder in Settings
+正在制作车辆	Building vehicle
+安装条件已改变	Installation conditions changed
+请重新检查	Check again
+正在保存车辆与工程	Saving vehicle and project
+正在备份	Backing up
+安装并核对文件	installing and checking files
+正在读取车辆包	Reading package
+文件有变动	Files changed
+待注册	Registration pending
+请检查游戏配置	Check game setup
+外观与内饰图集	Body and interior atlas
+随车辆停用	Disabled with vehicle
+旧版缺少车型主定义	Old build is missing its main vehicle definition
+需修复注册	Repair registration
+车型主定义	Main definition
+部件和车壳已安装	parts and hull installed
+等待游戏确认	Awaiting game confirmation
+编辑	Edit
+编辑模型	Edit model
+管理车辆	Manage vehicle
+更新	Update
+恢复上一版	Roll back
+卸载	Uninstall
+先选择你使用的启动器	Choose your launcher
+每套启动配置有独立的车辆	Each profile has separate vehicles
+存档位置和试车记录	saves and test logs
+选择游戏配置	Choose game profile
+工坊车辆	PROJECT OASIS vehicles
+辆	vehicles
+此配置的	Current profile
+启动器已打开	Launcher open
+请切回启动器	Switch back to the launcher
+手动点击	Click
+如果刚更新过车辆	If you just updated a vehicle
+刷新车库后重新打开	refresh the garage and reopen
+另一套	Another
+启动器正在运行	launcher is running
+请先退出它	Close it first
+刷新车库后再打开当前配置	Refresh the garage and reopen this profile
+以免使用错误的存档	to avoid using the wrong save
+旧版新增车缺少车型主定义	Older add-ons lack the main vehicle definition
+请退出游戏和启动器后刷新车库	Exit the game and launcher and refresh the garage
+可以立即补齐	Repair now
+或在下次从车库启动时自动修复	or automatically at next launch from the garage
+无需重新导入车包	No need to import again
+修复新增载具注册	Repair add-on registration
+请退出游戏和启动器	Exit the game and launcher
+在首页安装或升级	Install or update on Home
+再从车库启动	then start from the garage
+新增载具	Add-on vehicles
+检查设置	Check settings
+还没有安装工坊车辆	No workshop vehicles installed
+选择模型制作一辆车	Build a car from a model
+或导入别人分享的车辆包	or import a shared vehicle package
+这里只管理工坊安装的车辆	Only workshop installations appear here
+继续制作	Resume
+选择汽车	Choose vehicle
+导入车辆包	Import package
+后	after
+请手动点击	Click
+停用工坊车辆	Disable workshop cars
+停用全部车辆	Disable all vehicles
+预热与存档	Cache and saves
+将停用工坊安装的全部车辆	Disable all vehicles installed by the workshop
+其他	Other
+和存档不受影响	and saves remain unchanged
+切换到上一版本并保留当前版本	Restore the previous version and keep the current one
+将同时移除车库中的工程入口和试车记录	The project entry and test log will also be removed
+请先导出要保留的内容	Export anything you want to keep first
+确定卸载吗	Uninstall
+试车与变更记录	Test and change history
+添加试车记录	Add test note
+写下你在游戏中看到的结果	Describe what happened in the game
+供下一次修改参考	for the next edit
+右侧车门关上后与车身有缝隙	Gap between the right door and body when closed
+保存记录	Save note
+编辑这辆车	Edit this vehicle
+返回车库	Back to garage
+尚未启动	Not started
+等待开始游戏	Waiting for game
+试车中	Test drive in progress
+本次试车已结束	Test drive ended
+尚未检测到游戏	Game not detected
+运行记录	Session history
+工坊只打开	The workshop opens only
+请切换到启动器窗口	Switch to the launcher
+请从	Use
+游戏进程状态和游戏内车辆效果需要分别确认	Check vehicle behavior separately from game status
+日志更新于	Log updated
+本次还没有新日志	No new logs yet
+刷新	Refresh
+记录试车结果	Log test results
+车库安装文件已改变	Installed files have changed
+请先在我的车库中检查	Check My Garage first
+这套配置有专用启动步骤	This profile requires its own startup procedure
+请从原入口进入	Use its original shortcut
+或在设置中创建独立试车配置	or create a test profile in Settings
+正在补齐旧版车型主定义	Rebuilding missing vehicle definitions
+部件和车壳	parts and hull
+核验后打开	Verify before opening
+正在核对车辆资源和贴图库	Checking vehicles and textures
+完成后打开	then open
+打开你下载的工坊车辆包	Open a downloaded vehicle package
+只读本机文件	Local files only
+安装前会逐项检查	Checked before installation
+把	Drag
+车辆包拖到这里	package here
+也可以选择含多个车辆包的目录	or choose a folder with several packages
+工坊不会执行包内脚本	Package scripts never run
+选择车辆包	Choose package
+浏览下载目录	Browse downloads
+检查并导入	Check and import
+请先填写试车结果	Enter a test result first
+此车辆包没有源工程	No source project in this package
+可以检查三档原生模型并编辑纹理坐标	You can inspect all three tiers and edit UVs
+分享前请确认拥有分发权限	Confirm you can share these files
+导出的分享包会移除可编辑工程和私人试车笔记	Export removes the editable project and private test notes
+这个包属于其他车型	This package belongs to another vehicle
+请选择	Select
+的更新包	update package
+当前目录没有	No files here of type
+尚未读取到	No data yet for
+记录	records
+请从车库打开	Launch from the garage
+在启动器中手动点击	In the launcher click
+请先填写实测结果	Enter your test results
+已保存到车库的试车记录	Saved to the garage test log

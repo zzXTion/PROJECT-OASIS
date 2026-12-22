@@ -1,0 +1,222 @@
+/* The guided and detailed editors share a single canvas and project. */
+#app:not(.guiding) :is([data-do="walk:expert"],#guide-hud,#guide-save),
+#app.guiding :is([data-do="guide-start"],[data-do="screen:export"],#revision,#project-name,.viewport-bar,.viewport-tools,.viewport-bottom,#footnote),
+#app.guiding>.status,#app.guiding>.workspace>nav{display:none}
+#app.guiding{
+  --bar:62px;--steps:64px;--side:clamp(338px,25vw,394px);--pad:clamp(21px,1.85vw,30px);
+  --hot:#d6461c;--hot-text:#b63a15;--charcoal:#151b23;--hairline:#e2e6eb;--slate:#536274;
+  color:#17212d;background:#fff
+}
+.guiding .editing{
+  padding-inline:18px 24px;gap:14px;background:var(--charcoal);color:white;border-bottom:0
+}
+.guiding .editing .brand{display:flex;font-size:17px}
+.guiding .editing .brand svg{color:#ff6b42;width:34px}
+.guiding .editing .divider{display:block;background:#ffffff2e;margin-inline:6px}
+.guiding .editing .button{
+  border-radius:8px;min-height:35px;color:#dde3e9;white-space:nowrap;font-size:13px;font-weight:500
+}
+.guiding .editing .tool{width:35px}
+.guiding .editing .light{background:transparent;border-color:#ffffff35;padding:7px 12px}
+.guiding .editing .editor-garage{border-color:transparent}
+.guiding .editing .button:not(:disabled):hover{background:#313d4a;color:#fff}
+.guiding .editing [data-do="save"]{background:#fff;color:#172330;border-color:#fff;font-weight:600}
+.guiding .editing [data-do="save"]:hover{background:#e8eef4;color:#172330}
+.guiding #guide-save{
+  color:#b9c4d2;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.guiding .workspace{
+  display:grid;grid-template-columns:minmax(0,1fr) var(--side);
+  grid-template-rows:var(--steps) minmax(0,1fr);height:calc(100dvh - var(--bar));min-height:455px;
+  align-items:stretch
+}
+
+/* All nine checkpoints stay visible, with separate cues for done and recheck. */
+.guiding #panel.guide-rail{
+  grid-column:1/-1;grid-row:1;order:0;width:auto;height:auto;padding:0 clamp(10px,2.3vw,48px);
+  border:0;border-bottom:1px solid var(--hairline);background:#fff;overflow:visible;z-index:2
+}
+.g-track{display:flex;max-width:1570px;margin:auto;height:100%}
+.g-track button{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:9px;flex:1;min-width:0;
+  font-size:14px;color:#627183;white-space:nowrap
+}
+.g-track button+button:before{
+  content:"";position:absolute;left:0;width:clamp(12px,calc(9vw - 80px),52px);height:1px;
+  background:#d8dfe6;transform:translateX(-50%)
+}
+.g-track i{
+  display:grid;place-items:center;width:24px;height:24px;
+  border:1px solid #d3dbe3;border-radius:50%;font:600 12px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums
+}
+.g-track b{font-weight:550}
+.g-track button.done i{background:#e7f6ef;border-color:#cce9db;color:#187856}
+.g-track .done svg{stroke-width:2.8}
+.g-track button.again i{color:#9d5515;border-color:#f5d6a8;background:#fff3dc}
+.g-track button:hover,.g-track button[aria-current]{color:var(--hot-text)}
+.g-track button[aria-current] b{font-weight:700}
+.g-track button[aria-current] i{background:var(--hot);color:white;border-color:var(--hot)}
+.g-track button[aria-current]:after{
+  content:"";position:absolute;bottom:-1px;height:3px;background:var(--hot);
+  width:clamp(60px,6.4vw,100px);border-radius:2px 2px 0 0
+}
+
+/* Studio controls never intercept drags outside their buttons. */
+.guiding .stage{
+  grid-column:1;grid-row:2;order:0;height:auto;min-height:0;width:auto;isolation:isolate;
+  background:radial-gradient(ellipse 76% 64% at 48% 37%,#fff 0%,#f2f5f7 48%,#e2e8ed 85%,#dbe2e9 100%)
+}
+.guiding #scene{position:absolute;inset:0}
+.guiding #guide-hud{
+  position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;
+  align-items:start;gap:10px 16px;padding:clamp(20px,2.2vw,40px);padding-bottom:22px
+}
+#guide-hud .button{pointer-events:auto}
+.g-model{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.g-model b{
+  display:block;max-width:100%;font-weight:700;font-size:clamp(22px,2vw,33px);line-height:1.23;
+  letter-spacing:-.025em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 5px #fff8
+}
+.g-model .g-target{
+  flex-direction:row-reverse;min-height:29px;gap:6px;padding:4px 9px;max-width:100%;overflow-wrap:anywhere;
+  border-radius:7px;background:#ffffffde;border:1px solid #d4dce3;color:#415267;font-size:12px;font-weight:550
+}
+.g-target svg{width:14px;height:14px}
+.g-view-tools{display:flex;flex-direction:column;align-items:flex-end;gap:7px;grid-column:2;grid-row:1}
+.g-view{
+  display:flex;gap:2px;padding:4px;border-radius:11px;border:1px solid #d9e0e6;
+  background:#fffffff5;box-shadow:0 2px 6px #0c253009
+}
+.g-view .button{
+  padding:6px 11px;border-radius:7px;min-height:31px;font-size:12px;color:#46566a;font-weight:600;white-space:nowrap
+}
+.g-view .button[aria-pressed=true],.g-view .button[aria-pressed=true]:hover{color:white;background:#223041}
+.g-view.g-visibility{background:#ffffffe6;padding:3px}
+.g-view.g-visibility .button{min-height:26px;padding:4px 10px}
+.g-view.g-visibility .button[aria-pressed=true]{background:#e2f4ee;color:#165b49}
+.g-view .button[data-do="walk:view:cockpit"]{margin-left:3px}
+.g-view .button[data-do="walk:view:cockpit"][aria-pressed=false]{background:#edf1f5}
+.g-paint-mode .button::before{content:'';width:22px;height:15px;border-radius:4px;display:inline-block;background:#d96b2e}
+.g-paint-mode .button[data-do="walk:project"]::before{background:linear-gradient(115deg,#d96b2e 39%,white 39% 52%,#d96b2e 52% 59%,white 59% 64%,#d96b2e 64%)}
+.g-camera{
+  grid-row:3;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:#46566a;text-shadow:0 1px 2px #fffa
+}
+.g-camera .g-link{background:#ffffffe8;font-size:12px;font-weight:550;min-height:33px;padding:7px 11px;border:1px solid #d3dbe2}
+.g-camera svg{width:15px;height:15px}
+
+/* Keep task actions in view while longer steps scroll independently. */
+.guiding #inspector{
+  display:flex;flex-direction:column;grid-row:2;grid-column:2;order:0;padding:0;min-height:0;min-width:0;
+  width:auto;overflow:hidden;border:0;border-left:1px solid var(--hairline);background:white
+}
+.g-content{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding:clamp(23px,3.6vh,40px) var(--pad)}
+.g-step{display:flex;align-items:baseline;gap:6px;font-size:12px;font-weight:600;color:#637286;font-variant-numeric:tabular-nums}
+.g-step strong{color:var(--hot-text);font-size:16px;font-weight:700}
+.g-step em{margin-left:auto;padding:2px 7px;border-radius:5px;background:#fff1da;color:#905111;font-style:normal}
+.g-content h2{font-size:clamp(21px,1.65vw,26px);line-height:1.35;font-weight:700;margin:11px 0 9px}
+.g-content h3{font-size:14px;font-weight:650;margin:23px 0 10px}
+.g-content p{font-size:13px;color:var(--slate);line-height:1.72}
+.g-content .g-instructions{font-size:14px;margin:0 0 20px}
+.g-content .g-small{margin:9px 0 13px;color:#5b6a7a;font-size:12px}
+.g-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0}
+.g-row:empty{display:none}
+.g-row.between{justify-content:space-between}
+.g-row.g-pair,.g-row.g-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g-content .button,.g-bottom .button{font-weight:550;min-height:35px;font-size:13px;padding:7px 10px;gap:6px}
+.g-content .g-chip,.g-content .g-option,.g-bottom .g-option{background:#fff;border-color:#d7dfe6;color:#39495c}
+.g-content .g-chip:not(:disabled):hover,.g-content .g-option:not(:disabled):hover{background:#f4f6f8;border-color:#b8c5d2}
+.g-content .g-chip[aria-pressed=true],.g-content .g-chip[aria-pressed=true]:not(:disabled):hover{
+  color:var(--hot-text);background:#fff3ed;border-color:#f16b3d;font-weight:650
+}
+.g-pair .g-chip{min-height:42px}
+.g-content .g-motion-groups .g-row{gap:6px}
+.g-content .g-motion-groups .g-chip{font-size:12px;padding:5px 9px;min-height:32px}
+.g-content .g-fill{width:100%;margin:6px 0 9px;border:1px solid #93a3b5;min-height:39px}
+.g-content .g-link,.g-bottom .g-link{padding:6px 4px;color:#465b73;min-height:31px;font-size:12px}
+.g-content .g-link svg,.g-buttons svg{width:16px;height:16px}
+.g-content .g-link[data-do="walk:demo"]{color:var(--hot-text)}
+.g-content .g-link:not(:disabled):hover,.g-bottom .g-link:not(:disabled):hover{color:var(--hot-text);background:#fff3ed}
+.g-content .g-link+.g-link{margin-left:10px}
+.g-find,.g-note{
+  display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.65;
+  background:#f1f5f8;color:#41546a;border-radius:9px;padding:11px 12px;margin:14px 0
+}
+.g-find svg,.g-note svg{margin-top:2px}
+.g-find{font-size:13px;font-weight:550;background:#eaf6f0;color:#20684d}
+.g-note.caution{background:#fff4df;color:#895208}
+.g-ref{font-size:12px;line-height:1.65;color:var(--slate);background:#f4f6f8;padding:10px 12px;border-radius:8px;margin:12px 0}
+.g-ref .g-link{display:flex;padding:4px 0 0;color:#2f4e72}
+.g-content details{margin:16px 0;border-top:1px solid var(--hairline);padding-top:13px}
+.g-content summary{font-size:13px;color:#475b73}
+.g-content details p{margin-top:8px}
+.g-selection{
+  display:flex;align-items:center;gap:8px;min-height:50px;margin:14px 0 5px;padding:7px 9px 7px 12px;
+  border-radius:8px;background:#f2f5f8;color:#34475d
+}
+.g-selection i{width:16px;height:16px;border:1px solid #0002;border-radius:5px;flex:none}
+.g-selection span{font-weight:600;font-size:13px}
+.g-selection .g-link{margin-left:auto}
+.g-content small{color:#637286;font-size:12px}
+.g-select,.g-tune,.g-pose label{display:block;font-size:13px;font-weight:600;margin:15px 0 9px}
+.g-content select{margin-top:6px;font-weight:400;font-size:13px}
+.g-check{display:flex;gap:8px;align-items:center;font-size:13px;margin:12px 0}
+.g-check input{width:16px;height:16px;margin:0}
+.g-tune input,.g-pose input{display:block;margin:8px 0 5px}
+.g-tune small{display:block;line-height:1.55;font-weight:400}
+.g-pose .between{margin:0}
+.g-bottom{flex:none;padding:17px var(--pad) 10px;border-top:1px solid var(--hairline);box-shadow:0 -4px 14px #14233704;text-align:center}
+.g-bottom .g-buttons{grid-template-columns:auto 1fr;margin:0 0 5px}
+.g-buttons .button{min-height:44px;padding-inline:14px}
+.g-buttons .g-option:disabled{opacity:.58}
+.g-buttons .g-next{background:var(--hot);color:white;font-size:14px;font-weight:650}
+.g-buttons .g-next[data-do="walk:next"]{flex-direction:row-reverse;gap:9px}
+.g-buttons .g-next:not(:disabled):hover{background:#b83c16}
+
+/* Home entry points also work when the saved car name is long. */
+#resume-project:not(:empty){margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.draft-item{display:flex;align-items:center;gap:8px;padding:15px 0;border-bottom:1px solid #e8ecf0}
+.draft-item div{flex:1;min-width:0;overflow-wrap:anywhere}
+.draft-item small{color:#657589}
+.draft-item p{margin:4px 0}
+#app.guiding{min-width:930px}
+#resume-project .button{
+  padding:9px 13px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+  background:#ffffff08;border-color:#ffffff2e;color:#fff;font-size:13px
+}
+#resume-project svg,.entry-foot [data-do="practice:replace"] svg{color:#ff8a63}
+.entry-foot [data-do="practice:replace"]{color:#f0f3f7}
+
+@media(max-width:1150px){
+  #app.guiding{--side:322px;--pad:20px;--steps:59px}
+  .guiding #panel.guide-rail{padding-inline:9px}
+  .g-track button{gap:7px;font-size:13px}
+  .g-track i{width:22px;height:22px}
+  .guiding .editing{padding-inline:12px 16px;gap:10px}
+  .g-model b{font-size:22px}
+  .g-view .button{padding-inline:8px}
+}
+@media(max-width:980px){
+  #app.guiding{--side:302px;--pad:17px;--bar:54px}
+  .g-track button+button:before{display:none}
+  .g-track button{gap:5px;font-size:12px}
+  .g-track button[aria-current]:after{width:54px}
+  .guiding .editing .light{padding-inline:9px}
+  .guiding .editing .brand{font-size:15px;gap:6px}
+  .guiding .editing .brand svg{width:29px}
+  .guiding #guide-hud{padding:16px;gap:10px}
+  .g-model b{font-size:20px}
+  .g-view .button{min-height:28px;padding-inline:6px}
+  .g-camera{font-size:11px}
+}
+@media(max-height:755px){
+  #app.guiding{--bar:54px;--steps:52px}
+  .g-content{padding-block:17px}
+  .g-content h2{font-size:21px;margin:7px 0}
+  .g-content .g-instructions{margin-bottom:12px;font-size:13px}
+  .g-content h3{margin:15px 0 9px}
+  .g-find,.g-note{margin:10px 0;padding:9px 10px}
+  .g-bottom{padding-block:11px 6px}
+  .g-buttons .button{min-height:40px}
+}

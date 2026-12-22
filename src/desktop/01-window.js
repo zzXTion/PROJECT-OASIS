@@ -1,0 +1,89 @@
+(() => {
+ 'use strict';
+ const V=globalThis.VW,D=V.desktop,{esc,icon,$,toast}=V.ui;
+ if(!D.available)return;
+ const btn=(act,name,glyph='',cls='',disabled=false)=>`<button type="button" data-work="${esc(act)}" class="dw-button ${cls}" ${disabled?'disabled':''}>${glyph?icon(glyph):''}${esc(name)}</button>`;
+ const tag=(label,cls='')=>`<span class="dw-tag ${cls}">${esc(label)}</span>`;
+ let root,lock=false,focus,prev;
+ function end(){
+   D.onLeave?.();D.onLeave=null;
+ }
+ function close(){
+   end();D.pending=null;D.waitingFile=null;D.returnCandidate=null;
+   root.hidden=true;root.innerHTML='';$('#app').inert=false;
+   if(prev?.isConnected)prev.focus();
+ }
+ function page(id,title,body,lead=''){
+   end();
+   if(root.hidden)prev=document.activeElement;
+   D.page=id;
+   root.hidden=false;$('#app').inert=true;
+   root.innerHTML=`<header class="dw-top"><div class="dw-brand">${V.shell.brand}</div>
+     <nav>${['garage','community','settings'].map((x,i)=>btn(x,['我的车库','社区车辆','设置'][i],'',id===x?'active':'nav')).join('')}</nav>
+     ${btn('close',V.app.editing()?'返回制作':'返回首页','arrow-left','back')}</header>
+     <section class="dw-body ${id}"><div class="dw-head"><h1 tabindex="-1"${id==='history'?' translate="no"':''}>${esc(title)}</h1>${lead}</div>
+     <div role="alert" id="dw-alert" hidden></div>${body}</section>`;
+   focus=root.querySelector('h1');focus.focus();root.scrollTop=0;
+ }
+ function fail(e){
+   const box=$('#dw-alert');
+   if(!root.hidden&&box){box.hidden=false;box.textContent=e.message||String(e);root.scrollTop=0}
+   else toast(e.message||String(e),true);
+ }
+ async function work(fn,label='请稍候…'){
+   if(lock)return;
+   lock=true;
+   const b=$('#busy');const owns=b.hidden;
+   if(owns){b.hidden=false;$('#busy span').textContent=label}
+   try{await new Promise(r=>setTimeout(r,20));return await fn()}
+   catch(e){fail(e)}
+   finally{if(owns)b.hidden=true;lock=false}
+ }
+ const actions={close};
+ document.addEventListener('DOMContentLoaded',()=>{
+   root=document.createElement('div');root.id='desk';root.hidden=true;
+   document.body.append(root);
+   root.addEventListener('click',e=>{
+     const a=e.target.closest('[data-work]');if(!a||a.disabled||lock)return;
+     const [op,id]=a.dataset.work.split(':');
+     work(()=>actions[op]?.(id,a),a.textContent+'…');
+   });
+   root.addEventListener('change',e=>{
+     if(e.target.id==='dw-profile')work(()=>D.settings('detect',{id:e.target.value}),'正在检查配置…');
+   });
+   window.addEventListener('keydown',e=>{
+     if(!root.hidden){
+       if(e.key==='Escape'&&!lock){e.preventDefault();close()}
+       if(e.ctrlKey||e.metaKey)e.stopImmediatePropagation();
+     }
+   },true);
+   window.addEventListener('drop',e=>{
+     if(root.hidden)return;
+     e.preventDefault();e.stopImmediatePropagation();document.body.classList.remove('drag');
+     const f=e.dataTransfer.files[0];
+     if(!lock&&f&&/\.vicar$/i.test(f.name))D.import(f);else fail(Error('请拖入一个 .viCAR 车辆包。'));
+   },true);
+   work(async()=>{
+     const {mode,updates}=await D.call('app.start',{ready:!!$('#os-bulletin')});
+     if(updates)V.ui.releases.start();
+     let profile;
+     try{profile=await D.call('profile.current');D.setup?.update(profile)}
+     catch(e){D.setup?.fail(e);throw e}
+     D.pending=mode;
+     if(profile.hasGame)await D.refresh();
+     if(!profile.saved||!profile.hasGame||!profile.hasLauncher){
+       if(mode==='home')return;
+       return D.settings('current');
+     }
+     await D.resume();
+   },'正在确认本机配置…');
+ });
+ Object.assign(D,{btn,tag,actions,close,pageView:page,work,fail,open:id=>work(()=>actions[id]?.(),'正在读取…'),
+   async resume(){
+     if(D.pending==='package'){await D.call('transfer.pending');D.pending=null;return D.inspect()}
+     if(D.pending==='garage'){D.pending=null;return D.launch()}
+     if(D.pending==='open-garage'){D.pending=null;return D.garage()}
+     D.pending=null;if(!root.hidden)close();
+   }
+ });
+})();

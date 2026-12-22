@@ -1,0 +1,18 @@
+.vw-badge-frame{
+  pointer-events:none;position:absolute;color:#fa6b29;
+  --edge:linear-gradient(currentColor,currentColor);
+  background:var(--edge) top left,var(--edge) top right,var(--edge) bottom left,var(--edge) bottom right,
+             var(--edge) top left,var(--edge) top right,var(--edge) bottom left,var(--edge) bottom right;
+  background-size:14px 2px,14px 2px,14px 2px,14px 2px,2px 14px,2px 14px,2px 14px,2px 14px;
+  background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #1118)
+}
+.vw-badge-preview{padding:10px 12px;background:#f3f6f9;border-radius:10px;margin:10px 0}
+.vw-badge-preview header{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;color:#18243a;font-weight:600}
+.vw-badge-preview .badge-plate{display:flex;align-items:center;justify-content:center;border-radius:6px;margin-top:8px;padding:7px;
+  background-color:#dce2e8;background-image:conic-gradient(#cdd5de 25%,transparent 0 50%,#cdd5de 0 75%,transparent 0);background-size:14px 14px}
+.vw-badge-preview canvas{display:block;max-width:100%;max-height:115px;object-fit:contain}
+.vw-badge-preview small{display:block;margin-top:5px;line-height:1.55;color:#465a6e;overflow-wrap:anywhere}
+.vw-badge-preview [hidden]{display:none}
+.guiding:has(.vw-badge-frame) .g-model b{color:#fff;text-shadow:0 1px 5px #101923cc,0 0 2px #101923aa}
+.vw-badge-write{display:flex;align-items:center;gap:7px;font:600 13px/1.5 "Segoe UI",sans-serif;margin:14px 0 5px;color:#19283a}
+.vw-badge-write input{width:16px;height:16px;accent-color:#c24316}

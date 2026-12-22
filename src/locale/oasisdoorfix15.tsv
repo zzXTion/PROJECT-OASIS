@@ -1,0 +1,58 @@
+点击车门或拖动门板试开	Click or drag the door to preview
+可拖动改方向或沿门缝画轴	to steer the door or trace a hinge
+沿门缝划线或依次点两处	Draw along the seam or tap twice
+想向上开	For upward motion
+可从门的前缘斜划到车顶	draw from the front edge towards the roof
+拖动打开的门板	Drag the open panel
+松手保存方向	Release to save the direction
+往上拖	Drag upwards
+门就会抬高	for more lift
+开门方向	Opening direction
+向外开	Outwards
+向上开	Upwards
+拖门定方向	Drag to aim
+试开预览	Preview
+滑杆只控制预览	The slider only controls the preview
+成品绕一根轴旋转	The door rotates around a single hinge
+的两个轴点都要落在这一侧的车身上	needs both pins on its side of the car
+请在高亮车门旁重新取点	Pick again near the highlighted door
+请沿同一条门缝选两个分开的点	Choose two separate points along one door seam
+关闭车门	Close door
+上抬	Lift
+未找到合适的上掀轴	No suitable upward hinge found
+请向上拖门板	Drag the door up
+或沿门缝划线	or trace a seam
+正在调整	Editing
+未自定义的前门	Default for unedited doors
+关门后可拖动轴点	Close the door to drag either pin
+或点选轴点再点车身	or click a pin and then the body
+坐标按左右	Enter right
+高低填写	and up
+参考坐高	Reference seated height
+高个	Tall
+不会移动座位	without moving the seat
+切换体型只改变预览	Body size only affects the preview
+余量按关门时估算	Headroom assumes closed doors
+角色动作和发型可能占用更多空间	Animation and hair can take up more room
+请进游戏核对	Check in game
+没有测到连续车顶	No continuous roof detected
+请手动检查	Check manually
+已接近底板	Near floor
+留出头部空间	Make room
+没有绑定门板	has no panel
+选中门板	select the panel
+再指定跟随哪扇门	then choose which door it follows
+未能自动整理零件	Could not group parts
+请检查分件绑定	Check assignments
+正在整理车门和方向盘	Grouping doors and steering wheel
+先确认车头	Check the front first
+编辑车门	Edit doors
+座舱或生成时会自动整理	Cabin and Build group parts automatically
+保留手动绑定	Preserve manual assignments
+生成时会先自动整理车门和方向盘	Build groups the doors and steering wheel first
+保留已设门轴和手动绑定	Keep existing hinges and manual assignments
+不会随关节运动	will not move
+门轴只控制方向	A hinge only sets the direction
+把门板或方向盘绑定到对应部位	assign the panel or steering wheel to its joint
+再生成一次	then rebuild
+检查分件绑定	Check assignments

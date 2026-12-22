@@ -1,0 +1,9 @@
+靠背支点	Backrest pivot
+靠背	Backrest
+碰撞体行程	Collision hull travel
+实际坐高可能高于设定值	The character may sit higher than requested
+请试车检查头部空间	Check headroom during a test drive
+本段首次采样高度	First sampled heights
+同期支点高度	Pivot heights at that time
+首次采样可能在行驶途中	The first available sample may be mid-drive
+其余坐标取最近一次驾驶采样	Other coordinates use the latest driving sample

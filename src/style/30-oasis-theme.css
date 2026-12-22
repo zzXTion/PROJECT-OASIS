@@ -1,0 +1,351 @@
+/* PROJECT OASIS · The workspace uses quiet, neutral studio lighting. The
+   homepage owns its sunset scene and navigation, including its logo size. */
+:root{
+  --os-night:#100e0d;--os-bar:#151210;--os-panel:#1d1916;--os-raised:#2b2521;
+  --os-field:#141211;--os-hover:#3b312a;--os-line:#463b33;--os-edge:#645447;
+  --os-cream:#fff0dc;--os-type:#f4e8dc;--os-muted:#c8b8a9;--os-quiet:#afa397;
+  --os-orange:#ff601d;--os-sun:#ff9761;--os-sand:#ffb282;--os-down:#412418;
+  --os-orange-edge:#b5623c;--os-print:#211007;--os-ring:#ffaf76;
+  --os-positive:#95e0b7;--os-green:#163529;--os-caution:#ffcf8e;--os-amber:#402d19;
+  --os-negative:#ffaca3;--os-red:#42201d;
+  --os-glass:#171310e8;
+  --os-studio:radial-gradient(ellipse at 51% 41%,#716860 0%,#4a433e 39%,#2b2622 74%,#181513 100%);
+}
+.os-brand{display:block;width:150px;height:auto;flex-shrink:0}
+.os-engine-brand{display:block;width:min(274px,100%);height:auto;margin:0 0 14px}
+.os-editor .brand svg.os-brand,.editing .brand svg.os-brand,#desk .brand svg.os-brand{width:144px;height:auto}
+#desk .brand svg.os-brand{width:156px}
+@media(max-width:1110px){
+  .os-editor .brand svg.os-brand,.editing .brand svg.os-brand,#desk .brand svg.os-brand{width:125px}
+}
+.os-app:has(.os-editor,.car-confirm),.os-editor.nv,#desk,#dialog,#busy,
+#app:has(>.editing),#app.guiding,#vw-proof,#vw-regions,#vishva-ai{
+  --ink:var(--os-type);--secondary:var(--os-muted);--muted:var(--os-muted);--line:var(--os-line);
+  --hot:var(--os-sun);--oa:var(--os-sun);--accent:var(--os-orange);--dark:var(--os-bar);
+  --soft:var(--os-raised);--panel:var(--os-panel);--edge:var(--os-line);--tint:var(--os-down);
+  --slate:var(--os-muted);--charcoal:var(--os-bar);--hairline:var(--os-line);--hot-text:var(--os-sun);
+  color:var(--os-type);color-scheme:dark;scrollbar-color:#665548 transparent;
+}
+.os-app:has(.os-editor,.car-confirm),.os-editor.nv,#app:has(>.editing){background:var(--os-night)}
+:is(.os-editor,.car-confirm,#desk,dialog,.editing,.workspace,#vishva-ai) :is(h1,h2,h3){color:var(--os-cream)}
+:is(#desk,dialog,.workspace,#vishva-ai) :is(select,textarea,input:not([type=range],[type=checkbox],[type=radio],[type=color])){
+  background:var(--os-field);border-color:var(--os-edge);color:var(--os-type)
+}
+:is(.os-editor,.car-confirm,#desk,dialog,.editing,.workspace,#vishva-ai) :is(input,textarea)::placeholder{color:var(--os-quiet)}
+:is(#desk,.editing,.workspace,dialog,#vishva-ai,.car-confirm) :focus-visible,
+#desk .garage :is(.dw-button,summary):focus-visible{
+  outline:2px solid var(--os-ring);outline-offset:2px;box-shadow:none
+}
+:is(.os-editor,#desk,dialog,.workspace,#vishva-ai) :is(input,textarea,select):focus{
+  border-color:var(--os-sun);box-shadow:none
+}
+:is(.os-editor,#desk,dialog,.workspace,#vishva-ai) input:is([type=range],[type=radio],[type=checkbox]){
+  accent-color:var(--os-orange)
+}
+:is(#desk,dialog,.workspace,.os-editor,#vishva-ai) a{color:var(--os-sand)}
+:is(#desk,dialog,.workspace,.os-editor,#vishva-ai) summary::marker{color:var(--os-sun)}
+
+/* Editor, live view and the first model confirmation. */
+.os-editor .choose-title,.os-editor .os-rail{background:var(--os-bar);border-color:var(--line)}
+.os-editor .os-file{color:var(--os-cream)}
+.os-editor .nv-config{background:var(--panel);scrollbar-color:#69594b transparent}
+.os-editor .nv-main .source-view,.car-confirm .source-view{background:var(--os-studio);color:var(--ink)}
+.os-editor .nv-main .preview-label,.car-confirm .preview-label{color:var(--os-cream);text-shadow:0 1px 4px #100e0d}
+.os-editor .os-tab{color:var(--os-muted)}
+.os-editor .os-tab:hover{color:var(--os-cream);background:var(--soft)}
+.os-editor .os-tab[aria-pressed=true]{background:var(--os-down);color:var(--os-sand);font-weight:600}
+.os-editor .os-tab[aria-pressed=true]::before{background:var(--os-orange)}
+.os-editor .os-kicker,.os-editor .nv-config label,.os-editor .os-linkrow,
+.os-editor .os-feedback summary,.os-editor .os-feedback .os-note-list li,
+.os-editor .nv-config .os-paint-info,.os-editor #nv-paint-scope,.os-editor .np-row,.os-editor #nv-gears{color:var(--ink)}
+.os-editor .nv-config p,.os-editor .os-picked,.os-editor .os-preflight,
+.os-editor .preview-controls,.os-editor .np-row input[readonly],.os-editor .np-row button,
+.car-confirm .source-info,.car-confirm .route-link strong+span{color:var(--muted)}
+.os-editor .nv-config :is(input:not([type=range],[type=checkbox],[hidden]),select),
+.os-editor .nv-groups,.os-editor #nv-graph{background:var(--os-field);border-color:var(--os-edge);color:var(--ink)}
+.os-editor .nv-config :is(input,select):focus,.os-editor .nv-config input.nv-active{border-color:var(--os-sun)}
+.os-editor .os-linkrow:hover,.os-editor .os-feedback .os-note-list li::marker,.os-editor .np-row button:hover{color:var(--hot)}
+.os-editor .os-checklist .os-physics-result{border-color:var(--os-orange-edge)}
+.os-editor .os-target{border-color:var(--os-edge)}
+.os-editor .os-pigments button[aria-pressed=true]{outline-color:var(--os-cream)}
+.os-editor .os-progress,.os-editor .os-selected{background:var(--os-glass);border-color:var(--os-orange-edge);color:var(--os-sand)}
+.os-editor .os-mini{color:var(--os-type)}
+.os-editor :is(.os-action,.os-toggle,.os-view),.car-confirm .route-link,
+.os-app:has(.os-editor,.car-confirm) .button.light,.os-app .nv-config .button.subtle{
+  background:var(--soft);border-color:var(--os-edge);color:var(--ink)
+}
+.os-editor .os-view,.os-editor .nv-views select,.os-editor .preview-controls .button,
+.os-editor .os-hud .os-toggle,.car-confirm .preview-controls .button{
+  background:var(--os-glass);border-color:#fff0dc40;color:var(--os-type)
+}
+.os-editor :is(.os-action,.os-toggle,.os-view,.os-mini):hover:not(:disabled),
+.os-app .os-editor :is(.button.light,.button.subtle):hover:not(:disabled),
+.os-app .car-confirm :is(.button,.route-link):hover:enabled,
+.os-editor .preview-controls .button:hover:enabled{
+  color:var(--os-cream);background:var(--os-hover);border-color:var(--os-sun)
+}
+.os-editor :is(.os-action,.os-toggle,.os-view)[aria-pressed=true],
+.os-editor .os-hud .os-toggle[aria-pressed=true],.os-editor #nv-garage:not(:disabled){
+  background:var(--os-down);border-color:var(--os-orange-edge);color:var(--os-sand)
+}
+.os-editor #nv-garage:hover:not(:disabled){background:var(--os-hover)}
+.os-editor .nv-config :is(.os-good,#nv-run,#nv-group-run),
+.os-editor #nv-delivery:not(.failed) :is(#nv-install,#nv-launch):not(:disabled),
+.os-app .os-editor .os-primary,.os-app .car-confirm .button.primary{
+  background:var(--os-orange);border-color:var(--os-orange);color:var(--os-print);font-weight:700
+}
+.os-editor .nv-config :is(.os-good,#nv-run,#nv-group-run):hover:not(:disabled),
+.os-app .os-editor .os-primary:hover:not(:disabled),.os-app .car-confirm .button.primary:hover:enabled{
+  background:var(--os-sun);border-color:var(--os-sun);color:var(--os-print)
+}
+.os-app .os-editor .button.light:disabled,.os-app .nv-config .button.subtle:disabled{
+  background:var(--os-field);border-color:var(--line);color:var(--os-quiet)
+}
+.os-editor #nv-delivery{background:var(--os-green);border-color:#396349}
+.os-editor #nv-status{color:var(--os-positive)}
+.os-editor #nv-delivery.failed{background:var(--os-red);border-color:#884638}
+.os-editor #nv-delivery.failed #nv-status,.os-editor #nv-power-error{color:var(--os-negative)}
+.car-confirm .route-symbol{color:var(--os-sun)}
+.car-confirm #preview-unavailable{color:var(--ink)}
+
+/* In-scene controls, attachment and handling tools. Controls stay distinct
+   from material swatches and from the colour-coded X/Y/Z indicators. */
+#nv-quick-tune,#nv-fittings.oa-fittings{
+  --oa-tint:var(--os-sun);--oa-dim:var(--os-muted);--oa-rule:var(--os-edge);
+  --oa-field:var(--os-field);color:var(--ink)
+}
+#nv-quick-tune .oa-choices button,#nv-fittings.oa-fittings .oa-fit-heading,
+#nv-quick-tune .oa-dial label,#nv-fittings.oa-fittings .oa-dial label{color:var(--ink)}
+#nv-fittings.oa-fittings #nv-fit-tabs{box-shadow:0 4px 0 var(--os-panel)}
+#nv-fittings.oa-fittings button{background:var(--soft);color:var(--ink)}
+#nv-quick-tune .oa-choices button:hover,#nv-fittings.oa-fittings button:hover:enabled{background:var(--os-hover);color:var(--os-cream)}
+#nv-fittings.oa-fittings #nv-fit-pick,#nv-fittings.oa-fittings .oa-fit-choices button[aria-pressed=true]{
+  background:var(--os-down);color:var(--os-sand);border-color:var(--os-orange-edge)
+}
+#nv-quick-tune .oa-choices button[aria-pressed=true],#nv-fittings.oa-fittings #nv-fit-tabs button[aria-pressed=true],
+#nv-fittings.oa-fittings #nv-fit-pick[aria-pressed=true],#nv-fittings.oa-fittings :is(#nv-fit-area,#nv-fit-applyArea){
+  background:var(--os-orange);border-color:var(--os-orange);color:var(--os-print)
+}
+#nv-fittings.oa-fittings :is(#nv-fit-area,#nv-fit-applyArea):hover:enabled{background:var(--os-sun);color:var(--os-print)}
+.nv .oa-dial input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--os-orange) var(--oa-fill),var(--os-edge) var(--oa-fill))}
+.nv .oa-dial input::-webkit-slider-thumb{border-color:var(--os-night)}
+.nv .oa-dial input:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px #ff601d33}
+.nv .oa-direct-panel{--pin:var(--os-sun);--rim:var(--os-edge);--bkg:var(--soft)}
+.nv .oa-direct-panel p,.nv .oa-direct-panel small,.nv .oa-height-label{color:var(--muted)}
+.nv .oa-seat-tabs,.nv .oa-direct-panel :is(#nv-door-methods,#nv-door-live,#nv-cabin-room){background:var(--os-field);border-color:var(--line)}
+.nv .oa-direct-panel button,.nv .oa-door-caption,.nv .oa-direct-panel #nv-door-live label{color:var(--ink)}
+.nv .oa-direct-panel button:hover:enabled,.nv .oa-nudges button:active{background:var(--os-hover);color:var(--os-cream)}
+.nv .oa-door-direction #nv-door-custom[aria-expanded=true],.nv .oa-direct-panel #nv-door-preview{
+  background:var(--os-down);color:var(--os-sand);border-color:var(--os-orange-edge)
+}
+.nv .oa-direct-panel #nv-door-preview:hover:enabled{background:#583324;color:var(--ink)}
+.nv .oa-direct-panel #nv-cabin-fit{border-color:var(--os-orange-edge)}
+.nv .oa-direct-panel button[aria-pressed=true]{background:var(--os-orange);border-color:var(--os-orange);color:var(--os-print)}
+.nv .oa-direct-panel button[aria-pressed=true]:hover:enabled{background:var(--os-sun);color:var(--os-print)}
+.nv .oa-direct-panel button[aria-pressed=true] svg{color:currentColor}
+.nv .oa-direct-panel button:focus-visible,.nv .oa-direct-pin:focus-visible{outline-color:var(--os-ring)}
+.nv .oa-direct-pin{background:#592c19e6;border-color:var(--os-cream);box-shadow:0 0 0 5px #ff752f44,0 1px 8px #0d0907ab}
+.nv .oa-direct-pin>span{background:var(--os-glass);color:var(--os-cream)}
+.nv .oa-direct-pin:hover,.nv .oa-direct-pin.oa-dragging{background:#60280d;box-shadow:0 0 0 6px #ff742977}
+.nv .oa-direct-pin::before,.nv .oa-direct-stroke,.nv .oa-direct-stroke::before,.nv .oa-direct-stroke::after{
+  background:#ff803f;outline-color:#361e12
+}
+.nv .oa-direct-stroke{box-shadow:0 0 0 1px #361e12}
+.nv .vw-axis-point{background:#8f421f;border-color:var(--os-cream)}
+.nv .vw-axis-point:hover,.nv .vw-axis-point:focus-visible,.nv .vw-axis-point[aria-pressed=true]{
+  background:#bc4e17;box-shadow:0 0 0 4px #ff874a66
+}
+.nv .vw-hinge-line .core{stroke:var(--os-sun)}
+.nv .vw-hinge-line .outline{stroke:#341d11}
+
+/* Garage, settings, installer and test notes. */
+#desk{
+  background:radial-gradient(ellipse 90% 65% at 76% 0%,#321f163f,transparent 90%),var(--os-night)
+}
+#desk .dw-top{background:#130f0ded;border-color:#ffe0be22}
+#desk .dw-button{background:var(--soft);border-color:#5a4b40;color:var(--os-type);border-radius:8px}
+#desk .dw-button:hover:not(:disabled){background:var(--os-hover);border-color:var(--os-edge);color:var(--os-cream)}
+#desk .dw-button.primary{background:var(--os-orange);border-color:var(--os-orange);color:var(--os-print);font-weight:700}
+#desk .dw-button.primary:hover:not(:disabled){background:var(--os-sun);border-color:var(--os-sun);color:var(--os-print)}
+#desk .dw-button.nav,#desk .dw-button.back,#desk .dw-button.muted{
+  background:transparent;border-color:transparent;color:var(--os-muted)
+}
+#desk .dw-top nav :is(.nav,.active){background:none;border:none;position:relative;border-radius:0}
+#desk .dw-top nav :is(.nav,.active):hover:enabled{color:var(--os-sand);background:none}
+#desk .dw-top nav .active{color:var(--os-cream)}
+#desk .dw-top nav .active::after{
+  content:"";position:absolute;bottom:0;left:16px;width:28px;height:4px;
+  border-radius:1px;transform:skewX(-24deg);background:var(--os-orange)
+}
+#desk .dw-button.emphasis,#desk .garage .dw-entry .dw-car-toggle,#desk #dw-motion .button{
+  background:var(--os-down);border-color:var(--os-orange-edge);color:var(--os-sand)
+}
+#desk .dw-button.emphasis:hover:enabled,#desk .garage .dw-entry .dw-car-toggle:hover:enabled{
+  background:#5a2e1d;color:var(--os-cream);border-color:var(--os-sun)
+}
+#desk .dw-button.danger,#desk .garage .dw-entry .dw-button.danger{color:var(--os-negative);border-color:#814b42}
+#desk .dw-button.danger:hover:enabled,#desk .garage .dw-entry .dw-button.danger:hover:enabled{background:var(--os-red);border-color:#cf7264}
+#desk .dw-button:disabled,#desk .garage .dw-entry .dw-button:disabled{
+  background:#231f1b;color:var(--os-quiet);border-color:#413831;opacity:1;cursor:not-allowed
+}
+#desk .dw-card{background:var(--panel);border-color:#48392f;border-radius:14px}
+#desk .dw-entry{transition:border-color .16s}
+#desk .dw-entry:focus-within,#desk .dw-entry:hover{border-color:#80543a}
+#desk .dw-image{
+  background:radial-gradient(ellipse at 50% 56%,#5f5349,#352e28 60%,#241f1a 100%);
+  border-bottom:1px solid #ffffff0d
+}
+#desk .dw-portrait,#desk .dw-portrait small,#desk small,#desk .dw-label{color:var(--os-muted)}
+#desk .garage .dw-entry summary,#desk .dw-record p,#desk summary{color:var(--os-type)}
+#desk summary:hover{color:var(--os-sand)}
+#desk .dw-dock,#desk .dw-vice,#desk .run .dw-originals{background:#211c18f7;border-color:var(--os-line)}
+#desk pre{background:var(--os-field);color:var(--os-muted)}
+#desk .dw-center>svg{color:var(--os-sun)}
+#desk .dw-tag{background:#3b332b;color:var(--os-type)}
+#desk .dw-tag.green,#desk .dw-success{background:var(--os-green);color:var(--os-positive)}
+#desk .dw-tag.amber,#desk .dw-warn{background:var(--os-amber);color:var(--os-caution)}
+#desk .dw-tag.red,#desk #dw-alert,#desk .dw-manage-error{background:var(--os-red);color:var(--os-negative)}
+#desk .dw-manage-error p{color:var(--os-negative)}
+@media(max-width:760px){
+  #desk .dw-top{height:auto;padding:12px 4.5vw 4px;flex-wrap:wrap;row-gap:6px}
+  #desk .dw-top nav{order:3;width:100%;justify-content:space-between}
+  #desk .dw-top .dw-button{padding:8px 10px;font-size:13px}
+  #desk .dw-top nav .active::after{left:10px}
+  #desk :is(.dw-head,.dw-row,.dw-detail){flex-wrap:wrap}
+}
+
+/* Modal windows, vehicle browser, sound preview and progress overlay. */
+#dialog,#dialog:has(.os-import),#dialog:has(.os-picker),#vw-proof,#vw-regions{
+  background:var(--os-panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 80px #0806049c
+}
+dialog::backdrop,#busy{background:#0a0705a3;backdrop-filter:blur(5px)}
+#dialog header,#dialog:has(.os-import) header,#dialog:has(.os-picker) header{
+  background:var(--os-bar);border-color:var(--line)
+}
+#dialog header .button,#dialog:has(.os-import) header button{background:transparent;color:var(--os-muted)}
+#dialog header .button:hover:enabled,#dialog:has(.os-import) header button:hover{background:var(--soft);color:var(--ink)}
+#dialog :is(.os-import small,.os-picker small,.os-picker p,.draft-item small,.garage-note,.vehicle-id,
+  .vehicle-art small,.vehicle-fit,.vf-metrics,.es-now small,.es-browser small,.es-file small,.es-filter label svg){color:var(--muted)}
+#dialog .draft-item{border-color:var(--line)}
+#dialog .button.plain{color:var(--os-sand)}
+#dialog .os-import button,#dialog .os-cars button,#dialog .button.light,#dialog .vehicle-card,
+#dialog .os-modules button:enabled,#vw-proof .button,#vw-regions button{
+  background:var(--soft);border-color:var(--line);color:var(--ink)
+}
+#dialog .os-import button:hover,#dialog .os-import button:focus-visible,#dialog .os-cars button:hover,
+#dialog .button:not(:disabled):hover,#dialog .vehicle-card:hover,#dialog .os-modules button:enabled:hover,
+#vw-proof .button:hover:enabled,#vw-regions button:enabled:hover{
+  background:var(--os-hover);color:var(--os-cream);border-color:var(--os-sun)
+}
+#dialog .os-import button svg,#dialog .os-modules button:enabled svg,#dialog .es-range output{color:var(--os-sun)}
+#dialog :is(.button.accent,.button.primary,.choice-tag),#vw-proof footer .button,#vw-regions footer button{
+  background:var(--os-orange);color:var(--os-print);border-color:var(--os-orange)
+}
+#dialog :is(.button.accent,.button.primary):enabled:hover,#vw-proof footer .button:enabled:hover,
+#vw-regions footer button:enabled:hover{background:var(--os-sun);color:var(--os-print)}
+#dialog .garage-search,#dialog #garage-tabs,#dialog .es-now,#dialog #es-candidate{
+  background:var(--os-field);color:var(--muted);border-color:var(--line)
+}
+#dialog .garage-search:focus-within{border-color:var(--hot)}
+#dialog .vehicle-thumb{background:#574c43}
+#dialog #garage-tabs button:hover,#dialog #es-cars button:hover{background:var(--os-hover)}
+#dialog #es-cars button[aria-pressed=true],#dialog #garage-tabs button[aria-pressed=true],
+#dialog #es-play[aria-pressed=true],#vw-proof .button[aria-pressed=true],
+#vw-regions button[aria-pressed=true],#vw-regions .rg-views button[aria-pressed=true]{
+  background:var(--os-down);color:var(--os-sand);border-color:var(--os-orange-edge)
+}
+#dialog .vehicle-card[aria-pressed=true]{border-color:var(--accent)}
+#dialog .eligibility{background:var(--os-field);color:var(--muted)}
+#dialog .eligibility.supported,#dialog .garage-match{color:var(--os-positive);background:var(--os-green);border-color:var(--line)}
+#dialog .garage-match strong,#dialog .vehicle-fit b,#dialog .gallery-local{color:var(--os-positive)}
+#dialog #vf-summary{color:var(--ink)}
+#dialog .vf-warn{color:var(--os-caution)}
+#dialog .es-editor .es-error{color:var(--os-negative)}
+#notice,#busy>div{background:var(--os-raised);color:var(--os-type);border:1px solid var(--os-edge);box-shadow:0 10px 36px #08060580}
+#notice.bad{background:var(--os-red);border-color:#864038;color:var(--os-negative)}
+#busy i{border-color:var(--os-edge);border-top-color:var(--os-orange)}
+
+/* Inspection and geometry tools keep their colour-coded diagnostic keys. */
+#vw-proof .pf-scene,#vw-regions .rg-scene{background:var(--os-studio)}
+#vw-proof :is(label,summary,.pf-cover,header span),#vw-regions :is(header span,.rg-panel label,.rg-key span){color:var(--ink)}
+#vw-proof :is(aside p,.pf-value small),#vw-regions .rg-panel p{color:var(--muted)}
+#vw-proof :is(.pf-cover>div,#pf-picked),#vw-regions .rg-key,#vw-proof .pf-status{
+  background:var(--os-field);color:var(--ink)
+}
+#vw-proof .pf-cover b{color:var(--os-positive)}
+#vw-proof aside footer,#vw-regions .rg-panel footer{background:var(--os-bar)}
+#vw-proof details{border-color:var(--line)}
+#vw-proof .pf-review .button,#vw-regions .rg-stats{background:var(--os-down);color:var(--os-sand)}
+#vw-regions :is(.rg-views,.rg-tools){background:var(--os-glass);border-color:var(--line)}
+#vw-regions .rg-status:not(:empty),#vw-regions .rg-extra button:first-child{background:var(--os-green);color:var(--os-positive)}
+#vw-regions .rg-status.warn:not(:empty){color:var(--os-caution);background:var(--os-amber)}
+
+/* Older projects use the original full editor and guided inspector. */
+#app .editing,#app .workspace>nav,#app>.status,#app.guiding #panel.guide-rail{
+  background:var(--os-bar);color:var(--os-type);border-color:var(--line)
+}
+#app .workspace,#app.guiding #inspector{background:var(--os-panel);color:var(--ink)}
+#app .workspace .stage{background:var(--os-studio)}
+#app .workspace :is(.seg,.viewport-tools,#footnote:not(:empty),.g-target,.g-view,.g-camera span,
+  .g-camera .g-link,.g-direct,.g-tire-hud){
+  background:var(--os-glass);color:var(--ink);border-color:var(--line);text-shadow:none
+}
+#app .workspace :is(.g-model b,.g-camera,.viewport-bottom,#empty:not(:empty)){color:var(--os-cream);text-shadow:0 1px 4px #100e0d}
+#app .editing :is(#revision,#guide-save),#app .workspace :is(.navitem,.g-track button,.g-step,.g-content small,
+  .g-small,.g-axis-pair small,.g-tire-spec,.g-tire-read>div>span:nth-child(3n+1),.part small,.fileitem){color:var(--muted)}
+#app .workspace :is(.field,.g-content summary,.g-member,.g-tire-head,.g-door-trial .between,
+  .cs-height strong,.g-view .button,.g-direct .button,.viewport-tools .button){color:var(--ink)}
+#app .workspace :is(.g-track button[aria-current],.g-track button:hover,.g-link,.g-tire-row output,.g-step strong){color:var(--os-sand)}
+#app .workspace .g-track button+button::before,#app .workspace .g-direct hr{background:var(--line)}
+#app .workspace .g-track i{border-color:var(--os-edge)}
+#app .workspace .g-track button[aria-current] i{color:var(--os-print);background:var(--accent);border-color:var(--accent)}
+#app .workspace .g-track button[aria-current]::after{background:var(--os-orange)}
+#app .workspace :is(.g-note,.g-ref,.hint,.g-axis-panel,.g-selection,.g-direct-wing,.g-ledger,
+  .es-now,.g-entry,.trial .small,.drop){background:var(--os-field);color:var(--muted);border-color:var(--line)}
+#app .workspace :is(.hint.good,.g-find,.g-track button.done i,.cs-reading,.g-seam-gap,.trial .ok[aria-pressed=true]){
+  color:var(--os-positive);background:var(--os-green);border-color:#395b46
+}
+#app .workspace :is(.g-track button.again i,.g-step em,.hint.warn,.g-note.caution,.g-axis-fit,.g-seam-gap.caution,.cs-reading.cs-alert){
+  color:var(--os-caution);background:var(--os-amber);border-color:#866236
+}
+#app .workspace :is(.check.pass svg,.fileitem.ready,.g-axis-matched){color:var(--os-positive)}
+#app .workspace :is(.check.warn svg,.trial summary){color:var(--os-caution)}
+#app .workspace :is(.check.error svg,.g-direct-panel [data-do="walk:tool:omit"]){color:var(--os-negative)}
+#app :is(.editing,.workspace) :is(.button.light,.button.g-chip,.button.g-option,.g-tire-head .button,
+  .g-view .button[data-do="walk:view:cockpit"][aria-pressed=false]){
+  color:var(--ink);background:var(--soft);border-color:var(--os-edge)
+}
+#app :is(.editing,.workspace) :is(.button,.part,.g-member):hover:enabled,
+#app #guide-hud .g-direct .button:hover:not(:disabled){background:var(--os-hover);color:var(--os-cream);border-color:var(--os-sun)}
+#app .workspace :is(.part.on,.button[aria-pressed=true]),#app #guide-hud .g-direct .button[aria-pressed=true]{
+  background:var(--os-down);color:var(--os-sand);border-color:var(--os-orange-edge);box-shadow:none
+}
+#app .editing :is(.button.primary,.button.accent),#app.guiding .editing [data-do="save"],
+#app .workspace :is(.button.primary,.button.accent,.button.g-next){background:var(--os-orange);color:var(--os-print);border-color:var(--os-orange)}
+#app :is(.editing,.workspace) :is(.button.primary,.button.accent,.button.g-next):hover:enabled,
+#app.guiding .editing [data-do="save"]:hover:enabled{background:var(--os-sun);color:var(--os-print);border-color:var(--os-sun)}
+
+/* Assistant panel. Keep live, waiting and error messages distinct. */
+#vishva-ai{
+  --brand:var(--os-sun);--text:var(--ink);--quiet:var(--muted);--edge:var(--line);
+  background:var(--os-panel);box-shadow:6px 0 24px #0002
+}
+#vishva-ai .va-heading,#vishva-ai #va-compose,#vishva-ai #va-config,#vishva-ai pre{
+  background:var(--os-bar);color:var(--os-type)
+}
+#vishva-ai :is(.va-mark,.va-heading small,.va-check){color:var(--os-muted)}
+#vishva-ai .va-mark,#vishva-ai .va-user,#vishva-ai [data-ai=mcp]{
+  background:var(--os-down);color:var(--os-sand)
+}
+#vishva-ai .va-b{background:var(--soft);border-color:var(--line);color:var(--os-type)}
+#vishva-ai .va-b:hover:not(:disabled){background:var(--os-hover);color:var(--os-cream)}
+#vishva-ai .va-b.va-primary{background:var(--os-orange);color:var(--os-print);border-color:var(--os-orange)}
+#vishva-ai .va-b.va-primary:hover:not(:disabled){background:var(--os-sun);color:var(--os-print);border-color:var(--os-sun)}
+#vishva-ai .va-operation{background:var(--os-field)}
+#vishva-ai .va-wait{background:var(--os-amber);border-color:#805837}
+#vishva-ai .va-tag{background:var(--os-green);color:var(--os-positive)}
+#vishva-ai .va-wait .va-tag{background:#56371d;color:var(--os-caution)}
+#vishva-ai #va-link{color:var(--os-positive)}
+#vishva-ai :is(.va-red,.va-error,#va-error){color:var(--os-negative)}
+#vishva-ai #va-error{background:var(--os-red)}
+#vishva-ai .va-input:focus-within{border-color:var(--os-sun);box-shadow:0 0 0 2px #ff742322}

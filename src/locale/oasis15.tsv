@@ -1,0 +1,195 @@
+人物	Characters
+建筑	Buildings
+地图	Maps
+服装	Clothing
+武器	Weapons
+玩法	Gameplay
+工程内容不符合规范	Invalid project format
+工程缺少源模型或设置	Missing model or settings
+工程与源模型不匹配	The project does not match the model
+创作	Create
+打开作品	Open project
+我的世界	My world
+操作指南	Guide
+把你的模型开进游戏	Bring your model to the streets
+导入车辆	Import vehicle
+选择文件夹	Select folder
+也可拖入	You can also drop a
+模型或	model or
+工程	project
+旧版草稿	Legacy drafts
+导入车包	Import package
+兼容工具	Compatibility
+创作模块	Creation modules
+尚未开放	Coming later
+制作你的第一辆车	Create your first car
+确认车头	Check the front
+导入内嵌贴图的四轮车	Import a four-wheel vehicle with embedded textures
+切到正面确认车头	Inspect the front view
+选座舱和驾驶侧	Choose the seats and driver side
+点击自动整理	Click Group parts
+在车上调整	Edit on the car
+直接点车门	Click a door
+轮胎或灯具进入对应工具	wheel or light to open its tools
+想改零件归属	To change an assignment
+进入分件再点模型	Open Parts and pick the mesh
+保存作品会把	Saving the project includes the
+和设置一起带走	and settings
+先检查	Check first
+再决定用途	then choose a use
+生成后切换远近模型	Check the built detail levels
+查看提示	Review the notes
+新增会登记一辆独立车	Add registers an independent car
+实验替换沿用原车身份	Experimental replacements keep the stock identity
+旧工程和按原车骨架适配仍可用	Older projects and original rigs are supported
+独立车有改装店闪退记录	Independent vehicles have crashed at mod shops
+暂时避开	Avoid for now
+请备份存档	Back up your saves
+兼容版说明与许可	Legacy guide and licenses
+冰川薄荷	Glacier mint
+陶瓷白	Ceramic white
+熔岩橙	Lava orange
+靛蓝	Indigo
+石墨	Graphite
+左右拖动转盘	Drag the platform horizontally
+或使用左右方向键	or use the left and right arrow keys
+开门	Open door
+编辑样车	Edit sample
+无法启动	Failed to start
+展厅	Showroom
+可继续导入	Import is still available
+暂停旋转	Pause orbit
+自动旋转	Auto orbit
+关门	Close door
+车漆或轮位设置无效	Invalid paint or wheel adjustment
+车身主色	Body colour
+自定义车色	Custom colour
+还原车色	Restore colour
+预览使用选定颜色	Preview uses the selected colour
+游戏主漆会匹配最接近的游戏色	The game will use its closest paint colour
+内收	Inward
+外扩	Outward
+向后	Back
+前后位置	Longitudinal position
+轮心高度	Wheel height
+抬高	Raise
+还原本轴	Reset axle
+两侧同时调整	Both sides adjust together
+请检查轮拱间隙	Check wheel arch clearance
+生成后复核轮位	Verify wheel positions after building
+调整前轮	Adjust front wheels
+调整后轮	Adjust rear wheels
+怎么使用这辆车	How will you use this car
+保留所有原车	Keep stock cars
+单独生成新车	Add a separate vehicle
+暂时避开改装店	Avoid mod shops for now
+有闪退记录	Crashes have occurred
+实验性模型替换	Experimental model replacement
+保留原车身份与操控	Keep the stock identity and handling
+覆盖三档模型及随包贴图	Replace all three model files and included textures
+独立动力和整车定义不会迁移	Independent handling and definitions do not transfer
+生成替换包并检查	Build and check replacement
+保存替换包	Save replacement
+保存映射报告	Save mapping report
+在车库检查冲突	Review in garage
+选择被替换的原车	Select stock car
+轴距相差	Wheelbase difference
+需进游戏核验	Verify in game
+搜索车名	Search name
+原型或编号	inspiration or ID
+按轴距差排序	Sorted by wheelbase difference
+尺寸接近不保证上下车和碰撞表现	Similar dimensions do not guarantee collision and entry behaviour
+没有可用原车	No compatible stock car
+离线检查通过	Offline check passed
+整车设置	Vehicle setup
+零件归属	Part assignments
+外观与车漆	Paint and finish
+轮胎与轮毂	Wheels and tyres
+附件	Fittings
+灯光与附件	Lights and fittings
+性能	Performance
+性能与声浪	Performance and audio
+物理	Physics
+碰撞与车损	Collision and damage
+回到首页	Home
+保存作品	Save project
+检查与生成	Build and check
+全车	Whole car
+网格	Grid
+暗光	Dim
+查看正面	Front view
+掉头	Flip
+查看分件	Inspect parts
+重设车头与座舱	Reset layout
+会恢复自动整理之前的零件归属	Restore prior part assignments
+模型比例与车型	Scale and class
+设置与兼容工具	Settings and compatibility
+旧版适配	Original rig
+在车上点选零件	Pick a part
+选择它应该跟随的部位	Choose what it moves with
+先自动整理	Group parts first
+随左前门	Follow left door
+随右前门	Follow right door
+放大所选零件	Focus selection
+编辑所选部件	Edit selected part
+精确绑定与面朝向	Joint and face settings
+撤销整理	Ungroup
+自动整理零件	Group parts
+先确认正面	Check orientation
+已指定的绑定会保留	Manual assignments will be preserved
+点选车身外板	Select a body panel
+再选择它是否跟随游戏改色	Choose whether to apply game paint
+玻璃与轮胎等材质单独处理	Glass and tyres are handled separately
+选择轮位	Pick a wheel
+检查轮拱	Inspect the arch
+轮辋和胎壁	rim and sidewall
+检查选中轮组的零件	Review selected wheel parts
+轮面与方向	Wheel orientation
+车辆名称与编号	Name and ID
+相同编号将更新已入库的独立车辆	The same ID will update an existing independent vehicle
+要保留两版	To keep both versions
+请换编号	Change the ID
+查看技术报告	Technical report
+试车后遇到问题	Troubleshoot after driving
+开门不对	Door motion
+坐姿不合适	Seating position
+轮胎不贴合	Tyre fit
+车漆范围不对	Paint coverage
+灯光或排气偏移	Lamp or exhaust position
+零件没有跟随	Loose parts
+请检查比例	Check the scale
+尚未识别轮组	Wheels not detected
+请在分件里确认	Check in Parts
+还未选中分件	No part selected
+标准轮廓适合先试车	Try a standard hull first
+工坊会生成主体碰撞和局部形状	Builds the main hull and local collision shapes
+更贴合外板轮廓	Closer to body panels
+请试车检查窄杆和侧窗受击	Test narrow posts and side-window hits in game
+外板与玻璃归属	Panels and glass
+车门支点	Door pivots
+检查结果见完成页的技术报告	See the report on Finish
+实际变形与维修需要进游戏确认	Check deformation and repairs in game
+生成后可查看车身凸体	Build to check the main hull
+玻璃与形变单元的检查结果	glass and damage cells
+已整理	Grouped
+组零件	part groups
+生成只做离线检查	Build checks run offline
+尚未整理零件	Parts are not grouped
+建议先在整车页自动整理	Group parts in Vehicle first
+生成并检查	Build and check
+重新生成	Rebuild
+三档模型已检查	All detail levels checked
+座	seat
+轮	wheel
+漆	paint
+贴图	texture
+全部提示	All notes
+已导出作品	Project exported
+包含源模型和设置	Includes the source model and settings
+正在处理成品	Preparing build
+正在整理	Grouping
+这个模块暂不支持打开作品	This module cannot open saved projects
+源文件与创作模块不匹配	Source does not match this module
+工程缺少源文件或设置	Missing source or settings
+工程与源文件不匹配	Source file does not match this project
+开始创作	Create

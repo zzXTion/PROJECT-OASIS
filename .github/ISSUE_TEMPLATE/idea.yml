@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a new way to create or edit a mod.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to make?
+      description: Describe a specific project and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: How should it work in OASIS?
+      description: A short example helps. Only share material you have permission to post.
+    validations:
+      required: true

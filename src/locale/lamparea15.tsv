@@ -1,0 +1,35 @@
+灯光选区无效	Invalid light area
+请在当前模型上重新圈选	Redraw on the current model
+圈选填充	Draw area
+灯点间距	Light spacing
+撤销一点	Undo point
+填充	Fill
+先转到灯面并放大	Zoom into the lens first
+再拖框或点选轮廓	Drag a box or trace the contour
+按回车填充	Press Enter to fill
+移除最后一块	Remove last area
+全车灯点超过	Total light points exceed
+块	areas
+橙色为当前功能的发光面	Orange marks the light surface for this function
+可以继续添加区域	Add more areas as needed
+圈选会替换当前功能的灯点	Drawing replaces this function’s points
+删完灯点可停用这项功能	Remove all points to disable this function
+已沿管轴向外校正	Adjusted outward along the pipe by
+追加区域	Add area
+分件已变化	Parts changed
+请重新圈选灯面	Redraw this light area
+座位留空时	If seat coordinates are blank
+按坐垫和靠背自动定位	Fit to the cushion and backrest
+手动坐标优先	Manual coordinates take priority
+座椅表面	Seat surface
+座位定位	Seat fit
+排气路径畅通	Clear exhaust paths
+灯面填充面积	Filled light area
+请先完成或取消灯面圈选	Finish or cancel the light selection first
+座位	Seat
+定位依据	Placement
+方向盘相对驾驶位	Steering wheel relative to driver
+成品排气路径有遮挡，请核对管口和喷射方向。	An exhaust path is obstructed after export. Check the outlet and its direction.
+没有选中可见表面，请放大后重新圈选。	No visible surface selected. Zoom in and redraw.
+灯区太小，请重新选择可见表面。	Area too small. Select a visible surface again.
+灯区过于复杂，请缩小选区或增加灯点间距。	Light area too complex. Select a smaller area or increase the spacing.

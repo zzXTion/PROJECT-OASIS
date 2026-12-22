@@ -1,0 +1,71 @@
+座位定位点缺失	Seat locator missing
+超出范围或三档结构不一致	Offset out of range or inconsistent structures across the three models
+请恢复乘员位置或更换参考车	Reset the occupant position or change the reference vehicle
+驾驶员	Driver
+副驾	Passenger
+三档乘员定位点已核对	Occupant locator verified in all three models
+仅写入前排乘员定位点	Only front occupant locators were written
+相机	Camera
+握持和上下车动作仍由参考车控制	grip and entry/exit animations still use the reference vehicle
+请试车确认	Check in a test drive
+半透明内饰或缺少底图的混合材质已跳过	Skipped translucent trim or blended materials with a missing base map
+请检查玻璃分类	Check glass assignments
+已按内饰实际用到的贴图区域恢复底色和法线	Restored cabin textures from the UV regions used by the trim
+透明细节按轮廓裁切	Transparent details use cutouts
+乘员位置偏移无效	Invalid occupant offset
+未测得连续顶面	No continuous roof detected
+预计穿顶	Estimated roof overlap
+头顶余量	Head clearance
+座位接近底板	Seat close to the floor
+握位偏差	Grip offset
+读取参考车后可检查前排头部空间并调整乘员位置	Load the reference vehicle to check headroom and adjust occupants
+参考车缺少独立乘员定位点	This vehicle lacks an independent occupant locator
+已设置方向盘两点转轴	A custom steering axis is active
+请在活动部件调整轴线	Adjust the axis in Moving Parts
+或先恢复原轴	or reset it first
+请先绑定方向盘分件	Bind the steering wheel parts first
+并使用支持移动转轴的参考车	and use a reference with a movable pivot
+对准参考握位	Align with grip
+降低	Lower by
+预留头部空间	Allow headroom
+方向盘与支点同步移动	Move wheel and pivot
+仅调整乘员定位点	Move occupant locator only
+相对原位	Relative to stock
+恢复原位	Reset
+乘员与握位	Occupants & grip
+人体参考	Mannequin
+坐高按	Seated height
+估算	estimated
+建议留出	Allow
+握位偏差按原车座位到方向盘的相对位置估算	Grip offset compares the seat-to-wheel vector with the stock vehicle
+第一人称使用参考眼位	First person uses an estimated eye point
+手部和上下车动画沿用参考车	hands and entry/exit animations use the reference vehicle
+偏移量超出范围	Offset out of range
+请检查输入的毫米数	Check the value in millimetres
+座椅绑定与拖动只移动座椅模型	Binding or dragging a seat only moves the mesh
+请在乘员与握位中单独调整人物定位点	Adjust the locator separately under Occupants & grip
+根据成品座位估算眼位	Eye point estimated from the finished seat locator
+游戏相机和人物动作以试车为准	Check the actual camera and character animations in a test drive
+把支点放在方向盘中心	Center pivot on the wheel
+按方向盘调整座位与头部空间	Fit seat to wheel and roof
+座位太靠近底板	Seat too close to the floor
+请手动调整高度	Adjust height manually
+先调整乘员坐高，再编辑座椅模型和方向盘。拖动座椅模型不会移动人物。	Adjust occupant height first, then edit the seat and wheel meshes. Dragging a seat moves only the mesh.
+坐高偏移	Height offset
+驾驶员坐高	Driver height
+副驾坐高	Passenger height
+应用建议	Apply suggestion
+原车高度	Stock height
+需重新制作并安装	Rebuild and reinstall
+已核对三档成品	Verified all three models
+高度变化	Height change
+定位超出座椅形变区，已改为随座椅刚性运动	The locator lies outside the deformation region and will move rigidly with the seat
+移动方向盘不会改变人物坐高。	Moving the wheel leaves occupant height unchanged.
+升高	Raise by
+先调整乘员坐高	Adjust occupant height first
+再编辑座椅模型和方向盘	then edit the seat and wheel meshes
+拖动座椅模型不会移动人物	Dragging a seat moves only its mesh
+定位超出座椅形变区	The locator lies outside the seat deformation region
+已改为随座椅刚性运动	The locator now moves rigidly with the seat
+坐高	Seated height
+移动方向盘不会改变人物坐高	Moving the wheel leaves occupant height unchanged

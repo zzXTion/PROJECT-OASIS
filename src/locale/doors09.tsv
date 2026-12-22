@@ -1,0 +1,16 @@
+人物动作	Character animations
+可直接设置门轴和开合方向	Set the hinge and swing direction directly
+人物伸手、上下车姿势与开门时序仍由参考车动画控制	The reference animations still control reaching, entry, exit and door timing
+切换参考车会同时更换座位和操控	Changing the reference vehicle also changes seating and handling
+只有车门支持反向开合	Only doors can reverse their opening direction
+车门支架与门板的转轴不一致	The door support and panel have different hinge axes
+支架与门板同轴	Support and panel axes aligned
+反向开合	Reverse swing
+吸附门缝	Snap to seam
+选门缝或手动设轴	Pick a seam or set your own axis
+试开后可反向	Test the door and reverse the swing if needed
+人物动作仍由游戏控制	The game controls character animations
+同组固定件	Fixed group member
+件同组零件固定在车身	parts in this group stay on the body
+若应随门运动	If they should move with the door
+请在「增减成员」中点选标记处	select the marked parts in “Edit members”

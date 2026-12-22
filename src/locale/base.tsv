@@ -1,0 +1,607 @@
+扩展未声明正确的版本	Invalid extension version
+类型	Type
+标识或名称	ID or name
+重复扩展	Duplicate extension
+扩展	Extension
+缺少	Missing
+未安装此模块	Module not installed
+未命名车辆	Untitled vehicle
+旋转轴记录无效	Invalid rotation axis
+请检查轴线的两个端点	Check both axis endpoints
+方向盘旋转轴和旧支点不能同时使用	Use either the steering axis or the old pivot
+不支持此工程版本	Unsupported project version
+请使用兼容版本打开	Open in a compatible version
+几何分组记录无效	Invalid geometry groups
+方向盘支点无效	Invalid steering pivot
+轮距调整超出范围	Track width out of range
+排气位置无效	Invalid exhaust position
+尾翼运动设置无效	Invalid wing motion
+灯点密度设置无效	Invalid light density
+制作选项无效	Invalid build options
+车标图案开关无效	Invalid badge artwork option
+车身位置无效	Invalid body position
+涂装选项错误	Invalid livery options
+车身涂装的位置	Livery placement
+大小或局部调整无效	size or local adjustment is invalid
+涂装图片无效	Invalid livery image
+请重新导入	Import it again
+编译选项错误	Invalid build settings
+制作记录无效	Invalid build record
+编译凭据不完整	Incomplete build metadata
+工程字段无效	Invalid project field
+此参考车沿用原车操控	This donor uses stock handling
+不能启用	Cannot enable
+独立操控	Custom handling
+工程版本号无效	Invalid project version
+工程数据缺失	Missing project data
+分件材质或运动设置无效	Invalid material or motion
+分件修改无效	Invalid part edit
+原生坐标修改无效	Invalid game UV edit
+操控参数超出参考范围	Handling value outside the suggested range
+试车状态无效	Invalid test state
+制作进度无效	Invalid progress
+请检查工程文件	Check the project file
+车门	Doors
+前盖	Hood
+后盖	Trunk
+尾翼	Wing
+后视镜	Mirrors
+座椅	Seats
+方向盘	Steering wheel
+车牌	Plates
+玻璃	Glass
+车轮	Wheels
+此窗口无法使用本地草稿	Local drafts are unavailable in this window
+请将工程另存为文件	Save the project to a file
+草稿缺失或已损坏	Draft missing or damaged
+请打开之前保存的工程文件	Open the previously saved project
+草稿编号无效	Invalid draft ID
+请重新选择	Select again
+本地空间不足	Insufficient local storage
+草稿未更新	Draft not updated
+请另存工程文件	Save a project file
+工程太大	Project too large
+无法保存本地草稿	Cannot save local draft
+请先选择要制作的车辆	Choose a vehicle first
+模型与当前工程不匹配	Model does not match the project
+未更新草稿	Draft not updated
+找不到这份草稿	Draft not found
+左座椅	Left seat
+右座椅	Right seat
+左前灯	Left headlight
+右前灯	Right headlight
+左尾灯	Left taillight
+右尾灯	Right taillight
+中央尾灯	Center taillight
+左刹车灯	Left brake light
+右刹车灯	Right brake light
+左倒车灯	Left reverse light
+右倒车灯	Right reverse light
+左后转向灯	Rear left signal
+右后转向灯	Rear right signal
+左前转向灯	Front left signal
+右前转向灯	Front right signal
+左侧转向灯	Left side signal
+右侧转向灯	Right side signal
+第二左侧转向灯	Left side signal 2
+第二右侧转向灯	Right side signal 2
+左远光	Left high beam
+右远光	Right high beam
+左日行灯	Left DRL
+右日行灯	Right DRL
+牌照灯	Plate light
+第二牌照灯	Plate light 2
+前牌	Front plate
+后牌	Rear plate
+车身	Body
+支架	Bracket
+铰链	Hinge
+镜	Mirror
+盖板	Cover
+保险杠	Bumper
+扰流板	Spoiler
+无法在工程内保存	Cannot save in project
+工程文件重名	Duplicate project file
+工程资料超过	Project data exceeds
+请减少精细切割次数	Reduce the number of precision cuts
+工程超过	Project exceeds
+上限	limit
+工程中有未支持或重复的文件	Unsupported or duplicate project files
+工程大小或存储格式错误	Invalid project size or format
+工程缺少	Project missing
+工程含无效字段	Invalid project fields
+无法识别此工程	Unknown project type
+工程文件缺失	Missing project files
+文件校验失败	File verification failed
+新增车工程缺少匹配的参考车	Add-on project has no matching donor
+新增车工程校验失败	Add-on verification failed
+源模型与工程不匹配	Source and project do not match
+模型分件不匹配	Model parts do not match
+左	Left
+右	Right
+磨砂碳纤	Matte carbon
+亮黑饰板	Gloss black trim
+格栅深处	Grille recess
+隔热玻璃	Tinted glass
+灯组外壳	Lamp housing
+日间行车灯	Daytime running lights
+尾灯	Taillights
+轮胎	Tire
+锻造轮辋	Forged rim
+高光切边	Polished edge
+金属刹车盘	Metal brake disc
+刹车卡钳	Brake caliper
+珐琅	Enamel
+前	Front
+轮辋	Rim
+切削面	Machined face
+内筒	Barrel
+制动盘	Brake rotor
+散热孔	Vents
+卡钳	Caliper
+尾部盖板	Rear cover
+车身上围	Upper body
+前舱盖	Front hood
+门缝	Door seam
+后翼子板	Rear fender
+前翼子板	Front fender
+轮眉	Arch trim
+轮拱	Wheel arch
+底盘	Chassis
+侧裙	Side skirt
+门把手	Door handle
+侧进气口	Side intake
+前盖导风槽	Hood vent
+平整底板	Flat floor
+前保险杠	Front bumper
+后保险杠	Rear bumper
+车顶	Roof
+挡风玻璃	Windshield
+挡风玻璃密封条	Windshield seal
+车窗框	Window frame
+侧窗	Side window
+后立柱	Rear pillar
+前立柱	A-pillar
+车顶边梁	Roof rail
+后立柱外沿	Outer rear pillar
+镜座	Mirror base
+后视镜壳	Mirror housing
+镜片	Mirror glass
+座舱内壁	Cabin wall
+运动座椅	Sport seat
+座椅头枕	Headrest
+仪表台	Dashboard
+中控台	Center console
+方向盘标	Steering wheel badge
+前部格栅	Front grille
+格栅鳍片	Grille fins
+进气口镀铬边	Chrome intake trim
+大灯总成	Headlight assembly
+日行灯	DRL
+投射透镜	Projector lens
+尾灯框	Taillight trim
+尾嘴	Exhaust tip
+排气内壁	Exhaust lining
+前唇	Front splitter
+后扩散器	Rear diffuser
+尾部导流板	Rear deflector
+前标	Front badge
+前标饰线	Front badge trim
+尾部车牌	Rear plate
+尾翼立柱	Wing support
+尾翼端板	Wing endplate
+发动机盖百叶	Engine cover vents
+喷漆隔离检查	Paint isolation check
+车漆和固定部件可能共用材质	Paint and fixed parts may share materials
+换色时核实车标	After repainting check the badges
+座舱和玻璃	interior and glass
+保留原车身份	Keep the original vehicle ID
+替换指定车型的外观	Replace an existing vehicle's appearance
+原车型内部名	Original model ID
+所有使用该槽位的原车都会受影响	All vehicles in this slot will be affected
+若要保留原车	To keep the original
+请使用添加路线	use Add new vehicle
+添加新车	Add new vehicle
+使用独立车型身份	Use a unique vehicle ID
+与原车同时存在	Keep both vehicles available
+新增车型内部名	New vehicle ID
+新车需要自己的车型定义及启动注册	A new vehicle needs its own definition and startup registration
+模型和索引都不能代替车辆定义	Models and menu entries alone cannot register a vehicle
+五项操控	Handling settings
+车重	Mass
+影响碰撞和惯性表现	Affects collisions and inertia
+制动力	Brake force
+相同初速下比较制动距离	Compare stopping distance at the same speed
+最大转向角	Steering lock
+低速满舵比较转弯半径	Compare turning radius at full lock at low speed
+发动机惯量	Engine inertia
+比较转速变化和油门响应	Compare rev changes and throttle response
+悬挂高度	Ride height
+检查离地间隙和轮拱穿插	Check ground and wheel arch clearance
+填写车型名称和正确的英文内部名	Enter a display name and a valid model ID
+新增车辆不能使用原车或保留的内部名	Stock and reserved IDs cannot be used
+此参考车缺少经过完整验证的独立定义	No verified definition for this donor
+请选择支持新增的底车	Choose a supported add-on donor
+此底车新增车型沿用原车操控	This donor uses stock handling
+请取消	Clear
+独立绑定	custom binding
+替换与还原	Replacement and restore
+菜单和车流都显示新车	Check the new vehicle in traffic and in the menu
+停用后恢复原车	Disable it to restore the original
+仍是原车或有旧部件	Original vehicle or leftover parts
+查实际挂载目录	Check the active mount directory
+其他覆盖包和三档文件	other overrides and the three model files
+仅在改装后出错时	If only modified vehicles have issues
+对照原车套件	check the original upgrade kits
+注册与共存	Registration and coexistence
+重启后先单刷新车	After restarting spawn the new vehicle first
+再刷参考车	then spawn the donor
+确认两辆车都能开	Check that both can be driven
+菜单有名字	Listed in the menu
+刷不出来	but cannot spawn
+检查启动清单	Check the startup list
+车辆定义和本次注册	vehicle definition and current session registration
+刷新索引不能代替重启	Restart after updating the index
+新增	Add-on
+精细模型与切档	Detail and LOD switching
+从远处靠近再返回	Approach from a distance and move away
+对比车身	Compare the body
+座舱	interior
+轮组	and wheels
+方块车或远处变回原车	Blocky model or stock car at a distance
+先核对三份模型	Check all three model files
+车身外壳和部件关联	body shell and part links
+高模就绪标志只能辅助判断	The high-detail flag is only a clue
+车标与独立贴图	Badges and custom textures
+单刷观察彩色图案	Spawn one vehicle and inspect the colors
+换色后再次核对	Repaint and check again
+白标	White badges
+浮雕或图案错误	embossing or wrong artwork
+参照	Reference
+先确认可见面	Check visible faces first
+图集	atlas
+私有依赖登记及读取	private texture registration and reads
+数据已读取仍发白	If loaded textures still appear white
+再检查材质与基础	check materials and base
+车灯与光束	Lights and beams
+夜间逐组测试近远光	At night test low and high beams
+刹车	brakes
+倒车	reverse
+左右转向和双闪	turn signals and hazards
+残留亮点或照路反向	Stray lights or incorrect beams
+区分灯面	Check the lens
+灯点和照路光源	light points and road beams separately
+逐组关闭	Turn off one group at a time
+叠加对照原车灯位	Compare with original lamp positions
+保留正常发光面	Keep working emitters
+游戏内涂装	In-game livery
+先清空底车菜单图案	Clear stock livery in the game first
+检查自定义涂装的门缝	Check door seams
+开合和远近切换	opening and LOD changes
+涂装错位或内饰染色	Misaligned livery or tinted interior
+比较成品涂装和实车	Compare the built livery with the game
+接缝问题用棋盘格检查并局部校正	Inspect seams with the checkerboard and adjust locally
+图案缺失时先确认完整车包和贴图组件已加载	If missing check the full package and texture loader
+自然上下车	Entering and exiting
+分别步行从左右开门	Approach each door on foot
+观察方向盘	Watch the steering wheel
+座椅和人物动作	seats and character movement
+进不去或坐姿错位	Cannot enter or incorrect seating
+与同方式生成的原车对照	Compare with the stock car spawned the same way
+再检查门轴与座位	Check hinges and seats
+直接进车不能证明开门正常	Spawning inside skips the door test
+车窗与门板	Windows and door panels
+开关侧窗	Open and close side windows
+分别打破左右玻璃	Break each side separately
+观察门板与把手	Watch the door panels and handles
+三角窗偏移或门板消失	Quarter window offset or panel disappears
+检查关闭动作的驱动基准	Check the closing motion reference
+玻璃还在而门消失时	If glass remains when a door disappears
+另试只打对侧后视镜	try damaging just the opposite mirror
+后盖与取物	Trunk and item access
+开合后盖	Open and close the trunk
+实际比较开盖和闭盖时能否取物	Try moving items with the trunk open and closed
+尾盖穿插或闭盖可取物	Trunk clipping or item access when closed
+检查锁扣	Check the latch
+撑杆	struts
+碰撞归属和实际物品转移	collision links and actual item transfer
+只看到界面提示不能判定	A screen prompt alone is inconclusive
+号牌位置与随动	Plate position and movement
+检查前后牌间隙	Check both plate clearances
+夜间照明和远近切换	night lighting and LOD changes
+分别核对号牌与灯具的安装位置	Check plate and lamp mounts separately
+号牌错位	Plate misaligned
+重叠或跟错部件	overlapping or linked to the wrong part
+返回定位车牌	Go back to Plates
+分别检查前牌	Check the front plate
+后牌的安装面和跟随对象	and rear plate surfaces and parent parts
+牌照灯可在灯光步骤单独绑定	Bind plate lamps in Lights
+独立损坏与维修	Independent damage and repair
+只击落左镜	Knock off the left mirror only
+检查右门	Check the right door
+用同一辆车维修	Repair the same vehicle
+再换侧测试	then test the other side
+打左镜	Left mirror hit
+右门消失	Right door disappears
+先运行原生预检核对骨架遍历	Run a game file check on the rig first
+对照镜片碎裂	Compare cracked glass
+悬挂和整镜脱落	dangling mirrors and detached mirrors
+骨骼复位不保证显示	Resetting bones may not restore visibility
+驾驶和车损	Driving and damage
+固定路线与初速测试刹车	Test braking on the same route at the same speed
+转向	Steering
+悬挂	Suspension
+轻擦和重撞	scrapes and impacts
+压路肩重损或碰撞闪退	Severe damage on curbs or crash on impact
+退回上一个可用版本	Roll back to the last working version
+检查玻璃	Check glass
+车牌和脱落引用	plates and detachable part links
+不要用提高底盘掩盖错误绑定	Do not raise ride height to hide incorrect bindings
+存档与重启	Saves and restarts
+在隔离测试环境重启并读测试档	Restart in a test profile and load a test save
+核实原车	Check the stock vehicle
+其他模组和停用恢复	other mods and restoration after disabling
+其他环境显示不同	Different look on another PC
+比较模型及纹理清单	Compare model and texture lists
+加载顺序	load order
+版本和画质	version and graphics settings
+模型摘要一致仍可能有纹理差异	Identical models can use different textures
+试车核对	Test drive checklist
+模型输入	Model input
+未载入源模型	No source model loaded
+可以仅用已编译的原生文件做预检	You can check built game files alone
+源模型已读取	Source model loaded
+个可见分件	visible parts
+张纹理引用	texture references
+有未识别的部件	Some parts were not recognized
+请检查是否需要手动指定	Review and assign roles as needed
+模型提示	Model notes
+保存工程	Save project
+导出编辑后的	Export edited
+请先载入	First load
+导出试车记录	Export test log
+导出操控方案	Export handling preset
+没有独立的	No separate
+操控方案	handling preset
+导出制作资料	Export build files
+说明	Readme
+此包是制作资料	This package contains build files
+目标环境	Target environment
+需要另行准备的原生资源	Additional game assets required
+和操控方案尚未编译到原生文件	and handling presets have not been compiled into game files
+不得用清单覆盖已有配置	Do not overwrite existing profiles with the manifest
+源模型或编译配置已经变化	Source or build settings changed
+请重新编译或撤销相应修改	Rebuild or undo the changes
+未通过原生预检	Game file check failed
+中查看缺失或冲突项	to see missing or conflicting files
+游戏灯点	Game lights
+此成品缺少灯点表	The build is missing its lighting table
+请重新制作	Rebuild the vehicle
+车标图案	Badge artwork
+车身涂装	Body livery
+内饰材质	Interior materials
+此成品缺少车标	Missing badge
+涂装或内饰资源	livery or interior data
+原生资源暂存包	Staged game assets
+替换车型	Vehicle replacement
+模型覆盖包	model override package
+此包未生成本机启动目录和原车关联	Local startup and stock links are not included
+需匹配的宿主完成启动准备与注册	Requires a compatible host for startup and registration
+不要直接覆盖全局索引	Do not overwrite the global index
+请使用	Use
+工坊	PROJECT OASIS
+或更新版本安装完整车辆包	or later to install the full package
+单独复制三个模型文件将缺少附加资源	Copying just the three models omits required files
+关闭游戏	Close the game
+使用已启用	Use an enabled
+的独立测试目录	test directory
+检查同名冲突后	Check for name conflicts
+按目录放入	Install following the folder structure in
+停用时移出本包的专属子目录	Remove this package's folder to disable it
+参考车为	Donor
+沿用原厂操控和部件	Uses stock handling and parts
+或更新版本完成注册	or later to register
+本车包含灯点目录	This vehicle includes a lighting catalog
+同目录只可启用一份	Only one override per catalog may be active
+切换前请停用另一份	Disable the other package before switching
+静态几何候选	Static geometry preview
+保留模板关联	Template bindings preserved
+交互和车损需另行验证	Test interaction and damage separately
+外部原生文件	External game files
+编辑未编入	Edits not included
+外部贴图库	External textures
+额外脚本和操控目录不会自动合入	scripts and handling tables are not merged automatically
+请核对车辆依赖	Check vehicle dependencies
+在隔离配置重启并实测	Restart and test in a separate profile
+导出原生资源包	Export game assets
+没有找到	Could not find
+请选择含有	Select a folder containing
+的车辆目录	vehicle files
+或直接拖入	or drop a
+贴图和预览网页不能单独导入	Textures and preview pages cannot be imported on their own
+找到的	All matching
+均超过	exceed
+请减小模型体积	Reduce model size
+目录过大或层级过深	Too many files or nested folders
+请直接选择单辆车的文件夹	Select a single vehicle folder
+超级跑车	Supercars
+迈凯伦塞纳	McLaren Senna
+迈凯伦塞娜	McLaren Senna
+麦克拉伦	McLaren
+森纳	Senna
+布加迪迪沃	Bugatti Divo
+布加迪迪瓦	Bugatti Divo
+跑车	Sports cars
+奔驰	Benz
+级改装	Class custom
+第二代	2nd generation
+系	Series
+敞篷版	Convertible
+双门轿跑	Coupe
+第三代双门版	3rd generation coupe
+第一代	1st generation
+第三代	3rd generation
+第四代	4th generation
+肌肉车	Muscle cars
+年代	s
+第六代敞篷版	6th generation convertible
+凤凰	Phoenix
+火鸟	Firebird
+庞蒂亚克	Pontiac
+第五代	5th generation
+野马	Mustang
+第一代敞篷版	1st generation convertible
+第二代皮卡	2nd generation pickup
+轿车	Sedans
+及	and
+第八代	8th generation
+年代末	late
+第三代四门版	3rd generation sedan
+款	model
+级四门轿车	Class sedan
+第六代	6th generation
+第二代三厢版	2nd generation sedan
+第七代	7th generation
+年改款	facelift
+第十代	10th generation
+美规	US version
+兼有	with
+等设计元素	design cues
+旅行版	Wagon
+改款	Facelift
+年前后	approx.
+出租车	Taxi
+的士	Cab
+级	Class
+前脸	front end
+概念皮卡	Concept pickup
+四门	Four-door
+第十一代	11th generation
+初代	Original
+皮卡	Pickups
+双后轮长货厢	Dually long bed
+年代方正车身	square body
+年款造型	styling
+第二代改款	2nd generation facelift
+风格	style
+北美版	North American version
+复兴概念设计	Revival concept
+皮卡化造型	Pickup conversion
+第四代双后轮版	4th generation dually
+越野车	Off-road
+年代单座管架沙地车	single-seat dune buggy
+越野改装	Off-road conversion
+高架沼泽车	Swamp buggy
+速度与激情	Fast & Furious
+定制	Custom
+越野运输车	Off-road truck
+多用途并排座越野车	Utility side-by-side
+双座越野车	Two-seat off-roader
+升高底盘的敞篷沙地改装	Lifted open dune conversion
+巨轮改装	Monster truck
+厢型车	Vans
+第二代厢式车	2nd generation van
+厢式配送车	Delivery van
+餐车	Food truck
+第一代早期款	Early 1st generation
+第四代货运版	4th generation cargo van
+第四代客运版	4th generation passenger van
+第四代改款	4th generation facelift
+房车	RV
+大型房车	Motorhome
+摩托车	Motorcycles
+自行车	Bicycles
+卡车	Trucks
+客车	Buses
+租赁巴士	Rental bus
+机场巴士	Airport bus
+公交车	City bus
+巴士	Bus
+长途巴士	Coach
+应急车辆	Emergency
+警车	Police
+防暴车	Riot truck
+救护车	Ambulance
+消防车	Fire engine
+军用	Military
+坦克	Tank
+工程车	Construction
+挖掘机	Excavator
+推土机	Bulldozer
+叉车	Forklift
+吊车	Crane
+自卸车	Dump truck
+作业车	Utility
+拖车	Trailers
+清障车	Tow truck
+拖拉机	Tractor
+高尔夫球车	Golf cart
+广告	Advertising
+行李	Baggage
+干草	Hay
+船用	Boat
+货运	Freight
+鹅颈	Gooseneck
+谷物	Grain
+厢式	Box
+车辆运输	Car transporter
+油罐	Tanker
+发电机	Generator
+航空燃油	Jet fuel
+牲畜	Livestock
+摩托	Motorbike
+小型	Small
+熏烤	Smoker
+自卸	Tipper
+船只	Boats
+皮划艇	Kayak
+海岸警卫队	Coast Guard
+直升机	Helicopters
+警用直升机	Police helicopter
+飞机	Aircraft
+战斗机	Fighter
+轨道交通	Rail
+火车	Train
+火车车厢	Rail car
+货运火车	Freight train
+货运车厢	Freight car
+谷物车厢	Grain car
+地铁	Subway
+油罐车厢	Tank car
+代步工具	Mobility
+代步车	Scooter
+轮椅	Wheelchair
+特殊变体	Special variants
+损坏巴士	Damaged bus
+巴士碎片	Bus debris
+奥迪	Audi
+宾利	Bentley
+宝马	BMW
+布加迪	Bugatti
+别克	Buick
+凯迪拉克	Cadillac
+雪佛兰	Chevrolet
+克莱斯勒	Chrysler
+道奇	Dodge
+法拉利	Ferrari
+福特	Ford
+本田	Honda
+悍马	Hummer
+英菲尼迪	Infiniti
+捷豹	Jaguar
+吉普	Jeep
+兰博基尼	Lamborghini
+路虎	Land Rover
+雷克萨斯	Lexus
+林肯	Lincoln
+迈凯伦	McLaren
+梅赛德斯	Mercedes
+三菱	Mitsubishi
+日产	Nissan
+尼桑	Nissan
+保时捷	Porsche
+劳斯莱斯	Rolls-Royce
+斯巴鲁	Subaru
+特斯拉	Tesla
+丰田	Toyota
+大众	Volkswagen

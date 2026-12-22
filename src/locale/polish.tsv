@@ -1,0 +1,193 @@
+正在处理	Processing
+号	No.
+前挡风玻璃	Windshield
+后挡风玻璃	Rear window
+前挡风玻璃密封条	Windshield seal
+后挡风玻璃密封条	Rear window seal
+左后翼子板	Left rear quarter panel
+左车门	Left door
+左前翼子板	Left front fender
+左门缝	Left door seam
+左侧裙	Left side skirt
+左门把手	Left door handle
+左侧进气口	Left side intake
+左前盖导风槽	Left hood vent
+左后立柱	Left rear pillar
+左前立柱	Left front pillar
+左车顶边梁	Left roof rail
+左车窗框	Left window frame
+左后立柱外沿	Left rear pillar trim
+左运动座椅	Left sport seat
+左大灯总成	Left headlight assembly
+左投射透镜	Left projector lens
+左尾灯框	Left taillight trim
+左尾嘴	Left exhaust tip
+左前轮拱	Front left wheel well
+左前轮胎	Front left tire
+左前内筒	Front left inner barrel
+左前轮辋	Front left rim
+左前切削面	Front left machined face
+左前制动盘	Front left brake disc
+左前散热孔	Front left cooling vents
+左前卡钳	Front left caliper
+左后轮拱	Rear left wheel well
+左后轮胎	Rear left tire
+左后内筒	Rear left inner barrel
+左后轮辋	Rear left rim
+左后切削面	Rear left machined face
+左后制动盘	Rear left brake disc
+左后散热孔	Rear left cooling vents
+左后卡钳	Rear left caliper
+右后翼子板	Right rear quarter panel
+右车门	Right door
+右前翼子板	Right front fender
+右门缝	Right door seam
+右侧裙	Right side skirt
+右门把手	Right door handle
+右侧进气口	Right side intake
+右前盖导风槽	Right hood vent
+右后立柱	Right rear pillar
+右前立柱	Right front pillar
+右车顶边梁	Right roof rail
+右车窗框	Right window frame
+右后立柱外沿	Right rear pillar trim
+右运动座椅	Right sport seat
+右大灯总成	Right headlight assembly
+右投射透镜	Right projector lens
+右尾灯框	Right taillight trim
+右尾嘴	Right exhaust tip
+右前轮拱	Front right wheel well
+右前轮胎	Front right tire
+右前内筒	Front right inner barrel
+右前轮辋	Front right rim
+右前切削面	Front right machined face
+右前制动盘	Front right brake disc
+右前散热孔	Front right cooling vents
+右前卡钳	Front right caliper
+右后轮拱	Rear right wheel well
+右后轮胎	Rear right tire
+右后内筒	Rear right inner barrel
+右后轮辋	Rear right rim
+右后切削面	Rear right machined face
+右后制动盘	Rear right brake disc
+右后散热孔	Rear right cooling vents
+右后卡钳	Rear right caliper
+左前	Front left
+左后	Rear left
+右前	Front right
+右后	Rear right
+左前轮心	Front left wheel center
+左后轮心	Rear left wheel center
+右前轮心	Front right wheel center
+右后轮心	Rear right wheel center
+看前轮	View front wheels
+看后轮	View rear wheels
+对齐前轮	Align front wheels
+对齐后轮	Align rear wheels
+近看左前轮	Inspect front left wheel
+近看右前轮	Inspect front right wheel
+近看左后轮	Inspect rear left wheel
+近看右后轮	Inspect rear right wheel
+胎外沿偏差 · mm	Offset (mm)
+源胎轮廓	Outline
+相对源胎	Source
+轮拱估算	Arch est.
+胎宽 × 外径 · mm	W × OD (mm)
+可选，自动命名	Optional, auto-named
+可选原车安装点或固定车身。	Choose a stock mount or the fixed body.
+可选固定车身。	Choose the fixed body.
+左侧	Left
+右侧	Right
+前轮距调整量（毫米）	Front track adjustment (mm)
+后轮距调整量（毫米）	Rear track adjustment (mm)
+前轮距调节	Adjust front track
+后轮距调节	Adjust rear track
+已核对原车胎宽和外径。轮毂造型为示意。	Stock tire width and diameter verified. Rim design is illustrative.
+对齐源模型胎外沿	Align to source tire edges
+参考车轮心	Donor wheel center
+已确认	Confirmed
+点击模型，把零件加入或移出橙色范围	Click the model to add or remove parts from the orange selection
+源模型，可拖动旋转	Source model, drag to rotate
+可选	Optional
+游戏文件	Game files
+打开游戏	Open game
+左前轮眉	Front left wheel arch
+右前轮眉	Front right wheel arch
+左后轮眉	Rear left wheel arch
+右后轮眉	Rear right wheel arch
+左镜座	Left mirror mount
+右镜座	Right mirror mount
+左后视镜座	Left mirror mount
+右后视镜座	Right mirror mount
+左后视镜壳	Left mirror housing
+右后视镜壳	Right mirror housing
+左镜壳	Left mirror housing
+右镜壳	Right mirror housing
+左后视镜片	Left mirror glass
+右后视镜片	Right mirror glass
+左镜片	Left mirror glass
+右镜片	Right mirror glass
+左座椅头枕	Left headrest
+右座椅头枕	Right headrest
+点击模型，把零件加入或移出橙色范围。	Click the model to add or remove parts from the orange selection.
+喷漆分件	Painted parts
+组内分件	Group members
+车损与镜	Damage & mirrors
+车牌	Plate
+车标	Badges
+试车	Test drive
+离线安装 F4	Install F4 offline
+此包是制作资料，不能直接安装。	This kit contains source files. Build a vehicle package before installation.
+目标环境 VISE 0.9.0	Target environment · VISE 0.9.0
+GLB 和操控方案尚未编译到原生文件。不得用清单覆盖已有配置。	The GLB and handling plan still need to be compiled. Keep your existing configuration intact.
+新增车型 · 原生资源暂存包	Add-on vehicle · Staged native files
+替换车型 · VISE 0.9.0 模型覆盖包	Replacement vehicle · VISE 0.9.0 model override
+此包未生成本机启动目录和原车关联。需匹配的宿主完成启动准备与注册。不要直接覆盖全局索引。	Use a compatible host to prepare the local launch folder and register the vehicle. Do not overwrite the global index.
+请使用 Windows 版 PROJECT OASIS 0.9.0 或更新版本安装完整车辆包，单独复制三个模型文件将缺少附加资源。	Install the complete package with PROJECT OASIS for Windows 0.9.0 or later. Copying the three model files alone omits additional resources.
+关闭游戏，使用已启用 vise-vfs 的独立测试目录。检查同名冲突后，按目录放入 mods/stream。停用时移出本包的专属子目录。	Close the game and use an isolated test folder with vise-vfs enabled. Check for name conflicts, then copy the folder tree to mods/stream. To disable, move the package folder out.
+参考车为	Donor vehicle
+，沿用原厂操控和部件，请使用 Windows 版 PROJECT OASIS 0.9.0 或更新版本完成注册。	 uses stock handling and parts. Register with PROJECT OASIS for Windows 0.9.0 or later.
+本车包含灯点目录	Included light catalog
+。同目录只可启用一份，切换前请停用另一份。	. Only one catalog can be active in this folder. Disable the previous one first.
+静态几何候选。保留模板关联，外观、交互和车损需另行验证。	This static build retains the donor bindings. Check appearance, interactions and damage in game.
+外部原生文件。GLB 编辑未编入。	External native files. GLB edits are excluded.
+外部贴图库、额外脚本和操控目录不会自动合入。请核对车辆依赖，在隔离配置重启并实测。	External texture libraries, additional scripts and handling catalogs require separate setup. Check dependencies, then restart and test in an isolated profile.
+引擎声音	Engine audio
+未指定	Unspecified
+通用汽车	Generic car
+轮面检查	Wheel face check
+自动修复明确反向的轮胎	Repair clearly reversed tyres
+自动修复胎面和双面轮盖	Repair treads and double-sided wheel covers
+右轮挂载方向	Right wheel mounting
+补偿游戏右轮旋转	Compensate for game rotation
+保留源模型方向	Keep source orientation
+补面轮位	Wheels with restored faces
+右轮补偿	Right wheel correction
+右轮挂载方向无效	Invalid right wheel mounting option
+只检查	Check only
+不自动修复	No automatic repair
+导出时的面朝向	Export face orientation
+跟随轮面检查	Use wheel settings
+反转此分件的面和法线	Reverse faces and normals for this part
+无需选择参考车	No donor car needed
+可导出独立包	Export an independent bundle
+不会修改车库	The garage stays unchanged
+游戏文件或存档	Game files or saves
+面朝向设置与模型不匹配	Face orientation does not match this model
+底盘挂载	Chassis mount
+本车模型	Own model
+待核对	Check
+四轮实体材质	Opaque wheel shaders
+胎面朝外	Outward treads
+自动修复分件	Auto-corrected parts
+外观来源	Appearance
+原色图集	Source atlas
+近似车漆色	Closest paint colour
+中性材质	Neutral materials
+原色图集需要独立贴图组件	Source atlases require the texture component
+玻璃和车灯单独处理	Glass and lights are handled separately
+主漆源色	Source paint
+底色贴图	Colour textures
+未识别到车漆分件，保留默认车漆。	No paint panel detected. Default colour retained.
+部分图像未能解码，相关分件仅使用材质底色。	Some images could not be decoded. These parts use the base colour only.
+请检查胎面朝向，可拆分后按分件反转。	Check the tread direction. Split loose parts before reversing an individual section.

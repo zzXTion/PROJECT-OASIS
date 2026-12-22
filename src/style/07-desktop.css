@@ -1,0 +1,98 @@
+#desk{position:fixed;z-index:8;inset:0;overflow:auto;background:#0d1014;color:#f6f7fb;--ink:#f6f7fb;--muted:#aab3c1;--line:#30363f;--accent:#ff623b;--panel:#171c22;--soft:#232932;color-scheme:dark}
+#desk[hidden],#desk [hidden]{display:none}
+#desk .dw-top,#desk .dw-head,#desk .dw-between,#desk .dw-detail,#desk .dw-controls,#desk .dw-row,#desk .dw-dock,#desk .dw-top nav{display:flex;align-items:center;gap:12px}
+#desk .dw-top{position:sticky;top:0;z-index:2;height:74px;padding:0 clamp(24px,5.4vw,90px);background:#0d1014f5;border-bottom:1px solid #ffffff12;backdrop-filter:blur(16px)}
+#desk .dw-top nav{position:static;flex-direction:row;background:none;padding:0;width:auto;overflow:visible;border:0;height:auto}
+.dw-brand{margin-right:28px}
+.dw-brand .brand svg{color:var(--accent)}
+#desk .dw-button{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:39px;border-radius:9px;border:1px solid #ffffff15;background:#282e37;color:#f5f7fb;font-weight:600;font-size:14px;line-height:1.4;padding:10px 16px;white-space:nowrap}
+#desk .dw-button:hover:not(:disabled){background:#3b424c}
+#desk .dw-button.primary{background:#ff623b;border-color:transparent;color:#120a07;padding:12px 21px}
+#desk .dw-button.primary:hover:not(:disabled){background:#ff805b}
+#desk .dw-button.nav,#desk .dw-button.muted,#desk .dw-button.back{background:transparent;border-color:transparent;color:var(--muted)}
+#desk .dw-button.back{margin-left:auto}
+#desk .dw-button.wide{width:100%;margin:12px 0 0}
+#desk .dw-button.emphasis{background:#38261f;color:#ff9779}
+#desk .dw-button.danger{color:#ffa789}
+#desk .dw-body{width:min(1136px,91vw);margin:0 auto;padding:clamp(28px,4.5vh,65px) 0 60px}
+#desk .dw-body.settings,#desk .dw-body.inspect,#desk .dw-body.history,#desk .dw-body.run{max-width:1040px}
+#desk .dw-head,#desk .dw-between,#desk .dw-detail{justify-content:space-between}
+#desk .dw-head{margin-bottom:20px}
+#desk h1{font-size:clamp(25px,2.35vw,36px);letter-spacing:-.04em;outline:none}
+#desk h2{font-size:19px;letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}
+#desk .dw-intro{font-size:15px;margin:-8px 0 24px}
+#desk .dw-columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr);gap:20px;align-items:start}
+#desk .delivery{grid-template-columns:1.3fr 1fr}
+#desk .dw-card{padding:24px 26px;background:var(--panel);border:1px solid #ffffff0e;border-radius:18px;min-width:0;overflow:hidden}
+#desk .dw-card+.dw-card:not(.dw-entry){margin-top:18px}
+#desk p{color:var(--muted);line-height:1.7;overflow-wrap:anywhere;font-size:14px}
+#desk .dw-card h2+p,#desk .dw-button+p{margin-top:10px}
+#desk .dw-row,#desk .dw-detail{padding:13px 0;border-bottom:1px solid var(--line)}
+#desk .dw-row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#desk .dw-row p{font-size:13px}
+.dw-tag{display:inline-flex;align-items:center;gap:5px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.5;padding:5px 10px;color:#d8dde7;background:#303743}
+.dw-check,.dw-tag.amber{color:#ffc87a}
+.dw-tag.amber{background:#483520}
+.dw-check.yes,.dw-tag.green{color:#78e5bf}
+.dw-tag.green{background:#153b32}
+#desk .dw-controls{gap:9px;flex-wrap:wrap;margin-top:18px}
+#desk .dw-label{display:block;color:#bbc3cf;margin:12px 0 3px;font-size:13px}
+#desk #dw-trial p{font-size:13px;line-height:1.55;margin:7px 0}
+#desk #dw-trial .dw-label{margin-top:15px;color:var(--ink);font-weight:600}
+#desk #dw-trial select{max-width:100%;text-overflow:ellipsis;font-weight:400}
+#desk #dw-trial .primary{margin-top:14px}
+#desk select,#desk textarea{background:#101419;color:var(--ink);border:1px solid #3c424e;margin-top:6px;padding:11px}
+#desk .dw-warn,#desk #dw-alert,#desk .dw-success{font-size:13px;padding:12px 15px;border-radius:8px;color:#ffd495;background:#372a1d;margin:14px auto;overflow-wrap:anywhere}
+#desk #dw-alert{color:#ffb79f;background:#40251c}
+#desk .dw-success{background:#15342d;color:#7fe6c3}
+#desk .dw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+#desk .dw-entry{padding:20px}
+#desk .dw-entry .dw-button{padding:8px 12px}
+#desk .dw-image{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 60%,#49525b 0%,#252b33 57%,#1c2229 100%);overflow:hidden;margin:-20px -20px 18px}
+#desk .dw-image img{display:block;width:100%;height:100%;object-fit:contain}
+#desk .dw-image .dw-tag{position:absolute;top:13px;right:13px}
+#desk .dw-blank{text-align:center;color:var(--muted)}
+#desk .dw-car .dw-image{margin:-24px -26px 22px}
+#desk #dw-view canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+#desk #dw-view canvas:active{cursor:grabbing}
+#desk .dw-columns>aside{background:none;border:none;padding:0;margin:0;overflow:visible;width:auto}
+#desk .dw-columns>aside.dw-card{background:var(--panel);padding:22px}
+#desk details{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+#desk .dw-center{text-align:center;padding:54px 24px}
+#desk .dw-center>svg{color:#ff805c;margin-bottom:20px}
+#desk .dw-center .dw-button{margin:25px 4px 0}
+#desk .dw-dock{position:sticky;bottom:18px;margin:24px auto 0;padding:17px 22px;border-radius:14px;border:1px solid #3e454e;background:#1d232bf5;box-shadow:0 8px 32px #0004}
+#desk .dw-dock>div{flex:1}
+#desk .dw-dock p{font-size:12px}
+#desk .dw-vice{padding:14px 17px;background:#1c232b;border:1px solid #323c48;border-radius:12px;margin:14px 0;flex-wrap:wrap}
+#desk .dw-vice>div{flex:1 1 270px;min-width:0}
+#desk .dw-vice strong{font-size:14px;margin-right:8px}
+#desk .dw-vice p{font-size:13px;line-height:1.55;margin:6px 0 0;overflow-wrap:anywhere}
+#desk .dw-originals{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:14px 0 18px}
+#desk .run .dw-originals{background:#11161c}
+#desk .dw-originals .dw-between{padding:14px 0;flex-wrap:wrap}
+#desk .dw-originals .dw-between>div{flex:1 1 260px;min-width:0}
+#desk .dw-originals h2{font-size:16px}
+#desk .dw-originals p:not(.dw-warn){font-size:13px;line-height:1.55;margin:3px 0 0}
+#desk .dw-originals .dw-row{padding:11px 0;border:0;border-top:1px solid var(--line)}
+#desk .dw-originals .dw-tag{margin-left:6px;padding:3px 8px;vertical-align:middle}
+#desk .dw-originals .dw-texture{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px;padding:8px 12px;border-radius:8px;background:#ffffff08;font-size:13px}
+#desk .dw-originals .dw-texture>div{min-width:0}
+#desk .dw-originals .dw-texture p:not(.dw-warn){flex:1 1 280px;margin:0}
+#desk .dw-originals .dw-tag.red{color:#ffb5a7;background:#512925}
+#desk .dw-originals .dw-button{padding:8px 14px;min-width:84px;min-height:36px}
+#desk .dw-originals .dw-warn{margin:0 0 12px}
+#desk .dw-dock{flex-wrap:wrap}
+#desk .dw-dock>div{min-width:215px}
+#desk .dw-record{padding:15px 0;border-bottom:1px solid var(--line)}
+#desk .dw-record p{white-space:pre-wrap;color:#e3e7ed}
+#desk small{color:#9fa9b9}
+#desk pre{border-radius:10px;padding:16px;background:#0e1116;color:#c2cfde;max-height:210px;overflow:auto;font-size:13px}
+@media(max-width:930px){
+ #desk .dw-columns{grid-template-columns:1fr}
+ #desk .dw-dock{flex-wrap:wrap;position:static}
+ #desk .dw-dock>div{flex-basis:100%}
+ #desk .dw-top{padding:0 18px;gap:4px}
+ #desk .dw-top nav{gap:0}
+ #desk .dw-brand{margin-right:5px}
+}

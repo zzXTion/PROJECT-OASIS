@@ -1,0 +1,30 @@
+独立灯点已封装，安装时仅写入新增车型。	Light points are packaged for this add-on only.
+已排除与发光面完全重合的重复灯面。	Removed duplicate surfaces that exactly overlap active emitters.
+参考车缺少部分发光面对应的灯组，已保留未接通的表面。请在灯光步骤检查。	Some emitters have no matching light group on the reference car. Review the unlit surfaces in Lights.
+已指定排气口，安装时将排除底车自动装配的排气改件。	Exhaust outlets are set. Installation will exclude automatic exhaust upgrades from the reference car.
+新增车型灯点绑定已损坏，请重新制作。	The add-on light data is damaged. Rebuild the vehicle.
+侧转向灯	Side indicator
+前转向灯	Front indicator
+后转向灯	Rear indicator
+雾灯	Fog light
+日行	Daytime running
+独立灯点已封装	Packaged private light points
+安装时仅写入新增车型	Applied only to the add-on at installation
+已排除与发光面完全重合的重复灯面	Removed duplicates that exactly match emitting surfaces
+参考车缺少部分发光面对应的灯组	Some emitters have no matching light group on the reference car
+已保留未接通的表面	Unconnected surfaces remain unlit
+请在灯光步骤检查	Review in Lights
+已指定排气口	Exhaust outlets are set
+已指定排气口。安装时停用参考车尾管挂件，保留自定义尾气和回火位置。	Custom outlets are set. Installation disables donor tailpipe attachments and preserves your exhaust and backfire positions.
+安装时停用参考车尾管挂件	Installation disables the donor tailpipe attachments
+保留自定义尾气和回火位置	Custom exhaust and backfire positions are preserved
+安装时将排除底车自动装配的排气改件	Installation excludes automatic exhaust upgrades from the reference car
+新增车型灯点绑定已损坏	The add-on light data is damaged
+中央灯面按位置接入左右刹车灯	Link center emitters to the left and right brake lights by position
+中央灯面已按位置接入左右刹车灯	Center emitters are linked to the nearest brake light
+跨中线的整片灯面请先拆成左右两件	Split surfaces crossing the centerline into left and right pieces first
+底车没有中央或成对的刹车灯槽	The reference car lacks a center brake light or a pair of brake controls
+请换参考车	Choose a different reference car
+或手动指定现有灯组	Or select an existing group manually
+底车缺少灯组	Missing light groups
+切换到按灯面适配后可借用左右刹车灯	Switch to adaptive density to share the left and right brake light controls

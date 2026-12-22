@@ -1,0 +1,56 @@
+点选车窗，调整玻璃归属和升降方式。漏识别的窗片可点选后将部件分类改为玻璃。	Select a window to change its binding and motion. For a missed pane, select it and set Part type to Glass.
+固定玻璃	Fixed glass
+其他玻璃	Other glass
+拆开混合玻璃	Separate mixed glass
+有玻璃与其他表面合在一起。先按位置拆开，再分别调整归属。	Some panes share a part with other surfaces. Separate them by location before editing each binding.
+选择窗片	Select pane
+整组	Entire group
+参考车不支持	Unavailable on donor
+重新绑定玻璃	Rebind glass
+重新绑定选中的玻璃	Rebind selected panes
+选择新归属	Select new binding
+移出分组	Unbind
+清空本组	Clear group
+恢复自动识别	Reset to auto
+固定玻璃保留在车身上，可重新绑定。	Fixed glass stays on the body. You can rebind it at any time.
+移出后保留玻璃，固定在车身上。	Unbinding keeps the glass fixed to the body.
+参考车缺少当前绑定，请选择其他归属。	This donor lacks the selected joint. Choose a different binding.
+请先拆开混合玻璃。	Separate mixed glass first.
+已移出分组，玻璃固定在车身上。	Glass unbound and fixed to the body.
+已恢复玻璃自动识别。	Automatic glass detection restored.
+已更新玻璃绑定，可撤销。	Glass bindings updated. You can undo this change.
+已拆开混合玻璃，可分别点选。	Glass separated. Select each pane individually.
+有玻璃与其他表面合在一起	Some glass shares a part with other surfaces
+先按位置拆开	Separate it by location first
+再分别调整归属	Then assign each pane separately
+固定玻璃保留在车身上	Fixed glass stays on the body
+可重新绑定	You can rebind it
+移出后保留玻璃	Unbinding retains the glass
+固定在车身上	Fixed to body
+参考车缺少当前绑定	This donor lacks the selected joint
+请选择其他归属	Choose a different binding
+请先拆开混合玻璃	Separate mixed glass first
+已移出分组	Removed from group
+玻璃固定在车身上	Glass fixed to body
+已恢复玻璃自动识别	Automatic glass detection restored
+已更新玻璃绑定	Glass bindings updated
+已拆开混合玻璃	Glass separated
+可分别点选	Select each pane separately
+调整玻璃归属和升降方式	Choose its binding and motion
+漏识别的窗片可点选后将部件分类改为玻璃	For missed panes, select the part and set Part type to Glass
+的玻璃分类	glass category
+参考车缺少指定侧的车门	The donor has no door on the selected side
+请改选玻璃归属	Choose a different glass binding
+参考车缺少指定的车窗节点	The donor lacks the selected window joint
+请更换参考车或重新绑定玻璃	Switch donors or rebind the glass
+成品缺少手动指定的玻璃	Output is missing a manually assigned pane
+成品的玻璃归属与所选位置不符	The exported glass binding differs from your selection
+玻璃移出分组并固定在车身	Glass removed from the group and fixed to the body
+天窗	Sunroof
+请选择可用的玻璃归属	Choose an available glass binding
+混合玻璃拆分后分件过多	Separating mixed glass would exceed the part limit
+请先手动分配或减少分件	Assign panes manually or reduce the number of parts
+左侧窗随门固定	Left window fixed to the door
+右侧窗随门固定	Right window fixed to the door
+左侧窗独立升降	Left roll-down window
+右侧窗独立升降	Right roll-down window

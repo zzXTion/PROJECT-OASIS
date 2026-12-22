@@ -1,0 +1,61 @@
+.g-density{display:grid;grid-template-columns:6.5em minmax(40px,1fr) 3.5em;gap:6px;align-items:center;margin:9px 0;font-size:13px}
+.g-density output{text-align:right;font-variant-numeric:tabular-nums}
+#g-density{padding:4px 0}
+#vw-proof{width:min(1570px,96vw);height:min(960px,94vh);max-width:100vw;max-height:100vh;overflow:hidden;border-radius:14px;background:#fff}
+#vw-proof[open]{display:grid;grid-template-rows:58px minmax(0,1fr)}
+#vw-proof header{gap:18px;padding:10px 19px;background:var(--dark);color:white;border:0}
+#vw-proof h2{display:flex;gap:10px;align-items:center;white-space:nowrap;font-size:17px}
+#vw-proof header h2 svg{color:#ff814d}
+#vw-proof header span{margin-right:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#d0dae6}
+.pf-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,25vw,376px);min-height:0}
+.pf-scene{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 46%,#fff 0,#f5f7f9 49%,#d8dfe6 100%)}
+.pf-scene canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.pf-cameras{position:absolute;top:18px;right:18px;left:18px;display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.pf-status{position:absolute;bottom:18px;left:18px;max-width:92%;color:#f7fbff;background:#253548e8;font-size:12px;border-radius:6px;padding:7px 11px;pointer-events:none}
+.pf-body aside{display:flex;flex-direction:column;min-height:0;min-width:0;border-left:1px solid var(--line)}
+.pf-inside{flex:1;min-height:0;overflow-y:auto;padding:24px}
+#vw-proof label{color:#324050;font-size:13px;font-weight:600}
+#vw-proof select{margin-top:7px;width:100%;font-weight:500}
+.pf-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+#vw-proof .button{font-size:13px;white-space:nowrap;min-height:34px;padding:6px 11px;background:white;border:1px solid #d5dee7;color:#263749}
+#vw-proof .button:hover{background:#f2f5f7}
+#vw-proof .button[aria-pressed=true]{background:#fff2e9;border-color:#ee652e;color:#b2380d}
+#vw-proof aside p{font-size:13px;color:#536579;line-height:1.7;margin:10px 0}
+.pf-value{font-weight:700;font-size:25px;margin:11px 0 2px;font-variant-numeric:tabular-nums}
+.pf-value small{font-size:13px;color:#647487;font-weight:500}
+.pf-cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px;font-size:12px;color:#405065}
+.pf-cover>div{background:#eef4f5;border-radius:6px;padding:8px 5px;text-align:center}
+.pf-cover b{display:block;color:#155844;font-variant-numeric:tabular-nums;margin-top:5px}
+.pf-pressure{display:block;margin:14px 0}
+.pf-pressure input{width:100%;display:block;margin:7px 0}
+.pf-pressure output{float:right}
+.pf-review{display:flex;gap:5px;flex-wrap:wrap}
+#vw-proof .pf-review .button{color:#9e4016;background:#fff7ee;white-space:normal}
+#vw-proof .pf-modes .button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#vw-proof h3{font-size:16px;margin:7px 0}
+#vw-proof aside footer{display:block;background:#fbfcfd;padding:12px 23px 19px;border-top:1px solid var(--line);height:auto}
+#vw-proof aside footer p{margin:0 0 12px;font-size:12px;white-space:normal}
+#vw-proof footer .button{background:#c94a22;border:0;color:white;width:100%;min-height:41px}
+#vw-proof summary{cursor:pointer;font-weight:550;color:#3e5367}
+#vw-proof details{padding:14px 0 0;margin-top:16px;border-top:1px solid #e5ebf0}
+#pf-picked{margin-top:15px;padding:13px 15px;border-radius:8px;background:#edf3f7;font-size:13px}
+#pf-picked p:last-child{margin:0}
+.pf-key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#26c99e}
+.pf-key.fixed{background:#637892}
+.guiding .g-view .pf-open{color:#bb441c}
+.g-content .g-check.pf-choice{display:flex;align-items:center;gap:8px;font-size:13px;margin:12px 0}
+.pf-choice input{accent-color:#c94820;width:16px;height:16px}
+@media(max-width:780px){
+ .g-density{display:grid;grid-template-columns:6.5em minmax(40px,1fr) 3.5em;gap:6px;align-items:center;margin:9px 0;font-size:13px}
+.g-density output{text-align:right;font-variant-numeric:tabular-nums}
+#g-density{padding:4px 0}
+#vw-proof{width:100vw;height:100dvh;border-radius:0}
+ .pf-body{grid-template-columns:1fr;grid-template-rows:44% minmax(0,1fr)}
+ .pf-inside{padding:13px 18px}
+ #vw-proof aside footer{padding:7px 16px}
+ #vw-proof aside footer p{display:none}
+ #vw-proof header span{display:none}
+ #vw-proof .pf-cameras .button{padding:3px 6px;min-height:28px;font-size:12px}
+ .pf-cameras{top:8px;left:8px;right:8px}
+ .pf-status{bottom:9px;left:9px}
+}

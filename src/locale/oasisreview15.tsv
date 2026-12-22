@@ -1,0 +1,68 @@
+无效的模型大小	Invalid model size
+预览模型与车辆不匹配	Preview does not match the vehicle
+独立新增的车辆共用一份车型目录	Independent vehicles share one vehicle catalog
+需一起启停	and switch on or off together
+启用后可在	Once enabled, find them in
+随独立车辆组一起启停	Switches on or off with the independent group
+更新时请沿用这个车型编号	Keep the same ID when updating this car
+打开源文件	Open source file
+导出作品	Export project
+车库标识不可用	Garage identity unavailable
+本机有可编辑副本	Editable copy on this device
+编辑时请选择原模型或作品	Choose a model or project to edit
+根据已入库模型生成的几何预览	Geometry preview from the installed model
+暂无模型预览	Model preview unavailable
+选择可编辑文件	Choose an editable file
+可以打开已保存的作品继续制作	Open a saved project to continue editing
+或用原始模型重新制作	or start again with the original model
+将沿用当前车型编号	The editor will keep the current ID
+只有重新入库才会更新已安装的车辆	The installed car changes only when you add it again
+打开作品或模型	Open project or model
+还没有试车记录	No test notes yet
+请选择车辆作品	Choose a vehicle project
+作品的车型编号不同	The project has a different vehicle ID
+继续编辑时使用当前车辆编号吗	Use the current vehicle ID for editing?
+去分件检查绑定	Open Parts to check bindings
+已在本机保留可编辑副本	Editable copy saved on this device
+未能更新本机副本	Could not update the local copy
+请另存作品	Save your project separately
+选择模型文件	Choose model file
+打开一个	Open a
+查找文件夹里的车辆模型	Find vehicle models in a folder
+也可拖入模型	Drop a model
+文件夹或	folder or
+轮盖	Wheel cover
+正在识别轮盖	Finding wheel covers
+轮盖随主色	Match wheel covers
+点亮的轮盖会随本次选色导出	Selected covers use this paint at export
+进游戏后颜色固定	Their in-game colour stays fixed
+轮盖贴图无法导出	Cannot export wheel cover texture
+入库时在本机保留可编辑副本	Keep an editable copy on this device when adding to the garage
+排气与车牌	Exhaust and plates
+哪些地方跟着变色	Which parts change colour?
+点选车上的部件	Pick a part on the car
+或从列表里选择	or use the list
+选择改色部件	Choose a part to paint
+随主色	Match paint
+碰撞和车损怎么检查	How to check collision and damage
+先低速轻碰车身	Start with a light impact at low speed
+观察外板和玻璃的反应	Check the panels and glass
+再开关车门	Then open and close the doors
+转动方向盘	Turn the steering wheel
+看看车门和轮胎会不会穿过车身	Check if the doors or tyres clip into the body
+这个部件使用专用材质	This part uses a dedicated material
+当前随主色变化	Currently follows paint
+当前保留原色	Currently keeps its original colour
+导出时固定	Fixed at export
+个碰撞体	colliders
+个车损单元	damage cells
+生成后	After building
+这里会显示碰撞体和车损单元的数量	Collider and damage cell counts appear here
+查看检查提示	View check notes
+请先完成当前文件读取	Finish reading the current file first
+预览读取范围无效	Invalid preview range
+请先完成当前车辆预览	Finish the current vehicle preview first
+独立新增的车辆共用一份车型目录，需一起启停。启用后可在 F4「新增载具」中选择。	Independent vehicles share a catalog and switch on or off together. When enabled, find them under F4 → Add-on vehicles.
+随独立车辆组一起启停。更新时请沿用这个车型编号。	Switches on or off with the group. Use this vehicle ID when updating.
+可以打开已保存的作品继续制作，或用原始模型重新制作。将沿用当前车型编号，只有重新入库才会更新已安装的车辆。	Open a saved project to resume editing or the original model to start again. The editor will keep the current ID. Add the car to the garage again to update the installed vehicle.
+贴图和车漆设置	Textures and paint settings

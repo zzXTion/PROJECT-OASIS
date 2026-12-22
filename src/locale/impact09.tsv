@@ -1,0 +1,12 @@
+座椅碰撞	Seat collision
+碰撞树缺少座椅	Seat missing from collision tree
+座椅碰撞槽与关节不符	Seat collision slot does not match its joint
+碰撞与车损锚点已回读	Collision bounds and damage anchors verified
+两份车损数据与关节位置不一致	The two damage grids disagree with the joint position
+请使用原工程重新制作车辆	Rebuild the vehicle from its original project
+活动部件的车损数据已核对	Damage data checked for moving parts
+个关节已通过静止位置校验	joints passed the rest position check
+此车包的两份车损数据不一致	The two damage grids in this package differ
+碰撞后座椅或车门可能移位	Seats or doors may shift on impact
+请从可编辑工程重新制作后再试车	Rebuild from the editable project before test driving
+请向作者索取重新制作的车包	Ask the author for a rebuilt package

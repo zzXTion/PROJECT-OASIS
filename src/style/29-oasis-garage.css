@@ -1,0 +1,34 @@
+/* Registered, imported and profile vehicles share a single gallery. */
+#desk .dw-body.garage{width:min(1360px,91vw)}
+#desk .garage .dw-grid{grid-template-columns:repeat(auto-fill,minmax(min(286px,100%),1fr))}
+#desk .garage .dw-head{gap:14px;flex-wrap:wrap}
+#desk .garage .dw-head h1{font-size:18px;letter-spacing:0}
+#desk .garage .dw-garage-actions{display:flex;gap:10px;flex-wrap:wrap}
+#desk .garage .dw-entry{display:flex;flex-direction:column}
+#desk .garage .dw-entry .dw-image{flex-shrink:0}
+#desk .garage .dw-entry h2{font-size:18px}
+#desk .garage .dw-entry p{font-size:13px}
+#desk .garage .dw-entry summary{font-size:13px;color:#d2e2df}
+#desk .garage .dw-entry>.dw-controls{padding-top:16px;margin-top:auto}
+#desk .garage .dw-entry .dw-own-controls{
+  display:grid;grid-template-columns:1fr .85fr 1.25fr 1fr;gap:6px
+}
+#desk .garage .dw-own-controls .dw-button{white-space:normal;padding:6px 3px;min-width:0;font-size:13px;border-radius:7px}
+#desk .garage .dw-entry .dw-car-toggle{color:#a4f6d5;background:#1b3730;border-color:#37695b}
+#desk .garage .dw-entry .dw-car-toggle:hover:enabled{background:#264e43}
+#desk .garage .dw-entry .dw-button.danger{color:#ffb5a7;background:transparent;border-color:#66473f}
+#desk .garage .dw-entry .dw-button.danger:hover:enabled{background:#482e29}
+#desk .garage .dw-entry .dw-button:disabled{background:#1c2427;color:#9daead;border-color:#333c40;opacity:1;cursor:not-allowed}
+#desk .garage .dw-original-entry .dw-car-toggle{min-width:76px}
+#desk .garage .dw-original-entry details>p,#desk .garage .dw-original-entry .dw-texture{margin:10px 0}
+#desk .garage .dw-original-entry .dw-texture{padding:10px;background:#ffffff08;border-radius:8px;line-height:1.7}
+#desk .garage .dw-original-entry .dw-texture strong{font-size:13px;display:inline-block;margin-right:5px}
+#desk .garage .dw-original-entry details .dw-tag{max-width:100%;overflow-wrap:anywhere}
+#desk .garage .dw-tag.red{color:#ffb5a7;background:#512925}
+#desk .garage .dw-manage-error{border-radius:8px;padding:10px;margin-top:12px;background:#422822}
+#desk .garage .dw-manage-error p{color:#ffbfab}
+#desk .garage .dw-manage-error .dw-controls{margin-top:6px}
+#desk .garage .dw-garage-settings{font-size:14px;margin:22px 0 0;padding:15px 0 0}
+#desk .garage .dw-observe-toggle{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:12px}
+#desk .garage .dw-observe-toggle input{width:16px;height:16px;margin:0;accent-color:#88f5ce}
+#desk .garage :is(.dw-button,summary):focus-visible{outline:2px solid #88f5ce;outline-offset:2px}

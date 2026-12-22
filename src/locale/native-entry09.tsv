@@ -1,0 +1,25 @@
+独立乘员定位仅适用于新增车型	Independent occupant positioning is only available for add-on vehicles
+独立乘员偏移	Independent occupant offset
+安装时写入三档定位点	Installation writes the anchors for all three detail levels
+独立乘员定位将在桌面版安装时写入	The desktop app applies occupant offsets during installation
+人物进出使用原生入口	Characters use the game's native entry points
+手动标记保留在工程中	Manual markers stay in the project
+独立乘员定位	Independent occupant positioning
+修复时保留坐高和门轴	Repair preserves seat height and door hinges
+使用游戏可识别的座位	Use seats recognized by the game
+正在核对驾驶位与车门入口	Checking the driver seat and door entry points
+入口标记	Entry marker
+原生入口	Native entry
+定位偏移待试车	Test the position offset in game
+只移动乘员	Move occupant only
+安装时调整三档乘员定位点	Installation adjusts occupant anchors at all three detail levels
+座椅模型保持原位	The seat mesh stays in place
+对照入口标记	Compare entry markers
+标记供对齐门洞	Use the marker to align the door opening
+游戏沿用原生入口	The game uses its native entry point
+手动标记不会改变人物动作	Manual markers do not change character animations
+恢复参考车标记	Restore reference markers
+预览已计入安装时的乘员偏移	The preview includes occupant offsets applied at installation
+已核对驾驶位与车门入口	Driver seat and door entry points verified
+乘员偏移已按车包设置写入	Occupant offsets applied from the package
+原工程和门轴保持不变	The original project and door hinges are unchanged

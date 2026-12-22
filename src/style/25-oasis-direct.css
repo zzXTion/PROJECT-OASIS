@@ -1,0 +1,84 @@
+/* In-scene controls follow the active tool only. */
+.nv .oa-direct-panel{--pin:#88f5ce;--rim:#374743;--bkg:#1a2523;min-width:0}
+.nv .oa-direct-panel [hidden]{display:none!important}
+.oa-direct-panel .oa-axis-preset{margin:6px 0 14px}
+.nv .oa-direct-panel p,.nv .oa-direct-panel small{line-height:1.6;color:#acbebb;font-size:12px;margin:7px 0 11px}
+.nv .oa-direct-panel small{display:block;margin:8px 0 0}
+.nv .oa-seat-tabs,.nv .oa-seat-pair,.nv .oa-nudges,.nv .oa-direct-panel .nv-door-actions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0
+}
+.nv .oa-seat-tabs{
+ background:#101615;border:1px solid #34423e;grid-template-columns:repeat(3,minmax(0,1fr));
+ padding:3px;gap:3px;margin:0 0 10px;border-radius:9px
+}
+.nv .oa-direct-panel button{
+ background:var(--bkg);min-width:0;border:1px solid var(--rim);min-height:36px;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 5px;font:inherit;font-size:13px;
+ color:#ebf4ef;line-height:1.3;border-radius:7px;transition:none
+}
+.nv .oa-direct-panel button svg{flex-shrink:0}
+.nv .oa-direct-panel button:hover:enabled{background:#30433e;color:#fff;filter:none}
+.nv .oa-direct-panel button:disabled{opacity:.5;cursor:default}
+.nv .oa-direct-panel button:focus-visible,.nv .oa-direct-pin:focus-visible{outline:2px solid #88f5ce;outline-offset:2px}
+.nv .oa-seat-tabs button{background:none;border:0;border-radius:6px}
+.nv .oa-seat-tabs button[data-seat=steering]{grid-column:3;grid-row:1 / -1}
+.nv .oa-door-caption{font-size:13px;color:#ddece6;margin:14px 0 7px}
+.nv .oa-door-direction{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nv .oa-door-direction button{font-weight:600;min-height:42px}
+.nv .oa-door-direction button svg{color:var(--pin)}
+.nv .oa-door-direction #nv-door-up svg{transform:rotate(-90deg)}
+.nv .oa-door-direction #nv-door-custom[aria-expanded=true]{background:#24463c;color:#c1ffea;border-color:#689e8d}
+.nv .oa-direct-panel #nv-door-methods{padding:3px;gap:3px;background:#101715;border-radius:9px}
+.nv .oa-direct-panel #nv-door-methods button{border:0;min-height:32px}
+.nv .oa-direct-panel #nv-door-hint.oa-door-warning{color:#ffcd96}
+.nv .os-feedback strong.oa-motion-warning{color:#ffcd96}
+.nv .oa-direct-panel button[aria-pressed=true]{background:var(--pin);border-color:var(--pin);color:#0d211b;font-weight:600}
+.nv .oa-direct-panel button[aria-pressed=true]:hover:enabled{background:#b6ffe4;color:#0b251d}
+.nv .oa-direct-panel #nv-door-live{background:#101715;border-radius:8px;margin:11px 0;padding:12px}
+.nv .oa-direct-panel #nv-door-live label{display:block;color:#e6f0ed}
+.nv .oa-direct-panel #nv-door-angle{height:24px;accent-color:var(--pin);padding:0;margin:4px 0 8px;border:0}
+.nv .oa-direct-panel #nv-door-degrees,.nv .oa-direct-panel #nv-door-info{color:var(--pin)}
+.nv .oa-direct-panel #nv-door-live .nv-door-actions{margin:0 0 12px}
+.nv .oa-direct-panel #nv-door-live button{min-height:32px}
+.nv .oa-direct-panel #nv-door-preview{background:#1c3930;color:#adf8d9;border-color:#457960;font-weight:600}
+.nv .oa-direct-panel #nv-door-preview:hover:enabled{background:#275343;color:#e0fff3}
+.nv .oa-direct-panel #nv-cabin-room{background:#101715;border-radius:8px;padding:10px 12px}
+.nv .oa-height-label{font-size:12px;color:#c5d7cf}
+.nv .oa-direct-panel #nv-cabin-room button{min-height:31px;font-size:12px}
+.nv .oa-direct-panel #nv-cabin-space{margin:0;color:var(--pin);font-variant-numeric:tabular-nums}
+.nv .oa-direct-panel #nv-cabin-space.oa-room-warn{color:#ffcd96}
+.nv .oa-direct-panel #nv-cabin-fit{width:100%;color:var(--pin);border-color:#457960;margin-top:8px}
+.nv .oa-direct-panel #nv-door-reset,.nv .oa-direct-panel #nv-cabin-reset{background:transparent;color:var(--pin)}
+.nv .oa-direct-panel #nv-door-hint,.nv .oa-direct-panel #nv-cabin-status{min-height:3.2em}
+.nv .oa-nudges{padding-top:10px;margin:14px 0 5px;border-top:1px solid var(--rim)}
+.nv .oa-nudges button:active{background:#47705f}
+.nv .oa-direct-pin{
+ position:absolute;display:grid;place-items:center;translate:-50% -50%;width:32px;height:32px;
+ z-index:4;padding:0;border-radius:50%;cursor:grab;pointer-events:auto;touch-action:none;
+ border:2px solid white;background:#103e33bd;box-shadow:0 0 0 5px #88f5ce33,0 1px 8px #0b1917a8
+}
+.nv .oa-direct-pin[hidden]{display:none}
+.nv .oa-direct-pin::before{content:"";height:12px;width:12px;background:#88f5ce;border-radius:50%}
+.nv .oa-direct-pin>span{
+ position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);border-radius:6px;
+ padding:5px 9px;white-space:nowrap;background:#0e2823ec;color:#c4ffe9;pointer-events:none;
+ font:550 12px/1.35 "Segoe UI","Microsoft YaHei",sans-serif;box-shadow:0 1px 5px #07121370
+}
+.nv .oa-direct-pin:hover,.nv .oa-direct-pin.oa-dragging{box-shadow:0 0 0 6px #88f5ce79;background:#112e25}
+.nv .oa-direct-stroke{
+ pointer-events:none;position:absolute;transform-origin:left center;translate:0 -50%;height:3px;
+ border-radius:3px;background:#88f5ce;box-shadow:0 0 0 1px #102d2cdb
+}
+.nv .oa-direct-stroke::before,.nv .oa-direct-stroke::after{
+ content:"";position:absolute;top:50%;height:10px;width:10px;translate:-50% -50%;
+ background:#88f5ce;outline:2px solid #16362f;border-radius:50%
+}
+.nv .oa-direct-stroke::after{left:100%}
+.nv .vw-pins{z-index:3}
+.nv .vw-axis-point{background:#1d4d41;border-color:#dafef0}
+.nv .vw-axis-point:hover,.nv .vw-axis-point:focus-visible,.nv .vw-axis-point[aria-pressed=true]{
+ background:#23775e;box-shadow:0 0 0 4px #88f5ce6b
+}
+.nv .vw-hinge-line .core{stroke:#88f5ce}
+.nv .vw-hinge-line .outline{stroke:#102a21}
+.nv :is(.oa-direct-pin,canvas).oa-dragging{cursor:grabbing!important}

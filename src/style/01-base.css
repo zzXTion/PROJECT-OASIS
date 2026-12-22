@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+:root{--ink:#17212c;--muted:#606d7b;--soft:#edf0f4;--line:#dfe4e9;--accent:#cd431f;--tint:#fff1e9;--dark:#1a2530;--bar:64px;--foot:30px;--rail:76px;--left:300px;--right:274px;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;font-synthesis:none}
+body,h1,h2,h3,p{margin:0}
+body{background:#f5f6f8}
+:root[data-oasis-background] *,#app[inert] .os-home *{animation-play-state:paused!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+button:focus-visible,summary:focus-visible{outline:3px solid #ea8665;outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}
+svg{flex-shrink:0;display:inline-block;vertical-align:middle}
+input,select,textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #d9dfe6;border-radius:7px;outline:0;background:white}
+input:focus,select:focus,textarea:focus{border-color:#c85832;box-shadow:0 0 0 3px #fce7de}
+input[type=number]{font-variant-numeric:tabular-nums}
+input[type=range],input[type=checkbox]{box-shadow:none;accent-color:var(--accent);cursor:pointer;padding:0}
+input[type=color]{cursor:pointer;height:39px;padding:4px}
+textarea{resize:vertical;max-height:30vh}
+[hidden]{display:none!important}
+.button,.bar,.bar-right,.brand,.row,.start-info,.start-info span,.status,.status span,.pill{display:flex;align-items:center;gap:8px}
+.button{display:inline-flex;justify-content:center;border:1px solid transparent;padding:9px 14px;min-height:38px;font-size:13px;font-weight:600;line-height:1.3;border-radius:8px}
+.tool{padding:8px;min-height:34px}
+.button:not(:disabled):hover{background:#e9edf2}
+.light{background:white;border-color:#d8dde4}
+.button.primary{background:var(--dark);color:white}
+.button.primary:not(:disabled):hover{background:#354558}
+.button.accent{background:var(--accent);color:white}
+.button.accent:not(:disabled):hover{background:#b73b19}
+.button[aria-pressed=true]:not(:disabled){color:#bb3819;background:var(--tint)}
+.button.block{display:flex;width:100%;margin-top:10px}
+.button.small{font-size:12px;padding:6px 9px;min-height:30px}
+.plain{color:#4e5a6a}
+.bar{padding:0 clamp(22px,4vw,72px);height:var(--bar);background:white;border-bottom:1px solid var(--line);gap:16px}
+.brand{gap:10px;font-weight:750;font-size:19px;white-space:nowrap;letter-spacing:.03em}
+.brand svg{color:#e44c23;width:39px}
+.brand-name{display:block;font-family:"Segoe UI",Arial,sans-serif;font-weight:850;letter-spacing:.045em;line-height:1.03}
+.brand-name small,.dw-brand .brand-name small{display:block;margin:0 0 2px 1px;font:700 .52em/1.05 "Segoe UI",Arial,sans-serif;letter-spacing:.35em;color:inherit;opacity:.82}
+.release{color:var(--muted);font-weight:500;font-size:12px;border-left:1px solid var(--line);padding-left:15px}
+.bar-right,.push{margin-left:auto}
+h1,h2,h3{line-height:1.35}
+h3{font-size:15px}
+p{color:var(--muted)}
+#notice{position:fixed;bottom:45px;background:#1d2c39;color:#fff;left:50%;transform:translateX(-50%);z-index:12;max-width:min(520px,90vw);padding:12px 18px;border-radius:10px;box-shadow:0 5px 30px #15233825;overflow-wrap:anywhere}
+#notice.bad{background:#962d1a}
+dialog{border:none;border-radius:16px;box-shadow:0 15px 80px #13223840;width:min(590px,95vw);max-height:85vh;padding:0;color:inherit}
+dialog::backdrop,#busy{background:#11213648;backdrop-filter:blur(3px)}
+dialog header{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+dialog h2{font-size:18px}
+.modal-content{padding:12px 24px 25px}
+.modal-content h3{margin:14px 0 5px}
+.modal-content p{line-height:1.85;margin:5px 0;font-size:13px}
+summary{cursor:pointer}
+details{margin:14px 0}
+pre{white-space:pre-wrap;font-size:11px;overflow-wrap:anywhere}
+#busy{position:fixed;inset:0;display:grid;place-items:center;z-index:10}
+#busy>div{display:flex;align-items:center;gap:14px;padding:20px 28px;background:white;border-radius:16px}
+#busy i{width:20px;height:20px;border-radius:50%;border:2px solid #c3cad2;border-top-color:var(--accent);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}

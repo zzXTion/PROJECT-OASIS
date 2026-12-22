@@ -1,0 +1,8 @@
+车牌物理连接与原车不符	The license plate physics link does not match the donor
+请检查所选安装面	Check the selected mounting surface
+车牌跟随所需的绘制关节无法核对	Could not verify mesh joints for the plate mount
+车牌跟随需要更宽的关节通道	The plate mount requires wider joint indices
+请从源模型重新制作	Rebuild from the source model
+模型通过	Verified the model against
+的骨架与挂点组合校验	skeleton and attachment options
+超出原车形变区域	is outside the donor deformation region

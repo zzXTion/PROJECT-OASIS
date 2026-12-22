@@ -1,0 +1,84 @@
+左近光	Left low beam
+右近光	Right low beam
+排气数量	Outlet count
+位置或方向无效	Invalid position or direction
+灯光设置无效	Invalid light settings
+请核对灯位和坐标	Check the light functions and coordinates
+车牌设置无效	Invalid plate settings
+请检查前后牌的位置	Check the front and rear plate positions
+角度和跟随对象	Angles and attachments
+沿用模型	Source plate
+游戏车牌	Game plate
+自动跟随	Automatic
+安装位置	Vehicle fittings
+灯光功能	Light function
+牌位	Plate position
+车牌类型	Plate type
+排气孔数量	Outlet count
+当前排气口	Selected outlet
+当前灯点	Selected light point
+恢复自动	Reset to auto
+添加	Add
+删除当前	Remove selected
+镜像添加	Mirror
+在车上点选	Pick on model
+查看车尾	Rear view
+位置单位为毫米	Positions in millimetres
+正值分别向右	Positive values point right
+左右角	Yaw
+上下角	Pitch
+偏转	Yaw
+倾斜	Tilt
+镜像位置已有排气口	The mirrored position already has an outlet
+取消点选	Cancel pick
+请在车身中心四米以内选点	Choose a point within four metres of the centre
+恢复模型	Restore source
+手动	Manual
+按尺寸估算	Estimated from dimensions
+个排气口	outlets
+已关闭排气	Exhaust disabled
+未识别到可靠管口	No reliable outlet detected
+请添加后在车上点选	Add an outlet and place it on the model
+默认朝后	Default direction is rearward
+左右角正值向右	Positive yaw points right
+上下角正值向上	Positive pitch points up
+超过	More than
+个出口的游戏特效需要试车确认	outlets require in-game verification
+橙色箭头表示喷射路径可能被遮挡	Orange arrows indicate possible obstructions
+每个功能单独定位	Place each function separately
+删完当前灯点可停用这项功能	Remove all points to disable this function
+点选时向外留	Picking adds clearance of
+倾斜正值使上沿靠近座舱	Positive tilt leans the top toward the cabin
+隐藏识别到的模型牌	Hide identified source plates
+不生成游戏牌	Omit the game plate
+保留模型上的牌面	Keep the original plate
+切换到游戏车牌后可定位	Select Game plate to set the position
+排气路径可能被遮挡	The exhaust path may be obstructed
+请检查后牌和排气口	Check the rear plate and exhaust outlets
+查看车头	Front view
+的整数	as an integer
+排气方向不能为零	Exhaust direction cannot be zero
+喷射路径穿过车牌，请检查安装位置。	Exhaust crosses the plate. Check placement.
+喷射路径前半米内有遮挡，请检查位置和方向。	The first 0.5 m of the exhaust path is obstructed. Check position and direction.
+原车样本最多有 4 个排气点，更多排气点的游戏效果需实车确认。	Stock samples have up to four outlets. Verify additional outlets in game.
+未识别到可靠的排气口，如需尾气请手动添加。	No reliable exhaust outlets found. Add points manually for exhaust effects.
+无效的前后车牌设置。	Invalid front or rear plate settings.
+无效的车牌模式。	Invalid plate mode.
+车牌设置将移除整个主车身，请检查源模型分件。	The plate settings would remove the entire chassis. Review source parts.
+跟随部件未生成，请改用自动或车身。	Attachment unavailable. Choose automatic or body.
+位置位于车身错误一端或超出范围。	Position is at the wrong end of the vehicle or out of bounds.
+倾角或偏航角超出 ±75°。	Tilt or yaw is outside +/-75 degrees.
+安装点超出 ±4 米范围。	Position is outside the +/-4 m range.
+附近未找到紧贴的安装面，请复核悬空距离。	No adjacent mounting surface. Check the gap.
+按手动位置安装，牌面可能被遮挡。	The manual position may obstruct the plate.
+后牌可能遮挡排气口，请调整后牌位置或排气点。	The rear plate may block an outlet. Move the plate or outlet.
+外偏角	Spread
+俯仰角	Pitch
+请在对应的车头或车尾选点	Pick the matching end of the vehicle
+未找到灯面	No lens found
+请点选实际灯位生成发光点	Pick a position to create a light point
+近远光共用角度	Both beams share angles
+正值向外	Positive points outward
+前灯角度设置无效	Invalid headlight angles
+前灯俯仰和外偏角须在 ±20° 内	Headlight pitch and spread must be within +/-20 degrees
+前灯侧别无效	Invalid headlight side

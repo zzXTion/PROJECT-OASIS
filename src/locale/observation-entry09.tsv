@@ -1,0 +1,21 @@
+预期布局	Expected layout
+已记录驾驶员入座	Driver seated
+正在尝试上车	Entry task observed
+近车时按下上车键	Enter pressed nearby
+已靠近车辆	Vehicle nearby
+观察阶段	Observed stage
+门锁状态码	Lock code
+最大乘客数	Max passengers
+靠近车辆并按上车键	Approach the car and press Enter Vehicle
+未记录到驾驶员入座时也可导出观察记录	You can export observations even if entry fails
+独立乘员定位偏移	Independent occupant offset
+乘客容量异常	Invalid passenger capacity
+游戏返回负值	The game returned a negative value
+无法确认座位可用	Seat availability is unconfirmed
+乘客位	Passenger
+上车时车门开度	Door opening on attempt
+尝试上车时人物位置	Player position on attempt
+坐高验证	Seated height
+人物原点为零向量	The player root is (0, 0, 0)
+无法验证坐高	Seated height cannot be verified
+定位点高度偏差	Locator height difference

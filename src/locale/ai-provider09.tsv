@@ -1,0 +1,33 @@
+请等待当前回复或先停止生成	Wait for the current reply or cancel it
+接口要求重定向	Redirect refused
+请直接填写最终地址	Enter the final endpoint
+请检查该服务的密钥和模型权限	Check the API key and model access
+请检查可用额度或稍后重试	Check your quota or try again later
+请检查模型名称	Check the model ID
+接口和对话长度	Endpoint and conversation length
+服务请求失败	AI request failed
+状态码	Status code
+请清空预设服务的自定义地址	Clear the custom endpoint when using a preset
+请填写有效的模型名称	Enter a valid model ID
+请输入完整的	Enter the full
+接口地址	Endpoint
+只有本机可使用	Loopback only
+地址中不能包含凭据	Omit credentials
+查询参数或片段	Query parameters or fragments
+请选择支持的服务	Select a supported provider
+请检查对话记录	Check the conversation history
+对话过长	Conversation too long
+请新建对话	Start a new chat
+接口未返回有效的	Invalid response from the endpoint
+回复过长或生成中断	The reply was incomplete or too large
+请缩小任务范围	Try a smaller request
+未收到可显示的回复	No text reply
+请检查模型和接口	Check the model and endpoint
+请填写当前服务的有效密钥	Enter a valid API key for this provider
+回复包含密钥	The reply included the API key
+已拦截	Blocked
+已停止生成	Generation cancelled
+等待回复超时	Timed out waiting for a reply
+无法连接模型服务	Could not reach the model
+请检查网络和接口	Check the network and endpoint
+请重新获取当前视图或取消附图	Refresh the current view or turn off the image attachment

@@ -1,0 +1,49 @@
+.g-tire-hud{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  width:min(680px,calc(100% - 255px));display:grid;grid-template-columns:.83fr 1.28fr 1.28fr .92fr;align-items:center;
+  gap:12px;
+  background:#fffffff2;border:1px solid #d1dde5;border-radius:12px;
+  box-shadow:0 5px 20px #17334d10;padding:10px 13px;color:#30475d;
+  font-size:12px;line-height:1.65;font-variant-numeric:tabular-nums
+}
+.g-tire-head{display:flex;align-items:center;flex-direction:column;gap:6px;color:#203448}
+.g-tire-head .button{padding:4px 6px;font-size:12px;min-height:26px;color:#46566a;background:#edf1f5;border-radius:6px}
+.g-tire-head .button[aria-pressed=true]{background:#d9f5f2;color:#006961}
+.g-tire-head .button[aria-pressed=true]:before{content:'';height:8px;width:8px;border:1px solid #008c8a;border-radius:50%}
+.g-tire-read{display:grid;grid-template-columns:1.08fr 1fr 1fr;border-left:1px solid #dce4eb;padding-left:12px;white-space:nowrap;align-items:center}
+.g-tire-read>div{display:contents}
+.g-tire-read>div>span:not(:nth-child(3n+1)){text-align:right}
+.g-tire-read>div>span:nth-child(3n+1),.g-tire-spec{color:#53677c}
+.g-tire-spec{padding-left:12px;border-left:1px solid #dce4eb}
+.g-tire-read .button.g-link{min-height:24px;justify-self:end;color:#125d75;font-size:12px;padding:2px;gap:3px}
+.g-tire-read .g-link svg{width:12px;height:12px}
+.g-tire-hud~.g-camera span{display:none}
+body:has(.g-tire-hud) #notice{bottom:118px}
+@media(min-width:996px) and (max-width:1120px){.g-tire-hud{width:calc(100% - 144px)}}
+.g-tire-hud~#g-hover{bottom:111px}
+.g-tire-row{padding:8px 0 4px;border-bottom:1px solid #dbe3eb}
+.g-tire-row:first-of-type{padding-top:0}
+.g-tire-row input[type=number]{width:5.6em;padding:5px 7px;font-size:13px}
+.g-tire-row input[type=range]{display:block;width:100%;margin:7px 0 0}
+.g-tire-row label{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.g-tire-row output{color:#125d75}
+#g-mounts .g-axis-summary .g-link{padding:5px 1px;min-height:27px;font-size:12px}
+#g-mounts .g-axis-modes{margin-top:0}
+#g-mounts .g-axis-modes .button{flex:1}
+#g-mounts .g-tire-row small{margin-bottom:2px}
+#g-mounts .g-tire-row+.g-axis-summary{margin-top:5px}
+#g-mounts .g-small{margin-bottom:2px}
+@media(max-width:1300px){
+ .g-tire-hud{left:auto;right:17px;transform:none;width:min(665px,calc(100% - 145px));gap:7px;line-height:1.5}
+ .g-tire-spec,.g-tire-read{padding-left:7px}
+}
+@media(max-width:1120px){
+ .g-tire-hud{width:calc(100% - 130px);grid-template-columns:.8fr 1.28fr 1.28fr .82fr;padding:7px 8px;font-size:11px;bottom:11px}
+ .g-tire-read .button.g-link{font-size:11px}
+ .g-tire-read .button.g-link svg{display:none}
+}
+@media(max-width:995px){
+ .g-tire-hud{width:calc(100% - 20px);right:10px;bottom:9px;grid-template-columns:.8fr 1.28fr 1.28fr .83fr}
+ .g-tire-hud~.g-camera{position:absolute;bottom:98px;left:12px}
+}
+@media(max-height:680px){.g-tire-hud{line-height:1.4;bottom:7px}}

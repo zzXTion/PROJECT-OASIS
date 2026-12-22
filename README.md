@@ -1,0 +1,103 @@
+<p align="center">
+  <a href="https://zzxtion.github.io/PROJECT-OASIS/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./docs/logo.svg">
+      <img src="./.github/logo-light.svg" alt="PROJECT OASIS" width="390">
+    </picture>
+  </a>
+</p>
+<p align="center"><strong>Mod Your Way.</strong></p>
+<p align="center">
+  <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip"><strong>Download for Windows x64 ↓</strong></a>
+  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/">Explore OASIS</a>
+  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/vehicles/">Open the web editor</a>
+  &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest">Release notes</a>
+</p>
+
+PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
+
+[![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](.github/workshop.png)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
+
+## Where to start
+
+| I want to… | Open |
+| --- | --- |
+| Explore the pixel world, share feedback or see what's coming | [OASIS lobby](https://zzxtion.github.io/PROJECT-OASIS/) on desktop or phone |
+| Try the sample car, import a GLB or edit a project | [Vehicle workshop](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) in a desktop browser |
+| Manage my garage, install a vehicle or take a test drive | [Windows x64 app](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) |
+
+## Make your first mod
+
+1. Choose **Edit sample** or drop in a four-wheel GLB with embedded textures.
+2. Check the wheel positions and door hinges. In **Cabin**, switch to **First person** to place the seat and steering wheel.
+3. Save your project. Open **Check and deliver** to review the build before adding it to your garage.
+
+## Windows setup and updates
+
+Extract the whole ZIP to a writable folder and run `PROJECT OASIS.exe`. Keep the included DLLs beside the app. Windows requires .NET Framework 4.8 and [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+**Moving from an earlier build?** Download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) once and extract it into a new folder. Starting with 0.16.8, open **Release notes → Check now** in OASIS. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting.
+
+The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the published checksums](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/SHA256SUMS.txt).
+
+### Before driving
+
+Back up your saves. Test drives require your own game files (build 1.0.2.1) and an existing local VODKA 0.7.7 profile. Choose the matching folders in **Launch settings**. OASIS does not distribute or install VODKA. The Windows package includes a vehicle guide.
+
+Avoid taking independent vehicles into mod shops. A crash has been observed there.
+
+## Feedback
+
+[Report a bug](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=bug.yml) or [suggest a feature](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=idea.yml). Include the version and what you were trying to make. Keep game files, saves and private information out of public reports.
+
+## Build from source
+
+Start at the repository root with Node.js 24. The editor in [src](src/) and the OASIS Native Engine in [native3](native3/) build into a single offline HTML file. The editor build uses the libraries in [vendor](vendor/).
+
+```sh
+node build.cjs
+```
+
+Open `dist/PROJECT-OASIS.html` and import your own GLB. The [hosted editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) includes a prebuilt sample. A clean source build omits the optional local sample files.
+
+### Website
+
+After building the editor, use pnpm 11 to build the [3D lobby](site/) with the editor at `/vehicles/`.
+
+```sh
+cd site
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run build
+```
+
+The output is in `site/dist/client/`. [docs](docs/) contains the deployed GitHub Pages snapshot.
+
+### Windows app
+
+Use Windows x64, .NET Framework 4.8 and PowerShell 7.2 or newer. Download the [v0.16.8 Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v0.16.8/PROJECT-OASIS-Windows-x64.zip) to the repository root. The [desktop host](desktop/) needs four precompiled components for ViceHook, the menu, badges and shared textures.
+
+```powershell
+pwsh -NoProfile -File ./desktop/RestoreBuildDependencies.ps1 -Archive ./PROJECT-OASIS-Windows-x64.zip
+pwsh -NoProfile -File ./desktop/Build.ps1
+```
+
+The restore script verifies the archive and component hashes and reads the embedded resources without running the executable. The build retrieves the pinned WebView2 SDK from NuGet on first use and writes an unsigned build to `dist/`. Game files, VODKA and private signing keys are excluded.
+
+## License and credits
+
+**Source available for noncommercial use.** You may use, modify and redistribute the original OASIS software, including the native engine, under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires separate permission. When sharing copies, include the license or its URL and the following notice.
+
+```text
+Required Notice: Copyright (c) 2026 zzXTion (https://github.com/zzXTion/PROJECT-OASIS)
+```
+
+This license covers original OASIS code. It grants no rights to project branding, artwork, third-party assets, software or data. Those materials retain their respective owners and terms. You retain the rights to your own original models.
+
+The editor uses [Three.js](vendor/three-0.160.1.LICENSE), [fflate](vendor/fflate-0.8.2.LICENSE) and [Lucide and Feather icons](vendor/lucide.LICENSE). Texture processing credits [bcpack-rs](https://github.com/Ahmet-Dedeler/bcpack-rs) by Ahmet Dedeler and [silicon-rans](https://github.com/microsoft/silicon-rans) by Microsoft under their [original licenses](vendor/bcpack.LICENSE). See also the notices for [React](docs/React-LICENSE.txt), [VISE](desktop/badges/sdk/LICENSE) and [ViceHook and its dependencies](desktop/menu/NOTICE.md).
+
+<sub>Workshop preview from 0.16.6. [2025 Tushek AEON E](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) by Ddiaz Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to GLB with changes to scale, surfaces, parts and add-on settings. The creator credits Asphalt Legends, 3D Models Destination and @amogusstrikesback2.</sub>
+
+## Contributors
+
+- [zzXTion](https://github.com/zzXTion) created and maintains PROJECT OASIS.
+- [Codex](https://openai.com/codex/), OpenAI’s AI coding assistant, helped build the editor, engine, desktop app and website.

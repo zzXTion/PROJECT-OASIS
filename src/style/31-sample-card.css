@@ -1,0 +1,4 @@
+#desk .dw-sample-picture{position:absolute;inset:0;display:grid;place-items:center;color:#a8bfbb}
+#desk .dw-sample-picture img{position:absolute;inset:0}
+#desk .garage .dw-sample-entry .dw-controls{flex-wrap:wrap;gap:8px}
+#desk .garage .dw-sample-entry .dw-controls .dw-button{white-space:normal;flex:1 1 auto}

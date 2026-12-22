@@ -1,0 +1,93 @@
+/* Shared quick controls. The original named numeric inputs remain authoritative. */
+#nv-quick-tune,#nv-fittings.oa-fittings{
+  --oa-tint:#88f5ce;--oa-dim:#a2afae;--oa-rule:#343e3e;
+  --oa-field:#101615;color:#f2f6f0;min-width:0;
+}
+#nv-quick-tune .oa-quick-title,.nv .oa-dial>div{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+#nv-quick-tune .oa-quick-title{margin:15px 0 7px;font-size:14px}
+#nv-quick-tune .oa-quick-title:first-child{margin-top:0}
+#nv-quick-tune .oa-quick-title span{font-size:12px;color:var(--oa-tint)}
+#nv-quick-tune .oa-choices{
+  display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:3px;
+  background:var(--oa-field);padding:3px;border:1px solid var(--oa-rule);border-radius:9px
+}
+#nv-quick-tune .oa-choices button{
+  border:0;min-height:34px;padding:5px 2px;background:transparent;color:#dce6e2;
+  border-radius:6px;font:inherit;font-size:13px;cursor:pointer
+}
+#nv-quick-tune .oa-choices button:hover{background:#283634;color:white}
+#nv-quick-tune .oa-choices button[aria-pressed=true]{background:var(--oa-tint);color:#0c1a16;font-weight:650}
+#nv-quick-tune p,#nv-fittings.oa-fittings p{font-size:12px;line-height:1.6;color:var(--oa-dim);margin:7px 0 12px}
+#nv-quick-tune #nv-height-reset,#nv-fittings.oa-fittings #nv-fit-precision,#nv-fittings.oa-fittings #nv-fit-auto{
+  display:inline-flex;margin:0;padding:4px 0;background:none;border:0;min-height:28px;
+  color:var(--oa-tint);font:inherit;font-size:12px;cursor:pointer
+}
+#nv-quick-tune #nv-height-reset:disabled{opacity:.47;cursor:default}
+#nv-quick-tune #nv-height-reset:enabled:hover,#nv-fittings.oa-fittings #nv-fit-precision:hover{text-decoration:underline}
+#nv-quick-tune .oa-dial{margin:10px 0}
+#nv-quick-tune .oa-dial label,#nv-fittings.oa-fittings .oa-dial label{margin:0;font-size:13px;font-weight:550;color:#e5efea;display:inline}
+.nv .oa-dial output{font-size:12px;color:var(--oa-tint);font-variant-numeric:tabular-nums}
+.nv .oa-dial .oa-endpoints{font-size:11px;color:var(--oa-dim)}
+#nv-quick-tune .oa-dial input[type=range],#nv-fittings.oa-fittings .oa-dial input[type=range]{
+  display:block;appearance:none;cursor:pointer;accent-color:var(--oa-tint);border:none;
+  height:24px;background:transparent;padding:0;width:100%;min-width:0;margin:0;
+}
+.nv .oa-dial input::-webkit-slider-runnable-track{
+  height:4px;border-radius:2px;background:linear-gradient(to right,var(--oa-tint) var(--oa-fill),#394542 var(--oa-fill))
+}
+.nv .oa-dial input::-webkit-slider-thumb{
+  appearance:none;width:14px;height:14px;margin-top:-5px;background:var(--oa-tint);border-radius:50%;
+  border:1px solid #162522;transition:box-shadow .18s
+}
+.nv .oa-dial input:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px #88f5ce24}
+#nv-quick-tune :focus-visible,#nv-fittings.oa-fittings :is(button,select,input):focus-visible{
+  outline:2px solid var(--oa-tint);outline-offset:2px
+}
+#nv-fittings.oa-fittings{padding:0;margin:0;border:0}
+#nv-fittings.oa-fittings h3,#nv-fittings.oa-fittings:not(.oa-fit-exact) .oa-exact,
+#nv-fittings.oa-fittings.oa-fit-exact .oa-density,#nv-fittings.oa-fittings.oa-fit-exact .oa-dial,
+#nv-fittings.oa-fittings:not(.oa-fit-exact) :is(#nv-fit-xyz,#nv-fit-placement>p){display:none}
+#nv-fittings.oa-fittings:not(.oa-fit-exact) #nv-fit-pipeRows,
+#nv-fittings.oa-fittings:not(.oa-fit-exact) #nv-fit-mount{grid-template-columns:minmax(0,1fr)}
+#nv-fittings.oa-fittings #nv-fit-mount label:first-child{grid-column:1/-1}
+#nv-fittings.oa-fittings #nv-fit-tabs{
+  background:var(--oa-field);position:sticky;top:0;z-index:2;border:1px solid var(--oa-rule);
+  box-shadow:0 4px 0 #121b1d
+}
+#nv-fittings.oa-fittings #nv-fit-tabs button{padding:6px 2px;font-size:14px;flex-wrap:wrap;min-height:40px}
+#nv-fittings.oa-fittings #nv-fit-tabs button svg{width:18px;height:18px}
+#nv-fittings.oa-fittings :is(#nv-fit-tabs,.oa-fit-choices) button{transition:none}
+#nv-fittings.oa-fittings #nv-fit-body{padding-top:15px}
+#nv-fittings.oa-fittings #nv-fit-plateRows{grid-template-columns:minmax(0,1fr)}
+#nv-fittings.oa-fittings :is(#nv-fit-plateRows,#nv-fit-pipeRows){row-gap:14px}
+#nv-fittings.oa-fittings .oa-fit-choices{
+  grid-column:1/-1;display:grid;gap:6px
+}
+#nv-fittings.oa-fittings .oa-fit-heading{
+  display:flex;grid-column:1/-1;justify-content:space-between;grid-row:1;
+  align-items:baseline;flex-wrap:wrap;gap:5px;color:#c8d6d3;font-size:13px
+}
+#nv-fittings.oa-fittings .oa-fit-heading span{font-size:12px;color:var(--oa-tint)}
+#nv-fittings.oa-fittings .oa-fit-choices button{min-height:38px;font-size:13px;grid-row:2;padding:4px 2px}
+#nv-fittings.oa-fittings .oa-fit-choices button[aria-pressed=true]{
+  border-color:#6edbbb;background:#1e4036;color:var(--oa-tint);font-weight:650
+}
+#nv-fittings.oa-fittings #nv-fit-note:empty{display:none}
+#nv-fittings.oa-fittings:not(.oa-fit-exact) #nv-fit-lampRows:has(option:only-child){display:none}
+#nv-fittings.oa-fittings:is([data-lamp-mode=strip],[data-lamp-mode=area]) .oa-fit-tip{
+  margin-top:12px;padding-left:10px;border-left:2px solid #ffad51;color:#e0e8e3
+}
+#nv-fittings.oa-fittings :is(#nv-fit-actions,#nv-fit-note){margin-top:10px}
+#nv-fittings.oa-fittings :is(#nv-fit-areaTools,#nv-fit-plateRows,#nv-fit-pipeRows,#nv-fit-lampRows,#nv-fit-lampFunction) label{margin:0}
+#nv-fittings.oa-fittings button{background:#222d2b;border-color:var(--oa-rule);color:#edf4ee;font-size:12px;padding-inline:5px}
+#nv-fittings.oa-fittings button:hover:enabled{background:#354440;color:white}
+#nv-fittings.oa-fittings #nv-fit-pick{background:#172e27;color:#baf9df;border-color:#426659}
+#nv-fittings.oa-fittings #nv-fit-tabs button[aria-pressed=true],#nv-fittings.oa-fittings #nv-fit-pick[aria-pressed=true],
+#nv-fittings.oa-fittings :is(#nv-fit-area,#nv-fit-applyArea){background:var(--oa-tint);border-color:var(--oa-tint);color:#0c1a16}
+#nv-fittings.oa-fittings :is(#nv-fit-area,#nv-fit-applyArea):hover:enabled{background:#beffe5;color:#10211d}
+#nv-fittings.oa-fittings #nv-fit-note.caution{color:#ffc18a}
+#nv-fittings.oa-fittings #nv-fit-status{margin-block:7px}
+#nv-fittings.oa-fittings .oa-dial{margin:3px 0}
+#nv-fittings.oa-fittings #nv-fit-precision{margin-top:8px}
+#nv-fittings.oa-fittings #nv-fit-actions{gap:5px}
+#nv-fittings.oa-fittings [hidden]{display:none!important}

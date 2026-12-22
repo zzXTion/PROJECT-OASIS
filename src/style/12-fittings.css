@@ -1,0 +1,43 @@
+#nv-fittings{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+#nv-fittings h3{font-size:14px;font-weight:600;margin:0 0 11px}
+#nv-fittings [hidden]{display:none}
+#nv-fittings label+label{margin-top:0}
+#nv-fit-tabs,#nv-fit-actions,#nv-fit-tools,#nv-fit-xyz,#nv-fit-mount,#nv-fit-angles,#nv-fit-beam,#nv-fit-pipeRows,#nv-fit-plateRows{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#nv-fit-tabs,#nv-fit-xyz{grid-template-columns:repeat(3,minmax(0,1fr))}
+#nv-fit-tabs{padding:4px;background:#10151b;border-radius:9px;gap:4px}
+#nv-fittings button{cursor:pointer;display:flex;justify-content:center;align-items:center;gap:5px;
+  border:1px solid #434d59;background:#242b34;color:#e3e8ee;border-radius:6px;min-height:33px;padding:5px 7px;font:inherit;font-size:13px}
+#nv-fit-tabs button{border-color:transparent;background:transparent;color:#c2ccd8;font-weight:600}
+#nv-fittings button:enabled:hover{background:#303a46;color:#fff}
+#nv-fittings button[aria-pressed=true],#nv-fittings #nv-fit-pick[aria-pressed=true]{background:#ff855c;color:#191818;border-color:#ff855c}
+#nv-fittings button:disabled{cursor:default;opacity:.5}
+#nv-fittings :is(input,select,button):focus-visible{outline:2px solid #ffa182;outline-offset:1px}
+#nv-fit-body{padding:14px 0 0}
+#nv-fit-lampStyle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#nv-fit-lampStyle .oa-fit-heading{grid-column:1/-1;font-size:13px}
+#nv-fit-lampStyle button svg{width:25px;height:13px;flex-shrink:0}
+#nv-fittings[data-lamp-style=surface] #nv-fit-areaTools{grid-template-columns:1fr}
+#nv-fittings[data-lamp-style=surface] #nv-fit-areaTools label{display:none}
+#nv-fit-tools,#nv-fit-mount,#nv-fit-angles,#nv-fit-beam,#nv-fit-lampRows,#nv-fit-xyz{margin-top:10px}
+#nv-fit-actions{grid-auto-columns:1fr;grid-template-columns:none;grid-auto-flow:column}
+#nv-fit-status{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;margin:4px 0;color:#c5d0da}
+#nv-fit-status button{border:none;color:#ffab8e;background:none;padding:3px 0;font-size:12px}
+#nv-fittings #nv-fit-pick{border:1px solid #8f5846;color:#ffae92;background:#352821}
+#nv-fit-mount label:last-child{grid-column:1/-1}
+#nv-fittings p{font-size:12px;margin:9px 0 0}
+#nv-fittings #nv-fit-note.caution{color:#ffb892}
+#nv-fittings input{font-variant-numeric:tabular-nums;padding:0 6px}
+#nv-fit-pick::before{content:'';width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%;background:radial-gradient(currentColor 23%,transparent 28%)}
+#nv-fit-tabs button svg{width:17px;height:17px;flex-shrink:0}
+#nv-fit-areaTools,#nv-fit-drawing{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px;margin-top:10px}
+#nv-fit-drawing{grid-template-columns:repeat(3,1fr)}
+#nv-fittings #nv-fit-area,#nv-fittings #nv-fit-applyArea{background:#ff9669;color:#1d1612;border-color:#ff9669;font-weight:600}
+#nv-fittings :is(#nv-fit-area,#nv-fit-applyArea):hover{background:#ffad87}
+#nv-fit-areaHistory{margin:8px 0}
+#nv-fit-areaHistory button,#nv-fit-focus:only-child{width:100%}
+#nv-fit-pick[hidden]+#nv-fit-focus{grid-column:1/-1}
+.nv-lamp-draw{position:absolute;inset:0;z-index:8;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.nv .vw-marker.selected{color:#ff8847;z-index:2}
+.nv .vw-marker.selected:not(.hot) span{background:#8c3416;color:white;font-weight:700}
+@media(max-width:500px){#nv-fit-tabs button{flex-wrap:wrap}#nv-fit-actions button{padding:4px;font-size:12px}}

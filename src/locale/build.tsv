@@ -1,0 +1,2067 @@
+模板读取失败	Could not read template
+请选择	Select
+对应的原始	matching original
+模板分段被截断	Template segment is truncated
+模板内容与受支持的本机版本不符	Template does not match the supported local build
+模板指针不在原系统段内	Template pointer lies outside the original system segment
+模板分段数不符	Template segment count mismatch
+模板内部身份不匹配	Template ID mismatch
+模板的名称引用不一致	Template name references disagree
+车辆名称过长	Vehicle name is too long
+请输入独立车辆名	Enter a unique vehicle name
+或使用	or use
+作为替换目标	as the replacement target
+当前文件名或长度不符	File name or size does not match
+浏览器不支持本机解压或校验	This browser cannot decompress or verify local files
+请使用新版	Use the latest version of
+或	or
+不支持的模板对齐或分段边界	Unsupported template alignment or segment boundary
+模板骨架回读失败	Could not verify the template skeleton
+底车骨架	Donor skeleton
+骨骼旋转无效	Invalid bone rotation
+请选择完整的散装	Select the complete loose files
+单份不超过	Maximum size per file
+只支持未压缩且长度正确的	Only uncompressed files of the expected size are supported
+车辆模型	Vehicle model
+骨架表越界或未对齐	Skeleton table is out of bounds or misaligned
+骨骼名称缺失或编码异常	Bone name missing or incorrectly encoded
+骨骼名称超长或被截断	Bone name is too long or truncated
+未找到受支持的车辆骨架	No supported vehicle skeleton found
+底车车身范围无效	Invalid donor body bounds
+存在重名骨骼	Duplicate bone names
+的父级和层级表不一致	has a parent that disagrees with the hierarchy
+的骨骼编号或子树范围错位	has an incorrect bone ID or subtree range
+的局部姿态不一致	has a mismatched local pose
+的逆绑定与父级姿态不符	has an inverse bind that disagrees with its parent pose
+的骨骼子树与层级表不一致	has a bone subtree that disagrees with the hierarchy
+需要以	Requires
+为根的车辆	as the root of the vehicle
+底车缺少	The donor lacks
+当前自动定位只支持四轮车	Automatic alignment currently supports four-wheel vehicles only
+暂不支持多轴底车	Multi-axle donors are not supported
+底车轮位顺序或坐标异常	Invalid donor wheel order or coordinates
+车身	Body
+前盖	Hood
+后盖	Trunk
+车门	Door
+轮胎	Tire
+轮毂	Rim
+后视镜	Mirror
+内饰	Interior
+座椅	Seat
+其他	Other
+翼子板	Fender
+轮拱	Wheel arch
+轮距与排气	Track width and exhaust
+工程设置格式错误	Invalid project settings format
+轮距轴名无效	Invalid track axle name
+前	Front
+后轮距总调整量应在	Total rear track adjustment must be within
+毫米内	mm
+无法核对轮毂末端关节	Cannot verify the rim end joint
+轮心越过车身中心或超出范围	Wheel center crossed the centerline or is out of bounds
+底车没有对应的排气发射点	No matching exhaust emitter on the donor
+请重新选点	Pick a new point
+排气位置超出车身范围	Exhaust position is outside the body
+中近景含未识别车损表	Unrecognized damage table in mid or near LOD
+车损表长度异常	Invalid damage table length
+的车损父级或静止姿态不符	has an incorrect damage parent or rest pose
+的刚性记录无效	has an invalid rigid body record
+未知的排气变形关节	Unknown exhaust deformation joint
+原有车损锚点无法复原	Cannot restore original damage anchors
+不支持此碰撞树结构	Unsupported collision tree structure
+碰撞树量化范围无效	Invalid collision tree quantization range
+碰撞树边界无效	Invalid collision tree bounds
+碰撞树叶节点重复或错位	Duplicate or misplaced collision tree leaves
+碰撞子树跨度错误	Incorrect collision subtree span
+碰撞子树范围错误	Incorrect collision subtree range
+碰撞树缺失部件	Missing part in collision tree
+车轮碰撞与原有边界不一致	Wheel collision does not match original bounds
+车轮超出碰撞量化范围	Wheel exceeds the collision quantization range
+物理部件计数异常	Invalid physics part count
+碰撞姿态表不匹配	Collision pose table mismatch
+对应物理部件不唯一	Multiple matching physics parts
+轮心与碰撞位置未对齐	Wheel center does not align with collision shape
+车轮碰撞盒无效	Invalid wheel collision box
+缺少独立车轮碰撞体	Missing independent wheel collider
+的三档骨架或目标位置不一致	has inconsistent skeletons or targets across the three LODs
+排气车损绑定与设置不符	Exhaust damage binding differs from settings
+调整导致其他关节发生位移	Adjustment moved other joints
+方向盘支点	Steering wheel pivot
+请检查支点或恢复原车支点	Check the pivot or restore the original
+工程坐标无效	Invalid project coordinates
+车身坐标换算失败	Could not convert body coordinates
+原车物理或姿态表越界	Original physics or pose table is out of bounds
+不支持该碰撞层级	Unsupported collision hierarchy
+碰撞模型范围无效	Invalid collision model bounds
+碰撞树结构无效	Invalid collision tree structure
+碰撞树范围无效	Invalid collision tree range
+碰撞树叶节点错位	Misplaced collision tree leaf
+碰撞子树跨度不一致	Inconsistent collision subtree span
+碰撞子树边界不一致	Inconsistent collision subtree bounds
+碰撞树缺少方向盘	Steering wheel missing from collision tree
+碰撞范围与原车物理数据不符	Collision bounds differ from original physics data
+支点超出底车碰撞范围	Pivot is outside the donor collision bounds
+不支持该物理部件表	Unsupported physics part table
+方向盘缺少独立碰撞体	No independent steering wheel collider
+没有找到方向盘的物理部件	Steering wheel physics part not found
+碰撞体归属或结构不受支持	Unsupported collider ownership or structure
+碰撞体和方向盘姿态不一致	Collider and steering wheel poses differ
+中近景含未支持的车损表	Unsupported damage table in mid or near LOD
+车损表数量不符	Damage table count mismatch
+方向盘关联形变单元或车损父级不一致	Steering wheel deformation cells or damage parents do not match
+车损锚点和方向盘位置不一致	Damage anchor does not align with steering wheel
+当前底车缺少独立的方向盘末端关节	Donor has no independent steering wheel end joint
+支点位置超出车身有效范围	Pivot is outside the valid body area
+底车的方向盘编号与绘制绑定不符	Donor steering wheel ID differs from draw binding
+成品回读与设置不符	Built output differs from settings
+已取消	Canceled
+左门	Left door
+右门	Right door
+尾翼	Rear wing
+方向盘	Steering wheel
+两点太近	The two points are too close
+无法确定方向	Cannot determine direction
+关节旋转记录无效	Invalid joint rotation record
+底车没有可单独调整的尾翼驱动轴	Donor lacks an independently adjustable rear wing actuator axis
+尾翼驱动	Rear wing actuator
+需要支持活动部件的参考车	Select a donor that supports moving parts
+底车没有这个活动位置	No matching moving part on the donor
+请重新选择跟随对象	Select another parent part
+盖板没有可核对的父关节	No verifiable parent joint for the panel
+活动关节无父级	Moving joint lacks a parent
+两点位置无效	Invalid point positions
+两点应至少相距	Minimum distance between points
+毫米	mm
+转轴方向无法应用	Cannot apply axis direction
+无法确定车身中线	Cannot determine body centerline
+请检查车头方向与车身位置	Check front direction and body position
+转轴超出车身范围	Axis lies outside the body
+请在连接处重新选点	Pick a new point at the joint
+物理部件数量异常	Invalid physics part count
+物理部件表长度不符	Physics part table length mismatch
+不支持该碰撞姿态表	Unsupported collision pose table
+物理部件与关节编号不一致	Physics part and joint IDs differ
+碰撞边界与活动件不对应	Collision bounds do not match moving part
+碰撞体的静止位置与关节不一致	Collider rest position does not match joint
+调整后碰撞体发生偏移	Adjustment displaced the collider
+找不到对应碰撞体	No matching collider found
+无法安全调整	Cannot adjust safely
+中近景含额外车损数据	Extra damage data in mid or near LOD
+车损表长度错误	Incorrect damage table length
+车损关节数量不符	Damage joint count mismatch
+车损父级与骨架不符	Damage parent does not match skeleton
+车损初始姿态与骨架不一致	Initial damage pose does not match skeleton
+车损单元缺失或意外启用	Damage cell missing or unexpectedly enabled
+车损定位超出表格范围	Damage location exceeds table bounds
+关节不属于指定的车损区域	Joint lies outside the specified damage zone
+车损单元顶点越界	Damage cell vertex is out of bounds
+原车车损锚点无法复原	Cannot restore original damage anchors
+转轴超出了原车的车损区域	Axis lies outside the donor damage zone
+请把轴移近原铰链	Move the axis closer to the original hinge
+或恢复参考车转轴	or restore the donor axis
+骨骼或物理表越界	Bone or physics table is out of bounds
+非法姿态	Invalid pose
+三档关节不一致	Joints differ across LODs
+部件	Part
+转轴	Axis
+同一关节不能同时使用两条轴线	A joint cannot use two axes at once
+成品旋转轴与设置不符	Built axis differs from settings
+成品转轴有偏摆	Built axis wobbles
+转轴改变了其他关节的闭合位置	Axis changed the closed position of other joints
+参考关节已改变	Reference joint changed
+请重新选择底车	Select a donor again
+这档没有绑定到转轴的分件	No parts bound to this axis in this LOD
+请在活动部件中绑定	Bind parts under Moving parts
+尾翼驱动范围无效	Invalid rear wing actuator range
+左前门	Front left door
+右前门	Front right door
+主动尾翼	Active rear wing
+左后视镜	Left mirror
+右后视镜	Right mirror
+前保险杠	Front bumper
+后保险杠	Rear bumper
+车身适配	Body fit
+底座	Base
+镜壳	Mirror housing
+支架	Bracket
+镜片	Mirror glass
+镜面	Reflective surface
+镜座	Mirror mount
+后视镜支架	Mirror bracket
+底车骨架信息不完整	Donor skeleton is incomplete
+请重新读取底车	Reload the donor
+底车骨骼名称重复	Duplicate donor bone names
+底车四个轮位必须与轮骨骼一致	All four donor wheel positions must match the wheel bones
+底车缺少对应的	Donor lacks matching
+骨骼	bone
+相关分件已固定在车身	Affected parts fixed to the body
+请检查活动和损坏效果	Check movement and damage in game
+未知的跟随部件	Unknown parent part
+参考车没有可用的	No usable donor
+请重新选择跟随对象或参考车	Select another parent part or donor
+未找到四个可靠轮心	Could not locate all four wheel centers reliably
+已根据车身长宽近似定位	Estimated alignment from body length and width
+请检查轴向	Check axis orientation
+座位和轮拱	seats and wheel arches
+无法确定车身长宽	Cannot determine body length and width
+请检查车头方向和模型比例	Check front direction and model scale
+绑定	Bind
+请返回对应步骤	Return to the relevant step
+改选跟随对象或恢复分组	Select another parent part or restore grouping
+参考车没有此侧独立车窗	Donor has no independent window on this side
+请改选随门固定	Choose Fixed to door
+后	Rear
+左右	Both sides
+门	Door
+把手	Handle
+门把手	Door handle
+中央	Center
+中央后视镜	Interior mirror
+未找到独立的	No separate
+左	Left
+右	Right
+镜片节点	mirror glass node
+镜片随镜壳运动	Mirror glass follows the housing
+侧后视镜	Side mirror
+车牌	License plate
+玻璃	Glass
+透镜	Lens
+灯罩	Lamp cover
+后三角	Rear quarter
+后侧窗	Rear side window
+三角窗	Quarter window
+侧窗	Side window
+固定	Fixed
+框	Frame
+立柱	Pillar
+前侧窗	Front side window
+风挡	Windshield
+门内衬	Door trim
+前唇	Front lip
+后扩散器	Rear diffuser
+盖板车标	Panel emblem
+前后轮距的调整量应在	Front and rear track adjustments must be within
+车灯	Lights
+车轮	Wheels
+未知车头方向	Unknown front direction
+请选择可用的	Select a valid
+车辆	Vehicle
+分件偏移量无效	Invalid part offset
+未知精度层	Unknown LOD
+没有可编译的可见车身分件	No visible body parts to build
+已包含源轮组	Source wheels included
+游戏仍可能生成原车轮胎	The game may still add stock tires
+请检查是否重叠	Check for overlap
+沿用原车轮组	Keep stock wheels
+源轮胎和轮辋只作定位参考	Source tires and rims serve as alignment guides only
+减面预算超出当前精度层上限	Polygon budget exceeds this LOD limit
+基础档	Base LOD
+中景	Mid LOD
+近景	Near LOD
+三角面由	Triangles reduced from
+降至	to
+组细节未保留	detail groups omitted
+请检查灯具	Check lamps
+门缝和细小部件	panel gaps and small parts
+减面时丢失了手动编辑的分件	Decimation removed manually edited parts
+未生成候选	No build generated
+请检查源模型	Check the source model
+中有	contains
+个手动调整的分件在简化后未保留	manually adjusted parts lost during simplification
+请检查成品	Check the built model
+没有有效三角面	No valid triangles
+几何远离车身中心	Geometry is far from the body center
+请检查分件偏移	Check part offsets
+车头方向与比例	front direction and scale
+车标	Emblem
+底盘	Chassis
+当前模型无法在所选预算下完成减面	This model cannot meet the selected polygon budget
+请减少细小分件	Reduce the number of small parts
+拆分或保留的分件超出该精度层预算	Split or retained parts exceed the LOD budget
+请减少拆分或隐藏不需要的细节	Use fewer splits or hide unnecessary details
+当前减面预算没有保留有效车身	No usable body remains at this polygon budget
+前牌	Front plate
+后牌	Rear plate
+灯	Light
+牌位碰撞表不匹配	Plate collision table mismatch
+牌位没有单独碰撞槽	No separate plate collision slot
+牌面碰撞与绑定姿态不同	Plate collision differs from bind pose
+牌照碰撞尺寸异常	Invalid plate collision dimensions
+未找到原生牌照碰撞体	No native plate collider found
+牌照不是独立末端关节	Plate is not an independent end joint
+牌位回读与选择不一致	Verified plate location differs from selection
+三档参考牌位不同	Reference plate locations differ across LODs
+缺少原生牌位层级	Missing native plate hierarchy
+牌框未找到合适的安装面	No suitable mounting surface for the plate frame
+牌面或牌框仍被遮挡	Plate or frame remains obstructed
+已清除源模型覆盖件	Source model overlay removed
+沿用原生牌位	Keep native plate position
+请试车检查	Check in game
+原生牌位随	Native plate follows
+三档牌面与牌框无遮挡	Plate and frame clear at all three LODs
+倾角调整	Tilt adjustment
+已按实际安装面重定位	Aligned to the actual mounting surface
+请试车检查牌照	Check the plate in game
+牌照灯与	plate light and
+的联动	movement together
+高位刹车	High-mounted brake light
+中央尾灯	Center taillight
+牌照灯	Plate light
+第二牌照灯	Second plate light
+日行灯	Daytime running light
+远光	High beam
+近光	Low beam
+前灯	Front light
+刹车	Brake
+刹车灯	Brake light
+尾灯	Taillight
+倒车	Reverse
+倒车灯	Reverse light
+大灯	Headlight
+侧标	Side marker
+侧转向	Side indicator
+第二	Second
+螺钉	Screw
+发光	Emissive
+材质	Material
+反射	Reflection
+胎面	Tread
+胎壁	Sidewall
+卡钳	Caliper
+刹车盘	Brake disc
+轮辋	Rim
+制动	Brakes
+未识别到两侧独立源胎	Could not identify distinct source tires on both sides
+请手动调整轮距	Adjust track width manually
+所需调整超过	Required adjustment exceeds
+请检查轮胎识别和底车	Check tire detection and donor
+的	of
+轮位	Wheel position
+倾角或轮胎尺寸与校准结果不一致	Camber or tire dimensions differ from calibration
+已停止制作	Build stopped
+按源材质识别	Detect from source material
+皮革	Leather
+织物与翻毛皮	Fabric and suede
+哑光塑料	Matte plastic
+橡胶	Rubber
+碳纤维	Carbon fiber
+拉丝金属	Brushed metal
+仪表与屏幕	Instruments and screens
+仪表	Instruments
+屏幕	Screen
+显示	Display
+表盘	Dial
+绒	Velvet
+织	Woven
+毯	Carpet
+布	Cloth
+缝线	Stitching
+翻毛	Suede
+安全带	Seat belt
+真皮	Genuine leather
+仿皮	Faux leather
+碳纤	Carbon fiber
+硅胶	Silicone
+黑边	Black trim
+塑料	Plastic
+塑胶	Plastic
+树脂	Resin
+金属	Metal
+拉丝	Brushed
+镀铬	Chrome
+铝	Aluminum
+钢	Steel
+铜	Copper
+合金	Alloy
+内饰材质选项无效	Invalid interior material option
+包边	Edge trim
+胶条	Weatherstrip
+门槛	Sill
+门框	Door frame
+活塞	Piston
+液压	Hydraulic
+车漆	Paint
+粗糙度	Roughness
+法线	Normal
+坐标不同	Coordinates differ
+未混入图案	Artwork not blended
+缺少内嵌贴图	Missing embedded texture
+请更换图片	Replace the image
+图片尺寸过大	Image too large
+请使用不超过	Use at most
+万像素的图案	× 10,000 pixels
+使用换入的图片	Use replacement image
+底色没有文字	No lettering in base color
+已按粗糙度还原明暗图案	Recovered light and dark detail from roughness
+底色与凹凸细节	Base color and relief detail
+使用底色图案	Use base color artwork
+正在合成车标图案	Compositing emblem artwork
+透明轮廓和法线	alpha outline and normals
+没有可用的图案坐标	No usable UVs for artwork
+请换一个有展开面的分件	Choose a UV-unwrapped part
+部分车标底座或装饰件没有独立的图案坐标	Some emblem bases or trim lack separate UVs
+仅保留几何	Geometry only
+一辆车最多支持	Each vehicle supports up to
+个独立图案分件	parts with separate artwork
+没有可见图案	No visible artwork
+请检查底色或透明度	Check base color or opacity
+未找到可写入的车标图案	No emblem artwork to write
+仅保留模型几何	Keeping model geometry only
+新车标图案落在零件的透明区域外	New emblem falls outside the part's alpha mask
+请检查图片	Check the image
+图案区域全透明	Artwork region is fully transparent
+所有车标都在透明区域之外	All emblems fall outside the alpha mask
+请检查图片或关闭车标写入	Check the image or turn off emblem export
+部分内饰缺少对应的纹理坐标	Some interior parts lack matching UVs
+已保留可用贴图和底色	Available textures and base color retained
+部分内饰的底色与法线使用不同坐标	Some interior base colors and normals use different UVs
+仅写入底色图	Writing base color only
+的纹理坐标无效	has invalid UVs
+图集空间不足	Texture atlas is full
+请减少独立内饰材质	Use fewer distinct interior materials
+部分内饰的透明细节小于图集像素	Some interior alpha details are smaller than an atlas pixel
+已按底色保留	Base color retained
+没有可写入的非半透明内饰分件	No opaque interior parts to write
+正在读取	Reading
+件内饰的底色	interior parts for base color
+法线和表面类型	normals and surface type
+部分内饰图片缺失	Some interior images are missing
+过大或无法解码	too large or unreadable
+已保留该材质的可用贴图和底色	Available textures and base color retained for this material
+车标图案的坐标超出图集	Emblem UVs extend beyond the atlas
+请检查贴图坐标	Check texture coordinates
+的可见面全在透明区域	has all visible faces in a transparent region
+请检查图案和位置	Check artwork and position
+车标缺少完整的贴图坐标	Emblem UVs are incomplete
+涂装	Livery
+图案以	Artwork clipped at
+透明度为边界裁切	opacity
+半透明区域在成品中按实色或透明显示	Semi-transparent areas become solid or transparent in the final model
+没有可以写入的图案	No artwork to write
+图案像素长度不符	Artwork pixel data size mismatch
+共用图集后车标的可见轮廓太细	Visible emblem outline too thin in shared atlas
+请简化车标图案	Simplify emblem artwork
+图案全透明	Artwork is fully transparent
+请换一张有实色的图片或提高不透明度	Choose an image with solid areas or increase opacity
+轮廓过于复杂	Outline too complex
+请减少透明碎点或改用实底图案	Remove stray transparent pixels or use a solid background
+图案越过可用画布	Artwork exceeds available canvas
+缺少完整的投影坐标	Incomplete projection coordinates
+分色前后曲面面积不一致	Surface area changed during color separation
+缺少可回读的涂装图集	No readable livery atlas
+图案与可喷漆表面没有相交	Artwork does not overlap a paintable surface
+请在车身上移动图案或调整喷漆范围	Move the artwork on the body or adjust the paint area
+绘制组过多	Too many draw groups
+请减少拆分或缩小涂装范围	Use fewer splits or reduce livery coverage
+到	to
+个可见分件	visible parts
+分件的顶点与法线数量不匹配	Part vertex and normal counts differ
+分件需要完整的三角面	Parts need complete triangles
+分件骨骼超出底车骨架	Part bone index exceeds donor skeleton
+车灯通道或绑定不完整	Incomplete light channel or binding
+车标图案坐标无效	Invalid emblem UVs
+请检查源模型的	Check the source model's
+车标图案不能同时参与车漆换色	Emblem artwork cannot also be recolored with the paint
+请先移出喷漆范围	Remove it from the paint area first
+三角面总数过多	Too many triangles
+请简化模型	Simplify the model
+三角面引用了不存在的顶点	Triangle references a missing vertex
+顶点超出刚性绑定范围	Vertex exceeds rigid binding range
+请检查车身比例及分件偏移	Check body scale and part offsets
+分件或顶点总数过多	Too many parts or vertices
+请合并分件或简化模型	Merge parts or simplify the model
+镜片不能同时作为车漆或车标	Mirror glass cannot double as paint or an emblem
+回读时绘制组或骨骼掩码超出范围	Draw group or bone mask out of bounds on readback
+回读时绘制组数量不符	Draw group count mismatch on readback
+回读时缺少刚性关节数据	Missing rigid joint data on readback
+回读时绘制组骨骼掩码不符	Draw group bone mask mismatch on readback
+回读时顶点的刚性关节不符	Rigid vertex joint mismatch on readback
+回读时顶点的刚性关节或车损坐标不符	Rigid vertex joint or damage coordinate mismatch on readback
+车标分件与图集不匹配	Emblem parts do not match the atlas
+无法生成	Cannot generate
+回读时模型层数不符	Model layer count mismatch on readback
+回读时网格或骨骼数据不符	Mesh or bone data mismatch on readback
+回读时分件顶点位置与编辑结果不符	Verified vertex positions differ from edits
+回读时喷漆遮罩不符	Paint mask mismatch on readback
+顶点法线无效	Invalid vertex normals
+请重新计算法线	Recalculate normals
+底车顶点通道未经验证	Unverified donor vertex channels
+底车材质的顶点布局不匹配	Vertex layout differs from donor material
+存在重复索引的退化面	Degenerate faces with duplicate indices
+请清理模型	Clean up the model
+局部网格数量超限	Too many meshlets
+关节宽度与网格不一致	Joint width differs from mesh
+成品的网格关节格式不匹配	Final mesh joint format mismatch
+网格分块的关节提示不一致	Inconsistent meshlet joint hints
+网格可见范围无效	Invalid mesh visibility bounds
+网格可见范围未覆盖所有顶点	Mesh visibility bounds exclude vertices
+车损表超出底车资源范围	Damage table exceeds donor resource bounds
+车损记录数不正确	Incorrect damage record count
+车损表与骨架不兼容	Damage table incompatible with skeleton
+车损区域索引越界	Damage zone index out of range
+车损区域重叠	Damage zones overlap
+车损单元跨越其他区域	Damage cell crosses zone boundaries
+车损单元坐标无效	Invalid damage cell coordinates
+车损关节父级与底车骨架不一致	Damage joint parent differs from donor skeleton
+车损关节引用了其他区域	Damage joint references another zone
+底车顶点与车损关节区域不一致	Donor vertex and damage joint zones differ
+车损需要同一底车的三档文件	Damage requires all three LODs from the same donor
+三档底车中没有唯一的基础车损表	No unique base damage table across the three donor LODs
+三档车损骨架或初始位置不一致	Damage skeleton or initial position differs across LODs
+未能核对底车的三档车损坐标	Could not verify damage coordinates across donor LODs
+底车缺少车损关节	Missing donor damage joints
+成品车损绘制组数量不符	Final damage draw group count mismatch
+成品车损顶点或通道不符	Final damage vertex or channel mismatch
+成品车损与关节不一致	Final damage data differs from joints
+成品车损坐标不一致	Final damage coordinates differ
+成品刚性关节不一致	Final rigid joints differ
+成品车损越过分件边界	Final damage crosses part boundaries
+成品灯具或玻璃借用了其他分件的车损单元	Final lights or glass use another part's damage cells
+成品车损坐标超出拟合范围	Final damage coordinates exceed fitted range
+同一三角面混入了刚性与变形顶点	Triangle mixes rigid and deformable vertices
+成品可变形顶点数量不符	Final deformable vertex count mismatch
+当前车损数据与底车不匹配	Damage data does not match donor
+除霜	Defrost
+玻璃或碰撞表越界	Glass or collision table out of bounds
+玻璃破碎表无效	Invalid glass fracture table
+玻璃破碎记录与碰撞槽不匹配	Glass fracture record does not match collision slot
+玻璃碰撞体与骨架不匹配	Glass collider does not match skeleton
+车窗引用了错误的绘制组或破碎记录	Window references the wrong draw group or fracture record
+玻璃破碎图偏移无效	Invalid fracture map offset
+玻璃破碎图扫描行越界	Fracture map scanline out of bounds
+玻璃材质布局不一致	Inconsistent glass material layout
+成品玻璃破碎记录数量不符	Final glass fracture record count mismatch
+成品玻璃破碎图或碰撞槽不一致	Final fracture map or collision slot mismatch
+成品玻璃材质与底车不一致	Final glass material differs from donor
+成品玻璃表面与内外标记不一致	Final glass surface conflicts with inside/outside flags
+请使用已核验的底车三档模板或从原始	Use a verified three-LOD donor template or extract from the original
+提取	Extract
+模板指针超出系统段	Template pointer exceeds system segment
+模型元数据过多	Too much model metadata
+请合并分件	Merge parts
+模板记录不完整	Incomplete template record
+图形数据超出	Graphics data exceeds
+请先减面	Reduce polygon count first
+生成的	Generated
+超出	exceeds
+没有可展开涂装的车身表面	No body surface to unwrap for livery
+涂装表面坐标无效	Invalid livery surface coordinates
+车标贴图标识无效	Invalid emblem texture ID
+车标颜色和法线图标识重复	Duplicate emblem color and normal map IDs
+车标模型头不完整	Incomplete emblem model header
+车标模型版本或长度异常	Invalid emblem model version or size
+车标材质记录超出范围	Emblem material record out of bounds
+材质表长度异常	Invalid material table length
+不支持此车的贴图名称记录	Unsupported texture name record for this vehicle
+底车双层车标材质布局不匹配	Donor dual-layer emblem material layout mismatch
+车标贴图参数不完整	Incomplete emblem texture parameters
+车标材质参数类型不符	Emblem material parameter type mismatch
+底车缺少可用的车标材质参数	Donor lacks usable emblem material parameters
+车标使用了底车已有的贴图标识	Emblem uses an existing donor texture ID
+请重新选择原版底车	Reselect an unmodified donor
+底车的材质槽不足	Not enough donor material slots
+底车缺少可用的双层贴图通道	Donor lacks usable dual-layer texture channels
+内饰材质与分件分类不符	Interior material differs from part category
+车标切线无效	Invalid emblem tangent
+车标顶点数量或格式异常	Invalid emblem vertex count or format
+内饰表面选择异常	Invalid interior surface selection
+车标表面选择异常	Invalid emblem surface selection
+车标法线贴图方向异常	Incorrect emblem normal map direction
+车标缺少纹理坐标	Missing emblem UVs
+车标纹理坐标未写入指定的图集区域	Emblem UVs fall outside the assigned atlas region
+成品的内饰材质参数异常	Invalid final interior material parameters
+成品的车标材质参数异常	Invalid final emblem material parameters
+车标贴图标识与成品材质不符	Emblem texture ID differs from final material
+车标贴图影响了其他材质	Emblem texture affected other materials
+成品的图集绘制数量异常	Invalid atlas draw count in output
+车标材质影响了其他零件	Emblem material affected other parts
+内饰或车标材质绑定错误	Incorrect interior or emblem material binding
+车标已丢失	Emblem lost
+图集材质表与精度层不匹配	Atlas material table does not match LOD
+模型没有引用本车图集	Model does not reference this vehicle's atlas
+精度层交叉引用图集材质	Atlas materials cross-reference other LODs
+图集缺少表面选择器	Missing atlas surface selector
+无法识别成品图集表面	Unrecognized final atlas surface
+内饰与车标材质混用	Interior and emblem materials mixed
+图集表面选择器不一致	Atlas surface selectors disagree
+图集底色和法线坐标不一致	Atlas base color and normal UVs differ
+当前精度层缺少图集绘制	Missing atlas draw in current LOD
+底车的骨骼掩码版本不符	Donor bone mask version mismatch
+底车的绘制组和骨架数量不符	Donor draw group and skeleton counts differ
+底车缺少支持刚性绑定的已知车漆材质	Donor lacks a known paint material with rigid binding
+底车缺少支持刚性绑定的已知玻璃材质	Donor lacks a known glass material with rigid binding
+底车纹理流送表版本不符	Donor texture streaming table version mismatch
+底车车窗记录不符	Donor window record mismatch
+镜片材质通道不匹配	Mirror glass material channel mismatch
+镜片材质引用与原车不一致	Mirror glass material references differ from stock
+成品缺少镜片材质通道	Missing mirror glass material channel in output
+镜片材质回读失败	Mirror glass material verification failed
+在部分层级缺少匹配的镜面材质	lacks a matching mirror material in some LODs
+已保留绑定并使用普通材质	Binding retained with a standard material
+请试车检查反射	Check reflections in game
+当前模板缺少分件所需的原生材质	Template lacks a native material required by this part
+没有可见的车身尺寸	No visible body dimensions
+车身投影的纹理坐标回读不符	Verified projection UVs do not match
+没有可展开的车身表面	No body surface to unwrap
+请先指定漆面	Assign paint surfaces first
+请选择小于	Select a file smaller than
+请使用	Use
+图片	image
+涂装图片过大	Livery image too large
+请先缩小到	First resize to
+万像素以内	× 10,000 pixels or less
+图案是透明的	Artwork is transparent
+请使用不透明度至少为	Choose artwork with at least
+的图案	opacity
+图片太大	Image too large
+请缩小后重试	Resize and retry
+涂装图片数据不完整	Incomplete livery image data
+工程内的涂装图片尺寸超出范围	Project livery image dimensions exceed limits
+底车内部名只支持小写英文字母	Donor ID accepts only lowercase letters
+数字和下划线	digits and underscores
+请仅选中同一底车的三档	Select only the three LODs of one donor
+包含	contains
+缺少	Missing
+请确认选择的是同一底车的完整三档文件	Select all three files from the same donor
+的文件大小不在支持范围内	file size is outside the supported range
+请选未压缩的散装	Choose uncompressed loose files
+三档底车的骨架绑定姿态不一致	Donor skeleton bind poses differ across LODs
+请勿混用不同车型或版本	Do not mix models or versions
+三档底车轮心不一致	Donor wheel centers differ across LODs
+请从同一版本获取完整文件	Get all files from the same build
+底车页表数量和数据段长度不一致	Donor page count differs from data segment length
+底车玻璃记录版本或长度不符	Donor glass record version or length mismatch
+底车的骨骼掩码为空	Donor bone mask is empty
+底车的刚性关节超出骨架范围	Rigid donor joint exceeds skeleton range
+第	No.
+层缺少独立饰板材质	layer lacks a separate trim material
+车标和无独立灯材质的灯具将借用车身材质	Emblems and lights without dedicated materials will use the body material
+底车流送表与模型层级不一致	Donor streaming table differs from model hierarchy
+请重新检查完整三档底车	Recheck all three donor LODs
+再开始生成	before building
+当前	Current
+与核验过的底车文件不同	differs from the verified donor files
+请重新选择三档底车	Reselect the three donor LODs
+骨骼编号与子树次序冲突	Bone ID conflicts with subtree order
+请更换底车	Choose another donor
+底车骨骼数量超出当前刚性掩码容量	Donor bone count exceeds rigid mask capacity
+三档底车的骨骼名称或父子关系不一致	Donor bone names or hierarchy differ across LODs
+绘制层和底车模型记录不匹配	Draw layer does not match donor model records
+底车骨架数量不一致	Donor skeleton counts differ
+底车的刚性关节与骨骼掩码不一致	Rigid donor joints differ from bone mask
+文件也与已核验的原车模板不同	file also differs from the verified stock template
+原厂掩码未覆盖所有刚性关节	Stock mask excludes some rigid joints
+已核对原始文件	Source file verified
+将按新分件的实际关节重建掩码	Mask will be rebuilt from the joints used by the new parts
+内部地址或数据长度超出范围	Internal address or data length out of range
+无法读取文件	Could not read file
+请重新选择	Select again
+试车核对	In-game checks
+打开	Open
+应随盖抬起	should rise with the lid
+应留在	should stay on
+上	on
+轻碰后检查是否错位	Check alignment after a light impact
+回读时仍有已停用的分件	Disabled parts remain in verified output
+不安装	Keep uninstalled
+隐藏分件	Hide part
+成品缺少指定的跟随对象	Selected parent missing from output
+成品缺少	Missing from output
+节点	node
+成品的车窗运动与指定的跟随对象不符	Window movement in output differs from the selected parent
+车窗随门固定	Window fixed to door
+车窗独立升降	Window opens independently
+车窗固定在车身	Window fixed to body
+跟随	Follow
+移出分组并固定在车身	Remove from group and attach to body
+倾角	Tilt
+调整位置	Adjust position
+碰撞后保持刚性	Keep rigid after impact
+已尝试匹配底车形变	Tried to match donor deformation
+加入喷漆范围	Include in paint area
+排除喷漆	Exclude from paint
+后视镜镜片	Mirror glass
+独立绑定	Bind independently
+跟随总成	Follow assembly
+成品绘制数量与模型不符	Draw count in output differs from model
+成品中	In the final model
+的跟随对象有误	has an incorrect parent
+成品喷漆范围未生效	Paint area missing from output
+成品的活动关节与车损绑定不同步	Moving joints and damage bindings are out of sync in output
+件	parts
+方向盘旋转支点与碰撞位置	Steering wheel pivot and collision position
+三档关节与闭合姿态已核对	Joints and closed poses verified across all three LODs
+试车检查开合	Check opening and closing in game
+车身整体位置	Overall body position
+跨部件涂装坐标	Cross-panel livery UVs
+车标贴图	Emblem texture
+纹理编号不属于车辆库的新增范围	Texture ID outside the add-on range of the vehicle library
+车型或图案版本不正确	Incorrect model or artwork version
+无法为图集分配独立纹理编号	Cannot assign a unique texture ID to the atlas
+请更换图案版本	Change artwork version
+需要	Requires
+字节数据	bytes of data
+的完整图集	complete atlas
+不支持该贴图通道	Unsupported texture channel
+图集文件长度错误	Incorrect atlas file size
+新增贴图	New texture
+纹理格式	Texture format
+尺寸或地址错误	invalid dimensions or address
+图集分块无效	Invalid atlas tile
+需要固定的车辆贴图库路径和空白保留区	Requires the fixed vehicle texture library path and blank reserved area
+车标依赖目录	Emblem dependency index
+需要目录字节	Required index bytes
+三档合并后需要	Three LODs require
+个贴图编号	texture IDs
+目录标记或长度错误	Invalid directory tag or length
+目录布局不匹配	Directory layout mismatch
+本地字典位置错误	Incorrect local dictionary location
+贴图编号重复或未排序	Duplicate or unsorted texture IDs
+资源列结构不匹配	Resource column structure mismatch
+资源行索引错误	Incorrect resource row index
+车型编号或依赖列表无效	Invalid model ID or dependency list
+贴图序号越界	Texture index out of bounds
+重复或未排序	duplicate or unsorted
+模型资源定位无效	Invalid model resource location
+资源分页无效	Invalid resource paging
+资源页尺寸或编码错误	Incorrect resource page size or encoding
+资源总长不符	Total resource size mismatch
+存在无引用的贴图编号或额外数据	Unused texture IDs or extra data
+目录属于其他车型	Index belongs to another vehicle
+目录与模型名称不符	Index does not match model name
+需要有效车型和三档模型	Requires a valid vehicle ID and three LODs
+重复或过大的车型文件	Duplicate or oversized vehicle file
+模型资源头无效	Invalid model resource header
+无法读取有序材质依赖	Cannot read ordered material dependencies
+贴图依赖回读与模型不符	Verified texture dependencies differ from model
+暂无该车的内置模板位置	No built-in template location for this vehicle
+可手动选择三档原车	Manually select all three stock LODs
+请选择本机	Select the local
+版本的原始	original file for version
+浏览器不支持解压和校验	Browser cannot decompress or verify files
+请用新版	Use the latest version of
+数据分段不支持	Unsupported data segment
+无法读取原车分段	Cannot read stock vehicle segment
+检查游戏版本或用原始三档	Check game version or use the three original LODs
+分段校验未通过	Segment verification failed
+请核对当前版本	Check current version
+新增车模板分段无效	Invalid add-on template segment
+原车模型名称引用越界	Stock model name reference out of bounds
+原车模型内部身份不匹配	Stock model ID mismatch
+原车模型名称引用不一致	Inconsistent stock model name references
+原车模型分页方式不受支持	Unsupported stock model paging
+新增车成品超过模型容量	Built add-on exceeds model capacity
+新增车型名称过长	Add-on name too long
+请使用支持的参考车和独立内部名	Use a supported donor and a unique internal ID
+文件名与新增底车不符	File name differs from add-on donor
+新增模型回读时骨架错位	Add-on skeleton misaligned on readback
+原生包	Native package
+该类型暂不支持四轮汽车的	This type does not support four-wheel vehicle
+转换	conversion
+可在	Available in
+原生	Native
+载入目标车型的成品	Load the target vehicle files
+进行预检	for preflight checks
+可编译	Build supported
+已查模板	Template checked
+已通过静态三档模型编译回读	All three static model LODs built and verified
+原车模板已通过结构核对	Stock template structure verified
+实际模型还需编译验证	Actual model still needs a test build
+原车模板暂不兼容	Incompatible stock template
+尚无适配的原车索引	No compatible stock vehicle index yet
+可提供三档相容底车	Provide three compatible donor LODs
+或导入原生成品	or import the native files
+车辆图集	Vehicle atlas
+请提供同车的彩色	Provide this vehicle's color map
+法线和依赖目录	normal map and dependency index
+图集大小不符	Atlas size mismatch
+贴图库与三个模型引用不一致	Texture library differs from the three model references
+三档模型与贴图依赖目录不一致	Three LODs differ from texture dependency index
+请重新制作	Rebuild the vehicle
+图集回读与预览像素不符	Verified atlas pixels differ from preview
+灯点密度应在	Light point density must be between
+之间	inclusive
+已选灯面退化或重叠	Selected light surfaces are degenerate or overlapping
+请重新选择发光面	Reselect emissive surfaces
+灯点地址超过本版支持的精度	Light point address exceeds supported precision
+有效灯面太小或重叠	Usable light surfaces are too small or overlap
+无法分配全部灯点	Cannot assign all light points
+参考车当前层缺少可核对的发光材质	No verifiable emissive material in this donor LOD
+请关闭灯点重排	Turn off light point redistribution
+灯面材质通道不匹配	Light material channel mismatch
+成品缺少灯组关节	Missing light group joint in output
+成品缺少灯面索引通道	Missing light surface index channel in output
+成品灯面关节	Final light surface joint
+材质选择或第	material selection or channel
+通道不符	mismatch
+灯点没有落在同一地址的发光面	Light point is off its associated emissive surface
+不同精度下的灯组绑定不一致	Light group bindings differ across LODs
+减面后有发光面丢失	Decimation removed emissive surfaces
+请保留已指定的灯件	Keep the assigned light parts
+参考车没有匹配的灯点槽	No matching donor light slots
+以下灯具保留绑定和普通表面	These lamps retain bindings and standard surfaces
+未找到已匹配的发光面	No matching emissive surface found
+未生成灯点表	Light point table not generated
+请在车灯步骤指定发光分件	Assign emissive parts in Lights
+近景或中景的灯光尚未回读	Near or mid LOD lights not yet verified
+游戏灯点	Game light points
+组	groups
+点	points
+层发光面与第	LOD emissive surfaces and channel
+通道已回读	verified
+灯壳与透镜	Lamp housings and lenses
+件随邻近灯组的原车支撑件运动	parts follow the stock supports of adjacent light groups
+沿用参考车灯点数量	Keep donor light point count
+已按灯面尺寸和密度调整灯点数量	Adjusted point count to light surface size and density
+未修改共享光晕参数	Shared glow parameters unchanged
+缺少同名材质时借用同层外灯样本	Used an exterior lamp sample in this LOD when no material name matched
+请试车核对光束	Check beams in game
+光晕	glow
+灯色与远景切换	light color and distant LOD switching
+灯点目录与目标车型不匹配	Light point index differs from target model
+灯点目录没有对应的车型改动	Light point index contains no changes for this vehicle
+缺少近景或中景模型	Missing near or mid LOD model
+灯面位于另一侧	Light surface is on the opposite side
+请核对左右	Check left and right
+仅部分灯面跟随形变	Only some light surfaces deform
+关节刚性跟随	Rigidly follows joint
+无灯面形变	Light surfaces do not deform
+请载入	Load
+并选择兼容的汽车底车	and choose a compatible donor vehicle
+找不到已编辑的分件	Edited part not found
+请重新载入对应的源模型	Reload the corresponding source model
+此底车新增车型沿用原车操控	Add-ons using this donor retain stock handling
+不支持	Unsupported
+请先选齐下方列出的本机数据文件	Select all local data files listed below
+三档原始数据	Source data for three LODs
+分件过多	Too many parts
+未自动拆开升降窗片	Movable window panes were not split automatically
+请在车窗步骤检查	Check the Windows step
+按车身实际左右校正	Corrected left and right placement for
+件灯具	lights
+可在灯光步骤关闭左右校正	Turn off side correction in Lights
+车牌已排除	Plate area cleared of
+件源模型遮挡件	source model obstructions
+请在成品中检查原生牌位	Check native plate position in the finished model
+已为	Assigned
+件发光面补充未指定的灯组	emissive surfaces to missing light groups
+请在成品预览核对	Check the finished model preview
+其中	including
+件按灯面形状推断	parts inferred from lamp shape
+请核对日行灯与远近光	Check daytime running lights and high and low beams
+匹配参考车的车损区域与玻璃	Match donor damage zones and glass
+分件	Parts
+的跟随对象在这辆底车上不可用	uses a parent unavailable on this donor
+请返回活动部件重新选择跟随对象	Choose a different parent in Moving parts
+方向盘不能同时使用独立支点和两点转轴	Use either a separate steering pivot or a two-point axis
+正在生成车身涂装	Building body livery
+合并贴图	Merge textures
+当前底车或文件来源缺少可核对的灯点表	Donor or file source lacks a verifiable light point table
+仅写入灯具跟随	Only light bindings written
+原车光点可能偏移	Stock light points may be offset
+拟合和封装	Fit and package
+正在按车身曲面贴合图案	Fitting artwork to body contours
+图案没有落在可喷漆区域	Artwork lies outside the paint area
+请移动图案	Move the artwork
+放大或检查漆面选区	enlarge it or check the paint selection
+未找到可喷漆的通道	No paintable channel found
+请在	Go to
+外观	Appearance
+中勾选参与投影的车身分件	and select body parts for projection
+或关闭连续投影	or turn off continuous projection
+组绘制已投影	draw groups projected
+覆盖	covering
+个顶点	vertices
+面在	faces have zero area on the
+图上面积为零	map
+请检查接缝与拉伸	Check seams and stretching
+缺少有效的方向盘分件	Missing valid steering wheel part
+请在活动部件中确认跟随关系	Confirm the parent in Moving parts
+或恢复原车支点	or restore the stock pivot
+方向盘支点已写入三档骨架与碰撞数据	Steering wheel pivot written to skeleton and collision data in all three LODs
+转轴方向沿用底车	Donor axis direction retained
+请试车检查转向和手部位置	Check steering and hand position in game
+正在写入并核对	Writing and verifying
+的关节	joints
+碰撞与车损锚点	collision and damage anchors
+逐层回读	Verify each LOD
+存在骨骼编号错位	Bone ID misalignment detected
+回读模型面数不符	Face count mismatch on readback
+已选车标或内饰在减面后缺失	Selected emblem or interior lost during decimation
+请检查对应分件	Check the affected parts
+手动编辑在三档中的结果不一致	Manual edits differ across LODs
+原车轮胎	Stock tires
+三档四轮的轮心	Wheel centers for all four wheels across three LODs
+碰撞中心	collision centers
+倾角和尺寸已核对	camber and dimensions verified
+底车缺少完整轮胎规格	Donor tire specifications incomplete
+无法核对三档静态轮胎外沿	Cannot verify static tire outer edges across all LODs
+三档成品的组合成员不一致	Assembly members differ across the three LODs
+请检查减面设置	Check decimation settings
+拆分与重组	Split and regroup
+三档已回读	All three LODs verified
+个分件的关节	part joints
+个成员未输出	members omitted
+独立升降窗	Independent power windows
+已分离	Separated
+件窗片和包边	window panes and trim parts
+固定玻璃随车门	Fixed glass follows door
+固定到车身	Attach to body
+保留工程中的转轴设置	Keep project axis settings
+已缩短驱动轴到翼面转轴的距离	Reduced distance from actuator axis to wing axis
+若直线升降仍使支架分离	If linear travel still detaches the supports
+可减小摆幅或固定尾翼	reduce travel or fix the wing in place
+驱动轴至翼面轴的垂直距离	Perpendicular distance from actuator to wing axis
+轮距	Track width
+轮心和碰撞已核对	Wheel centers and collision verified
+排气发射点	Exhaust emitters
+有	There are
+个排气发射点随父关节刚性运动	exhaust emitters rigidly attached to parent joints
+请检查碰撞后的排气位置	Check exhaust positions after impact
+源车牌覆盖件	Source plate overlays
+已剔除	Removed
+灯具左右校正	Left/right light correction
+远景	Far LOD
+车损	Damage
+个候选顶点随车壳形变	candidate vertices follow body deformation
+条玻璃破碎记录	glass fracture records
+片表面未匹配到完整车损区域	surfaces lack complete damage zones
+保留刚性	Remain rigid
+请在成品预览中核对	Check in the finished model preview
+转轴已写入关节	Axis written to joint
+游戏仍按参考车控制开合角度	Donor still controls opening angle
+升降行程和触发时机	travel and trigger timing
+请试车检查连接处	Check connections in game
+碰撞与开合	collision and movement
+尾翼转轴已调整	Rear wing axis adjusted
+保留底车原有主动空气动力机构	Donor active aerodynamics retained
+液压支架的实际联动需要试车确认	Check hydraulic support movement in game
+正在封装贴图	Packaging textures
+逐像素回读并核对三档依赖	Checking pixels and all three LOD dependencies
+车标图案	Emblem artwork
+彩色与法线已回读	Color and normal maps verified
+车标材质	Emblem material
+坐标与三档贴图依赖已核对	UVs and texture dependencies verified for all LODs
+内饰材质	Interior material
+件使用源贴图	parts use source textures
+车身涂装	Body livery
+三档图案	Artwork in all three LODs
+坐标与随动关节已回读	UVs and parent joints verified
+局部校正	Local corrections
+处	locations
+已将粗糙度中的文字转为可见明暗	Converted roughness lettering to visible shading
+车标透明区域已按轮廓裁切	Transparent emblem regions clipped to outline
+游戏照明和材质会影响观感	Game lighting and materials affect appearance
+请用本版	Use this version of
+工坊安装完整车包	PROJECT OASIS to install the complete vehicle package
+进游戏检查图案颜色和位置	Check artwork color and placement in game
+生成独立车型定义	Build add-on vehicle definition
+独立车型	Add-on vehicle
+参考	Donor
+的三档原始骨架和车辆定义	stock skeletons and vehicle data across all three LODs
+沿用	Keep
+的操控和部件关联	handling and part links
+请通过工坊准备启动注册	Use PROJECT OASIS to prepare startup registration
+重启后分别试驾原车与新车	Restart and drive both the donor and the new vehicle
+生成并回读独立操控数据	Building and verifying independent handling data
+操控参数	Handling parameter
+未准确写入	was not written correctly
+已停止	Stopped
+按原车骨架制作	Built on the stock skeleton
+静态车身	Static body
+引用无效	Invalid reference
+文件不完整	Incomplete file
+请选择二进制	Choose a binary
+模型	Model
+仅支持二进制	Only binary files supported
+文件	File
+标注长度和实际文件不符	Declared size differs from actual file size
+缺少有效的	Missing valid
+或内嵌数据块	or embedded data block
+数据无法读取	Cannot read data
+检查文件是否损坏	Check for file corruption
+模型没有有效的	Model lacks valid
+版本信息	version information
+需要仅含	Requires only
+和单个	and a single
+数据块的	data block in
+请将所有网格数据嵌入同一个	Embed all mesh data in a single
+数据区越界或不完整	Data region is incomplete or out of bounds
+模型超过	Model exceeds
+文件长度上限	file size limit
+缓冲区	Buffer
+顶点或索引数据范围不正确	Incorrect vertex or index range
+顶点数据包含非有限值	Vertex data contains non-finite values
+网格数据	Mesh data
+不支持此顶点格式或数据量过大	Unsupported vertex format or excessive data
+无效的三角面索引类型	Invalid triangle index type
+无效的稀疏顶点表	Invalid sparse vertex table
+稀疏顶点表索引无效	Invalid sparse vertex table index
+节点坐标或旋转无效	Invalid node position or rotation
+节点矩阵必须是仿射变换	Node matrix must be an affine transform
+旋转四元数长度无效	Invalid rotation quaternion length
+节点缩放为零或矩阵不可逆	Zero node scale or non-invertible matrix
+请检查模型比例	Check model scale
+场景	Scene
+场景中有重复节点	Scene contains duplicate nodes
+循环引用或层级过深	circular references or excessive nesting
+暂不支持蒙皮或	No support for skinning or
+实例化	instancing
+请导入静态模型	Import a static model
+变换后的坐标超出有效范围	Transformed coordinates out of range
+当前支持三角形	Supported geometry includes triangles
+三角条带与扇面	triangle strips and fans
+不支持点云和线段	Point clouds and lines are unsupported
+三角面数量不完整	Incomplete triangle data
+法线和位置的顶点数不一致	Normal and position vertex counts differ
+喷漆	Paint
+徽章	Badge
+盾标	Shield emblem
+转向灯	Turn signal
+反光镜	Mirror
+牌照	License plate
+座舱	Cabin
+中控	Center console
+悬挂	Suspension
+悬架	Suspension
+车窗	Window
+引擎盖	Hood
+机盖	Hood
+尾盖	Trunk lid
+后备箱	Trunk
+门板	Door panel
+门把	Door handle
+保险杠	Bumper
+车顶	Roof
+来自先前保存的分件标注	From saved part labels
+灯具透镜	Lamp lens
+灯具透镜或灯罩	Lamp lens or cover
+部件名称	Part name
+材质名称	Material name
+上级节点	Parent node
+材质名称匹配	Material name match
+匹配	Match
+名称和材质没有明确指向	Name and material are inconclusive
+请点选确认	Click to confirm
+贴图变换参数无效	Invalid texture transform
+默认材质	Default material
+材质底色无效	Invalid material base color
+纹理坐标数与位置顶点数不一致	UV count differs from vertex position count
+部分材质没有可供预览的	Some materials lack previewable
+已保留原始贴图设置	Original texture settings retained
+贴图采样器	Texture sampler
+法线强度无效	Invalid normal strength
+部分	Some
+缺少指定的	missing the specified
+预览中已跳过该贴图	Texture skipped in preview
+主色贴图	Base color map
+法线贴图	Normal map
+金属与粗糙度贴图	Metallic-roughness map
+检测到外部贴图或无效图片	External texture or invalid image detected
+请把	Please embed
+贴图嵌入	textures in the
+内嵌图片	Embedded image
+不包含可预览的车辆网格	contains no previewable vehicle mesh
+暂不支持必需扩展	Unsupported required extension
+请使用无压缩的静态	Use an uncompressed static
+模型含多个场景	Model contains multiple scenes
+仅编辑默认场景	Only the default scene is editable
+预览使用初始静态姿态	Preview uses the initial static pose
+未播放动画	Animations disabled
+网格缺少绘制分区	Mesh has no primitives
+暂不支持形变目标	Morph targets are unsupported
+顶点位置	Vertex positions
+请导入使用浮点顶点坐标的	Import a model with floating-point vertex coordinates in
+索引	Index
+单次预览上限为	Preview limit
+万个分件	× 10,000 parts
+万个顶点和	× 10,000 vertices and
+万个三角面	× 10,000 triangles
+请先简化模型	Simplify the model first
+默认场景中没有可用的车辆分件	No usable vehicle parts in the default scene
+个分件无原始法线	parts lack original normals
+已仅为预览生成法线	Generated normals for preview only
+个分件无主色	parts lack base color
+使用图案前需确认贴图坐标	Verify UVs before applying artwork
+上级节点匹配车门	Parent node matches a door
+跨车身区域	Spans multiple body areas
+需在拆组中确认车门	Confirm the door in Split and regroup
+分件拆分记录无效	Invalid part split record
+拆分后超过	Split exceeds
+请减少拆分	Reduce the number of splits
+拆分记录与源模型不匹配	Split record differs from source model
+请重新选择源模型	Reselect the source model
+导出坐标超出有效范围	Export coordinates out of range
+无法保留顶点数据	Cannot preserve vertex data
+请检查分件	Check the part
+请使用浮点法线与切线	Use floating-point normals and tangents
+分区记录无效	Invalid region record
+请重新选择表面	Reselect the surface
+拆分记录过大或与源模型不匹配	Split record too large or incompatible with source model
+切割边界不完整	Incomplete cut boundary
+请减少描点或换个视角	Use fewer points or change the viewing angle
+本次拆分会超出	This split would exceed
+个分件	parts
+请缩小选区	Reduce the selection
+拆分记录与模型不匹配	Split record differs from model
+切割后模型过大	Model too large after cutting
+组合记录与分件不一致	Assembly record differs from parts
+选区与当前分件不一致	Selection differs from current parts
+选区与当前模型不一致	Selection differs from current model
+请重新点选	Select again
+没有选中表面	No surface selected
+请重新选择分件	Reselect the parts
+所选参考车没有对应位置	Selected donor lacks a matching position
+请改选跟随对象或更换参考车	Choose another parent or donor
+请先恢复已停用的部件	Restore disabled parts first
+车轮正在用于定位	Wheels are being used for alignment
+请在车轮步骤选择源轮组	Choose source wheels in Wheels
+或移除选中的轮胎	or remove the selected tires
+这辆底车没有完整的独立侧窗位置	Donor lacks a complete set of independent side window slots
+请改为随门固定	Choose Fixed to door instead
+选区包含玻璃	Selection includes glass
+内饰或其他非漆面	interior or other unpainted surfaces
+请先移除这些区域	Remove these areas first
+请选择组合用途	Choose an assembly role
+请在尺寸合适的三维视图中选取表面	Select surfaces in a sufficiently large 3D view
+请沿分件轮廓选择	Trace the part outline using
+至	to
+个点	points
+切割边界过于复杂	Cut boundary too complex
+请放大局部并分次描边	Zoom in and trace in sections
+无效的分件编辑记录	Invalid part edit record
+分件喷漆状态无效	Invalid part paint state
+未知的分件用途	Unknown part role
+分件显示状态无效	Invalid part visibility
+请输入六位十六进制颜色值	Enter a six-digit hex color
+位移需要三个有限坐标值	Offset requires three finite coordinates
+倾角或支点无效	Invalid tilt or pivot
+请先打开	First open
+源文件	source file
+编辑记录与当前模型不匹配	Edit record differs from current model
+车辆至少要保留一个可见分件	Keep at least one visible part
+以内的	or smaller
+图片格式与内容不匹配	Image format differs from content
+该部件没有可用的贴图坐标	This part has no usable UVs
+独立区域暂不支持单独换贴图	Individual regions cannot have separate replacement textures yet
+为避免改到其他区域	To avoid changing other regions
+本次未写入	no changes were written
+请选择完整的原生模型文件	Select a complete native model file
+单份文件超过	Individual file exceeds
+只支持未压缩的	Only uncompressed files supported
+版本	Version
+模型版本	Model version
+数据长度或分段不匹配	Data length or segment mismatch
+模型引用超出范围或对齐错误	Model reference out of bounds or misaligned
+未读取该版本	Version not loaded
+数量异常	Invalid count
+网格缓冲过短	Mesh buffer too short
+不支持此顶点布局	Unsupported vertex layout
+发现未经验证的顶点通道	Unverified vertex channel detected
+与	and
+顶点通道记录不一致	Vertex channel records differ
+浮点顶点声明与原生布局不符	Floating-point vertex declaration differs from native layout
+顶点通道重叠或位置格式不支持	Overlapping vertex channels or unsupported position format
+网格分块关节表超出索引缓冲	Meshlet joint table exceeds index buffer
+索引缓冲与绘制记录不匹配	Index buffer differs from draw record
+着色器	Shader
+模型组	Model group
+绘制组	Draw group
+着色器编号不存在	Unknown shader ID
+网格数量超过内置预览预算	Mesh count exceeds preview budget
+未找到有效绘制组	No valid draw groups found
+多个绘制组引用重叠的缓冲区	Multiple draw groups reference overlapping buffers
+局部网格索引超出范围	Meshlet index out of range
+三角面归属错误	Incorrect triangle assignment
+三角面局部索引无效	Invalid local triangle index
+全局顶点索引无效	Invalid global vertex index
+此绘制组未开放所选纹理坐标	Selected UV set unavailable in this draw group
+车标法线坐标格式无效	Invalid emblem normal map UV format
+纹理坐标无效	Invalid UVs
+未知的顶点方向	Unknown vertex direction
+顶点坐标超出车辆范围	Vertex coordinates outside vehicle bounds
+静态几何	Static geometry
+该文件没有所选的精度层级	Selected LOD missing from file
+绘制	Draw
+当前精度层没有可见三角面	No visible triangles in the current LOD
+仅预览静态车身几何	Preview shows static body geometry only
+各材质以示意色区分	Materials shown in sample colors
+原生贴图	Native textures
+独立轮组	Independent wheels
+骨骼与车损不在预览中	skeleton and damage are excluded from preview
+已略过	Skipped
+个空绘制组	empty draw groups
+绘制组或	Draw group or
+通道不可用	channel unavailable
+空绘制组不能导出纹理模板	Cannot export a UV template from an empty draw group
+请选择已有的绘制组	Select an existing draw group
+空绘制组不能调整纹理	Cannot edit textures on an empty draw group
+输入坐标无效	Invalid input coordinates
+位移超过当前模型的定点范围	Offset exceeds this model's fixed-point range
+请减小偏移	Reduce the offset
+坐标无法以单精度保存	Coordinates cannot be stored in single precision
+请选择需要调整的纹理坐标	Select UVs to adjust
+纹理调整记录无效	Invalid texture adjustment record
+车标的底色与法线使用同一图案位置	Emblem color and normals share one UV location
+无法单独移动底色	Cannot move base color separately
+请到	Go to
+调整后重新制作	adjust and rebuild
+同一绘制组的同一通道只能提交一次	Submit each channel of a draw group only once
+发现预期外的模型变化	Unexpected model changes detected
+已取消输出	Export canceled
+纹理坐标回读失败	UV verification failed
+单次	Single
+偏移必须在	offset must be within
+本次位移小于纹理坐标精度	Offset is below UV precision
+请调整偏移量	Adjust the offset
+请使用只有一个静态场景的无压缩	Use an uncompressed file with a single static scene in
+模板来自其他模型	Template is from another model
+精度层或已过期的版本	LOD or outdated version
+请从当前	From the current
+重新导出	export again
+模板所选的绘制组或纹理通道不匹配	Selected draw group or UV channel differs from template
+未找到工坊来源标记	No PROJECT OASIS source marker found
+如确认是同拓扑单件模型	If this is one part with the same topology
+请明确选择外部导入	choose external import explicitly
+模板的来源标记缺失	Missing template source marker
+请重新导出	Export again
+无法唯一定位目标绘制组	Cannot identify a unique target draw group
+网格含位移	Mesh includes translation
+缩放或旋转	scale or rotation
+请使用未改几何的模板	Use a template with unchanged geometry
+每个网格必须只有一个绘制分区	Each mesh must contain one primitive
+外部文件和单件模板必须只有一个网格	External files and single-part templates must contain one mesh
+未找到匹配的静态三角面绘制组	No matching static triangle draw group
+顶点数量或数据格式不匹配	Vertex count or data format mismatch
+请保留原始顶点和浮点	Retain original vertices and floating-point
+面索引或排列顺序改变	Triangle indices or order changed
+不能写回原生模型	Cannot write back to the native model
+顶点位置或排列已改变	Vertex positions or order changed
+请只编辑纹理坐标	Edit only the UVs
+模型缺少所选通道	Selected channel missing from model
+请重新导出单件	Export the individual part again
+模板	Template
+有顶点偏移超过一整幅纹理范围	Some vertex offsets exceed one full texture width or height
+未生成修改文件	No modified file produced
+缺少工坊	Missing PROJECT OASIS
+数据模块	data module
+请选择不超过	Select a file no larger than
+的纹理模板	UV template
+预览偏移应在	Preview offset must be within
+请等待参考图片加载完成	Wait for the reference image to load
+无法创建纹理预览	Could not create UV preview
+已引用	Referenced
+个超出参考图	outside the reference image
+缺少车标资源	Missing emblem resources
+缺少有效的车标依赖目录	Missing valid emblem dependency index
+车标图集长度错误	Incorrect emblem atlas size
+车标贴图类型错误	Incorrect emblem texture type
+车标贴图与本车依赖目录不一致	Emblem texture differs from this vehicle's dependency index
+当前模型未引用这套车标贴图	Current model does not use these emblem textures
+车标底色坐标无效	Invalid emblem base color UVs
+前部	Front
+后部	Rear
+左侧	Left
+右侧	Right
+当前精度层未找到内饰	No interior
+车标或涂装材质	emblem or livery material in this LOD
+当前精度层没有读取到涂装表面	No livery surfaces found in this LOD
+内饰的表面类型	Interior surface types
+底色与法线来自成品	base colors and normals come from the built model
+光泽和光照为预览效果	Gloss and lighting are simulated
+请在游戏中核对	Check in game
+涂装来自车包内的图集和实际绘制组	Livery uses the packaged atlas and actual draw groups
+基础车漆为示意色	Base paint color is illustrative
+真实光照和反射请试车核对	Check lighting and reflections in game
+车标使用成品中的颜色	Emblem uses the built model's colors
+法线与纹理坐标	normals and UVs
+其余材质为示意色	Other materials use sample colors
+导出此层几何	Export geometry for this LOD
+不含车标贴图	Excludes emblem textures
+尾翼驱动轴	Rear wing actuator axis
+转轴与绑定来自当前模型层	Axis and bindings from the current LOD
+材质仅用示意色	Materials use sample colors
+预览不模拟碰撞变形或玻璃碎裂	Preview does not simulate collision damage or glass breakage
+外壳	Body shell
+驾驶侧车门	Driver door
+副驾车门	Passenger door
+活动翼面	Moving wing panel
+前风挡	Windshield
+后风挡	Rear window
+左侧窗	Left window
+右侧窗	Right window
+安装包络	Mounting envelope
+多关节	Multiple joints
+缺少所选精度模型	Selected model LOD missing
+灯点表	Light point table
+该参考车没有可校验的外部灯组	Donor has no verifiable external light group
+目录大小与参考车不符	Catalog size differs from donor
+目录结构或校验值不符	Catalog structure or checksum mismatch
+目录数据段无效	Invalid catalog data segment
+目录长度不符	Catalog size mismatch
+目录内的车型记录与目标不符	Vehicle record in catalog differs from target
+灯组引用越界	Light group reference out of bounds
+灯组容量不符	Light group capacity mismatch
+灯组范围不符	Light group range mismatch
+灯组范围重叠	Overlapping light group ranges
+同名灯组重复	Duplicate light group name
+灯点坐标或采样地址无效	Invalid light point coordinates or sample address
+灯组名称与原车不符	Light group name differs from stock
+灯点覆盖范围不完整	Incomplete light point coverage
+私有灯点表长度不符	Private light point table size mismatch
+灯点超出车身刚性绑定范围	Light point exceeds rigid body binding range
+包含目标车型外的修改	Contains edits to other vehicles
+请从原始目录重新制作	Rebuild from the original catalog
+私有灯点数量无效	Invalid private light point count
+私有灯点范围或采样地址被修改	Private light point range or sample address changed
+该参考车缺少外部灯组	Donor lacks an external light group
+原始	Original
+灯点表分段超过原始长度	Light point segment exceeds original size
+无法完整读取灯光数据	Cannot read complete lighting data
+灯光目录与原车版本不符	Light catalog differs from stock build
+灯点数量与原始分组不符	Light point count differs from stock grouping
+灯点成品回读与灯面不符	Verified light points differ from lamp surfaces
+保留底车点位	Keep donor light positions
+未连接发光面	No emissive surface linked
+请提供操控目录的二进制内容	Provide binary handling catalog data
+请填写	Enter
+个小写英文字母	lowercase letters
+数字或下划线作为内部名	digits or underscores for the internal ID
+请先载入受支持的原车身份检查模块	Load the supported stock ID checker first
+请使用独立车型名称	Use a unique add-on name
+不能修改原车记录	Cannot edit stock vehicle records
+浏览器无法核对资源摘要	Browser cannot verify resource digests
+请使用支持本地安全上下文的浏览器	Use a browser that supports secure local contexts
+这是独立绑定文件	This file contains an independent binding
+五项实值在	The five actual values are in
+中	in
+请改选该文件	Choose that file instead
+请选择完整的	Select the complete
+版	version
+操控目录分段不完整	Incomplete handling catalog segment
+操控目录长度或校验值异常	Invalid handling catalog size or checksum
+请重新提供未损坏的文件	Provide an intact file
+当前仅支持	Currently supports only
+条原车记录及最多	stock records and up to
+条已编译的独立车型记录	built add-on records
+原厂操控表与已验证的	Stock handling table differs from verified
+版本不同	version
+已停止以保护其他车辆	Stopped to protect other vehicles
+操控参数格式错误	Invalid handling setting format
+未知的操控参数	Unknown handling parameter
+必须在	must be within
+独立操控目录的数量超出当前支持范围	Too many independent handling catalogs
+内部名与原车或其他独立操控记录冲突	Internal ID conflicts with stock or independent handling records
+请换一个名称	Choose another name
+这是原厂操控表	This is a stock handling table
+请使用带有新增车型记录的	Use a file containing add-on records for
+独立操控条目长度异常或不属于当前模板	Invalid add-on handling record length or template mismatch
+检测到超出此模板范围的	Detected data outside this template's range for
+目录包含不同的记录	Catalog contains different records
+共享引用或前后轴设置	shared references or axle settings
+模板无法保证只改一辆车	Cannot isolate edits to a single vehicle with this template
+操控表没有该车型的独立记录	No independent handling record for this vehicle
+请核对内部名	Check the internal ID
+追加后已有车辆的操控记录或引用发生变化	Appending changed existing handling records or references
+已停止输出	Export stopped
+当前车型编号已存在	Vehicle ID already exists
+修改该车请使用写回功能	Use Write back to edit this vehicle
+新增其他车辆请更换内部名	Choose a different internal ID to add another vehicle
+操控表已含	Handling table already contains
+辆新增车型	add-on vehicles
+无法继续追加	Cannot append more entries
+新增车型的操控参数回读不一致	Verified add-on handling settings differ
+请选择本机游戏	Select your local game
+的原始	original
+文件名或长度与已验证版本不符	File name or size differs from verified build
+当前浏览器不支持内置解压	This browser lacks built-in decompression
+请改用较新版本的	Use a newer version of
+无法读取受支持的原厂操控表	Cannot read a supported stock handling table
+请检查游戏版本和文件完整性	Check game version and file integrity
+操控表与支持的版本不匹配	Handling table incompatible with supported build
+未创建文件	No file created
+独立绑定文件长度错误	Incorrect independent binding file length
+独立绑定文件不是支持的	Unsupported independent binding file
+格式	format
+独立绑定文件不属于当前车型	Independent binding belongs to another vehicle
+独立绑定包含额外条目	Independent binding contains extra records
+独立绑定与已验证的	Independent binding differs from verified
+模板不符	template
+独立操控绑定只支持	Independent handling binding supports only
+此参考车应保留原厂操控	Keep stock handling for this donor
+浏览器不支持内置解压	Browser lacks built-in decompression
+无法读取原车的操控绑定模板	Cannot read stock handling binding template
+请核对	Check
+仅支持已验证的	Only verified
+操控绑定	Handling binding
+当前文件不匹配	Current file does not match
+请填写英文	Use English letters
+数字和下划线组成的资源名	digits and underscores for the resource name
+资源编号需要	Resource ID requires
+请输入有效的车型内部名	Enter a valid vehicle ID
+资源编号被保留	Resource ID reserved
+请更改车型内部名	Change the vehicle ID
+内部名限	Internal ID limited to
+数字或下划线	digits or underscores
+请输入不超过	Enter no more than
+个	items
+字节的显示名	bytes for the display name
+不含制表符	Exclude tabs
+换行或控制字符	line breaks and control characters
+菜单索引格式或编号错误	Invalid menu index format or ID
+请检查第	Check row
+行等共	and other affected rows, totaling
+行的内部名	rows for internal ID
+位小写编号和显示名	lowercase digits and display name
+菜单中有重复车型	Duplicate vehicle in menu
+行覆盖了同名车型	rows replaced vehicles with the same name
+导出前确认要保留的版本	Confirm which version to export
+超出菜单容量	Menu capacity exceeded
+只保留	Keep only
+个不同内部名	unique IDs
+另有	Additional
+行被忽略	rows ignored
+可识别的菜单车型	Recognized menu vehicles
+辆	vehicles
+仅说明索引可读取	Only confirms that the index is readable
+仍需在重启后验证注册	Restart to verify registration
+菜单索引为空	Menu index empty
+没有新增车型条目	No add-on vehicle entries
+模型内部地址越界	Internal model address out of bounds
+请从源工程重新编译	Rebuild from the source project
+内部名称编码异常	Invalid internal name encoding
+内部名称未结束	Unterminated internal name
+文件名和模型内部身份不一致	File name and internal model ID differ
+请重建车型引用	Rebuild vehicle references
+直接重命名文件不会改变内部身份	Renaming a file does not change its internal ID
+主骨架数量异常或超出当前支持范围	Invalid or unsupported main skeleton count
+的父级缺失	has no parent
+顺序异常或与父级表不符	incorrect order or parent table mismatch
+的序号或子树范围不合法	has an invalid index or subtree range
+活动件的父子骨骼范围有冲突	Moving part parent and child bone ranges conflict
+骨骼子树范围和实际父子关系不一致	Bone subtree range differs from actual hierarchy
+镜的范围	mirror range
+包含车门	includes the door
+请独立测试损坏与同车维修	Test damage and repairs separately on the same vehicle
+绘制层的模型数量异常	Invalid model count in draw layer
+绘制组和材质槽数量不一致	Draw group and material slot counts differ
+没有可用的实际绘制层	No usable draw layer
+只支持小写	Only lowercase
+资源文件名	resource file names
+文件头	File header
+请使用已经编译的散装资源	Use compiled loose resources
+源模型和解包裸数据无法直接装车	Source models and unpacked raw data cannot be installed directly
+文件类型或版本与当前支持的	File type or version differs from supported
+车辆资源不匹配	vehicle resources
+资源段长度与实际文件不一致	Resource segment length differs from actual file
+请重导出完整的散装文件	Export the complete loose file again
+资源的系统段超过	Resource system segment exceeds
+当前预检无法复核	Current preflight cannot verify
+车辆定义缺少预期的	Vehicle data missing expected
+标记	marker
+请检查目标模板	Check the target template
+缺少操控绑定检查模块	Missing handling binding validation module
+无法核对车型	Cannot verify vehicle ID
+请使用完整版本的工坊	Use the full version of PROJECT OASIS
+操控绑定编号与当前车型不一致	Handling binding ID differs from current vehicle
+请为该车重新生成绑定	Rebuild this vehicle's binding
+配置文件超过	Configuration file exceeds
+未读取	Skipped
+行存在多余资源	rows contain extra resources
+重复项或错误编号	duplicates or incorrect IDs
+此处仅核对单车的启动清单	Only the startup manifest for a single vehicle is checked here
+运行版本	Runtime version
+未识别	Unknown
+游戏	Game
+仍需核实启动器和插件支持	Check launcher and plugin compatibility
+本版对照	This version was tested with
+与游戏	and game
+其他组合尚未验证	Other combinations unverified
+项目身份无效	Invalid project ID
+请选择替换或新增	Choose Replace or Add
+填写	Enter
+数字或下划线组成的内部名	digits or underscores for the internal ID
+新增车型身份冲突	Add-on ID conflict
+内部名占用原车	Internal ID conflicts with stock vehicle
+精度档或系统保留名称	LOD or reserved system name
+请另选新名字	Choose a different name
+保留原车	Keep stock vehicle
+未知的替换目标	Unknown replacement target
+未在	Name not found in
+个原车槽位中找到该名称	stock vehicle slots
+请使用原车内部名	Use the stock vehicle ID
+等	and others
+项	items
+包含程序或非标准路径	Contains executable files or nonstandard paths
+只选择本车的资源及检查清单	Select only this vehicle's resources and manifests
+不要混入插件和脚本	Exclude plugins and scripts
+重名文件	Duplicate file name
+请只选一个版本	Select one version only
+移除重复的	Remove duplicate
+超出单车资源范围	Outside single-vehicle resource scope
+标准启动清单只接受同车的规定资源	The standard manifest accepts only designated resources for one vehicle
+自定义扩展包请用对应适配器	Use the appropriate adapter for custom packs
+不要改名冒充	Do not rename files to imitate
+请选择同一车型的三个模型文件	Select all three model files for the same vehicle
+其他替换项需另行检查	Check other replacement assets separately
+附加文件未检查	Extra files not checked
+本次仅检查原生车辆文件和已支持的清单	Only native vehicle files and supported manifests checked
+源模型需另行编译	Build the source model separately
+个必要文件	required files
+可以先检查已选择的单档模型	Individual selected LODs can be checked first
+必要文件齐全	All required files present
+骨骼编号错位	Misaligned bone IDs
+根骨骼中有	bones include
+处错位	misalignments
+请返回装配环节核对父级	Check parents during assembly
+绘制和车损引用	draw and damage references
+内部身份相符	Internal ID verified
+根骨骼	bones
+个绘制层	draw layers
+组绘制	draw groups
+已核对文件头	Verified file header
+内部名称和骨骼范围	internal name and bone range
+独立操控绑定相符	Independent handling binding verified
+已核对	Verified
+的操控编号	handling ID
+和模板	and template
+五项数值需在完整操控表中另行检查	Check the five values separately in the complete handling table
+资源封装	Resource packaging
+车辆定义保留	Vehicle data retains
+的原车关联	stock links
+车型编号相符	Vehicle ID verified
+资源检查失败	Resource check failed
+模型数据被截断	Model data truncated
+无法读取完整结构	Cannot read full structure
+跨档骨架不一致	Inconsistent skeletons across LODs
+检查各精度档的骨骼名称	Check bone names across all LODs
+编号和父级	IDs and parents
+避免切换距离后活动件错位	to prevent part misalignment at different distances
+参考车不匹配	Donor mismatch
+工程选择了	Project donor
+车辆定义来自	Vehicle data from
+独立操控绑定不适用	Independent handling binding does not apply
+当前参考车沿用原车操控	This donor keeps stock handling
+请移除	Remove
+底车关联已核对	Donor associations verified
+模型的关节名称和父级与	Model joint names and parents match
+的原厂骨架一致	stock skeleton
+新增模型和定义不匹配	Add-on model and vehicle data mismatch
+车标资源已核对	Emblem resources verified
+彩色	Color
+法线图集与三档模型依赖一致	normal map atlas matches dependencies across all three LODs
+实际加载和显色需要试车	Check loading and color in game
+车标资源检查失败	Emblem resource check failed
+游戏灯点与灯面一致	Game light points match lamp surfaces
+组灯点已核对	light groups verified
+原车目录内其他记录未变	Other stock catalog records unchanged
+同目录灯光包无法同时启用	Light packs sharing a catalog cannot run together
+灯点表与灯面检查失败	Light point and surface check failed
+清单检查失败	Manifest check failed
+菜单没有当前车型	Current vehicle missing from menu
+请确认添加的是	Confirm the vehicle you added is
+并检查菜单索引中的车型编号	and check the vehicle ID in the menu index
+启动清单与文件名相符	Startup manifest matches file names
+已逐项核对本车资源名及编号	All resource names and IDs verified for this vehicle
+部分清单未核验	Some manifests unverified
+未提供	Not provided
+本次只检查已选文件	Only selected files checked
+平台不匹配	Platform mismatch
+此流程只验证	This workflow verifies only
+预检范围	Preflight scope
+还需在本机准备启动资源并排查原车冲突	Prepare local startup resources and check for stock conflicts
+重启后检查注册	Restart to check registration
+生成和驾驶	spawning and driving
+还需检查目标槽位冲突	Check target slot conflicts
+独立贴图和原车恢复	custom textures and stock restoration
+在游戏内核实外观	Check appearance in game
+本次没有安装或改写文件	No files installed or changed
+无法分析日志	Cannot analyze log
+请确认车型和路线	Confirm vehicle and mode
+并选择一个会话的文本日志	and choose one session's text log
+最长	Maximum length
+个字符	characters
+没有会话起点	Session start not found
+当前片段仅供参考	This excerpt is for reference only
+请使用同一局的完整	Use the complete session log from
+不要拼接多个文件	Do not combine files
+仅分析最后一次启动	Only the latest launch analyzed
+识别到	Detected
+次启动	launches
+前面的记录不计入本次结果	Earlier records excluded
+流式模型未被接受	Streamed model rejected
+请检查	Check
+的版本和文件冲突	version and file conflicts
+新增模型资源登记	Add-on model resources registered
+替换模型挂载	Replacement model mounted
+档有记录	LODs logged
+的完成记录	completion records
+资源登记不代表车型已注册	Resource registration does not confirm vehicle registration
+请在游戏内核实各档外观	Check each LOD in game
+未见该车的模型挂载记录	No model mount records for this vehicle
+如需核对三档文件	To verify all three LODs
+请选择本局的	select this session's
+缺少记录不能证明挂载失败	Missing records do not prove a mount failure
+未通过车型注册	Vehicle registration failed
+检查整批启动清单	Check the full startup manifest
+车型冲突和启动器版本	vehicle conflicts and launcher version
+修改后重启	Restart after changes
+刷新菜单无法重新注册	Refreshing the menu cannot register vehicles
+车型注册有明确记录	Vehicle registration confirmed in logs
+仍需生成车辆并驾驶	Spawn and drive the vehicle to verify
+没有车型注册结论	Vehicle registration unconfirmed
+请在新增车辆菜单选择检查注册	Choose Check registration in the add-on vehicle menu
+不能只看车型列表	A menu entry alone is insufficient
+车型生成记录	Vehicle spawn records
+共	Total
+次	times
+次明确记录直接入座	confirmed direct entries
+请另测步行上下车和驾驶	Test entering on foot, exiting and driving separately
+未见明确的车型生成记录	No confirmed vehicle spawn record
+请核对车型内部名和游戏内实际结果	Check internal ID and in-game results
+维修记录	Repair records
+本局有	This session logged
+次菜单维修	menu repairs
+车辆归属和零件显示情况需人工确认	Verify the correct vehicle and visible parts manually
+贴图依赖不符	Texture dependency mismatch
+检查各档材质和贴图目录	Check materials and texture directories across all LODs
+再单独生成该车	then spawn this vehicle on its own
+独立贴图	Custom textures
+张有完整读取记录	textures fully read
+档有依赖展开记录	LODs with expanded dependencies
+缓存可能减少读取	Caching may reduce reads
+请目测图案	Visually check artwork
+颜色和位置	color and position
+车辆定义中存在越界的资源引用	Vehicle data contains out-of-bounds references
+车辆定义缺少	Vehicle data missing
+车辆定义分段数无效	Invalid vehicle data segment count
+需要一个且仅一个车型身份记录	Exactly one vehicle ID record required
+车辆定义缺少当前支持的车型身份	Vehicle data lacks a supported ID
+定义内的车型编号与项目不符	Vehicle data ID differs from project
+请从本车模板重新导出	Export again using this vehicle's template
+车辆定义布局与支持的参考车不匹配	Vehicle data layout differs from supported donors
+车辆定义含原车关联改动	Stock associations changed in vehicle data
+请从原始	Use the original
+重新制作	to rebuild
+不支持以此车为参考新增车型	This vehicle cannot serve as an add-on donor
+三档模型骨架与	Skeletons across three LODs differ from
+的车辆定义不一致	vehicle data
+内部名无效或占用原车资源	Internal ID invalid or reserved by stock vehicle
+请选择独立车型名	Choose a unique add-on name
+此参考车缺少已验证的独立定义	Donor lacks verified add-on data
+无法新增	Cannot add vehicle
+当前浏览器不支持本机解压或摘要校验	Browser cannot decompress or verify local files
+请换用新版	Use a newer version of
+无法读取	Cannot read
+原始车辆定义	original vehicle data
+车辆定义分段长度不匹配	Vehicle data segment size mismatch
+本机	Local
+定义与已验证版本不同	data differs from the verified version
+未生成文件	No file generated
+车辆身份位置不匹配	Vehicle ID position mismatch
+成品车辆定义的原始关联不符	Unexpected stock links in final vehicle data
+Phoenix 模板读取失败。请选择 1.0.2.1 对应的原始 levels.rpf	Cannot read Phoenix template. Choose the original levels.rpf from 1.0.2.1
+Phoenix 模板分段被截断	Truncated Phoenix template segment
+Phoenix 模板内容与受支持的本机版本不符	Phoenix template differs from the supported local build
+Phoenix 模板分段数不符	Phoenix template segment count mismatch
+Phoenix 模板内部身份不匹配	Phoenix template ID mismatch
+Phoenix 模板的名称引用不一致	Phoenix template name references disagree
+请输入独立车辆名，或使用 phoenix 作为替换目标	Enter a unique add-on name or use phoenix as the replacement target
+请选择 1.0.2.1 对应的原始 levels.rpf，当前文件名或长度不符	File name or size mismatch. Select the original levels.rpf from 1.0.2.1
+浏览器不支持本机解压或校验，请使用新版 Edge 或 Chrome	This browser cannot decompress or verify local files. Use the latest Edge or Chrome
+底车骨架 ·	Donor skeleton ·
+请选择完整的散装 ZFT，单份不超过 128 MiB	Select complete loose ZFT files up to 128 MiB each
+只支持未压缩且长度正确的 1.0.2.1 车辆模型	Only uncompressed 1.0.2.1 models of the expected size are supported
+底车骨架 · 骨骼名称超长或被截断	Donor skeleton · Bone name too long or truncated
+需要以 chassis 为根的车辆	Vehicle requires a chassis root bone
+底车缺少 wheel_	Donor lacks wheel_
+轮距与排气 ·	Track width and exhaust ·
+前、后轮距总调整量应在 ±300 毫米内	Keep total front and rear track adjustments within ±300 mm
+方向盘支点 ·	Steering wheel pivot ·
+成品回读与设置不符，已取消	Canceled because the built output differs from settings
+两点太近，无法确定方向	Points are too close to determine direction
+底车没有这个活动位置。请重新选择跟随对象	Donor lacks this moving part. Choose another parent
+两点应至少相距 5 毫米	Place points at least 5 mm apart
+无法确定车身中线，请检查车头方向与车身位置	Cannot determine centerline. Check front direction and body position
+转轴超出车身范围。请在连接处重新选点	Axis is outside the body. Pick a new point at the joint
+找不到对应碰撞体，无法安全调整	Cannot adjust safely without a matching collider
+转轴超出了原车的车损区域。请把轴移近原铰链，或恢复参考车转轴	Axis is outside the donor damage zone. Move it closer to the hinge or restore the donor axis
+转轴 ·	Axis ·
+参考关节已改变，请重新选择底车	Reference joint changed. Reselect the donor
+这档没有绑定到转轴的分件。请在活动部件中绑定，或恢复参考车转轴	This LOD has no parts bound to the axis. Bind them in Moving parts or restore the donor axis
+车身适配 ·	Body fit ·
+底车骨架信息不完整，请重新读取底车	Incomplete donor skeleton. Reload the donor
+骨骼，相关分件已固定在车身。请检查活动和损坏效果	bone. Related parts were attached to the body. Check movement and damage
+相关分件已固定在车身。请重新选择跟随对象或参考车	Parts attached to the body. Choose another parent or donor
+未找到四个可靠轮心，已根据车身长宽近似定位。请检查轴向、座位和轮拱	Four reliable wheel centers were unavailable. Alignment uses estimated body dimensions. Check axes, seats and wheel arches
+无法确定车身长宽，请检查车头方向和模型比例	Cannot determine body dimensions. Check front direction and scale
+参考车没有可用的「	Donor has no usable “
+」绑定。请返回对应步骤，改选跟随对象或恢复分组	” binding. Choose another parent or restore grouping in the relevant step
+参考车没有此侧独立车窗，请改选随门固定	Donor lacks a separate window on this side. Choose Fixed to door
+镜片节点，镜片随镜壳运动	mirror glass node. Glass follows the housing
+前后轮距的调整量应在 ±300 毫米内	Keep front and rear track adjustments within ±300 mm
+请选择可用的 GLB 车辆	Select a valid GLB vehicle model
+已包含源轮组，游戏仍可能生成原车轮胎。请检查是否重叠	Source wheels included. The game may add stock tires. Check for overlap
+沿用原车轮组，源轮胎和轮辋只作定位参考	Keeping stock wheels. Source tires and rims serve as alignment guides only
+组细节未保留。请检查灯具、门缝和细小部件	detail groups omitted. Check lights, panel gaps and small parts
+未生成候选。请检查源模型	Could not generate a build. Check the source model
+个手动调整的分件在简化后未保留，请检查成品	manually edited parts lost during simplification. Check the final model
+几何远离车身中心，请检查分件偏移、车头方向与比例	Geometry is far from the body center. Check offsets, front direction and scale
+当前模型无法在所选预算下完成减面，请减少细小分件	Cannot meet the polygon budget. Reduce the number of small parts
+拆分或保留的分件超出该精度层预算，请减少拆分或隐藏不需要的细节	Retained parts exceed the LOD budget. Use fewer splits or hide unnecessary details
+已清除源模型覆盖件，沿用原生牌位，请试车检查	Source overlays removed. Stock plate position retained. Check in game
+· 原生牌位随	· Native plate follows
+已按实际安装面重定位。请试车检查牌照、牌照灯与	Aligned to mounting surface. Check how the plate and plate light move with
+未识别到两侧独立源胎，请手动调整轮距	Could not identify distinct source tires on both sides. Adjust track width manually
+所需调整超过 ±300 毫米，请检查轮胎识别和底车	Adjustment exceeds ±300 mm. Check tire detection and donor
+轮位、倾角或轮胎尺寸与校准结果不一致，已停止制作	Build stopped because wheel position, camber or tire size differs from calibration
+车标 ·	Emblem ·
+坐标不同，未混入图案	Artwork skipped due to different UVs
+缺少内嵌贴图，请更换图片	Embedded texture missing. Replace the image
+图片尺寸过大，请使用不超过 3200 万像素的图案	Use artwork up to 32 megapixels
+底色没有文字，已按粗糙度还原明暗图案	No base color lettering. Recovered light and dark detail from roughness
+正在合成车标图案、透明轮廓和法线	Compositing emblem artwork, alpha outline and normals
+车标「	Emblem “
+」没有可用的图案坐标，请换一个有展开面的分件	” has no usable UVs. Choose a UV-unwrapped part
+部分车标底座或装饰件没有独立的图案坐标，仅保留几何	Some emblem bases or trims lack separate UVs. Only their geometry was retained
+一辆车最多支持 64 个独立图案分件	Each vehicle supports up to 64 parts with separate artwork
+」没有可见图案，请检查底色或透明度	” has no visible artwork. Check base color or opacity
+未找到可写入的车标图案，仅保留模型几何	No emblem artwork to write. Keeping model geometry only
+新车标图案落在零件的透明区域外，请检查图片	Replacement emblem lies outside the alpha mask. Check the image
+」图案区域全透明，仅保留几何	” has fully transparent artwork. Keeping geometry only
+所有车标都在透明区域之外。请检查图片或关闭车标写入	All emblems fall outside the alpha mask. Check the image or turn off emblem export
+内饰 ·	Interior ·
+部分内饰缺少对应的纹理坐标，已保留可用贴图和底色	Some interior parts lack matching UVs. Available textures and base color retained
+部分内饰的底色与法线使用不同坐标，仅写入底色图	Some interior base colors and normals use different UVs. Only base color written
+」的纹理坐标无效	” has invalid UVs
+图集空间不足，请减少独立内饰材质	Texture atlas full. Reduce the number of interior materials
+部分内饰的透明细节小于图集像素，已按底色保留	Some transparent interior details are smaller than one atlas pixel. Base color retained
+件内饰的底色、法线和表面类型	interior parts for base color, normals and surface type
+部分内饰图片缺失、过大或无法解码，已保留该材质的可用贴图和底色	Some interior images are missing, too large or unreadable. Available textures and base color retained
+车标图案的坐标超出图集，请检查贴图坐标	Emblem UVs exceed the atlas. Check texture coordinates
+」的可见面全在透明区域，请检查图案和位置	” has all visible faces in a transparent region. Check artwork and position
+涂装 ·	Livery ·
+图案以 50% 透明度为边界裁切。半透明区域在成品中按实色或透明显示	Artwork is clipped at 50% opacity. The final model renders pixels as solid or transparent
+共用图集后车标的可见轮廓太细，请简化车标图案	Emblem outline too thin for the shared atlas. Simplify the artwork
+图案全透明，请换一张有实色的图片或提高不透明度	Artwork is fully transparent. Choose an image with solid areas or increase opacity
+轮廓过于复杂，请减少透明碎点或改用实底图案	Outline too complex. Remove stray transparent pixels or use a solid background
+」缺少完整的投影坐标	” lacks complete projection coordinates
+」分色前后曲面面积不一致，已停止制作	” changed surface area during color separation. Build stopped
+图案与可喷漆表面没有相交，请在车身上移动图案或调整喷漆范围	Artwork misses the paintable surface. Move it on the body or change the paint area
+绘制组过多，请减少拆分或缩小涂装范围	Too many draw groups. Reduce splits or livery coverage
+请选择 1 到 1024 个可见分件	Select 1–1,024 visible parts
+车标图案坐标无效，请检查源模型的 UV	Invalid emblem coordinates. Check the source UVs
+车标图案不能同时参与车漆换色，请先移出喷漆范围	Emblem artwork cannot be recolored with the paint. Remove it from the paint area
+三角面总数过多，请简化模型	Too many triangles. Simplify the model
+顶点超出刚性绑定范围，请检查车身比例及分件偏移	Vertices exceed rigid binding bounds. Check body scale and offsets
+分件或顶点总数过多，请合并分件或简化模型	Too many parts or vertices. Merge parts or simplify the model
+车标分件与图集不匹配，无法生成	Cannot build because emblem parts do not match the atlas
+顶点法线无效，请重新计算法线	Invalid vertex normals. Recalculate them
+存在重复索引的退化面，请清理模型	Degenerate faces with repeated indices. Clean up the model
+请使用已核验的底车三档模板或从原始 levels.rpf 提取 Phoenix	Use three verified donor LODs or extract Phoenix from the original levels.rpf
+模型元数据过多，请合并分件	Excess model metadata. Merge parts
+图形数据超出 128 MiB，请先减面	Graphics data exceeds 128 MiB. Reduce polygon count
+生成的 ZFT 超出 128 MiB，请先减面	Generated ZFT exceeds 128 MiB. Reduce polygon count
+车标使用了底车已有的贴图标识，请重新选择原版底车	Emblem uses an existing texture ID. Reselect an unmodified stock donor
+在部分层级缺少匹配的镜面材质，已保留绑定并使用普通材质。请试车检查反射	lacks a matching mirror material at some LODs. Binding preserved with a standard material. Check reflections in game
+没有可展开的车身表面，请先指定漆面	No surfaces to unwrap. Assign paint surfaces first
+请选择小于 24 MB 的 PNG、JPEG 或 WebP	Choose a PNG, JPEG or WebP under 24 MB
+请使用 PNG、JPEG 或 WebP 图片	Use a PNG, JPEG or WebP image
+涂装图片过大，请先缩小到 4800 万像素以内	Resize the livery image to 48 megapixels or less
+图案是透明的。请使用不透明度至少为 50% 的图案	Artwork is transparent. Use at least 50% opacity
+图片太大，请缩小后重试	Image too large. Resize and retry
+底车内部名只支持小写英文字母、数字和下划线	Donor ID accepts lowercase letters, digits and underscores only
+请仅选中同一底车的三档 ZFT，包含	Select only the three ZFTs from one donor, including
+的文件大小不在支持范围内。请选未压缩的散装 ZFT	is outside the supported file size. Choose loose uncompressed ZFTs
+三档底车的骨架绑定姿态不一致。请勿混用不同车型或版本	Donor skeleton bind poses differ. Use all three LODs from the same vehicle and build
+三档底车轮心不一致。请从同一版本获取完整文件	Donor wheel centers differ across LODs. Get all files from one build
+层缺少独立饰板材质，内饰、车标和无独立灯材质的灯具将借用车身材质	LOD lacks a trim material. Interior, emblems and lamps without dedicated materials will use the body material
+请重新检查完整三档底车，再开始生成	Recheck all three donor LODs before building
+当前 ZFT 与核验过的底车文件不同，请重新选择三档底车	ZFT differs from the verified donor. Reselect all three LODs
+骨骼编号与子树次序冲突，请更换底车	Bone ID conflicts with subtree order. Choose a different donor
+底车的刚性关节与骨骼掩码不一致，文件也与已核验的原车模板不同	Donor rigid joints differ from the bone mask and the file differs from the verified template
+原厂掩码未覆盖所有刚性关节。已核对原始文件，将按新分件的实际关节重建掩码	Stock mask excludes some rigid joints. Source verified. Rebuilding mask with actual part joints
+无法读取文件，请重新选择	Cannot read file. Select again
+试车核对 ·	In-game checks ·
+上。轻碰后检查是否错位	. Check alignment after a light impact
+成品缺少「	Output lacks the “
+」节点	” node
+成品中「	In output, “
+」的跟随对象有误	” has the wrong parent
+转轴 · 三档关节与闭合姿态已核对，试车检查开合	Axis · Joints and closed poses verified in all three LODs. Test movement in game
+车标贴图 ·	Emblem texture ·
+无法为图集分配独立纹理编号，请更换图案版本	Cannot assign a unique atlas texture ID. Change the artwork version
+需要 RGBA8 字节数据	RGBA8 data required
+需要 2048 × 2048 的完整图集	A complete 2048 × 2048 atlas is required
+需要 DGTX v2 新增贴图	DGTX v2 ADD texture required
+纹理格式、尺寸或地址错误	Invalid texture format, dimensions or address
+车标依赖目录 ·	Emblem dependency index ·
+三档合并后需要 1 到 256 个贴图编号	All three LODs together require 1–256 texture IDs
+贴图序号越界、重复或未排序	Texture index out of bounds, duplicated or unsorted
+缺少、重复或过大的车型文件	Missing, duplicate or oversized vehicle file
+暂无该车的内置模板位置，可手动选择三档原车 ZFT	No built-in template location for this vehicle. Manually select the three stock ZFTs
+请选择本机 1.0.2.1 版本的原始 levels.rpf	Select your original levels.rpf from 1.0.2.1
+浏览器不支持解压和校验，请用新版 Edge 或 Chrome	This browser cannot decompress or verify data. Use the latest Edge or Chrome
+无法读取原车分段，检查游戏版本或用原始三档 ZFT	Cannot read stock vehicle segment. Check game version or use all three stock ZFTs
+分段校验未通过，请核对当前版本	Segment verification failed. Check the current build
+底车缺少 wheel_lf。当前自动定位只支持四轮车	Donor lacks wheel_lf. Automatic alignment requires four wheels
+该类型暂不支持四轮汽车的 GLB 转换。可在「原生」载入目标车型的成品 ZFT 进行预检	This vehicle type cannot use four-wheel GLB conversion. Load the built ZFT in Native for a preflight check
+原车模板已通过结构核对。实际模型还需编译验证	Stock template structure verified. Build the model to check compatibility
+尚无适配的原车索引。可提供三档相容底车 ZFT 或导入原生成品	No compatible stock index. Provide three donor ZFTs or import native files
+车辆图集 ·	Vehicle atlas ·
+请提供同车的彩色、法线和依赖目录	Provide color, normal and dependency files from the same vehicle
+三档模型与贴图依赖目录不一致，请重新制作	LOD models differ from the texture dependency index. Rebuild the vehicle
+车灯 ·	Lights ·
+灯点密度应在 10% 到 150% 之间	Light point density must be 10–150%
+已选灯面退化或重叠，请重新选择发光面	Lamp surfaces overlap or have zero area. Reselect emissive surfaces
+」有效灯面太小或重叠，无法分配全部灯点	” has too little usable area or overlapping surfaces. Cannot assign all light points
+参考车当前层缺少可核对的发光材质，请关闭灯点重排	No verifiable emissive material at this LOD. Disable light point redistribution
+成品灯面关节、材质选择或第 15 通道不符	Final lamp surface joint, material selection or channel 15 mismatch
+」灯点没有落在同一地址的发光面	” has light points outside their associated emissive surface
+减面后有发光面丢失，请保留已指定的灯件	Decimation removed emissive surfaces. Keep the assigned light parts
+参考车没有匹配的灯点槽，以下灯具保留绑定和普通表面	No matching donor light slots. These lamps retain bindings with standard materials
+未找到已匹配的发光面，未生成灯点表。请在车灯步骤指定发光分件	No matching emissive surface. No light table created. Assign emissive parts in Lights
+游戏灯点 ·	Game light points ·
+层发光面与第 15 通道已回读	LOD emissive surfaces and channel 15 verified
+灯壳与透镜 ·	Lamp housings and lenses ·
+已按灯面尺寸和密度调整灯点数量，未修改共享光晕参数	Point count adjusted to lamp size and density. Shared glow settings unchanged
+缺少同名材质时借用同层外灯样本。请试车核对光束、光晕、灯色与远景切换	Missing materials use an exterior lamp from this LOD. Check beams, glow, color and LOD transitions in game
+灯面位于另一侧，请核对左右	Lamp surface on the opposite side. Check left and right
+关节刚性跟随，无灯面形变	Rigid joint binding with no lamp surface deformation
+请载入 GLB 并选择兼容的汽车底车	Load a GLB and select a compatible vehicle donor
+此底车新增车型沿用原车操控，不支持 Phoenix 独立绑定	Add-ons with this donor retain stock handling. Independent Phoenix binding unavailable
+分件过多，未自动拆开升降窗片。请在车窗步骤检查	Too many parts to split movable panes automatically. Check the Windows step
+件灯具。可在灯光步骤关闭左右校正	lights. You can disable side correction in Lights
+件源模型遮挡件。请在成品中检查原生牌位	source obstructions. Check stock plate position in the final model
+件发光面补充未指定的灯组。请在成品预览核对	emissive surfaces to missing light groups. Review the final preview
+件按灯面形状推断，请核对日行灯与远近光	inferred from lamp shape. Check daytime running lights and both beams
+的跟随对象在这辆底车上不可用。请返回活动部件重新选择跟随对象	has no valid parent on this donor. Choose another in Moving parts
+正在生成车身涂装、合并贴图	Building body livery and merging textures
+当前底车或文件来源缺少可核对的灯点表。仅写入灯具跟随，原车光点可能偏移	No verifiable light table in this donor or file. Only lamp bindings written. Stock light points may be offset
+正在按车身曲面贴合图案 ·	Fitting artwork to body contours ·
+图案没有落在可喷漆区域。请移动图案、放大或检查漆面选区	Artwork lies outside the paint area. Move or enlarge it, or check the paint selection
+未找到可喷漆的通道 14。请在「外观」中勾选参与投影的车身分件，或关闭连续投影	No paintable channel 14. Select body parts for projection in Appearance or disable continuous projection
+组绘制已投影，覆盖	draw groups projected over
+面在 UV 图上面积为零。请检查接缝与拉伸	faces have zero UV area. Check seams and stretching
+缺少有效的方向盘分件，请在活动部件中确认跟随关系，或恢复原车支点	No valid steering wheel part. Check the parent in Moving parts or restore the stock pivot
+方向盘支点已写入三档骨架与碰撞数据。转轴方向沿用底车，请试车检查转向和手部位置	Steering pivot written to skeleton and collision data in all three LODs. Donor axis direction retained. Check steering and hand position
+的关节、碰撞与车损锚点	joints, collision and damage anchors
+回读模型面数不符，已取消	Canceled due to face count mismatch on readback
+已选车标或内饰在减面后缺失，请检查对应分件	Decimation removed selected emblem or interior parts. Check the affected parts
+手动编辑在三档中的结果不一致，已停止制作	Build stopped because manual edits differ across LODs
+原车轮胎 · 三档四轮的轮心、碰撞中心、倾角和尺寸已核对	Stock tires · All four wheel and collision centers, camber and dimensions verified across three LODs
+底车缺少完整轮胎规格，无法核对三档静态轮胎外沿	Incomplete donor tire data. Cannot verify outer tire edges across all LODs
+三档成品的组合成员不一致。请检查减面设置	Assembly members differ across LODs. Check decimation settings
+拆分与重组 ·	Split and regroup ·
+组，三档已回读	groups verified across all three LODs
+独立升降窗 · 已分离	Independent windows · Separated
+件窗片和包边，固定玻璃随车门	window panes and trims. Fixed glass follows the door
+尾翼 · 固定到车身，保留工程中的转轴设置	Rear wing · Fixed to body. Project axis settings preserved
+已缩短驱动轴到翼面转轴的距离。若直线升降仍使支架分离，可减小摆幅或固定尾翼	Reduced the distance between actuator and wing axes. If supports still detach during linear travel, reduce travel or fix the wing in place
+主动尾翼 · 驱动轴至翼面轴的垂直距离	Active wing · Perpendicular distance between actuator and wing axes
+轮距 · 前	Track · Front
+/ 后	/ Rear
+毫米，轮心和碰撞已核对	mm. Wheel centers and collisions verified
+个排气发射点随父关节刚性运动，请检查碰撞后的排气位置	exhaust emitters are fixed to parent joints. Check exhaust position after impact
+源车牌覆盖件 · 已剔除	Source plate overlays · Removed
+灯具左右校正 ·	Light side correction ·
+车损 ·	Damage ·
+片表面未匹配到完整车损区域，保留刚性。请在成品预览中核对	surfaces without full damage zones remain rigid. Check the final preview
+转轴已写入关节。游戏仍按参考车控制开合角度、升降行程和触发时机。请试车检查连接处、碰撞与开合	Axis written to the joint. The donor still controls opening angle, travel and timing. Check attachment, collision and movement in game
+尾翼转轴已调整，保留底车原有主动空气动力机构。液压支架的实际联动需要试车确认	Wing axis adjusted. Donor active aerodynamics retained. Check hydraulic support motion in game
+正在封装贴图，逐像素回读并核对三档依赖	Packaging textures and checking pixels and dependencies across all LODs
+车标图案 ·	Emblem artwork ·
+件，彩色与法线已回读	parts. Color and normal maps verified
+车标材质、坐标与三档贴图依赖已核对	Emblem material, UVs and texture dependencies verified across all LODs
+内饰材质 ·	Interior materials ·
+车身涂装 · 三档图案、材质、坐标与随动关节已回读	Livery · Artwork, materials, UVs and parent joints verified in all three LODs
+局部校正 ·	Local adjustments ·
+游戏照明和材质会影响观感。请用本版 Windows 工坊安装完整车包，进游戏检查图案颜色和位置	Lighting and materials affect appearance. Install the full package with this Windows version of PROJECT OASIS. Check color and placement in game
+独立车型 ·	Add-on vehicle ·
+的操控和部件关联。请通过工坊准备启动注册，重启后分别试驾原车与新车	handling and part links. Register through PROJECT OASIS, then restart and drive both the donor and add-on
+未准确写入，已停止	could not be written correctly. Stopped
+Phoenix 静态车身	Static Phoenix body
+引用无效（	Invalid reference (
+文件不完整，请选择二进制 GLB 模型	Incomplete file. Select a binary GLB model
+仅支持二进制 GLB 2.0，请选择 .glb 文件	Select a .glb file in binary GLB 2.0 format
+GLB 标注长度和实际文件不符	GLB declared length differs from file size
+GLB 缺少有效的 JSON 或内嵌数据块	GLB lacks valid JSON or embedded data
+GLB 的 JSON 数据无法读取，检查文件是否损坏	Cannot read GLB JSON. Check for file corruption
+模型没有有效的 glTF 2.0 版本信息	Missing valid glTF 2.0 version information
+需要仅含 JSON 和单个 BIN 数据块的 GLB	Use a GLB containing only JSON and one BIN chunk
+请将所有网格数据嵌入同一个 GLB	Embed all meshes in the same GLB
+GLB 数据区越界或不完整	GLB data incomplete or out of bounds
+模型超过 GLB 文件长度上限	Model exceeds the GLB file size limit
+节点缩放为零或矩阵不可逆，请检查模型比例	Zero scale or non-invertible node matrix. Check model scale
+场景中有重复节点、循环引用或层级过深	Duplicate nodes, circular references or excessive scene depth
+暂不支持蒙皮或 GPU 实例化，请导入静态模型	Skinning and GPU instancing are unsupported. Import a static model
+当前支持三角形、三角条带与扇面，不支持点云和线段	Use triangles, strips or fans. Point clouds and lines are unsupported
+名称和材质没有明确指向，请点选确认	Name and material are inconclusive. Click to confirm
+缺少指定的 UV，预览中已跳过该贴图	lacks the requested UVs. Texture omitted from preview
+检测到外部贴图或无效图片，请把 PNG、JPEG 或 WebP 贴图嵌入 GLB	External or invalid image. Embed PNG, JPEG or WebP textures in the GLB
+GLB 不包含可预览的车辆网格	No previewable vehicle mesh in the GLB
+请使用无压缩的静态 GLB	Use an uncompressed static GLB
+模型含多个场景，仅编辑默认场景	Multiple scenes detected. Only the default scene can be edited
+预览使用初始静态姿态，未播放动画	Preview uses the initial pose with animations disabled
+暂不支持形变目标，请导入静态模型	Morph targets unsupported. Import a static model
+请导入使用浮点顶点坐标的 GLB	Import a GLB with floating-point vertex positions
+单次预览上限为 3 万个分件、800 万个顶点和 800 万个三角面，请先简化模型	Simplify the model to stay within 30,000 parts, 8 million vertices and 8 million triangles
+个分件无原始法线，已仅为预览生成法线	parts lack normals. Normals generated for preview only
+个分件无主色 UV，使用图案前需确认贴图坐标	parts lack base color UVs. Verify UVs before applying artwork
+跨车身区域，需在拆组中确认车门	spans multiple body regions. Confirm the door in Split and regroup
+拆分后超过 3 万个分件，请减少拆分	This split exceeds 30,000 parts. Reduce the number of splits
+拆分记录与源模型不匹配，请重新选择源模型	Split data differs from the source model. Select the source again
+分区记录无效，请重新选择表面	Invalid region record. Reselect the surface
+切割边界不完整，请减少描点或换个视角	Incomplete cut boundary. Use fewer points or change the view
+本次拆分会超出 1024 个分件，请缩小选区	This split would exceed 1,024 parts. Reduce your selection
+切割后模型过大，请缩小选区	Model too large after cutting. Reduce your selection
+选区与当前模型不一致，请重新点选	Selection differs from the current model. Select again
+所选参考车没有对应位置。请改选跟随对象或更换参考车	No matching position on this donor. Choose another parent or donor
+车轮正在用于定位。请在车轮步骤选择源轮组，或移除选中的轮胎	Wheels used for alignment. Choose source wheels in Wheels or deselect the tires
+这辆底车没有完整的独立侧窗位置，请改为随门固定	Missing independent side window slots. Choose Fixed to door
+选区包含玻璃、内饰或其他非漆面。请先移除这些区域	Remove glass, interior and other unpainted surfaces from the selection first
+请沿分件轮廓选择 3 至 32 个点	Mark 3–32 points along the part outline
+切割边界过于复杂，请放大局部并分次描边	Cut boundary too complex. Zoom in and trace in sections
+请先打开 GLB 源文件	Open the source GLB first
+编辑记录与当前模型不匹配，请重新选择源模型	Edits do not match this model. Reselect the source model
+请使用 16 MiB 以内的 PNG 或 JPEG	Use a PNG or JPEG up to 16 MiB
+图片格式与内容不匹配，请重新选择 PNG 或 JPEG 文件	Image format differs from content. Select another PNG or JPEG
+独立区域暂不支持单独换贴图。为避免改到其他区域，本次未写入	Separate textures for individual regions are unsupported. Nothing was written to avoid affecting other regions
+单份文件超过 128 MiB	Individual file exceeds 128 MiB
+只支持未压缩的 RSC8 车辆模型（版本 0x1F62）	Only uncompressed RSC8 vehicle models (version 0x1F62) are supported
+模型版本、数据长度或分段不匹配	Model version, data size or segment mismatch
+模型引用超出范围或对齐错误，未读取该版本	Model reference out of bounds or misaligned. This version was skipped
+CPU 与 GPU 顶点通道记录不一致	CPU and GPU vertex channels differ
+ZFT · 静态几何	ZFT · Static geometry
+· 材质	· Material
+仅预览静态车身几何，各材质以示意色区分。原生贴图、独立轮组、骨骼与车损不在预览中	Static body preview with sample colors. Native textures, separate wheels, skeleton and damage are excluded
+绘制组或 UV 通道不可用	Draw group or UV channel unavailable
+位移超过当前模型的定点范围，请减小偏移	Offset exceeds the model's fixed-point range. Reduce the offset
+车标的底色与法线使用同一图案位置，无法单独移动底色。请到「车标」调整后重新制作	Emblem color and normals use the same UVs. Adjust both under Emblems and rebuild
+发现预期外的模型变化，已取消输出	Export canceled due to unexpected model changes
+单次 UV 偏移必须在 -1 到 1 之间	Each UV offset must be between -1 and 1
+本次位移小于纹理坐标精度，请调整偏移量	Offset below UV precision. Increase the offset
+请使用只有一个静态场景的无压缩 GLB	Use an uncompressed GLB with one static scene
+模板来自其他模型、精度层或已过期的版本。请从当前 ZFT 重新导出	Template is for another model, LOD or version. Export again from the current ZFT
+未找到工坊来源标记。如确认是同拓扑单件模型，请明确选择外部导入	No PROJECT OASIS source marker. Choose external import only for a single part with the same topology
+模板的来源标记缺失，请重新导出	Template source marker missing. Export again
+网格含位移、缩放或旋转，请使用未改几何的模板	Mesh has a translation, scale or rotation. Use an unmodified geometry template
+顶点数量或数据格式不匹配。请保留原始顶点和浮点 UV	Vertex count or format mismatch. Keep original vertices and floating-point UVs
+面索引或排列顺序改变，不能写回原生模型	Cannot write to the native model because face indices or order changed
+顶点位置或排列已改变，请只编辑纹理坐标	Vertex positions or order changed. Edit UVs only
+请重新导出单件 UV 模板	Export the single-part UV template again
+有顶点偏移超过一整幅纹理范围，未生成修改文件	Vertex offset exceeds a full texture. No file generated
+缺少工坊 GLB 数据模块	PROJECT OASIS GLB data module missing
+请选择不超过 128 MiB 的纹理模板	Select a UV template up to 128 MiB
+预览偏移应在 -1 到 1 之间	Preview offset must be between -1 and 1
+个顶点，其中	vertices, including
+· 绘制	· Draw
+车身涂装 ·	Livery ·
+当前精度层未找到内饰、车标或涂装材质	No interior, emblem or livery material in this LOD
+内饰的表面类型、底色与法线来自成品。反射、光泽和光照为预览效果，请在游戏中核对	Surface types, base colors and normals come from the final interior. Reflections, gloss and lighting are simulated. Check in game
+涂装来自车包内的图集和实际绘制组。基础车漆为示意色，真实光照和反射请试车核对	Livery uses the packaged atlas and draw groups. Paint color is illustrative. Check lighting and reflections in game
+车标使用成品中的颜色、法线与纹理坐标。其余材质为示意色。导出此层几何 GLB 不含车标贴图	Emblem uses final colors, normals and UVs. Other colors are illustrative. Geometry GLB excludes emblem textures
+转轴与绑定来自当前模型层，材质仅用示意色。预览不模拟碰撞变形或玻璃碎裂	This LOD supplies the axes and bindings. Colors are illustrative. Preview excludes impact deformation and glass breakage
+灯点表 ·	Light point table ·
+包含目标车型外的修改，请从原始目录重新制作	Other vehicles were modified. Rebuild from the original catalog
+请选择 1.0.2.1 原始 levels.rpf	Select the original levels.rpf from 1.0.2.1
+保留底车点位，未连接发光面	Keeping donor light positions without links to emissive surfaces
+请填写 1–48 个小写英文字母、数字或下划线作为内部名	Enter an internal ID with 1–48 lowercase letters, digits or underscores
+请使用独立车型名称，不能修改原车记录	Use a unique add-on name. Stock records cannot be edited
+浏览器无法核对资源摘要，请使用支持本地安全上下文的浏览器	Browser cannot verify resource digests. Use a browser with a secure local context
+这是独立绑定文件。五项实值在 vehiclehandling.zmt 中，请改选该文件	This is a standalone binding. Select vehiclehandling.zmt to edit the five values
+请选择完整的 1.0.2.1 版 vehiclehandling.zmt	Select a complete vehiclehandling.zmt from 1.0.2.1
+操控目录长度或校验值异常，请重新提供未损坏的文件	Invalid handling catalog size or checksum. Supply an intact file
+当前仅支持 1,097 条原车记录及最多 256 条已编译的独立车型记录	Supports 1,097 stock records and up to 256 built add-on records
+原厂操控表与已验证的 1.0.2.1 版本不同，已停止以保护其他车辆	Stock handling table differs from verified 1.0.2.1 data. Stopped to protect other vehicles
+内部名与原车或其他独立操控记录冲突，请换一个名称	Internal ID conflicts with an existing vehicle. Choose another name
+这是原厂操控表。请使用带有新增车型记录的 vehiclehandling.zmt	This is a stock handling table. Select a vehiclehandling.zmt containing add-on records
+目录包含不同的记录、共享引用或前后轴设置，当前 Phoenix 模板无法保证只改一辆车	Different records, shared references or axle settings prevent the Phoenix template from isolating one vehicle
+操控表没有该车型的独立记录，请核对内部名	No separate handling record for this vehicle. Check the internal ID
+追加后已有车辆的操控记录或引用发生变化，已停止输出	Export stopped because appending changed existing handling records or references
+当前车型编号已存在。修改该车请使用写回功能，新增其他车辆请更换内部名	Vehicle ID already exists. Use Write back to edit it or choose a new internal ID for another vehicle
+操控表已含 256 辆新增车型，无法继续追加	The handling table already contains the maximum of 256 add-ons
+新增车型的操控参数回读不一致，已停止输出	Export stopped because the add-on handling data failed verification
+请选择本机游戏 1.0.2.1 的原始 data.rpf，文件名或长度与已验证版本不符	File name or size mismatch. Select your original data.rpf from 1.0.2.1
+当前浏览器不支持内置解压，请改用较新版本的 Edge 或 Chrome	No built-in decompression. Use a newer Edge or Chrome
+无法读取受支持的原厂操控表，请检查游戏版本和文件完整性	Cannot read the stock handling table. Check game version and file integrity
+操控表与支持的版本不匹配，未创建文件	Unsupported handling table version. No file created
+独立绑定文件不是支持的 RSC8 格式	Unsupported binding format. RSC8 required
+独立绑定与已验证的 Phoenix 模板不符	Binding differs from the verified Phoenix template
+独立操控绑定只支持 Phoenix。此参考车应保留原厂操控	Independent handling binding requires Phoenix. Keep stock handling for this donor
+请选择本机游戏 1.0.2.1 的原始 packs.rpf	Select your original packs.rpf from 1.0.2.1
+无法读取原车的操控绑定模板，请核对 packs.rpf 版本	Cannot read stock handling binding template. Check packs.rpf version
+仅支持已验证的 Phoenix 操控绑定，当前文件不匹配	This file differs from the supported Phoenix handling binding
+请填写英文、数字和下划线组成的资源名	Use letters, digits and underscores for the resource name
+资源编号需要 Uint8Array	Resource ID requires Uint8Array
+资源编号被保留，请更改车型内部名	Resource ID reserved. Change the vehicle ID
+内部名限 1–48 个小写英文字母、数字或下划线	Internal ID must contain 1–48 lowercase letters, digits or underscores
+请输入不超过 400 个 UTF-8 字节的显示名，不含制表符、换行或控制字符	Use up to 400 UTF-8 bytes for the display name. Exclude tabs, line breaks and control characters
+行的内部名、16 位小写编号和显示名	rows for internal ID, 16-digit lowercase ID and display name
+行覆盖了同名车型。导出前确认要保留的版本	rows replaced vehicles with duplicate names. Confirm which version to export
+VISE 只保留 256 个不同内部名，另有	VISE keeps 256 unique IDs. Another
+辆。仅说明索引可读取，仍需在重启后验证注册	vehicles. This only confirms the index can be read. Restart to verify registration
+模型内部地址越界。请从源工程重新编译	Internal model address out of bounds. Rebuild from the source project
+文件名和模型内部身份不一致。请重建车型引用，直接重命名文件不会改变内部身份	File name and model ID differ. Rebuild vehicle references. Renaming a file leaves the internal ID unchanged
+的父级缺失、顺序异常或与父级表不符	has a missing or misplaced parent or conflicts with the parent table
+只支持小写 ZFT 与 ZMT 资源文件名	Use lowercase ZFT and ZMT file names
+缺少 RSC8 文件头。请使用已经编译的散装资源，源模型和解包裸数据无法直接装车	Missing RSC8 header. Use compiled loose files. Source models and unpacked data require compilation
+文件类型或版本与当前支持的 1.0.2.1 车辆资源不匹配	File type or version differs from supported 1.0.2.1 vehicle resources
+资源段长度与实际文件不一致。请重导出完整的散装文件	Segment length differs from file size. Export the complete loose file again
+资源的系统段超过 32 MiB，当前预检无法复核	System segment exceeds 32 MiB. Preflight cannot verify it
+车辆定义缺少预期的 PRD0 标记，请检查目标模板	Missing expected PRD0 marker. Check the target template
+缺少操控绑定检查模块，无法核对车型。请使用完整版本的工坊	Missing handling binding checker. Use the full version of PROJECT OASIS to verify this vehicle
+操控绑定编号与当前车型不一致。请为该车重新生成绑定	Handling binding ID differs from this vehicle. Generate a new binding
+配置文件超过 2 MiB，未读取	Skipped configuration file larger than 2 MiB
+行存在多余资源、重复项或错误编号。此处仅核对单车的启动清单	rows have extra resources, duplicates or invalid IDs. This check covers one vehicle's startup manifest only
+· 游戏	· Game
+本版对照 VISE 0.9.0 与游戏 1.0.2.1，其他组合尚未验证	Tested with VISE 0.9.0 and game 1.0.2.1. Other combinations unverified
+请选择替换或新增，填写 1–48 个小写英文字母、数字或下划线组成的内部名	Choose Replace or Add and enter an ID of 1–48 lowercase letters, digits or underscores
+内部名占用原车、精度档或系统保留名称。请另选新名字，保留原车	ID conflicts with a stock vehicle, LOD or reserved name. Choose a new name to preserve the stock vehicle
+未在 1.0.2.1 的 327 个原车槽位中找到该名称。请使用原车内部名	Name missing from the 327 stock slots in 1.0.2.1. Use a stock vehicle ID
+只选择本车的资源及检查清单，不要混入插件和脚本。未读取	Select only this vehicle's resources and manifests. Exclude plugins and scripts. Skipped
+请只选一个版本，移除重复的	Choose one version and remove duplicate
+VISE 标准启动清单只接受同车的规定资源。自定义扩展包请用对应适配器，不要改名冒充	VISE's standard manifest accepts only designated files for one vehicle. Use the appropriate adapter for custom packs and keep original names
+请选择同一车型的三个模型文件，其他替换项需另行检查	Select all three model files for one vehicle. Check other replacement assets separately
+本次仅检查原生车辆文件和已支持的清单，GLB 源模型需另行编译	Checking native vehicle files and supported manifests only. Build source GLBs separately
+· 骨骼编号错位	· Bone ID misalignment
+请返回装配环节核对父级、绘制和车损引用	Check parent, draw and damage references during assembly
+· 内部身份相符	· Internal ID verified
+组绘制。已核对文件头、内部名称和骨骼范围	draw groups. Header, internal name and bone ranges verified
+· 独立操控绑定相符	· Independent handling binding verified
+和模板。五项数值需在完整操控表中另行检查	and template. Check the five values separately in the complete handling table
+· 资源封装	· Resource packaging
+的原车关联，车型编号相符	stock associations. Vehicle ID verified
+· 资源检查失败	· Resource check failed
+模型数据被截断，无法读取完整结构	Truncated model data. Cannot read the complete structure
+检查各精度档的骨骼名称、编号和父级，避免切换距离后活动件错位	Check bone names, IDs and parents at every LOD to avoid shifted parts at different distances
+当前参考车沿用原车操控，请移除 Phoenix 独立绑定	This donor uses stock handling. Remove the independent Phoenix binding
+彩色、法线图集与三档模型依赖一致。实际加载和显色需要试车	Color and normal atlases match all three LODs. Verify loading and appearance in game
+组灯点已核对。原车目录内其他记录未变，同目录灯光包无法同时启用	light groups verified. Other stock records unchanged. Light packs sharing the catalog cannot run together
+· 清单检查失败	· Manifest check failed
+此流程只验证 Windows x64 版	Only Windows x64 is verified in this workflow
+还需在本机准备启动资源并排查原车冲突，重启后检查注册、生成和驾驶	Prepare startup files locally and check stock conflicts. Restart and verify registration, spawning and driving
+还需检查目标槽位冲突、独立贴图和原车恢复，在游戏内核实外观	Check slot conflicts, custom textures and stock restoration. Verify appearance in game
+请确认车型和路线，并选择一个会话的文本日志，最长 12 Mi 个字符	Confirm the vehicle and mode. Select one session's text log of at most 12 Mi characters
+当前片段仅供参考。请使用同一局的完整 vise.log 或 ViceHook.log，不要拼接多个文件	This excerpt is for reference only. Select one session's full vise.log or ViceHook.log. Do not combine files
+次启动，前面的记录不计入本次结果	launches. Earlier records excluded
+/3 档有记录	/3 LODs logged
+如需核对三档文件，请选择本局的 vise.log。缺少记录不能证明挂载失败	Select this session's vise.log to check all three LODs. Missing records alone do not indicate failure
+检查整批启动清单、车型冲突和启动器版本。修改后重启，刷新菜单无法重新注册	Check all startup entries, vehicle conflicts and launcher version. Restart after changes. Refreshing the menu cannot register vehicles
+请在新增车辆菜单选择检查注册，不能只看车型列表	Select Check registration in Add-on vehicles. The menu list alone cannot verify registration
+次，其中	times, including
+次明确记录直接入座。请另测步行上下车和驾驶	confirmed direct entries. Test entering on foot, exiting and driving separately
+次菜单维修，车辆归属和零件显示情况需人工确认	menu repairs. Verify the vehicle and part visibility manually
+检查各档材质和贴图目录，再单独生成该车	Check materials and texture directories in every LOD, then spawn this vehicle on its own
+Roma 独立贴图	Roma custom textures
+/2 张有完整读取记录	/2 textures fully read
+/3 档有依赖展开记录。缓存可能减少读取。请目测图案、颜色和位置	/3 LODs with expanded dependencies. Caching may reduce reads. Check artwork, color and position visually
+车辆定义缺少 PRD0 标记	Missing PRD0 vehicle data marker
+定义内的车型编号与项目不符，请从本车模板重新导出	Vehicle ID differs from project. Export again using this vehicle's template
+车辆定义含原车关联改动，请从原始 packs.rpf 重新制作	Stock vehicle associations changed. Rebuild from the original packs.rpf
+内部名无效或占用原车资源，请选择独立车型名	ID invalid or reserved by a stock vehicle. Choose a unique add-on name
+此参考车缺少已验证的独立定义，无法新增	No verified add-on data for this donor. Cannot add vehicle
+当前浏览器不支持本机解压或摘要校验，请换用新版 Edge 或 Chrome	This browser cannot decompress or verify local files. Use the latest Edge or Chrome
+原始车辆定义，请核对 packs.rpf 版本	stock vehicle data. Check packs.rpf version
+定义与已验证版本不同，未生成文件	data differs from the verified build. No file generated

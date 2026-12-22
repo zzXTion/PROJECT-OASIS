@@ -1,0 +1,1920 @@
+正在处理文件	Processing files
+关闭	Close
+车标	Badge
+徽章	Emblem
+车头	Front
+前盖	Hood
+车尾	Rear
+制作时写入车标图案	Include badge artwork in build
+应用到整车符合条件的车标	Apply to all compatible badges on the car
+以制作后的回读清单为准	Check the final build report for details
+光照与反射需进游戏核对	Check lighting and reflections in game
+当前只预览源模型材质	Previewing source materials only
+制作时不写入车标图案	Badge artwork will be omitted
+底色	Base color
+法线	Normals
+金属与粗糙度	Metallic and roughness
+车标图案	Badge artwork
+几何分件	Mesh parts
+车标图案预览	Badge preview
+正在检查分件材质	Checking part materials
+这个分件没有图案贴图	This part has no artwork texture
+请在模型上检查立体形状	Check the 3D geometry on the car
+无法读取图案贴图	Could not read artwork texture
+金属与粗糙度图	Metallic and roughness map
+法线图	Normal map
+底色图	Base color map
+源材质	Source material
+未生成独立车标图案	No separate badge artwork generated
+三维视图按源材质显示	3D view uses the source material
+图案预览	Artwork preview
+实际写入请查看制作记录	See the build log for exported artwork
+车标预览未完成	Badge preview incomplete
+轴点	Axis point
+点选后吸附到表面	Click to snap to the surface
+拖动调整位置	Drag to reposition
+方向键微调	Nudge with arrow keys
+按住拖动	Hold and drag
+玻璃	Glass
+参考点	Reference point
+参考车	Donor
+原车	Stock car
+参考	Reference
+轮心	Wheel center
+中心点	Center
+拖动	Drag
+或用方向键微调	or nudge with arrow keys
+方向盘	Steering wheel
+无法预览涂装	Livery preview unavailable
+车灯	Lights
+涂装	Livery
+绘制	Draw
+车辆创作	VEHICLE CREATION
+工坊	PROJECT OASIS
+制作车辆	Build a car
+我的车库	My Garage
+社区车辆	Community
+使用指南	User guide
+设置	Settings
+打开工程	Open project
+选择你的汽车	Choose your vehicle
+把下载好的车辆文件夹拖到这里	Drop your vehicle folder here
+自动查找其中的车辆模型	We’ll find the vehicle models inside
+选择车辆文件夹	Choose folder
+选择单个模型	Open model
+支持	Supports
+车辆模型	vehicle models
+文件只在本机读取	Files stay on this device
+文件选择说明	Choosing files
+跟着做一辆示例车	Try a sample build
+导入车辆包	Import vehicle package
+更多工具	More tools
+继续制作	Resume editing
+上次保存于	Last saved
+所有草稿	All drafts
+选择车辆文件	Choose vehicle files
+导入车辆文件夹	Import a vehicle folder
+如果车模是压缩包	If the model is in an archive
+先解压	extract it first
+点	Click
+选解压后的文件夹	select the extracted folder
+或者直接把文件夹拖到首页	or drop the folder on the home screen
+可以包含多辆车	It can contain multiple cars
+也可以包含子文件夹	and subfolders
+例如	For example
+选中包含多辆车的	select the folder containing several cars
+工坊会列出找到的车辆	PROJECT OASIS lists the cars it finds
+选择	Select
+就能查看模型	to preview the model
+如果只选	If you select just the
+文件夹	folder
+找到唯一的	the only matching
+后会自动打开	opens automatically
+导入单个文件	Import a single file
+模型文件	Model file
+可以直接拖入	Drag it here
+请使用带内嵌贴图的静态	Use a static model with embedded textures
+只有图片	If you only have images
+网页	a web page
+或	or
+时	when
+需要先准备好	first prepare a
+文件	file
+之前保存的工程	Previously saved project
+继续编辑	Continue editing
+下载的车辆包	Downloaded vehicle package
+请点	Click
+添加新车	Add a new car
+替换	Replace
+删除	Delete
+本机草稿	Local drafts
+还没有草稿	No drafts yet
+选车后会自动保存制作进度	Progress saves automatically once you choose a car
+已有游戏模型文件	Already have game model files
+新建空白工程	New blank project
+在	In
+原生	Native
+页导入同一辆车的	import the same car’s
+练习工程	Practice project
+使用工坊自带的示例模型熟悉编辑流程	Learn the workflow with the built-in example model
+示例仅用于练习	The example is for practice only
+练习	Practice
+返回首页	Home
+撤销	Undo
+重做	Redo
+保存工程	Save project
+引导制作	Guided build
+检查与安装	Check & install
+导出	Export
+车辆三维预览	3D vehicle preview
+透视	Perspective
+正面	Front
+侧面	Side
+俯视	Top
+显示地面网格	Show ground grid
+显示线框	Show wireframe
+单独查看选中部件	Isolate selection
+聚焦选中部件	Focus selection
+重置视角	Reset view
+拖动旋转	Drag to rotate
+滚轮缩放	Scroll to zoom
+右键平移	Right-drag to pan
+版	edition
+本地编辑	Local editor
+离线编辑	Offline editor
+选择和定位	Select and locate
+在顶部选择步骤	Choose a step at the top
+右侧切换部件	switch parts on the right
+点选车上的零件查看选区	Click a part on the car to see the selection
+拖动空白处旋转	Drag empty space to rotate
+按住右键平移	Right-drag to pan
+蓝色十字标出从参考车读取的轮心或支点	Blue crosses mark donor wheel centers or pivots
+编辑分组	Edit groups
+橙色为当前组	Orange marks the current group
+蓝色为鼠标指向的零件	Blue marks the hovered part
+点选可增减成员	Click to add or remove parts
+框选只选取可见表面	Box select includes only visible surfaces
+要分开左右共用的零件	To separate a part shared by both sides
+拆分	Split
+后点击零件	then click the part
+只有不相连的区域能分开	Only disconnected areas can be separated
+确认选择后可绑定整组	Confirm the selection to bind the whole group
+车内视角	Interior view
+独显与玻璃穿透只影响查看	Isolation and click-through glass affect the view only
+所有步骤都能改零件	Edit parts at any step
+点左侧	On the left, click
+选件	Select
+可以暂时隐藏遮挡物	to temporarily hide obstructions
+指定跟随对象	assign a parent part
+从成品移除	remove from the build
+恢复	Restore
+可以找回	brings them back
+移动	Move
+后拖动选件或圆点	then drag the part or handle
+取消拖动	Cancel drag
+用	Use
+第一人称	First person
+进入车内	to enter the cabin
+升降	Raise/lower
+让部件绕正确的轴转动	Rotate parts around the right axis
+在第	In step
+步先核对跟随的零件	first check the attached parts
+再设置转轴	then set the axis
+点铰链或支架上的两点确定轴线	Click two points on a hinge or mount to define the axis
+只想改位置就选	To change only its position, choose
+只移支点	Move pivot only
+应用转轴	Apply axis
+后零件保持合上时的位置	keeps the parts in their closed positions
+制作后在	After building, open
+看成品模型	View built model
+成品转轴	Built axes
+检查实际写入的转轴和跟随零件	check the saved axes and attached parts
+展开角度用于检查	The opening angle is for preview
+游戏负责控制动作	The game controls the motion
+保存和试车	Save and test
+确认并继续	Confirm & next
+记录当前步骤	records this step
+跳过的项目可在最后一步补做	You can finish skipped items in the last step
+看到	Once you see
+已存至本机	Saved locally
+后可从首页继续制作	you can resume from the home screen
+按	Press
+另存工程	Save project as
+试车后在最后一步点选问题	After testing, select an issue in the last step
+返回对应位置修改	to return to the relevant editor
+选车后再选择制作方式	Choose a car, then how to build it
+选整辆车的目录	Select the entire vehicle folder
+或把文件夹拖到首页	or drop it on the home screen
+多个模型可以分别预览	Preview each model separately
+看到自己的车后	When you see your car
+替换原车	Replace a stock car
+选择要替换的车型	choose the car to replace
+或点	or click
+保留原车	to keep the stock car
+文件选择器可能提示上传	The file picker may mention uploading
+工坊只在本机读取模型	PROJECT OASIS reads models locally
+已有游戏原生资源时请从首页打开	If you already have native game assets, open them from the home screen
+区分源模型和游戏文件	Source models and game files
+导入带内嵌资源的静态	Import a static model with embedded assets
+后	then
+可以调整颜色	adjust color
+归属	assignment
+位置和显隐	position and visibility
+或制作资料	or build data
+车型	Vehicle
+支持分类选车	Browse by category
+先选替换目标	Choose a replacement target first
+再到	then open
+编译	Compile
+选择本机	Select local
+的	of
+读取相容车的三档模板	to load three compatible donor LODs
+新增时可按尺寸与轮位挑选已验证的参考车	For add-ons, compare verified donor cars by dimensions and wheel positions
+在向导中点击	In the guide, click
+拆组	Regroup
+可直接在车上选面	to select faces directly on the car
+切割和指定跟随关系	cut them and assign parent parts
+源贴图	Source textures
+指定颜色	custom colors
+灯光逻辑和车损仍需单独处理	light behavior and damage require separate setup
+已有游戏模型时	If you already have a game model
+中选择同一辆车的	select matching files for the same car in
+切换精度档	Switch LODs
+选取绘制组检查纹理坐标	select a draw group to inspect UVs
+可平移	Move
+或导出同序模板再写回	or export an ordered template and write it back
+重新编译会清除原生	Recompiling clears native
+调整	adjustments
+请先保存一份工程	Save a project copy first
+检查与交付	Check and deliver
+先核对目标车型	Verify the target vehicle first
+替换包需要三档同名	A replacement package needs three matching LODs
+标准新增包还需要匹配的	A standard add-on also needs matching
+生成的是待注册资源集	The generated resources still need registration
+选择右上角	Select the top-right option
+查看可用操作	to view available actions
+请先关闭游戏	Close the game first
+检查目标启动配置和模组冲突	check the target profile and mod conflicts
+再确认安装	then confirm installation
+离线编辑版只导出文件	The offline editor exports files only
+请在独立测试配置中检查	Use an isolated test profile to check
+版本和模组冲突	version and mod conflicts
+备份后再试装	Back up before installing
+操控方案基于	Handling presets use the
+模板	template
+保存方案不等于写入游戏	Saving a preset does not apply it in game
+游戏内检查单能记录试车问题	Record test-drive issues in the in-game checklist
+切换工程前请下载	Before switching projects, download
+快捷键为	Shortcut
+保存	Save
+隐私与版本	Privacy and version
+选车预览由本机游戏文件生成	Vehicle previews are generated from your local game files
+缓存后可离线使用	Cached previews work offline
+可离线使用	Works offline
+文件在本机处理	Files are processed locally
+工程会包含导入的车辆素材	Projects include imported vehicle assets
+分享前请确认分发权限	Check distribution rights before sharing
+建议	Recommended
+开启硬件加速	Enable hardware acceleration
+版本	Version
+第三方组件许可	Third-party licenses
+超级跑车	Supercars
+跑车	Sports cars
+双门轿跑	Coupes
+肌肉车	Muscle cars
+轿车	Sedans
+皮卡	Pickups
+越野车	Off-road vehicles
+厢型车	Vans
+工程车	Construction vehicles
+军用	Military
+应急车辆	Emergency
+作业车	Utility vehicles
+特殊变体	Special variants
+客车	Buses
+拖车	Trailers
+卡车	Trucks
+摩托车	Motorcycles
+自行车	Bicycles
+船只	Boats
+直升机	Helicopters
+飞机	Planes
+轨道交通	Rail
+代步工具	Personal mobility
+请将车辆文件夹拖入窗口	Drop a vehicle folder into this window
+或直接选择	or choose directly
+正在识别车辆文件夹	Scanning vehicle folder
+找到	Found
+辆车	cars
+选好后将导入当前工程	Your selection will be imported into this project
+先看模型	Preview the model
+再决定怎么使用	then choose how to use it
+按名称或目录查找	Search by name or folder
+查找车辆	Find a car
+导入	Import
+查看模型	View model
+的模型版本	model variants
+材质版	With materials
+没有匹配的车辆	No matching cars
+试试其他关键词	Try another search
+正在读取	Loading
+已选	Selected
+点击卡片选择	Click a card to select
+当前	Current
+待确认	Pending
+请选择参考车	Choose a donor car
+推荐	Recommended
+无尺寸数据	No dimensions
+车身包围盒长宽高	Body bounding box dimensions
+长宽高	Length, width and height
+仅按长宽高估算的外形差	Shape difference based on dimensions alone
+无标准四轮数据	No standard four-wheel data
+不参与四轮推荐	Excluded from four-wheel matching
+轴距	Wheelbase
+前后轮距	Front and rear track
+前后悬	Front and rear overhang
+按车身和四轮位置估算	Estimated from body and wheel positions
+比较长宽高	Compare body dimensions
+轮距	Track width
+前后悬和横向拉伸	overhangs and lateral stretch
+未识别完整四轮	Incomplete wheel detection
+比例差仅按车身长宽高估算	Proportions estimated from body dimensions only
+选择带原生特殊门配置的底车	Choose a donor with special door animations
+选择要替换的原车	Choose a stock car to replace
+选择新增车型的参考车	Choose a donor for the new car
+搜索车型	Search vehicles
+车名	Car name
+品牌	Make
+原型	Real-world model
+内部名或编号	internal name or ID
+仅看可编译	Buildable only
+仅看可新增	Add-ons only
+可编译替换	Buildable replacements
+支持新增	Supports add-ons
+辆	cars
+当前范围	Current results
+全库	Full catalog
+有尺寸	With dimensions
+辆含四轮位置	with wheel data
+辆仅车身	body only
+源车轴距占车长	Source wheelbase as a share of length
+仅按车身估算	Body estimate only
+比例差越小越接近	Lower values mean a closer match
+导入完整车辆后可比较比例	Import a complete car to compare proportions
+尺寸优先	Closest size first
+全部车型	All vehicles
+比例接近仍需检查轮拱和活动部件	Check wheel arches and moving parts even for close matches
+原生包	Native package
+车型需自备成品或兼容模板	vehicles require built files or a compatible template
+仅	Only
+支持独立操控	supports custom handling
+其他参考车沿用原车操控	Other donors retain stock handling
+原车模型	Stock model
+仅展示车身几何	Body geometry only
+确认参考车	Confirm donor
+可新增	Add-on ready
+不支持新增	No add-on support
+分类示意	Category illustration
+仅车身	Body only
+游戏菜单原图	Original game menu image
+比例差	Proportion difference
+车长	Length
+外形差	Shape difference
+未找到车辆	No cars found
+试试切换至全部车型或清空搜索	Try showing all vehicles or clearing the search
+显示更多车型	Show more vehicles
+将更换游戏中的替换车型并采用新车的动作和驾驶设置	This changes the replacement target and adopts its animations and handling
+原车的轮距调整	Previous track adjustments
+排气点	exhaust points
+转轴和支点会复位	axes and pivots will reset
+请重新校准	Recalibrate before building
+继续吗	Continue
+工程已有原生文件	This project already contains native files
+改选后将保留这些文件	Choosing another vehicle keeps the files
+须重新编译或换成新目标的文件才能打包	Recompile or choose files for the new target before packaging
+替换目标已选定	Replacement target selected
+已选参考车	Donor selected
+重新选择文件夹	Choose folder again
+换一辆	Change car
+换个文件夹	Change folder
+源模型	Source model
+可拖动旋转	Drag to rotate
+源模型预览	Source model preview
+已读取模型	Model loaded
+当前设备无法显示三维预览	3D preview is unavailable on this device
+请检查硬件加速	Check hardware acceleration
+也可以继续制作	You can still continue editing
+想怎么使用这辆车	How do you want to use this car
+选择后可以继续调整模型	You can adjust the model after choosing
+此步骤不会改动游戏	This step leaves the game unchanged
+下一步选择游戏里的原车	Choose a stock car in the next step
+游戏中出现的这款车都会换成你的模型	Your model will replace every instance of this car in game
+制作能单独出现的新车型	Build a separate vehicle
+按尺寸和轮位推荐参考车	Compare donors by size and wheel positions
+确认后再制作	Confirm a donor before building
+个分件	parts
+张纹理	textures
+车轮	Wheels
+后视镜	Mirrors
+左前轮	Front left
+右前轮	Front right
+左后轮	Rear left
+右后轮	Rear right
+固定车身	Fixed body
+左门	Left door
+右门	Right door
+尾翼	Rear wing
+后盖	Trunk lid
+左镜	Left mirror
+右镜	Right mirror
+前保险杠	Front bumper
+后保险杠	Rear bumper
+车身与车轮	Body and wheels
+车漆与涂装	Paint and livery
+车标与贴图	Badges and textures
+灯光	Lighting
+活动部件	Moving parts
+定位车牌	Place plates
+车损	Damage
+玻璃与后视镜	Glass and mirrors
+驾驶位置	Driver position
+驾驶手感	Handling
+试车检查	Test drive
+车轮位置	Wheel positions
+喷漆区域	Paint area
+灯罩	Lamp lens
+车牌	License plate
+车窗或后视镜	Window or mirror
+座椅	Seat
+中央尾灯	Center rear light
+左前灯	Left headlight
+右前灯	Right headlight
+左尾灯	Left taillight
+右尾灯	Right taillight
+前牌	Front plate
+后牌	Rear plate
+安全带	Seat belt
+左座椅	Left seat
+右座椅	Right seat
+方向盘标志	Wheel badge
+地毯	Carpet
+脚垫标志	Floor mat badge
+车头标志	Front badge
+车尾标志	Rear badge
+侧窗	Side window
+左侧窗	Left window
+右侧窗	Right window
+前风挡	Windshield
+后风挡	Rear window
+中央	Center
+左	Left
+右	Right
+镜片	Mirror glass
+镜座	Mirror mount
+镜壳	Mirror housing
+车门	Door
+门内衬	Door trim
+车身	Body
+前唇	Front splitter
+后扩散器	Rear diffuser
+需要先选取游戏目录里的	First select the file in the game folder
+请先选择可独立新增的参考车	First choose a donor that supports add-ons
+心	center
+已设支点	Custom pivot
+参考车支点	Donor pivot
+原车安装点	Stock mount
+参考车位置	Donor position
+前轮距	Front track
+后轮距	Rear track
+左右	Lateral
+前后	Longitudinal
+高度	Height
+未识别	Not detected
+齐平	Flush
+凸	Out
+缩	In
+相对源胎	vs. source tire
+轮拱估算	Wheel arch estimate
+胎外沿偏差	Outer tire edge offset
+源胎轮廓	Source tire outline
+右侧	Right side
+左侧	Left side
+近看	Close-up
+胎宽	Tire width
+外径	Outer diameter
+前	Front
+未识别两侧源胎	Source tires not detected on both sides
+请手调	Adjust manually
+目标超出	Target out of range
+左右不对称	Asymmetric sides
+取平均值	Using the average
+对齐	Align
+调整量	Adjustment
+毫米	mm
+调节	Adjust
+看	View
+一键对齐源模型胎外沿	Align to source tire edges
+调整量单位为毫米	Adjustments are in millimeters
+左右各移一半	Each wheel moves half the distance
+正值加宽	Positive widens
+负值收窄	negative narrows
+俯视对齐	Top view
+恢复原轮距	Reset track
+参考车没有排气发射点	This donor has no exhaust emitters
+无法添加尾气效果	Exhaust effects unavailable
+排气口	Outlet
+已调整	Adjusted
+偏移	Offset
+尾气发射点	Exhaust emitter
+个	items
+查看尾管	View tailpipes
+选择排气发射点	Select an exhaust emitter
+在模型上点选排气口中心	Click the center of the exhaust outlet on the model
+位置不合适可重新选点	Pick again to change the position
+蓝色十字标记当前发射点	The blue cross marks the current emitter
+选取尾气起点	Set exhaust origin
+尾管模型保持原位	The tailpipe stays in place
+取消选点	Cancel picking
+重新选点	Pick again
+在模型上选点	Pick on model
+相对原位偏移	Offset from original
+正值向右	Positive values move right
+向前	forward
+向上	up
+恢复此点	Reset point
+恢复所有排气点	Reset all emitters
+读取参考车后可分别调节前后轮距	Load a donor to adjust front and rear track separately
+定位尾气发射点	Place exhaust emitters
+排气位置	Exhaust position
+有排气点不适用于当前底车	Some emitters do not match this donor
+清除旧设置	Clear old settings
+已设排气点	Custom exhaust point
+原车排气点	Stock exhaust point
+参考车排气点	Donor exhaust point
+原位	Original
+排气	Exhaust
+尾喉	Tailpipe
+已是最接近源胎的轮距	Track width already matches the source as closely as possible
+已按源胎调整	Adjusted to source tires
+可撤销	Undo available
+请输入排气位置相对原位的偏移量	Enter an exhaust offset from the original position
+轮距调整量应为	Track adjustment must be
+到	to
+之间的整数	as a whole number
+单位为毫米	in millimeters
+校准车轮与轮拱	Align wheels
+拖动圆点调整车身	Drag the handles to adjust the body
+分别校准前后轮距	Set front and rear track widths separately
+切到	Switch to
+可在尾管上选点	to pick a point on the tailpipe
+选择车漆范围	Choose paint area
+点选车身表面	Click a body surface
+加入或移出橙色范围	to add or remove it from the orange area
+切换涂装模式	Switch to livery mode
+看看图案怎样跨过门缝	to see how the design crosses door seams
+校准车标与贴图	Align badges and textures
+橙框标出当前分件	Orange outlines mark the current part
+直接拖动车标或圆点调整位置	Drag a badge or handle to reposition it
+滚轮放大检查图案	Zoom in to inspect the artwork
+划分灯组	Assign lights
+选择灯组	Select a light group
+检查橙色范围	Check the orange area
+点选修正成员	Click to adjust included parts
+再把确认的零件绑定到参考车	then bind the selected parts to the donor
+设置跟随与转轴	Set attachments and axes
+点选需要一起移动的零件	Click the parts that should move together
+拖动下方滑杆	Drag the slider below
+在展开状态检查和修正选区	to check and adjust the selection while open
+分别检查前牌和后牌	Check front and rear plates separately
+选好牌面	Select the plate face
+边框和螺钉	frame and screws
+再设置跟随位置	then set the attachment
+车损与玻璃	Damage and glass
+点选车窗	Click a window
+指定它随门固定还是独立升降	Choose fixed to door or roll-down
+用左侧	Use the left toolbar
+点选车壳	Select a body panel
+可调整形变	to adjust deformation
+校准座椅与方向盘	Align seats and steering wheel
+检查每组橙色零件的归属	Check which group the orange parts belong to
+位置合适可直接保留	Keep their positions if they fit
+方向盘能单独调整旋转中心	Adjust the steering wheel pivot separately
+确认驾驶设置	Confirm handling settings
+建议每次只调整一项	Change one setting at a time
+在同一路段对比驾驶表现	Compare handling on the same stretch of road
+核对制作结果	Review the build
+检查待复查项目	Review flagged items
+生成试车版本	Build a test version
+实测后按问题返回对应步骤	After testing, select an issue to return to its step
+车漆	Paint
+车损与镜	Damage & mirrors
+驾驶位	Cockpit
+手感	Handling
+试车	Test
+喷漆区	Paint area
+活动件	Moving parts
+自由	Free
+背面	Rear
+三档模型	Three model LODs
+层已回读	layers read back
+已核对模型位置	Verified model positions
+跟随和喷漆遮罩	attachments and paint masks
+实际动作	Test actual movement
+灯光与显示仍需试车	lighting and appearance in game
+定位	Locate
+拖动演示	Drag to preview
+复位	Reset
+部件分类	Part type
+未识别到	Could not detect
+请在车上点选零件	Click a part on the car
+再指定用途	then assign its role
+正在读取参考车	Loading donor car
+选择参考车文件	Select donor files
+可核对游戏里的轮心与活动位置	to check wheel centers and moving parts in game
+重新读取	Reload
+已匹配四个轮心	Four wheel centers matched
+蓝色十字为参考位置	Blue crosses show reference positions
+已找到四个轮心	Four wheel centers found
+已识别四组车轮	Four wheel groups detected
+等待参考车数据	Waiting for donor data
+识别到	Detected
+组车轮	wheel groups
+轮心不足时会按外形估算	Missing centers will be estimated from the body
+点选轮胎可以重新指定用途	Click a tire to reassign it
+轮组来源	Wheel source
+游戏原车	Stock wheels
+导入模型	Imported model
+会写入源轮组	Source wheels will be included
+若实车出现两套轮胎	If two sets appear in game
+改回游戏原车	switch back to stock wheels
+已核对原车胎宽和外径	Stock tire width and diameter verified
+按原车碰撞体显示胎宽和外径	Tire width and diameter use the stock collision shape
+轮毂造型为示意	Rim design is illustrative
+暂用源轮定位	Using source wheels for alignment
+尚未读取原车轮胎尺寸	Stock tire dimensions not loaded yet
+调整对象	Adjust
+整个车身	Entire body
+左右车轮一起移动	Move both wheels together
+校正车头方向	Correct the forward direction
+切到俯视	Switch to top view
+选出车头朝向	choose where the front faces
+向下	Down
+向右	Right
+向左	Left
+橙色	Orange
+件随车身喷漆	parts follow body paint
+普通车漆	Standard paint
+跨部件涂装	Cross-panel livery
+游戏中换色时	When changing color in game
+橙色范围随车身一起换色	the orange areas follow the body color
+可添加图案	Add artwork
+修正喷漆范围	Refine paint area
+恢复识别出的喷漆范围	Reset paint area
+在车上拆分与重组	Split and regroup parts
+这辆参考车没有对应的活动位置	No matching joint on this donor
+可以换一个跟随对象	Choose another parent part
+或把它固定在车身上	or attach it to the body
+先应用跟随关系	Apply the attachment first
+再设置该组的转轴和检查开合	then set the axis and check movement
+检查活动范围	Check range of motion
+合上	Closed
+播放一次	Play once
+展开	Open
+已应用的转轴和绑定会写入游戏	Applied axes and bindings are included in the build
+展开角度仅用于预览	Opening angle is for preview only
+增减成员	Edit group
+单选	Single select
+跟随对象	Parent part
+取消选择	Deselect
+在车上点选跟随对象	Pick parent on car
+点一下车门	Click a door
+盖板或保险杠	lid or bumper
+让选中零件跟它一起动	The selected parts will move with it
+可按	Press
+保存跟随关系	Save attachment
+应用到选中零件	Apply to selected parts
+到驾驶位调整旋转支点	Adjust the pivot in the Driver step
+取消整组平移	Cancel group move
+整组平移到参考车支点	Move to donor pivot
+恢复位置	Reset position
+点选橙色零件上的对齐位置	Click an alignment point on an orange part
+整组零件会平移	The group moves as a unit
+让这个位置对准参考车支点	to align that point with the donor pivot
+转轴保持不变	The axis stays in place
+图案	Artwork
+立体	3D
+选择分件	Select part
+整组移动	Move group
+件	parts
+位置复位	Reset position
+替换车标图案	Replace badge artwork
+独立区域与原件共享贴图	The separated area shares its original texture
+无法单独换图	It cannot use a separate image
+这个分件没有贴图坐标	This part has no UVs
+请选择带贴图的分件	Select a textured part
+选中的零件还没有标记为车标	This part is not marked as a badge
+请先确认部件分类	Check its part type first
+车窗	Window
+后视镜用途	Mirror role
+按源模型识别	Detect from source
+镜壳或支架	Housing or mount
+优先绑定独立镜片	Bind separate mirror glass first
+匹配原车镜面材质	Match the stock mirror material
+手动跟随设置优先	Manual attachments take priority
+反射与受损效果需试车确认	Check reflections and damage in game
+镜壳和支架通常随后视镜总成运动	Housing and mounts typically move with the mirror assembly
+点选单个分件可指定镜片	Select one part to mark it as mirror glass
+从游戏成品预览检查车损分布	Check damage coverage in the built model preview
+离参考车过远的区域保留刚性	Areas too far from the donor stay rigid
+车窗破碎和维修请进游戏检查	Test window breakage and repairs in game
+沿用	Use
+的驾驶手感	handling
+当前车型沿用原车的操控参数	This car uses stock handling
+试车后可在清单中记录问题	Record issues on the checklist after testing
+查看试车清单	View test checklist
+自定义	Custom
+恢复参考车设置	Reset to donor settings
+独立操控表需要另存和配套安装	Export and install custom handling separately
+当前车库不自动安装这张表	Garage cannot install this table automatically
+保留	Keep
+的原车参数	stock settings
+车辆使用游戏原有的操控设置	The car uses the game’s stock handling
+已确认	Confirmed
+项	items
+已生成游戏模型	Game model built
+游戏成品预览	Build preview
+待确认项目	Pending items
+复查	Review
+该参考车需要其他模板	This donor requires a different template
+请换一辆可制作的车	Choose a supported car
+或在更多工具里提供原车文件	or supply stock files under More tools
+更换参考车	Change donor
+制作提醒	Build notes
+点下方制作	Click Build below
+选择游戏目录里的	Select the files in your game folder
+和	and
+可一次多选	Multiple selection supported
+导出文件	Export files
+请在编译页单独导出操控表	Export handling separately from Compile
+车库暂不支持安装独立操控表	Garage does not yet install custom handling tables
+打开编译页	Open Compile
+按试车问题返回修改	Return to a step by issue
+车轮偏移	Wheel offset
+涂装错位	Misaligned livery
+车标缺失	Missing badge
+灯组错位	Misaligned lights
+开合异常	Door or lid movement
+车牌错位	Misaligned plate
+后视镜异常	Mirror issue
+车窗异常	Window issue
+坐姿问题	Seating position
+手感问题	Handling issue
+完整试车记录	Full test drive log
+导出记录	Export log
+拖动圆点移动车身	Drag the handles to move the body
+青色轮廓标出源胎	Cyan outlines show the source tires
+蓝色十字标出原车轮心	Blue crosses mark stock wheel centers
+已按车身曲面展开	Mapped to the body contours
+个漆面分件	painted parts
+选择图案	Choose a design
+在车上调整位置	position it on the car
+设置旋转轴	Set rotation axis
+把	Place
+放在铰链上	on the hinge
+可只应用当前车门	Apply to this door only
+或左右对称	or mirror across the car
+一次设置双门	to set both doors at once
+让	Align
+两点对准铰链或支架	with the hinge or mount
+取消	Cancel
+放弃这次调整	to discard this adjustment
+检查驾驶手感	Check handling
+在同一路段检查转弯	On the same road, check cornering
+制动距离和通过减速带时的车身高度	braking distance and clearance over speed bumps
+请复查	Please review
+选择车型	Choose vehicle
+退出座舱	Exit cabin
+穿透玻璃	Through glass
+只看座舱	Cabin only
+显示整车	Show entire car
+只看选中	Isolate
+成品预览	Build preview
+棋盘格	Checkerboard
+校准线	Alignment guides
+仅供检查	Inspection only
+拖动框选可见表面	Drag to box-select visible surfaces
+单击仍可点选	Click to select a single part
+在模型上点击目标	Click the target on the model
+再次点击工具可取消	Click the tool again to cancel
+漆面上滚轮缩放图案	Scroll over paint to resize artwork
+空白处缩放视角	Scroll over empty space to zoom
+左键环视	Left-drag to look around
+滚轮变焦	Scroll to zoom
+需要复查	Needs review
+试车反馈	Test feedback
+当前未启用三维显示	3D view is unavailable
+可先保存工程或通过更多工具编辑	Save the project or edit it under More tools
+上一步	Back
+制作并检查安装	Build & check
+制作游戏模型	Build game model
+保存进度并返回首页	Save & return home
+暂时跳过	Skip
+参考车没有可用的	This donor has no compatible
+关节	joint
+请先给	First assign parts to
+绑定分件	bind parts
+再对称转轴	before mirroring the axis
+已左右对称	Axes mirrored
+拖动滑块检查双门开合	Drag the slider to check both doors
+将覆盖	Will overwrite
+转轴	Axis
+同时应用两侧转轴	Apply both axes
+一键左右对称	Mirror left/right
+已向原铰链平移	Shifted toward the stock hinge
+尚未应用	Not yet applied
+转轴超出车损区域	Axis outside damage area
+双门均未更改	Neither door was changed
+返回原选点	Return to original points
+预览向原铰链平移	Preview shift toward stock hinge
+请把轴移近原铰链	Move the axis closer to the stock hinge
+恢复原轴	Reset axis
+该轴没有分件	No parts assigned to this axis
+请加入需要转动的零件	Add the parts that should rotate
+或恢复原轴后再制作	or reset the axis before building
+沿用参考车	Use donor settings
+已设置	Configured
+合上位置不变	Closed position unchanged
+两点相距	Point distance
+轴心移动	Pivot shift
+点第一处连接位置	Click the first mounting point
+可选支架或车身	on the mount or body
+再点另一处连接位置	then click the second mounting point
+的连线就是转轴	define the axis
+点一下新的支点	Click a new pivot
+保持轴线方向不变	Keep the axis direction
+微调	Fine-tune
+或点端点后在表面重新取点	or select an endpoint and pick a new point on the surface
+虚线预览对侧转轴	The dashed line previews the opposite axis
+零件保持原位	Parts stay in place
+选	Pick
+只应用	Apply only to
+请先选择	First select
+点或	or
+参考车的左右关节方向不匹配	The donor’s left and right joints do not align
+请分别设置两侧转轴	Set the axes separately
+请重新读取三档参考车模型	Reload all three donor LODs
+当前选区已改变	The selection has changed
+请重新确认转轴	Confirm the axis again
+双门转轴已对称	Door axes mirrored
+三档试写通过	All three LODs passed the test build
+可一起撤销	Undo both together
+已应用	Applied
+拖动滑块检查开合	Drag the slider to check movement
+正在试写三档转轴	Testing the axis in all three LODs
+检查闭合位置	Checking the closed position
+碰撞和车损	collision and damage
+没有可以展开的车身表面	No body surface available for mapping
+请先指定漆面	Assign paint surfaces first
+检查图仅用于找拉伸和错位	Use the test pattern to spot stretching and misalignment
+制作时自动移除	Removed automatically during build
+将写入三档模型	Included in all three LODs
+仅写入涂装坐标	Export livery UVs only
+图案由底车决定	The donor determines the design
+侧拉花	Side graphic
+双条纹	Twin stripes
+我的图片	My image
+导入图片	Import image
+只写坐标	UVs only
+车身图案	Body graphics
+换图	Replace image
+铺满车身	Fit to body
+放到车头	Place on hood
+点选位置	Pick position
+图片透明度低于	Image opacity below
+的区域保留车漆	reveals the paint
+其余按实色写入	Other areas are opaque
+图案颜色	Design color
+拖动图案	Move design
+查看车身	View body
+局部校正	Local adjustment
+选漆面	Select paint
+点一下任意漆面	Click any painted surface
+将图案中心放到那里	to center the design there
+可先旋转到车身另一侧	Rotate to the other side first if needed
+从歪斜处拖到目标位置	Drag a distorted area to the desired position
+附近图案会平滑移动	Nearby artwork shifts smoothly
+远处保持原位	Distant areas stay in place
+影响范围	Influence radius
+撤销上一处	Undo last edit
+清除校正	Clear adjustments
+在漆面上拖动	Drag on the paint
+滚轮旋转	Scroll to rotate
+拖动空白处环视	Drag empty space to orbit
+大小	Size
+旋转	Rotate
+查看效果	Preview
+恢复初始位置	Reset placement
+实际图案	Final design
+原车漆面	Stock paint
+当前按源车估算	Estimated from the source model
+请先在车轮步骤读取底车再核对位置	Load a donor in Wheels before checking placement
+已使用	Applied
+处校正	adjustments
+可撤销一处后继续	Undo one to continue
+工程已切换	Project changed
+请重新选择图片	Select the image again
+已导入	Imported
+已缩小并保存到工程	Resized and saved in project
+可在车上拖动	Drag it on the car
+点选一个零件	Click a part
+沿不相连的表面拆分	Split disconnected surfaces
+相连表面会保持完整	Connected surfaces stay intact
+拖动圆点移动整组并确认其归属	Drag the handle to move the group and confirm the assignment
+换个视角调整深度	Change view to adjust depth
+拖框选择画面上可见的零件	Drag a box around visible parts
+点击模型	Click the model
+把零件加入或移出橙色范围	to add or remove parts from the orange selection
+添加遗漏的零件	Add missing parts
+移出选中的零件	Remove selected parts
+编辑成员	Edit members
+移动整组	Move group
+加选	Add
+移除	Remove
+框选	Box select
+点选切换	Toggle by click
+螺钉	Screw
+螺丝	Bolt
+阴影	Shadow
+边框	Frame
+牌框	Plate frame
+牌面图案	Plate artwork
+底板	Backing plate
+独立区域	Separate area
+未安装	Not installed
+不装	Omit
+移出	Exclude
+喷漆	Paint
+组内	In group
+分件	Parts
+按材质名推测用途	Role estimated from the material name
+点名称核对实物	Click a name to inspect the part
+从成品去掉这一件	Omit this part from the build
+让它留在车上	keep it on the car
+点击名称定位	Click a name to locate it
+移出只改变归属	Excluding only changes membership
+不会删除模型	The model is preserved
+保留模型牌	Keep model plate
+不安装	Omit plate
+模型里未找到这侧号牌	No plate found on this side
+选中已有牌面和边框加入	Select existing plate faces and frames to include them
+或略过这一侧	or skip this side
+本侧选中的牌面与附件不会写入成品	Selected plates and accessories on this side will be omitted
+可以随时恢复	You can restore them at any time
+有原车图案残留	Stock artwork still showing
+再点车上的底板	Click the backing plate on the car
+跟随位置	Attachment
+没有找到可跟随的	No matching parent found for
+可选	Choose
+原车安装点或	stock mount or
+原车安装点跟随	Stock mount follows
+牌照灯可在	Set plate lights separately in
+里单独设置	separately
+现在点车门	Now click a door
+保险杠或盖板	bumper or lid
+蓝色提示会显示牌面将跟随谁	The blue label shows the plate’s new parent
+当前跟随	Currently attached to
+点选安装面	Pick mounting surface
+对准原车	Align to stock
+居中	Center
+牌面暂时隐去	Plate temporarily hidden
+在车身上点击牌面中心要贴合的位置	Click where the plate center should touch the body
+向内	Inward
+向外	Outward
+从侧面看	View from side
+牌面倾角	Plate tilt
+写入模型牌的几何	Export plate geometry
+位置和跟随关系	position and parent
+当前不生成动态号码	Dynamic plate numbers are unavailable
+也不安装源模型图案贴图	Source plate artwork textures are omitted
+旋转支点	Rotation pivot
+读取参考车后	After loading the donor
+可单独调整方向盘的旋转中心	adjust the steering wheel pivot separately
+按模型居中	Center on model
+点选中心	Pick center
+点击橙色方向盘的中心位置	Click the center of the orange steering wheel
+零件本身保持不动	The mesh stays in place
+检查转动	Test rotation
+检查方向盘旋转	Check steering wheel rotation
+左转	Turn left
+右转	Turn right
+已在活动部件设置旋转轴	Axis set in Moving parts
+点选新中心会恢复原车轴向	Picking a new center restores the stock axis direction
+已设置支点	Pivot set
+制作时会写入并检查三档数据	The build writes and verifies all three LODs
+当前沿用参考车支点	Using donor pivot
+转动演示只用于检查旋转中心	Rotation preview checks the pivot only
+灯组	Light group
+位置	Position
+部件	Parts
+按驾驶员视角区分左右	Left and right are from the driver’s perspective
+件在用	in use
+用右上角	Use the top-right control
+进入驾驶席	to enter the driver’s seat
+也可只看座舱	or isolate the cabin
+整组已绑定	Group bound
+绑定到	Bind to
+件已绑定	parts bound
+未确认的分件沿用默认归属	Unconfirmed parts keep their default assignment
+绑定整组会替换原跟随关系	Binding the whole group replaces prior attachments
+只选择需要点亮的表面	Select only surfaces that should light up
+灯罩和灯壳分开保留	Keep the lens and housing separate
+在成品预览核对灯点	Verify light points in the build preview
+光晕	Glow
+投射与信号时机请试车确认	Check projection and signal timing in game
+座椅绑定和移动只改变零件	Binding or moving seats affects parts only
+人物坐姿	The driver’s posture
+视点和手部动作仍由原车控制	viewpoint and hand motions still follow the stock car
+有	Includes
+件模型包含左右两侧的独立表面	parts with separate left and right surfaces
+可分开处理	Edit sides separately
+原有位置会保留	Existing positions are preserved
+分开左右共用件	Split left and right parts
+参考车没有	The donor lacks
+安装点	mounting point
+可改选固定车身或盖板	Choose the fixed body or a lid instead
+请选择其他组	Choose another group
+或恢复初始分组	or reset the groups
+恢复本步骤的初始分组	Reset groups for this step
+近光	Low beams
+远光	High beams
+日行灯	Daytime running lights
+两侧刹车灯	Left and right brake lights
+中央刹车灯	Center brake light
+尾灯	Taillights
+转向灯	Turn signals
+倒车灯	Reverse lights
+牌照灯	Plate lights
+灯点密度	Light point density
+原车数量	Stock count
+按灯面适配	Fit to light surfaces
+保留原车灯点数量	Keep the stock light point count
+只调整已连接的灯面	Only adjust linked light surfaces
+百分比越高	Higher percentages
+灯点越密	place points closer together
+亮度和光晕请进游戏检查	Check brightness and glow in game
+恢复推荐密度	Reset density
+开门方式	Door opening style
+原生特殊门	Special stock doors
+沿用底车	Use donor style
+转轴决定门板绕哪里转	The axis determines where the door pivots
+上下车动作	Entry and exit animations
+开门顺序和姿势由原车配置控制	opening sequence and posture follow the stock car
+已核对的特殊门底车有	Verified special-door donors
+座位和操控会一起更换	Seats and handling change too
+查看特殊门底车	View special-door donors
+支点摆幅	Pivot travel
+驱动轴到翼面轴约	Drive axis to wing axis
+数值越小	Lower values
+刹车转动时支点扫过的距离越短	reduce pivot travel during braking
+角度和直线升降仍由游戏控制	The game still controls angle and vertical lift
+先把翼面转轴设在支架接触处	Set the wing axis where it meets the mounts
+再调整刹车时的支点摆幅	then adjust pivot travel during braking
+固定尾翼到车身	Fix wing to body
+翼面不参与主动升降	Disables active wing lift
+取消固定可恢复转轴和摆幅设置	Uncheck to restore axis and travel settings
+继承车壳形变与匹配的破窗记录	Inherit body deformation and matching window damage
+识别到独立小窗	Separate window pane detected
+底车有左右升降节点时	If the donor has left and right roll-down nodes
+制作会分离窗片和固定玻璃	the build separates moving panes from fixed glass
+可展开后手动调整	Expand to adjust manually
+展开独立窗片	Show panes
+检查升降窗与车损	Check roll-down windows and damage
+制作内饰材质与贴图	Build interior materials and textures
+点选座椅	Select a seat
+仪表台或门内衬	dashboard or door trim
+可指定皮革	Assign leather
+金属等材质	metal and other materials
+清理源车牌并定位游戏车牌	Clean source plates and place game plates
+源底板用作定位参考	Use the source backing plate as a reference
+制作时清除遮挡件并检查牌框间距	Remove obstructions and check frame clearance during build
+请在成品中核对	Verify in the build preview
+关闭后	When disabled
+源模型中的透明占位层也会生成实体	transparent placeholder layers also become solid geometry
+沿发光面重建灯点	Rebuild light points along emitting surfaces
+当前底车或文件来源仅支持部件跟随	This donor or file source supports part attachments only
+按车身实际位置校对左右	Correct left and right by position on the car
+补齐未指定的发光面	Include unassigned emitting surfaces
+成品会校正	The build will correct
+件左右交叉的灯具	lights assigned to the wrong side
+关闭校对可保留原分组	Disable correction to keep the original groups
+其中	Of these
+件根据形状推断	inferred from shape
+请核对日行灯	Check daytime running lights
+远光与近光	high and low beams
+建议补齐	Suggested additions
+件灯面	light surfaces
+多种设置	Mixed settings
+按指定跟随对象	Use assigned parent
+按源材质	Use source material
+内饰材质	Interior material
+玻璃运动	Window movement
+按位置与形状识别	Detect by position and shape
+随门固定	Fixed to door
+独立升降	Roll-down
+固定在车身	Fixed to body
+其他	Other
+碰撞后的外壳	Body after impact
+按底车匹配	Match donor
+沿用整车设置	Use vehicle settings
+形变已关闭	Deformation off
+开启并尝试接入形变	Enable deformation where supported
+保持刚性	Keep rigid
+整车	Entire car
+开合	Movement
+灯点	Light points
+轮距与排气	Track & exhaust
+内饰	Interior
+正在读取游戏成品	Loading built model
+正在读取已生成的游戏文件	Reading generated game files
+请在制作设置中选择兼容的参考车	Choose a compatible donor in Build settings
+制作选项已变化	Build options changed
+请重新预览	Refresh the preview
+请选择游戏目录的	Select files in the game folder
+正在制作游戏文件	Building game files
+原工程与已安装车辆保持不变	Project and installed vehicles remain unchanged
+返回制作	Back to build
+成品三维模型	Built 3D model
+游戏模型层级	Game model LOD
+近景	Near
+中景	Medium
+远景	Far
+面	faces
+已写入的项目	Included in build
+正在读取成品几何与轮位	Reading geometry and wheel positions
+使用这份成品	Use this build
+第	No.
+层	LOD
+组绘制	draw groups
+已写入导入轮组	Imported wheels included
+游戏仍可能加载原车轮组	The game may still load stock wheels
+按成品静态轮位和尺寸显示轮胎	Tires use the built model’s static positions and sizes
+轮毂样式为示意	Rim style is illustrative
+当前层未读到原车轮胎尺寸	No stock tire dimensions in this LOD
+材质	Materials
+光照和运动行程为示意	lighting and movement ranges are approximate
+从成品骨架读取	Read from the built skeleton
+这层没有读取到可检查的活动总成	No moving assemblies found in this LOD
+车窗升降绑定	Roll-down window bindings
+左前窗	Front left window
+组	groups
+右前窗	Front right window
+模拟开窗会隐藏绑定在升降节点上的表面	The open-window preview hides surfaces bound to roll-down nodes
+保留固定玻璃和包边	Fixed glass and trim remain visible
+模拟开窗	Preview open windows
+切换后如果仍有玻璃挡在开口	If glass still covers the opening
+点选残留表面检查关节	select the remaining surface to inspect its joint
+实际行程请试车确认	Check actual travel in game
+没有独立升降窗片	No roll-down pane found
+请检查底车和玻璃跟随设置	Check the donor and glass attachments
+成品轮距	Built track width
+前轮	Front wheels
+后轮	Rear wheels
+原车轮胎	Stock tires
+已核对三档四轮的轮心	Verified all four wheel centers across three LODs
+碰撞中心	collision centers
+倾角和尺寸	camber and dimensions
+车型表与模型已核对	Vehicle table and model verified
+模型碰撞体	Model collider
+已写入源模型轮组	Source wheels included
+未能读取四轮规格	Could not read all four wheel specifications
+当前仅显示轮心	Showing wheel centers only
+排气发射点	Exhaust emitters
+从车身原点向右	Measured from the body origin to the right
+向上计量	and upward
+没有排气发射点	No exhaust emitters
+俯视轮心	Wheel centers from above
+查看排气	View exhaust
+灯具采样位置	Light sample positions
+已重建	Rebuilt
+保留原车点位	Stock positions retained
+全部	All
+成品	Build
+形变	Deformation
+此成品没有独立灯点表	This build has no separate light point table
+无法预览原车保留的光点	Retained stock light points cannot be previewed
+请核对灯光步骤和制作提醒	Check Lighting and build notes
+成品灯组	Built light groups
+橙点标出文件中的灯点	Orange dots mark the light points in the file
+透过灯罩可见	visible through the lenses
+光晕和照路范围需进游戏核对	Check glow and road illumination in game
+对应	Matches
+个绘制组	draw groups
+拖动检查灯点与表面的前后关系	Drag to inspect light point depth relative to the surface
+这层没有对应关节的绘制组	No draw groups for this joint in this LOD
+请检查其他层级或返回灯光步骤	Check other LODs or return to Lighting
+车壳形变覆盖	Body deformation coverage
+顶点	vertices
+跟随形变	Deforms with body
+刚性跟随	Rigid attachment
+点选表面查看实际绑定	Select a surface to inspect its actual binding
+整车统计包含内饰	Totals include interior parts
+玻璃等刚性零件	glass and other rigid parts
+读到	Found
+条玻璃破碎记录	glass breakage records
+实际破碎请试车检查	Test actual breakage in game
+这层没有玻璃破碎记录	No glass breakage records in this LOD
+驾驶席视角	Driver view
+回读到	Read back
+组内饰或方向盘绘制	interior or steering wheel draw groups
+点击表面查看材质	Click a surface to inspect its material
+拖动环视	Drag to look around
+屏幕显示静态材质	Screens show static materials
+动态读数请在游戏中检查	Check live readings in game
+检查牌面遮挡	Check plate obstructions
+点选牌面检查绘制组与关节	Click a plate to inspect its draw group and joint
+旋转到侧面查看各层间距	Rotate to a side view to check layer spacing
+浅色方框按原生牌位和牌框预留尺寸显示	The light rectangle shows the reserved stock plate and frame area
+用来检查遮挡	Use it to check for obstructions
+号码由游戏生成	The game generates the number
+原生牌位	Stock plate mount
+当前层没有独立牌照关节的绘制组	No dedicated plate joint draw groups in this LOD
+固定在车身或保险杠上的牌面可直接点选	Click plates fixed to the body or bumper directly
+已回读成品	Built model loaded
+个网格分块	mesh sections
+组活动部件	moving assemblies
+组使用车包贴图	groups using package textures
+组玻璃	glass groups
+点选车身查看关节和材质	Click the body to inspect joints and materials
+或返回编辑对应零件	or return to edit a part
+切换上方层级	Switch LODs above
+对比远近画面是否丢件	to spot missing parts at different distances
+工程有变更	Project changed
+请重新生成预览	Rebuild the preview
+已使用预览的游戏文件	Using the previewed game files
+可在试车步骤安装或导出	Install or export in Test drive
+安装范围	Mounting area
+宽	Width
+厚	Thickness
+高	Height
+混合	Mixed
+形变顶点	Deforming vertices
+返回编辑这个零件	Edit this part
+跨材质	Across materials
+单片	Connected
+曲面	Smooth surface
+整件	Whole part
+单面	Single face
+笔刷	Brush
+描边	Trace
+点车窗或门板	Click a window or door panel
+沿接缝跨材质选取	Follow seams across materials
+选多了可切换	To trim the selection, switch to
+点选一整片相连的表面	Select a connected surface
+遇到断缝或其他材质停止	Stop at gaps or material boundaries
+沿平滑曲面扩选	Expand over smooth surfaces
+遇到明显折角停止	Stop at sharp edges
+点选当前分件	Select the entire current mesh part
+包括同一分件中相隔的区域	including disconnected areas
+每次只选一个三角面	Select one triangle at a time
+滚轮放大	Scroll to zoom in
+按住	Hold
+拖动平移	drag to pan
+按住左键涂选可见表面	Left-drag to paint visible surfaces
+沿边缘逐点描出轮廓	Trace the edge point by point
+点回起点闭合	Click the first point to close the outline
+仅切当前视角可见面	Only visible faces are cut
+背面需另选	Select the back separately
+拆分与重组	Split and regroup
+选择模型表面	Select model surfaces
+只看选区	Isolate selection
+暂藏选区	Hide selection
+拉开检查	Exploded view
+试开合	Test movement
+已建组合	Saved groups
+在车上选面	Select faces on car
+建议左门	Suggest left door
+建议右门	Suggest right door
+笔刷半径	Brush radius
+退一步	Step back
+清空	Clear
+闭合并切开	Close and cut
+重画	Redraw
+查找附近补件	Find nearby parts
+镜像到对侧	Mirror to other side
+加入青色区域	Include cyan areas
+忽略	Ignore
+组成一个部件	Group as one part
+用途与跟随	Role and attachment
+保留各自设置	Keep individual settings
+独立升降窗	Roll-down window
+加入车漆	Add to paint
+不装入游戏	Exclude from game
+组合名称	Group name
+自动命名	Auto name
+解除组合	Ungroup
+保留跟随	Keep attachments
+应用到车辆	Apply to car
+没有找到可靠区域	No reliable area found
+可以改用单片	Try Connected
+笔刷或描边	Brush or Trace
+正在检查选区	Inspecting selection
+再点一次检查按钮可返回选面	Click the active inspection tool again to resume selection
+已忽略这一片补件	Suggested piece ignored
+这一片补件已加入选区	Suggested piece added
+先在向导中读取底车	Load a donor in the guide first
+再选择有实际转轴的部件	then select a part with an actual axis
+拖动旋转检查	Drag to rotate and inspect
+再次点击当前检查按钮	Click the active inspection tool again
+返回选面	Return to face selection
+个三角面	triangles
+还没有选面	No faces selected
+青色透视标出待确认的补件	Translucent cyan marks suggested parts
+橙色是已选表面	Orange marks selected surfaces
+只提取选区	Extract the selection only
+保留原有材质与跟随	Preserve materials and attachments
+回到向导可整组移动	Move the group in the guide
+选区将从成品移除	The selection will be omitted from the build
+之后可用	Use
+找回	to restore it
+牌面用于定位游戏车牌	The plate locates the game plate
+制作时会清除符合条件的遮挡件	The build removes eligible obstructions
+尚未读取底车	Donor not loaded
+制作前将核对绑定	Bindings will be checked before building
+玻璃默认随门固定	Glass is fixed to the door by default
+升降窗请单独指定	Assign roll-down panes separately
+用游戏成品预览核对实际结果	Check the result in the build preview
+至少需要三个轮廓点	At least three outline points required
+已沿轮廓试切	Cut preview ready
+可补选或移除	Add or remove faces
+应用后再切下一处	Apply before cutting the next area
+退一步可重画	Step back to redraw
+工程已变化	Project changed
+请关闭后重新选择	Close and select again
+组合	Group
+请至少保留一个可见分件	Keep at least one visible part
+已停用	Disabled
+请重新选择	Select again
+已解除组合	Group removed
+原有的跟随和材质保持不变	Existing attachments and materials are unchanged
+按底车支点试转选区	Test the selection around the donor pivot
+实际开门动作以试车为准	Check actual door movement in game
+闭合后会以新轮廓作为选区	Closing replaces the selection with the new outline
+可在试切后补选	Add faces after previewing the cut
+未找到成对的车门边界	No matching pair of door edges found
+请点侧窗尝试跨材质选择	Click a side window to select across materials
+或沿门缝描边	or trace the door seam
+点青色补件可逐片加入	Click cyan suggestions to add them individually
+可逐片忽略	Ignore pieces individually
+也可试开合后整批选择	or test movement and select all together
+附近没有明显独立的补件	No distinct loose parts nearby
+可旋转到内侧手动加选	Rotate to the inside and add them manually
+找不到可靠的对称表面	No reliable mirrored surface found
+请在另一侧手动选择	Select the other side manually
+已转到对侧选区	Switched to the opposite selection
+只应用当前橙色部分	Apply the orange area only
+放弃未应用的选区并关闭	Discard the unapplied selection and close
+最多	Up to
+个轮廓点	outline points
+请闭合或退一步	Close the outline or step back
+窗口尺寸变化	Window size changed
+请重新描边	Trace the outline again
+转轴尚未应用	Axis not applied
+跟随关系待保存	Unsaved attachments
+保存中	Saving
+草稿未保存	Draft not saved
+本机草稿保存失败	Could not save draft locally
+另存文件	Save as file
+该参考车没有这个活动位置	The donor lacks this moving part
+请改选跟随对象	Choose a different parent
+已更新	Updated
+个零件的跟随关系	part attachments
+请先点	First click
+参考车缺少这个活动位置	No matching joint on this donor
+无法应用跟随关系	Cannot apply attachment
+放弃这次选区调整并继续	Discard these selection changes and continue
+这组车轮只用于定位	This wheel group is for alignment only
+在第一步选择导入的轮组后再编辑	Choose imported wheels in step one before editing
+拖动圆点或选中零件来移动	Drag the handle or selected part to move it
+要换零件	To change parts
+请切换到单选或增减成员	switch to Single select or Edit group
+移得太远了	That move is too large
+请先换个角度	Change the viewing angle first
+或复位后再拖动	or reset and drag again
+读取失败	Could not load
+请重试	Try again
+请先在车标步骤选中一个有贴图的零件	Select a textured part in Badges first
+请选择带有图片坐标的零件	Select a part with UVs
+图片不超过	Image size limit
+脚垫	Floor mat
+尾	Rear
+先结束选点	Finish picking points first
+再检查活动范围	then check the range of motion
+移动选件	Move selection
+移动车身	Move body
+请点选其他车门	Select a different door
+当前表面没有可确认的跟随节点	No suitable parent node on this surface
+已让	Assigned
+个零件跟随	parts to
+门板	Door panel
+座舱	Cabin
+点击后跟随	Click to attach
+请选择另一块活动部件	Choose another moving part
+请在方向盘的橙色区域选取旋转中心	Pick the pivot on the orange steering wheel
+请点选橙色选区上的支点	Pick a pivot on the orange selection
+已将选中的部件对齐到参考车支点	Selection aligned to the donor pivot
+请从游戏目录选择	From your game folder, select
+再点制作	then click Build
+正在检查并制作三档游戏模型	Checking and building all three game LODs
+请先选择兼容的参考车	Select a compatible donor first
+三档游戏模型已生成并回读	All three game LODs built and read back
+可以查看成品或导出	Preview or export the build
+参考车缺少活动尾翼节点	The donor has no active wing node
+翼面已绑定	Wing surface bound
+其他原尾翼零件固定在车身	Remaining wing parts are fixed to the body
+用滑杆检查连接处	Use the slider to check the mounts
+自动保存失败	Autosave failed
+选择确定将返回首页并放弃尚未保存的修改	Select OK to return home and discard unsaved changes
+正在保存制作进度	Saving progress
+未知试车项目	Unknown test drive item
+已取消本次转轴调整	Axis adjustment canceled
+请先选中要调整的零件	Select a part to adjust first
+没有可编辑的分件	No editable parts
+请检查视角或重新选择	Check the view or select again
+拖动橙色零件或圆点移动整组	Drag an orange part or handle to move the group
+需要换成员时切到	To edit group membership, switch to
+没有可更改的漆面	No paint surfaces to edit
+素材分类有误时	If the material category is wrong
+可在	change it in
+中更改	to edit
+这些分件已处于目标状态	These parts already have the requested setting
+底车缺少该位置	No matching location on the donor
+请换一组	Choose another group
+或在活动部件中指定跟随对象	or assign a parent in Moving parts
+将	Move
+个分件从原来的绑定转到	parts from their previous binding to
+其余保持原样	Leave the rest unchanged
+这块表面已经是独立的连通区域	This surface is already a separate connected region
+请用左侧	Use the left toolbar
+继续拆分已有组合	to split an existing group further
+这个零件的三角面相连	The triangles of this part are connected
+无法分成独立区域	Cannot split into separate regions
+没有切开表面	No surfaces were cut
+拆分后会超出游戏编译分件上限	Splitting would exceed the game's build limit for parts
+已保留原件	Original part retained
+已分为	Split into
+块独立区域	separate regions
+合并回原件	Merge into original
+已设置方向盘旋转中心	Steering wheel pivot set
+模型保持原位	Model remains in place
+制作时将检查底车结构	Donor structure will be checked during build
+请先选中号牌	Select a plate first
+恢复此步骤的初始分组和默认绑定	Restore default groups and bindings for this step
+位置调整会保留	Position edits are preserved
+车牌步骤还会恢复牌面角度和显示	The plate step also resets plate angle and visibility
+参考车缺少对应绑定位置	No matching mount on the donor
+请先读取有对应安装点的参考车	Load a donor with the required mount first
+底板和原车图案	Backing plate and stock artwork
+三维编辑	3D editing
+可能的活动翼面	Possible active wing
+车尾上方有一组横向翼面	A transverse wing surface was found above the rear
+采用后	If accepted
+未包含在内的原尾翼分件将固定在车身上	the remaining wing parts will be fixed to the body
+使用翼面建议	Use suggested wing
+点一下增减同一组件的所有分件	Click to toggle all parts in the same assembly
+暂藏	Hide
+点选车上的零件	Click a part on the car
+点选要移动的零件	Select a part to move
+再拖动圆点调整位置	then drag the handle to reposition it
+拖动选件或圆点	Drag the selection or handle
+按方向键可以微调	Nudge with the arrow keys
+换个视角可以调整深度	Change view to adjust depth
+拖动选框处理可见表面	Drag a box around visible surfaces
+后框选可以缩小选区	then box-select to narrow the selection
+在车上选择零件	Select parts on the car
+移出选区会保留模型原件	Excluding keeps the original part
+恢复后	Once restored
+零件会重新出现并随车制作	the part reappears and is included in builds
+原有位置和跟随设置都会保留	Positions and attachments are preserved
+没有暂藏或从成品移除的零件	No hidden or excluded parts
+全部恢复	Restore all
+暂时隐藏	Hide temporarily
+暂藏只影响当前视图	Hiding affects the current view only
+从成品移除后	Excluding from the build
+三档游戏模型都不会包含该分件	removes the part from all three game LODs
+选件跟随对象	Selection parent
+保留现有跟随关系	Keep existing attachments
+点车门	Click a door
+让选中的零件跟它一起动	so the selection moves with it
+当前选件	Current selection
+恢复零件	Restore parts
+编辑零件	Edit parts
+返回	Back
+在右侧恢复零件	Restore parts on the right
+请选择车身上的可编辑零件	Select an editable part on the car
+游戏原车轮组只用于定位	Stock wheels are for alignment only
+参考车缺少该活动位置	Missing donor joint
+已暂藏	Hidden
+成品仍会保留	Still included in the build
+重新显示	Show again
+已从成品移除	Excluded from build
+个零件	parts
+可以撤销或从	Undo or restore from
+请先选择一辆车	Choose a car first
+未命名车辆	Untitled car
+修订	Revision
+未保存	Unsaved
+未指定内部名	No internal name
+三维视图	3D view
+导入一辆车	Import a car
+拖入车辆文件夹或	Drop a vehicle folder or
+自动查找模型	to find models automatically
+识别文件夹	Scan folder
+浏览器未启用	Your browser has disabled
+仍可使用列表编辑	You can still edit using the list
+成品静态轮位与尺寸	Built wheel positions and sizes at rest
+轮毂样式和材质为示意	Rim design and materials are illustrative
+已回读成品涂装	Built livery loaded
+基础车漆为示意色	Base paint is approximate
+已回读成品车标	Built badges loaded
+其他材质为示意色	Other materials are approximate
+独立轮组未显示	Separate wheels hidden
+原生静态几何	Native static geometry
+材质示意色	Approximate material colors
+已请求下载	Download requested
+工程超过大小上限	Project exceeds size limit
+将图像嵌入当前工程副本	Embed image in this project copy
+并重置撤销与试车记录	and reset undo history and test records
+原始	Original
+不变	unchanged
+已替换所选分件的底色图	Base color texture replaced for the selected part
+替换当前源模型会清空分件编辑及撤销历史	Replacing the source model clears part edits and undo history
+已识别	Detected
+已读取	Loaded
+点击车辆或从列表中选择	Click the car or select from the list
+源模型已改变	The source model changed
+请重新构建	Build again
+模型与原生输出合计超过	Model and native output together exceed
+新候选将替换当前工程中的原生文件和	The new build replaces native files in the project and
+请确认已保存当前版本	Make sure the current version is saved
+已核验三档模型	All three LODs verified
+请切换各档检查成品几何	Switch LODs to inspect the built geometry
+请选择车型资源	Select vehicle assets
+操控目录请在	Load the handling catalog in
+操控	Handling
+页单独载入	separately
+未接收	Not accepted
+发现同名文件	Duplicate file names found
+请只选一个版本	Choose only one version
+替换工程中的	Replace project files
+份同名文件	matching files
+相关	Related
+修改和撤销历史将重置	edits and undo history will reset
+工程最大	Maximum project size
+原生文件最多	Native file limit
+份	files
+从工程移除原生文件和	Remove native files from the project and
+修改	edits
+磁盘中的原文件不受影响	Original files on disk are unaffected
+模型上限	Model limit
+工程上限	Project limit
+请截取同一局的日志	Select log excerpts from the same session
+合计不超过	Combined limit
+单文件分析	Single file analysis
+未与其他会话合并	Other sessions excluded
+正在保存可编辑工程	Saving editable project
+有未保存的修改	Unsaved changes
+确定离开当前工程吗	Leave this project
+工程文件过大	Project file too large
+工程校验通过	Project verified
+已恢复	Restored
+请使用桌面版打开	Use the desktop version to open
+车辆包	vehicle package
+请先选择汽车	Choose a vehicle first
+已载入	Loaded
+删除这份本机草稿	Delete this local draft
+已下载的工程文件和车库安装不会改变	Downloaded projects and installed vehicles will be unchanged
+正在恢复上次制作的汽车	Restoring your last car
+正在打开示例车	Opening demo car
+正在查找车辆模型	Finding vehicle models
+正在识别车辆模型	Identifying vehicle models
+正在打开本地车辆	Opening local vehicle
+把下载好的车辆文件夹拖到这里，	Drop your vehicle folder here.
+工坊会自动找出里面的汽车模型。	PROJECT OASIS will find the models inside.
+支持 GLB 车辆模型，文件只在本机读取。	Supports GLB models. Files stay on your device.
+如果车模是压缩包，先解压。点「选择车辆文件夹」选解压后的文件夹，或者直接把文件夹拖到首页。可以包含多辆车，也可以包含子文件夹。	Extract zipped models first. Click Choose folder and select the extracted folder, or drag it to the home screen. You can include multiple cars and subfolders.
+选择文件夹后，工坊会列出找到的车辆。若只有一个 GLB 模型，将自动打开。	Select a folder to list its vehicles. A single GLB model opens automatically.
+模型文件（.glb）可以直接拖入。请使用带内嵌贴图的静态 GLB。只有图片、网页、OBJ 或 FBX 时，需要先准备好 GLB 文件。	Drop a .glb file directly into PROJECT OASIS. Use a static GLB with embedded textures. If you only have images, a web page, OBJ or FBX files, prepare a GLB first.
+之前保存的工程（.viwork）点「打开工程」继续编辑。	Click Open project to continue editing a saved .viwork project.
+下载的车辆包（.viCAR）请点「导入车辆包」。	For .viCAR files, click Import vehicle package.
+还没有草稿，选车后会自动保存制作进度。	No drafts yet. Your progress saves automatically once you choose a car.
+新建空白工程，在「原生」页导入同一辆车的 ZFT 文件。	Start a blank project, then import the ZFT files for one vehicle on the Native tab.
+使用工坊自带的示例模型熟悉编辑流程。示例仅用于练习。	Learn the workflow with a built-in practice model.
+拖动旋转　滚轮缩放　右键平移	Drag to rotate · Scroll to zoom · Right-drag to pan
+Windows 版　·　本地编辑	Windows · Local editor
+在顶部选择步骤，右侧切换部件。点选车上的零件查看选区。拖动空白处旋转，滚轮缩放，按住右键平移。蓝色十字标出从参考车读取的轮心或支点。	Choose a step at the top and a part on the right. Click the car to inspect a selection. Drag empty space to rotate, scroll to zoom and right-drag to pan. Blue crosses mark the donor’s wheel centers or pivots.
+橙色为当前组，蓝色为鼠标指向的零件。点选可增减成员，框选只选取可见表面。要分开左右共用的零件，选择「拆分」后点击零件。只有不相连的区域能分开。确认选择后可绑定整组。车内视角、独显与玻璃穿透只影响查看。	Orange shows the current group. Blue shows the part under the pointer. Click to add or remove parts. Box select includes visible surfaces only. For a part shared by both sides, choose Split and click the part to separate disconnected areas. Confirm to bind the whole group. Interior view, isolation and click-through glass affect only the preview.
+点左侧「选件」，可以暂时隐藏遮挡物、指定跟随对象，或「从成品移除」。点「恢复」可以找回。点「移动」后拖动选件或圆点，方向键微调，Esc 取消拖动，Ctrl+Z 撤销。用「第一人称」进入车内，WASD 移动，Q/E 升降。	Click Select on the left to hide obstructions, attach parts or exclude them from the build. Click Restore to bring them back. Choose Move and drag a part or handle. Use arrow keys to nudge, Esc to cancel a drag and Ctrl+Z to undo. Enter First person to see inside. Use WASD to move and Q/E to go up or down.
+在第 5 步先核对跟随的零件，再设置转轴。点铰链或支架上的两点确定轴线。只想改位置就选「只移支点」。点「应用转轴」后零件保持合上时的位置。制作后在「看成品模型 → 成品转轴」检查实际写入的转轴和跟随零件。展开角度用于检查，游戏负责控制动作。	In step 5, check the attached parts first. Pick two points on the hinge or mount to set the axis. Choose Move pivot only to keep the current direction. Apply axis keeps the closed position unchanged. After building, go to View built model → Built axes to check the saved axis and attachments. The angle is for preview. The game controls movement.
+「确认并继续」记录当前步骤，跳过的项目可在最后一步补做。看到「已存至本机」后可从首页继续制作。按 Ctrl+S 另存工程。试车后在最后一步点选问题，返回对应位置修改。	Confirm & next records this step. You can revisit skipped steps at the end. Once you see Saved locally, you can resume from the home screen. Press Ctrl+S to save a project file. After a test drive, select an issue in the final step to return to the relevant editor.
+点「选择车辆文件夹」选整辆车的目录，或把文件夹拖到首页。多个模型可以分别预览。看到自己的车后，点「替换原车」选择要替换的车型，或点「添加新车」保留原车。文件选择器可能提示上传，工坊只在本机读取模型。已有游戏原生资源时请从首页打开「更多工具」。	Click Choose folder or drag the folder onto the home screen. Preview each model, then choose Replace stock vehicle or Add a new car. Your file picker may mention uploading, but PROJECT OASIS reads files locally. If you have native game assets, open More tools on the home screen.
+导入带内嵌资源的静态 GLB 后，可以调整颜色、归属、位置和显隐，导出 GLB 或制作资料。「车型」支持分类选车。先选替换目标，再到「编译」选择本机 1.0.2.1 的 levels.rpf 读取相容车的三档模板。新增时可按尺寸与轮位挑选已验证的参考车。在向导中点击「拆组」，可直接在车上选面、切割和指定跟随关系。源贴图、指定颜色、灯光逻辑和车损仍需单独处理。	Import a static GLB with embedded assets to edit colors, assignments, positions and visibility. Export a GLB or build data. Browse by category under Vehicle. For replacements, choose a target, then open Compile and select levels.rpf from game version 1.0.2.1 to load the three compatible LODs. For add-ons, choose a verified donor by size and wheel positions. Use Regroup in the guide to select faces, cut panels and attach parts. Set up textures, colors, lights and damage separately.
+已有游戏模型时，在「原生」中选择同一辆车的 ZFT，切换精度档，选取绘制组检查纹理坐标。可平移 UV 或导出同序模板再写回。重新编译会清除原生 UV 调整，请先保存一份工程。	For game models, select the ZFT files for one vehicle under Native. Switch LODs and select draw groups to inspect UVs. Move the UVs or export and reimport a template that preserves their order. Save a copy before recompiling, as recompiling clears native UV edits.
+先核对目标车型。替换包需要三档同名 ZFT。标准新增包还需要匹配的 _vehicleinfostr.zmt，生成的是待注册资源集。	Verify your target. Replacements require three ZFT LODs for the same vehicle. Standard add-ons also require a matching _vehicleinfostr.zmt file. The resulting assets need registration.
+选择右上角「检查与安装」查看可用操作。请先关闭游戏，检查目标启动配置和模组冲突，再确认安装。	Click Check & install in the top right to see your options. Close the game and check your launch profile and mod conflicts before confirming installation.
+离线编辑版只导出文件。请在独立测试配置中检查 VISE 版本和模组冲突，备份后再试装。	The offline editor exports files only. Check the VISE version and mod conflicts in an isolated test profile. Back up before installing.
+操控方案基于 Phoenix 模板。保存方案不等于写入游戏。游戏内检查单能记录试车问题，切换工程前请下载 .viwork 文件。快捷键为 Ctrl+S 保存、Ctrl+Z 撤销、Ctrl+Y 重做。	Handling presets use the Phoenix template. Saving a preset does not apply it in game. Record test issues on the checklist. Download your .viwork file before switching projects. Ctrl+S saves, Ctrl+Z undoes and Ctrl+Y redoes.
+选车预览由本机游戏文件生成，缓存后可离线使用。文件在本机处理。工程会包含导入的车辆素材，分享前请确认分发权限。建议 Edge / Chrome，开启硬件加速。	Vehicle previews are generated from your local game files. Cached previews work offline. Files are processed locally. Projects contain imported assets. Check distribution rights before sharing. Use Edge or Chrome with hardware acceleration enabled.
+应用到整车符合条件的车标。以制作后的回读清单为准，光照与反射需进游戏核对。	Applies to all compatible badges. Check the build report for saved details and test lighting and reflections in game.
+当前只预览源模型材质。制作时不写入车标图案。	Previewing source materials only. Badge artwork will be omitted from the build.
+这个分件没有图案贴图。请在模型上检查立体形状。	No artwork texture on this part. Check its shape on the model.
+图案预览。实际写入请查看制作记录。	Artwork preview. See the build log for exported details.
+· 点选后吸附到表面，拖动调整位置，方向键微调	· Click to snap, drag to move, or nudge with arrow keys
+拖动调整位置，或用方向键微调	Drag to move or nudge with arrow keys
+请将车辆文件夹拖入窗口，或直接选择 GLB 文件。	Drop a vehicle folder into the window or choose a GLB file.
+先看模型，再决定怎么使用。	Preview the model, then choose how to use it.
+没有匹配的车辆，试试其他关键词。	No cars match. Try different keywords.
+· 仅按长宽高估算的外形差	· Shape difference by dimensions alone
+· 无标准四轮数据，不参与四轮推荐	· Excluded from matching due to incomplete wheel data
+按车身和四轮位置估算，比较长宽高、轴距、轮距、前后悬和横向拉伸。	Compares body dimensions, wheelbase, track width, overhangs and lateral stretch using body and wheel positions.
+未识别完整四轮，比例差仅按车身长宽高估算。	Incomplete wheel data. The estimate uses body dimensions only.
+车名、品牌、原型、内部名或编号	Name, make, real-world model or ID
+· 比例差越小越接近	· Lower values mean a closer match
+· 导入完整车辆后可比较比例	· Import a complete car to compare proportions
+「原生包」车型需自备成品或兼容模板。	Native packages require built assets or a compatible template.
+仅 Phoenix 支持独立操控，其他参考车沿用原车操控。	Only Phoenix supports custom handling. Other donors keep stock handling.
+「原车模型」仅展示车身几何。	Stock model previews show body geometry only.
+原车模型，仅车身	Stock model, body only
+原车模型 · 仅车身	Stock model · Body only
+未找到车辆。试试切换至全部车型或清空搜索。	No cars found. Try All vehicles or clear your search.
+将更换游戏中的替换车型并采用新车的动作和驾驶设置。原车的轮距调整、排气点、转轴和支点会复位，请重新校准。继续吗？	Changing the replacement target also changes animations and handling. You will need to recalibrate track widths, exhaust points, axes and pivots. Continue?
+工程已有原生文件。改选后将保留这些文件，须重新编译或换成新目标的文件才能打包。继续吗？	This project already contains native files. They will be kept, but you must recompile or supply files for the new target before packaging. Continue?
+源模型，可拖动旋转	Source model · Drag to rotate
+已读取模型，当前设备无法显示三维预览。请检查硬件加速，也可以继续制作。	Model loaded. This device cannot show a 3D preview. Check hardware acceleration or continue editing.
+选择后可以继续调整模型。此步骤不会改动游戏。	You can keep editing after this choice. The game remains unchanged.
+下一步选择游戏里的原车。游戏中出现的这款车都会换成你的模型。	Next, choose the stock car. Every instance in the game will use your model.
+保留原车，制作能单独出现的新车型。按尺寸和轮位推荐参考车，确认后再制作。	Keep the stock car and add yours separately. Confirm a donor based on dimensions and wheel positions.
+车损、玻璃与后视镜	Damage, glass and mirrors
+需要先选取游戏目录里的 levels.rpf 文件。	Select levels.rpf from your game folder first.
+胎外沿偏差 · mm	Tire edge offset · mm
+外径 · mm	Diameter · mm
+未识别两侧源胎，请手调	Could not detect both source tires. Adjust manually.
+左右不对称，取平均值	Asymmetric tires, using the average
+调整量（毫米）	Adjustment (mm)
+调整量单位为毫米，左右各移一半。正值加宽，负值收窄。	Each wheel moves half the adjustment. Positive values widen the track and negative values narrow it.
+参考车没有排气发射点，无法添加尾气效果。	This donor lacks exhaust emitters. Exhaust effects cannot be added.
+偏移（毫米）	Offset (mm)
+在模型上点选排气口中心。位置不合适可重新选点。	Click the center of the outlet. Click again to change it.
+蓝色十字标记当前发射点。选取尾气起点，尾管模型保持原位。	Blue crosses mark emitters. Picking a new origin leaves the tailpipe in place.
+相对原位偏移（毫米） · 正值向右、向前、向上	Offset (mm) · Positive moves right, forward or up
+读取参考车后可分别调节前后轮距、定位尾气发射点。	Load a donor to adjust track widths and place exhaust emitters.
+。已按源胎调整，可撤销。	. Aligned to the source tires. Undo available.
+轮距调整量应为 −300 到 300 之间的整数，单位为毫米。	Enter a whole number from −300 to 300 mm for track adjustment.
+拖动圆点调整车身，分别校准前后轮距。切到「排气位置」可在尾管上选点。	Drag the handles to align the body and set each track width. Choose Exhaust position to place emitters.
+点选车身表面，加入或移出橙色范围。切换涂装模式，看看图案怎样跨过门缝。	Click surfaces to add or remove orange paint areas. Switch to livery mode to check the design across door seams.
+橙框标出当前分件。直接拖动车标或圆点调整位置，滚轮放大检查图案。	The orange outline marks the current part. Drag the badge or handle to move it. Scroll to zoom in.
+选择灯组，检查橙色范围。点选修正成员，再把确认的零件绑定到参考车。	Select a light group and check the orange parts. Click to adjust the group, then bind it to the donor.
+点选需要一起移动的零件。拖动下方滑杆，在展开状态检查和修正选区。	Select parts that move together. Drag the slider to check and adjust the group while open.
+分别检查前牌和后牌。选好牌面、边框和螺钉，再设置跟随位置。	Check both plates. Select the plate face, frame and screws, then set the parent part.
+点选车窗，指定它随门固定还是独立升降。用左侧「选件」点选车壳，可调整形变。	Choose a fixed or roll-down window. Use Select on the left to adjust body deformation.
+检查每组橙色零件的归属。位置合适可直接保留，方向盘能单独调整旋转中心。	Check the orange group and keep its position if it fits. Adjust the steering wheel pivot separately.
+建议每次只调整一项，在同一路段对比驾驶表现。	Change one setting at a time and compare on the same road.
+检查待复查项目，生成试车版本。实测后按问题返回对应步骤。	Review flagged items and build a test version. After driving, choose an issue to return to its step.
+已核对模型位置、跟随和喷漆遮罩。实际动作、灯光与显示仍需试车。	Positions, attachments and paint masks verified. Check movement, lights and appearance in game.
+。请在车上点选零件，再指定用途。	. Select a part on the car and assign its role.
+选择参考车文件，可核对游戏里的轮心与活动位置。	Choose donor files to check wheel centers and moving parts in game.
+已匹配四个轮心，蓝色十字为参考位置	Four centers matched. Blue crosses mark donor positions.
+已识别四组车轮，等待参考车数据	Four wheel groups detected. Waiting for donor data.
+组车轮。轮心不足时会按外形估算，点选轮胎可以重新指定用途。	wheel groups. Missing centers are estimated from the body. Click a tire to change its role.
+会写入源轮组。若实车出现两套轮胎，改回游戏原车。	Includes source wheels. If two sets appear in game, switch to stock wheels.
+暂用源轮定位，尚未读取原车轮胎尺寸。	Using source wheels until stock tire sizes are loaded.
+切到俯视，选出车头朝向。	Switch to top view and choose the front direction.
+游戏中换色时，橙色范围随车身一起换色。选择「跨部件涂装」可添加图案。	Orange areas change with the body color in game. Choose Cross-panel livery to add a design.
+这辆参考车没有对应的活动位置。可以换一个跟随对象，或把它固定在车身上。	No matching donor joint. Pick a different parent or attach the part to the body.
+先应用跟随关系，再设置该组的转轴和检查开合。	Apply the attachment first. Then set the group axis and check its movement.
+已应用的转轴和绑定会写入游戏。展开角度仅用于预览。	The build includes applied axes and bindings. Opening angles are for preview only.
+点一下车门、盖板或保险杠，让选中零件跟它一起动。可按 Ctrl+Z 撤销。	Click a door, lid or bumper to attach the selected parts. Press Ctrl+Z to undo.
+点选橙色零件上的对齐位置。整组零件会平移，让这个位置对准参考车支点。转轴保持不变。	Click a point on an orange part. The whole group moves to align it with the donor pivot. The axis stays in place.
+独立区域与原件共享贴图，无法单独换图。	This area shares the original texture and cannot use a separate image.
+这个分件没有贴图坐标。请选择带贴图的分件。	This part has no UVs. Select a textured part.
+选中的零件还没有标记为车标。请先确认部件分类。	This part is not marked as a badge. Check the part type first.
+优先绑定独立镜片，匹配原车镜面材质。手动跟随设置优先，反射与受损效果需试车确认。	Bind separate mirror glass to the stock mirror material. Manual attachments take priority. Test reflections and damage in game.
+镜壳和支架通常随后视镜总成运动。点选单个分件可指定镜片。	Housings and mounts usually move with the mirror. Select a single part to mark it as mirror glass.
+从游戏成品预览检查车损分布。离参考车过远的区域保留刚性，车窗破碎和维修请进游戏检查。	Inspect damage coverage in the build preview. Areas far from the donor stay rigid. Test glass breakage and repairs in game.
+当前车型沿用原车的操控参数。试车后可在清单中记录问题。	Stock handling is active. Record any issues on the test drive checklist.
+独立操控表需要另存和配套安装。当前车库不自动安装这张表。	Export and install custom handling separately. Garage does not install this table.
+保留 Phoenix 的原车参数，车辆使用游戏原有的操控设置。	Keep the stock Phoenix handling settings.
+该参考车需要其他模板。请换一辆可制作的车，或在更多工具里提供原车文件。	This donor requires another template. Choose a supported car or supply stock files under More tools.
+点下方制作，选择游戏目录里的	Click Build below and select these files in the game folder
+。可一次多选。	. Select multiple files at once.
+请在编译页单独导出操控表。车库暂不支持安装独立操控表。	Export handling from Compile. Garage does not yet install separate handling tables.
+个漆面分件。选择图案，在车上调整位置。	painted parts. Choose a design and position it on the car.
+把 A、B 放在铰链上。可只应用当前车门，或左右对称，一次设置双门。	Place A and B on the hinge. Apply to this door only or mirror to both doors.
+让 A、B 两点对准铰链或支架。点「应用转轴」保存，点「取消」放弃这次调整。	Align A and B with the hinge or mount. Click Apply axis to save or Cancel to discard.
+在同一路段检查转弯、制动距离和通过减速带时的车身高度。	On the same road, compare cornering, braking distance and clearance over speed bumps.
+左键环视 · 右键平移 · 滚轮变焦 · WASD 移动 · Q/E 升降	Left-drag to look · Right-drag to pan · Scroll to zoom · WASD to move · Q/E for height
+当前未启用三维显示，可先保存工程或通过更多工具编辑。	3D view is unavailable. Save the project or edit under More tools.
+绑定分件，再对称转轴。	before mirroring the axis.
+已左右对称 · 拖动滑块检查双门开合	Mirrored · Drag the slider to check both doors
+转轴，可撤销	axis. Undo available
+mm，尚未应用。	mm, pending.
+转轴超出车损区域，双门均未更改。	Axis outside damage area. Neither door changed.
+该轴没有分件。请加入需要转动的零件，或恢复原轴后再制作。	No parts on this axis. Add rotating parts or reset the axis before building.
+已设置 · 合上位置不变	Set · Closed position unchanged
+点第一处连接位置，可选支架或车身。	Click the first attachment point on the mount or body.
+再点另一处连接位置，A 和 B 的连线就是转轴。	Click the second point. The axis runs through A and B.
+点一下新的支点，保持轴线方向不变。	Click a new pivot to keep the current direction.
+拖动 A、B 微调。	Drag A or B to fine-tune.
+拖动 A、B 微调，或点端点后在表面重新取点。	Drag A or B to fine-tune, or select an endpoint and pick another point on the surface.
+选 A 点	Pick A
+选 B 点	Pick B
+请先选择 A 点、B 点或「只移支点」。	Choose Pick A, Pick B or Move pivot only first.
+参考车的左右关节方向不匹配，请分别设置两侧转轴。	Donor joints face different directions. Set each axis separately.
+当前选区已改变，请重新确认转轴。	Selection changed. Confirm the axis again.
+双门转轴已对称，三档试写通过。可一起撤销。	Both door axes mirrored and verified in all three LODs. Undo both together.
+转轴，三档试写通过。拖动滑块检查开合。	axis verified in all three LODs. Drag the slider to test movement.
+正在试写三档转轴，检查闭合位置、碰撞和车损…	Checking axes, closed positions, collision and damage across three LODs…
+没有可以展开的车身表面，请先指定漆面。	No surfaces to map. Assign paint surfaces first.
+检查图仅用于找拉伸和错位，制作时自动移除。	Use this pattern to check stretching and alignment. It is removed from the build.
+仅写入涂装坐标，图案由底车决定	Livery UVs only. The donor supplies the design.
+图片透明度低于 50% 的区域保留车漆，其余按实色写入。	Paint shows through below 50% opacity. All other areas are solid.
+点一下任意漆面，将图案中心放到那里。可先旋转到车身另一侧。	Click any painted surface to center the design. Rotate to the other side if needed.
+从歪斜处拖到目标位置。附近图案会平滑移动，远处保持原位。	Drag a distorted area into place. Nearby artwork adjusts smoothly. Distant areas stay fixed.
+在漆面上拖动。滚轮缩放，Shift+滚轮旋转。拖动空白处环视。	Drag on paint. Scroll to resize, Shift+scroll to rotate. Drag empty space to orbit.
+当前按源车估算。请先在车轮步骤读取底车再核对位置。	Estimated from the source. Load a donor in Wheels to verify placement.
+已使用 24 处校正。可撤销一处后继续。	All 24 adjustments used. Undo one to continue.
+工程已切换，请重新选择图片。	Project changed. Choose the image again.
+，已缩小并保存到工程。	, resized and saved to the project.
+，可在车上拖动。	, ready to drag on the car.
+点选一个零件，沿不相连的表面拆分。相连表面会保持完整。	Click a part to split disconnected surfaces. Connected surfaces stay intact.
+拖动圆点移动整组并确认其归属。换个视角调整深度。	Drag the handle to move the group and confirm its assignment. Change the view to adjust depth.
+拖框选择画面上可见的零件，	Drag a box around visible parts.
+按材质名推测用途。点名称核对实物。「不装」从成品去掉这一件，「移出」让它留在车上。	Roles are estimated from material names. Click a name to inspect. Omit removes the part from the build. Exclude keeps it on the car.
+点击名称定位。移出只改变归属，不会删除模型。	Click a name to locate it. Excluding a part only changes its group.
+模型里未找到这侧号牌。选中已有牌面和边框加入，或略过这一侧。	No plate here. Add a plate face and frame, or skip this side.
+本侧选中的牌面与附件不会写入成品。可以随时恢复。	These plates and accessories are omitted. You can restore them later.
+有原车图案残留？点左侧「选件」，再点车上的底板，选择「从成品移除」。	Old plate artwork still showing? Click Select on the left, pick the backing plate and choose Remove from build.
+。牌照灯可在「灯光」里单独设置。	. Set plate lights separately in Lighting.
+现在点车门、保险杠或盖板。蓝色提示会显示牌面将跟随谁。	Click a door, bumper or lid. The blue label identifies the new parent.
+牌面暂时隐去。在车身上点击牌面中心要贴合的位置。	Plate hidden temporarily. Click the body where the plate center should sit.
+向内 2 mm	2 mm in
+向外 2 mm	2 mm out
+写入模型牌的几何、位置和跟随关系。当前不生成动态号码，也不安装源模型图案贴图。	Includes plate geometry, position and attachment. Dynamic numbers and source plate textures are unavailable.
+读取参考车后，可单独调整方向盘的旋转中心。	Load a donor to adjust the steering wheel pivot separately.
+点击橙色方向盘的中心位置，零件本身保持不动。	Click the center of the orange steering wheel. The mesh stays in place.
+已在活动部件设置旋转轴。点选新中心会恢复原车轴向。	Axis set in Moving parts. A new center restores the stock axis direction.
+已设置支点。制作时会写入并检查三档数据。	Pivot set. The build writes and checks all three LODs.
+用右上角「第一人称」进入驾驶席。也可只看座舱。	Choose First person in the top right to enter the driver’s seat, or isolate the cabin.
+件已绑定。未确认的分件沿用默认归属。绑定整组会替换原跟随关系。	parts bound. Unconfirmed parts keep their defaults. Binding the whole group replaces existing attachments.
+只选择需要点亮的表面，灯罩和灯壳分开保留。在成品预览核对灯点，光晕、投射与信号时机请试车确认。	Select only surfaces that light up. Keep lenses and housings separate. Check light points in the build preview and test glow, beams and signal timing in game.
+座椅绑定和移动只改变零件。人物坐姿、视点和手部动作仍由原车控制。	Moving or binding a seat affects only the mesh. The stock car controls posture, viewpoint and hand movements.
+件模型包含左右两侧的独立表面。可分开处理，原有位置会保留。	parts contain separate left and right surfaces. Split them without changing their positions.
+请选择其他组，或恢复初始分组。	Choose another group or restore the initial groups.
+只调整已连接的灯面。百分比越高，灯点越密。亮度和光晕请进游戏检查。	Adjusts only linked light surfaces. Higher values place points closer together. Check brightness and glow in game.
+转轴决定门板绕哪里转。上下车动作、开门顺序和姿势由原车配置控制。已核对的特殊门底车有 Vitello 和 Infernus 2，车型、座位和操控会一起更换。	The axis sets the door pivot. The donor controls opening order and character animations. Vitello and Infernus 2 support special doors. Switching donors also changes the vehicle, seats and handling.
+毫米。数值越小，刹车转动时支点扫过的距离越短。角度和直线升降仍由游戏控制。	mm. Lower values reduce pivot travel under braking. The game controls angle and lift.
+先把翼面转轴设在支架接触处，再调整刹车时的支点摆幅。	First place the wing axis on its mounts, then adjust pivot travel under braking.
+翼面不参与主动升降，取消固定可恢复转轴和摆幅设置。	Disables active wing lift. Uncheck to restore the axis and travel settings.
+识别到独立小窗。底车有左右升降节点时，制作会分离窗片和固定玻璃。可展开后手动调整。	Separate pane detected. If the donor has roll-down nodes on both sides, the build separates moving panes from fixed glass. Expand to adjust.
+用左侧「选件」点选座椅、仪表台或门内衬，可指定皮革、金属等材质。	Click Select on the left, then choose seats, dashboard or door trim to assign leather, metal or other materials.
+源底板用作定位参考。制作时清除遮挡件并检查牌框间距，请在成品中核对。	The source plate guides placement. The build removes obstructions and checks frame clearance. Verify the result in the preview.
+关闭后，源模型中的透明占位层也会生成实体。	When disabled, transparent placeholders in the source become solid geometry.
+件左右交叉的灯具，关闭校对可保留原分组。	lights on the wrong side. Disable correction to keep their original groups.
+件根据形状推断，请核对日行灯、远光与近光。	inferred from shape. Check daytime running lights, high and low beams.
+沿用整车设置 · 形变已关闭	Vehicle setting · Deformation off
+制作选项已变化，请重新预览。	Build options changed. Refresh the preview.
+正在制作游戏文件，原工程与已安装车辆保持不变…	Building game files without changing your project or installed vehicles…
+已写入导入轮组，游戏仍可能加载原车轮组。	Imported wheels included. The game may still load stock wheels.
+按成品静态轮位和尺寸显示轮胎，轮毂样式为示意。	Tire sizes and positions reflect the built car at rest. Rim style is illustrative.
+材质、光照和运动行程为示意。	Materials, lighting and range of motion are approximate.
+组。模拟开窗会隐藏绑定在升降节点上的表面，保留固定玻璃和包边。	groups. The preview hides surfaces on roll-down nodes. Fixed glass and trim stay visible.
+切换后如果仍有玻璃挡在开口，点选残留表面检查关节。实际行程请试车确认。	If any glass remains across the opening, select it to check the joint. Test the actual travel in game.
+没有独立升降窗片。请检查底车和玻璃跟随设置。	No roll-down pane. Check the donor and window attachments.
+已核对三档四轮的轮心、碰撞中心、倾角和尺寸。	Wheel centers, collision centers, camber and sizes verified for all four wheels at all three LODs.
+外径，单位为毫米	outer diameter in mm
+未能读取四轮规格，当前仅显示轮心。	Tire specifications unavailable. Showing wheel centers only.
+从车身原点向右、向前、向上计量，单位为毫米。	Measured in mm from the body origin, right, forward and up.
+组，保留原车点位	groups, stock points retained in
+组 · 原车 → 成品	groups · Stock → Built
+此成品没有独立灯点表。无法预览原车保留的光点，请核对灯光步骤和制作提醒。	No separate light point table. Stock points cannot be previewed. Check Lighting and build notes.
+橙点标出文件中的灯点，透过灯罩可见。光晕和照路范围需进游戏核对。	Orange dots show saved light points through the lenses. Verify glow and beam coverage in game.
+这层没有对应关节的绘制组。请检查其他层级或返回灯光步骤。	No draw groups for this joint at this LOD. Check another LOD or return to Lighting.
+点选表面查看实际绑定。整车统计包含内饰、玻璃等刚性零件。	Select a surface to inspect bindings. Totals include rigid parts such as glass and interior trim.
+条玻璃破碎记录，实际破碎请试车检查。	glass breakage records. Test actual breakage in game.
+组内饰或方向盘绘制。点击表面查看材质，拖动环视，WASD 移动。	interior or steering wheel draw groups. Click a surface to inspect its material, drag to look around and use WASD to move.
+屏幕显示静态材质，动态读数请在游戏中检查。	Screens show static materials. Check live readings in game.
+点选牌面检查绘制组与关节。旋转到侧面查看各层间距。	Click the plate to inspect its draw group and joint. Rotate to a side view to check the spacing.
+浅色方框按原生牌位和牌框预留尺寸显示，用来检查遮挡。号码由游戏生成。	The light rectangle marks the stock plate and frame area. Check it for obstructions. The game supplies the number.
+当前层没有独立牌照关节的绘制组。固定在车身或保险杠上的牌面可直接点选。	No dedicated plate joint draw groups at this LOD. Click plates attached to the body or bumper directly.
+点选车身查看关节和材质，或返回编辑对应零件。切换上方层级，对比远近画面是否丢件。	Click the car to inspect joints and materials, or return to edit a part. Switch LODs above to check for missing parts.
+工程有变更，请重新生成预览。	Project changed. Rebuild the preview.
+已使用预览的游戏文件。可在试车步骤安装或导出。	Previewed game files selected. Install or export in Test drive.
+安装范围 · 宽、厚、高	Mount area · Width, thickness, height
+点车窗或门板，沿接缝跨材质选取。选多了可切换「单片」移除。	Click a window or door panel to follow seams across materials. Switch to Connected to remove extra faces.
+点选一整片相连的表面，遇到断缝或其他材质停止。	Select a connected surface up to gaps or material boundaries.
+沿平滑曲面扩选，遇到明显折角停止。	Expand over smooth surfaces up to sharp edges.
+点选当前分件，包括同一分件中相隔的区域。	Select the whole part, including disconnected regions.
+每次只选一个三角面。滚轮放大，按住 Shift 拖动平移。	Select one triangle at a time. Scroll to zoom in and Shift-drag to pan.
+按住左键涂选可见表面。按住 Alt 拖动旋转，右键平移。	Left-drag to paint visible surfaces. Alt-drag to rotate and right-drag to pan.
+沿边缘逐点描出轮廓，点回起点闭合。仅切当前视角可见面，背面需另选。	Trace the edge, then click the first point to close. Only visible faces are cut. Select the back separately.
+可选，自动命名	Optional, auto-named
+解除组合，保留跟随	Ungroup, keep attachments
+没有找到可靠区域。可以改用单片、笔刷或描边。	No reliable area found. Try Connected, Brush or Trace.
+正在检查选区，再点一次检查按钮可返回选面。	Inspecting selection. Click the active tool again to resume selecting.
+先在向导中读取底车，再选择有实际转轴的部件。	Load the donor in the guide, then choose a part with a working axis.
+拖动旋转检查。再次点击当前检查按钮，返回选面。	Drag to rotate and inspect. Click the same tool again to resume selecting.
+拖动旋转 · 滚轮缩放	Drag to rotate · Scroll to zoom
+只提取选区，保留原有材质与跟随。回到向导可整组移动。	Extract only the selected region with its materials and attachments. Move the group in the guide.
+选区将从成品移除，之后可用「恢复」找回。	Excluded from the build. Use Restore to bring it back.
+牌面用于定位游戏车牌。制作时会清除符合条件的遮挡件。	The plate guides in-game placement. The build removes matching obstructions.
+尚未读取底车，制作前将核对绑定。	Donor not loaded. Bindings will be checked before building.
+玻璃默认随门固定，升降窗请单独指定。	Glass is fixed to the door by default. Assign roll-down panes separately.
+已沿轮廓试切。可补选或移除，应用后再切下一处。退一步可重画。	Cut preview ready. Add or remove faces and apply before the next cut. Step back to redraw.
+工程已变化，请关闭后重新选择。	Project changed. Close and select again.
+个分件。可撤销。	parts. Undo available.
+工程已变化，请重新选择。	Project changed. Select again.
+已解除组合。原有的跟随和材质保持不变。	Group removed. Attachments and materials are unchanged.
+按底车支点试转选区。实际开门动作以试车为准。	Previewing rotation around the donor pivot. Test door movement in game.
+闭合后会以新轮廓作为选区。可在试切后补选。	Closing the outline creates a new selection. Add faces after previewing the cut.
+未找到成对的车门边界。请点侧窗尝试跨材质选择，或沿门缝描边。	No matching door edges found. Click the side window to select across materials, or trace the door seam.
+点青色补件可逐片加入，切到「移除」可逐片忽略。也可试开合后整批选择。	Click cyan pieces to add them, or use Remove to ignore them. Test movement before adding all pieces.
+附近没有明显独立的补件，可旋转到内侧手动加选。	No distinct loose parts nearby. Rotate to the inside and add parts manually.
+找不到可靠的对称表面，请在另一侧手动选择。	No reliable mirrored surface. Select the opposite side manually.
+已转到对侧选区。只应用当前橙色部分。	Switched to the opposite selection. Only the orange area will be applied.
+最多 32 个轮廓点，请闭合或退一步。	Limit of 32 points reached. Close the outline or step back.
+窗口尺寸变化，请重新描边。	Window resized. Trace the outline again.
+本机草稿保存失败，请点「保存工程」另存文件。	Could not save the local draft. Click Save project to save a file.
+该参考车没有这个活动位置。请改选跟随对象。	No matching donor joint. Choose a different parent part.
+转轴尚未应用。请先点「应用转轴」或「取消」。	Axis not applied. Click Apply axis or Cancel first.
+参考车缺少这个活动位置，无法应用跟随关系。放弃这次选区调整并继续？	This donor lacks a matching joint. Cannot apply the attachment. Discard these selection changes and continue?
+这组车轮只用于定位。在第一步选择导入的轮组后再编辑。	These wheels are for alignment only. Choose imported wheels in step one to edit them.
+拖动圆点或选中零件来移动。要换零件，请切换到单选或增减成员。	Drag the handle or selected part to move it. Switch to Single select or Edit group to choose other parts.
+移得太远了。请先换个角度，或复位后再拖动。	That move is too large. Change the view or reset and try again.
+读取失败，请重试。	Could not load. Try again.
+请选择带有图片坐标的零件，图片不超过 16 MiB。	Select a part with UVs and an image up to 16 MiB.
+先结束选点，再检查活动范围。	Finish picking points before checking the range of motion.
+请点选其他车门、盖板或保险杠。当前表面没有可确认的跟随节点。	Choose a different door, lid or bumper. No suitable parent node on this surface.
+。可按 Ctrl+Z 撤销。	. Press Ctrl+Z to undo.
+，再点制作。	, then click Build.
+三档游戏模型已生成并回读。可以查看成品或导出。	All three LODs built and read back. Preview or export the result.
+翼面已绑定，其他原尾翼零件固定在车身。用滑杆检查连接处，可撤销。	Wing linked. Other wing parts are fixed to the body. Check the mounts with the slider. Undo available.
+自动保存失败。选择确定将返回首页并放弃尚未保存的修改。	Autosave failed. Click OK to discard unsaved changes and return home.
+请选择游戏目录的 levels.rpf	Select levels.rpf in the game folder
+没有可编辑的分件。请检查视角或重新选择。	No editable parts. Check the viewing angle or select again.
+拖动橙色零件或圆点移动整组。需要换成员时切到「编辑成员」。	Drag an orange part or handle to move the group. Switch to Edit members to change parts.
+没有可更改的漆面。素材分类有误时，可在「更多工具」中更改。	No paint surfaces to change. Use More tools to correct material categories.
+底车缺少该位置。请换一组，或在活动部件中指定跟随对象。	Mount missing on this donor. Choose another group or assign a parent in Moving parts.
+，其余保持原样	. The rest stay unchanged
+请用左侧「拆组」继续拆分已有组合。	Use Regroup on the left to split an existing group further.
+这个零件的三角面相连，无法分成独立区域。没有切开表面。	Connected triangles cannot be split into separate regions. No surfaces were cut.
+拆分后会超出游戏编译分件上限，已保留原件。	Splitting would exceed the game's part limit. Original part retained.
+块独立区域。可按 Ctrl+Z 合并回原件。	separate regions. Press Ctrl+Z to merge them back.
+已设置方向盘旋转中心，模型保持原位。制作时将检查底车结构。	Steering wheel pivot set. The mesh stays in place. The donor structure will be checked during build.
+恢复此步骤的初始分组和默认绑定？位置调整会保留。车牌步骤还会恢复牌面角度和显示。	Reset groups and bindings for this step? Positions are preserved. The plate step also resets plate angle and visibility.
+车尾上方有一组横向翼面。采用后，未包含在内的原尾翼分件将固定在车身上。	A wing spans the rear of the car. Accept to fix the remaining wing parts to the body.
+点选要移动的零件，再拖动圆点调整位置。	Select a part and drag the handle to move it.
+拖动选件或圆点。按方向键可以微调，换个视角可以调整深度。	Drag the selection or handle. Nudge with arrow keys or change views to adjust depth.
+拖动选框处理可见表面。按「移出」后框选可以缩小选区。	Drag a box around visible surfaces. Choose Exclude before dragging to narrow the selection.
+在车上选择零件。移出选区会保留模型原件。	Select parts on the car. Excluding a part keeps the original model.
+恢复后，零件会重新出现并随车制作。原有位置和跟随设置都会保留。	Restored parts reappear in the build, keeping their positions and attachments.
+暂藏只影响当前视图。从成品移除后，三档游戏模型都不会包含该分件。点「恢复」可以找回。	Hide affects this view only. Excluding a part omits it from all three LODs. Use Restore to bring it back.
+点车门、保险杠或盖板，让选中的零件跟它一起动。	Click a door, bumper or lid to attach the selected parts.
+在右侧恢复零件。点「选件」继续编辑。	Restore parts on the right. Click Select to continue editing.
+请选择车身上的可编辑零件。游戏原车轮组只用于定位。	Select an editable part on the car. Stock wheels are for alignment only.
+个分件。成品仍会保留，点「恢复」重新显示。	parts. They remain in the build. Click Restore to show them again.
+个零件。可以撤销或从「恢复」找回。	parts. Undo or choose Restore to bring them back.
+拖入车辆文件夹或 GLB，自动查找模型	Drop a vehicle folder or GLB to find models automatically
+选择 GLB	Choose GLB
+选择 ZFT	Choose ZFT
+浏览器未启用 WebGL，仍可使用列表编辑。	WebGL is disabled. You can still edit from the list.
+成品静态轮位与尺寸 · 轮毂样式和材质为示意	Built tire sizes and positions at rest · Rim style and materials are approximate
+已回读成品涂装 · 基础车漆为示意色	Built livery · Approximate base color
+已回读成品车标 · 其他材质为示意色，独立轮组未显示	Built badges · Other materials are approximate, separate wheels hidden
+原生静态几何 · 材质示意色，独立轮组未显示	Native static geometry · Approximate materials, separate wheels hidden
+将图像嵌入当前工程副本，并重置撤销与试车记录。原始 GLB 不变。继续吗？	Embed this image in the project copy and clear undo history and test records? The original GLB stays unchanged.
+替换当前源模型会清空分件编辑及撤销历史。继续吗？	Replacing the source model clears part edits and undo history. Continue?
+个分件。点击车辆或从列表中选择。	parts. Click the vehicle or select from the list.
+源模型已改变，请重新构建。	Source model changed. Build again.
+模型与原生输出合计超过 395 MiB。	Model and native output exceed the combined 395 MiB limit.
+新候选将替换当前工程中的原生文件和 UV 调整。请确认已保存当前版本。继续吗？	The new build replaces native files and UV edits in this project. Save the current version first. Continue?
+已核验三档模型。请切换各档检查成品几何。	All three LODs verified. Switch LODs to check the built geometry.
+请选择车型资源。操控目录请在「操控」页单独载入。未接收	Select vehicle assets. Load the handling catalog separately under Handling. Skipped
+发现同名文件，请只选一个版本。	Duplicate names found. Choose only one version.
+份同名文件？相关 UV 修改和撤销历史将重置。	matching files? Related UV edits and undo history will be cleared.
+工程最大 395 MiB，原生文件最多 32 份。	Project limit is 395 MiB with up to 32 native files.
+从工程移除原生文件和 UV 修改？磁盘中的原文件不受影响。	Remove native files and UV edits from this project? Original files on disk will be unchanged.
+模型上限 210 MiB，工程上限 395 MiB。	Model limit 210 MiB. Project limit 395 MiB.
+请截取同一局的日志，合计不超过 32 MiB。	Select log excerpts from one session, up to 32 MiB in total.
+单文件分析，未与其他会话合并。	Analyzing one file. Other sessions excluded.
+有未保存的修改，确定离开当前工程吗？	Leave this project and discard unsaved changes?
+工程校验通过，已恢复	Project verified. Restored
+请使用桌面版打开 .viCAR 车辆包。	Open .viCAR packages in the desktop version.
+模型上限 210 MiB。	Model size limit is 210 MiB.
+删除这份本机草稿？已下载的工程文件和车库安装不会改变。	Delete this local draft? Downloaded projects and installed vehicles will be unchanged.
+请选择游戏目录的 levels.rpf 文件。	Select levels.rpf from your game folder.
+拖动旋转　滚轮缩放	Drag to rotate · Scroll to zoom
+胎宽 × 外径 · mm	Tire width × outer diameter · mm
+目标超出 ±300 mm，请手调	Target exceeds ±300 mm. Adjust manually.
+在漆面上拖动。滚轮缩放，Shift + 滚轮旋转。拖动空白处环视。	Drag the artwork on the paint. Scroll to resize or hold Shift and scroll to rotate. Drag empty space to orbit.
+组，右前窗	groups, right front window
+青色轮廓标出源胎，	Cyan outlines show the source tires.
+蓝色十字标出原车轮心。	Blue crosses show the stock wheel centers.
