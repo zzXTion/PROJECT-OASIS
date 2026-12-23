@@ -122,6 +122,15 @@ The editor uses [Three.js](vendor/three-0.160.1.LICENSE), [fflate](vendor/fflate
 
 <sub>Workshop preview and sample project featuring the [2025 Tushek AEON E](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) by Ddiaz Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to GLB with changes to scale, surfaces, parts, lighting and add-on settings. The creator credits Asphalt Legends, 3D Models Destination and @amogusstrikesback2.</sub>
 
+### Acknowledgements
+
+Thank you to the authors and contributors of these community projects for sharing the work that helped us build the Vehicle Workshop.
+
+- [VIda-R34](https://github.com/Zelbrad/VIda-R34) by Zelbrad showed how to preview, package and disable a vehicle replacement using the Elegy as an example.
+- [Vice City Studio](https://github.com/DVS-code/Vice-City-Studio) by DVS-code helped shape our tools for aligning wheels, organising parts and working with multiple levels of detail.
+- [Vehicle Forge](https://github.com/zexrox/vehicle-forge) by zexrox provided a reference for vehicle handling parameters and for checking builds before testing them in game.
+- [VISE](https://github.com/letilav0/VISE) by letilav0 documented how add-on vehicles are packaged, registered and loaded at startup.
+
 ## Contributors
 
 - [zzXTion](https://github.com/zzXTion) created and maintains PROJECT OASIS.
