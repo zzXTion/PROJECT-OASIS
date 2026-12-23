@@ -4,6 +4,8 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['0.16.15',t('加入 Fluxer 社区','Join the Fluxer community'),
+    t('从首页或 Windows 版的「社区车辆」打开邀请链接，联系开发者、提问或分享作品。','Open the Fluxer invite from Home or Community on Windows to ask questions, contact the developer or share your work.')],
    ['0.16.14',t('自动匹配启动器与 VISE','Match launchers to VISE'),
     t('一键配置会读取 VODKA、LARP 和 AmericasLauncher 的路径设置，找到多套配置时由你选择。仅 VODKA 经过实机测试。','Quick setup reads VODKA, LARP and AmericasLauncher paths. Choose the installation you use if several match. Only VODKA has been tested on a real installation.')],
    ['0.16.13',t('自动匹配游戏目录','Automatic game folder matching'),

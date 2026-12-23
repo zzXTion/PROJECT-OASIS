@@ -290,7 +290,8 @@
     ${btn('browse','选择车辆包','package','primary')}${btn('folder','浏览下载目录','folder-open')}
     ${btn('associate','关联 .viCAR 文件','link-2','muted')}</div>
     ${packages.length?`<section class="dw-card">${packages.map((p,i)=>`<div class="dw-row"><div><strong translate="no">${esc(p.name)}</strong>
-       <p>${(p.size/V.io.MiB).toFixed(1)} MiB</p></div>${btn('check:'+i,'检查并导入','arrow-right')}</div>`).join('')}</section>`:''}`,btn('garage','我的车库','car'));
+       <p>${(p.size/V.io.MiB).toFixed(1)} MiB</p></div>${btn('check:'+i,'检查并导入','arrow-right')}</div>`).join('')}</section>`:''}`,
+       `<div class="dw-detail">${V.ui.fluxerLink()}${btn('garage','我的车库','car')}</div>`);
  }
  Object.assign(actions,{garage:()=>garage(),launcher:()=>launch(),runstatus,history,community,
    async record(id){

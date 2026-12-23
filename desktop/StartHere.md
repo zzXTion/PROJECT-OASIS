@@ -5,6 +5,10 @@ PROJECT OASIS {VERSION}   |   Windows x64   |   Mod Your Way
 PROJECT OASIS.exe SHA-256
 {DIGEST}
 
+联系开发者、提问或分享作品 / Contact the team, ask questions or share your work
+加入 Fluxer 社区 / Join PROJECT OASIS on Fluxer
+https://fluxer.gg/tcIoCmYG
+
 开始创作
 
 完整解压，保留同目录 DLL，打开 PROJECT OASIS.exe。需要 .NET Framework 4.8 与 Edge WebView2。NotSigned 表示程序没有数字签名。请核对文件来源及发布者另行提供的校验值，保留系统防护。

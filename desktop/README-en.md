@@ -1,4 +1,4 @@
-# PROJECT OASIS 0.16.14 for Windows x64
+# PROJECT OASIS 0.16.15 for Windows x64
 
 **Mod Your Way**
 
@@ -107,5 +107,7 @@ Add-ons created in compatibility mode inherit donor settings. Check lights, door
 Share only assets you have permission to distribute. Each user needs their own game files. PROJECT OASIS stores local data under `%LOCALAPPDATA%\VI-Vehicle-Workshop`. Avoid editing garage records or deployment folders by hand.
 
 ## Feedback
+
+Join the [PROJECT OASIS community on Fluxer](https://fluxer.gg/tcIoCmYG) to contact the team, ask for help or share your vehicle.
 
 [Report a bug](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=bug.yml) or [suggest a feature](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=idea.yml). GitHub issues are public. Leave out personal details, game files and saves.

@@ -1764,6 +1764,8 @@ dialog:has(.es-browser){width:min(790px,94vw);max-height:94vh}
 .os-home-actions>span{margin-left:auto;letter-spacing:.06em;color:#baa99a;font-size:11px}
 .os-home .os-home-actions .os-link{color:#ecdccc;font-size:14px;font-weight:500;padding:8px 0}
 .os-home-actions svg,.os-tray .setup-actions svg{color:#ff995f}
+.fluxer-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.os-home .os-home-actions .fluxer-link:is(:hover,:focus-visible){color:#ff995f}
 .os-home .os-tray .setup-home{margin:clamp(3px,.7dvh,9px) 0 0;padding:clamp(5px,.93dvh,12px) 18px clamp(6px,1.1dvh,14px);background:#1e1916;color:#f5e9dd;border-radius:10px;border:1px solid #45372d}
 .os-home .setup-home :is(.setup-heading,.setup-row){border-color:#493c33}
 .os-home .setup-home :is(.setup-state,.setup-summary,.setup-name,.setup-actions button,.setup-hint){color:#ebd8c9}
@@ -2868,7 +2870,7 @@ VW.localeEntries={"模板读取失败":"Could not read template","请选择":"Se
     return r;
   }
   VW.api=Object.freeze({register,all,get,version:1});
-  VW.version='0.16.14';
+  VW.version='0.16.15';
   VW.guideRevision=8;
 })();
 
@@ -25545,7 +25547,15 @@ globalThis.VW.compiler.lampIndex={
     d.innerHTML=`<header><h2>${esc(title)}</h2>${tool('close','关闭','x')}</header><div class="modal-content">${body}</div>`;
     d.showModal();
   }
-  V.ui={$,esc,icon,btn,tool,oz,hint,rows,toast,download,pick,busy,modal};
+  function fluxerLink(compact=false){
+    const label=V.i18n.locale==='en'?'Join the Fluxer community':'加入 Fluxer 社区';
+    return `<a class="fluxer-link ${compact?'button os-link':'dw-button emphasis'}" translate="no"
+      href="https://fluxer.gg/tcIoCmYG" target="_blank" rel="noopener noreferrer" title="${label}" aria-label="${label}">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9l-6 3V8a4 4 0 0 1 4-4Z"/><path d="M8 9h8m-8 4h5"/>
+      </svg>${compact?'Fluxer':label}</a>`;
+  }
+  V.ui={$,esc,icon,btn,tool,oz,hint,rows,toast,download,pick,busy,modal,fluxerLink};
 })();
 
 ;
@@ -34574,6 +34584,7 @@ globalThis.VW.compiler.lampIndex={
        ${desktop?link('open-package','导入车包','Import package','package-open')+link('desktop:community','社区车辆','Community','car'):''}
        ${link('extra-tools','兼容工具','Compatibility','sliders-horizontal')}
        <button id="os-stock-library" type="button" class="button os-link">${icon('car',16)} ${t('车辆预览','Previews')}</button>
+       ${V.ui.fluxerLink(true)}
        <span>PROJECT OASIS　/　${esc(V.version)}　 ·　 zzXTion</span></div>
        <div id="os-setup" translate="yes"></div></div>
      </div>`;
@@ -35978,6 +35989,8 @@ globalThis.VW.compiler.lampIndex={
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['0.16.15',t('加入 Fluxer 社区','Join the Fluxer community'),
+    t('从首页或 Windows 版的「社区车辆」打开邀请链接，联系开发者、提问或分享作品。','Open the Fluxer invite from Home or Community on Windows to ask questions, contact the developer or share your work.')],
    ['0.16.14',t('自动匹配启动器与 VISE','Match launchers to VISE'),
     t('一键配置会读取 VODKA、LARP 和 AmericasLauncher 的路径设置，找到多套配置时由你选择。仅 VODKA 经过实机测试。','Quick setup reads VODKA, LARP and AmericasLauncher paths. Choose the installation you use if several match. Only VODKA has been tested on a real installation.')],
    ['0.16.13',t('自动匹配游戏目录','Automatic game folder matching'),
@@ -40201,7 +40214,8 @@ globalThis.VW.compiler.lampIndex={
     ${btn('browse','选择车辆包','package','primary')}${btn('folder','浏览下载目录','folder-open')}
     ${btn('associate','关联 .viCAR 文件','link-2','muted')}</div>
     ${packages.length?`<section class="dw-card">${packages.map((p,i)=>`<div class="dw-row"><div><strong translate="no">${esc(p.name)}</strong>
-       <p>${(p.size/V.io.MiB).toFixed(1)} MiB</p></div>${btn('check:'+i,'检查并导入','arrow-right')}</div>`).join('')}</section>`:''}`,btn('garage','我的车库','car'));
+       <p>${(p.size/V.io.MiB).toFixed(1)} MiB</p></div>${btn('check:'+i,'检查并导入','arrow-right')}</div>`).join('')}</section>`:''}`,
+       `<div class="dw-detail">${V.ui.fluxerLink()}${btn('garage','我的车库','car')}</div>`);
  }
  Object.assign(actions,{garage:()=>garage(),launcher:()=>launch(),runstatus,history,community,
    async record(id){

@@ -37,5 +37,13 @@
     d.innerHTML=`<header><h2>${esc(title)}</h2>${tool('close','关闭','x')}</header><div class="modal-content">${body}</div>`;
     d.showModal();
   }
-  V.ui={$,esc,icon,btn,tool,oz,hint,rows,toast,download,pick,busy,modal};
+  function fluxerLink(compact=false){
+    const label=V.i18n.locale==='en'?'Join the Fluxer community':'加入 Fluxer 社区';
+    return `<a class="fluxer-link ${compact?'button os-link':'dw-button emphasis'}" translate="no"
+      href="https://fluxer.gg/tcIoCmYG" target="_blank" rel="noopener noreferrer" title="${label}" aria-label="${label}">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9l-6 3V8a4 4 0 0 1 4-4Z"/><path d="M8 9h8m-8 4h5"/>
+      </svg>${compact?'Fluxer':label}</a>`;
+  }
+  V.ui={$,esc,icon,btn,tool,oz,hint,rows,toast,download,pick,busy,modal,fluxerLink};
 })();

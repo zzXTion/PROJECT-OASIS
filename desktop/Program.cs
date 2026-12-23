@@ -9,7 +9,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle(Workshop.Profile.AppTitle)]
 [assembly: AssemblyCompany("zzXTion")]
 [assembly: AssemblyDescription("PROJECT OASIS · by zzXTion")]
-[assembly: AssemblyVersion("0.16.14.0")]
+[assembly: AssemblyVersion("0.16.15.0")]
 [assembly: AssemblyProduct(Workshop.Profile.AppTitle)]
 namespace Workshop
 {
@@ -48,6 +48,7 @@ namespace Workshop
     internal sealed class Shell : Form
     {
         const string Page = "https://vi.workshop.invalid/";
+        const string FluxerInvite = "https://fluxer.gg/tcIoCmYG";
         readonly WebView2 view = new WebView2();
         readonly Bridge bridge;
         readonly string home;
@@ -122,7 +123,16 @@ namespace Workshop
                 core.Settings.IsGeneralAutofillEnabled=false;
                 core.NavigationStarting+=(s,n)=>n.Cancel=n.Uri!=Page;
                 core.FrameNavigationStarting+=(s,n)=>n.Cancel=true;
-                core.NewWindowRequested+=(s,n)=>n.Handled=true;
+                core.NewWindowRequested+=(s,n)=>{
+                    n.Handled=true;
+                    if(!n.IsUserInitiated || core.Source!=Page || n.Uri!=FluxerInvite)return;
+                    try {
+                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(FluxerInvite){UseShellExecute=true});
+                    } catch(SystemException) {
+                        MessageBox.Show(this,Profile.LocalText("无法打开默认浏览器。请手动访问以下邀请链接。","Could not open the default browser. Open this invite link manually.")+"\n"+FluxerInvite,
+                            Profile.AppTitle,MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                    }
+                };
                 core.PermissionRequested+=(s,p)=>p.State=CoreWebView2PermissionState.Deny;
                 core.AddWebResourceRequestedFilter(Page+"*",CoreWebView2WebResourceContext.All);
                 core.WebResourceRequested+=(s,r)=>{

@@ -75,6 +75,7 @@
        ${desktop?link('open-package','导入车包','Import package','package-open')+link('desktop:community','社区车辆','Community','car'):''}
        ${link('extra-tools','兼容工具','Compatibility','sliders-horizontal')}
        <button id="os-stock-library" type="button" class="button os-link">${icon('car',16)} ${t('车辆预览','Previews')}</button>
+       ${V.ui.fluxerLink(true)}
        <span>PROJECT OASIS　/　${esc(V.version)}　 ·　 zzXTion</span></div>
        <div id="os-setup" translate="yes"></div></div>
      </div>`;

@@ -11,6 +11,7 @@
   <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip"><strong>Download for Windows x64 ↓</strong></a>
   &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/">Explore OASIS</a>
   &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/vehicles/">Open the web editor</a>
+  &nbsp; · &nbsp; <a href="https://fluxer.gg/tcIoCmYG">Fluxer community</a>
   &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest">Release notes</a>
 </p>
 
@@ -42,7 +43,7 @@ The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the 
 
 ### Install vehicles with VISE
 
-The steps below describe the 0.16.14 source build. If you use 0.16.13, you can still select your VISE folder, launcher and game folder manually.
+Version 0.16.15 includes the automatic launcher matching and separate garage options introduced in the 0.16.14 source build. If you use 0.16.13, you can still select your VISE folder, launcher and game folder manually.
 
 **VODKA is the only launcher we have tested on a real installation.** Our checks for LARP and other launchers cover detection in simulated folders. Finding the right files does not guarantee that vehicles will load in game.
 
@@ -62,6 +63,8 @@ The optional workshop F4 menu and ViceHook need a runner that loads native mods.
 Avoid taking independent vehicles into mod shops. A crash has been observed there.
 
 ## Feedback
+
+Join the [PROJECT OASIS community on Fluxer](https://fluxer.gg/tcIoCmYG) to contact the team, ask for help or show what you’ve built. In 0.16.15, select **Fluxer** on the home screen or open **Community** in the Windows app.
 
 [Report a bug](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=bug.yml) or [suggest a feature](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=idea.yml). Include the version and what you were trying to make. Keep game files, saves and private information out of public reports.
 

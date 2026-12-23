@@ -64,6 +64,8 @@
 .os-home-actions>span{margin-left:auto;letter-spacing:.06em;color:#baa99a;font-size:11px}
 .os-home .os-home-actions .os-link{color:#ecdccc;font-size:14px;font-weight:500;padding:8px 0}
 .os-home-actions svg,.os-tray .setup-actions svg{color:#ff995f}
+.fluxer-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.os-home .os-home-actions .fluxer-link:is(:hover,:focus-visible){color:#ff995f}
 .os-home .os-tray .setup-home{margin:clamp(3px,.7dvh,9px) 0 0;padding:clamp(5px,.93dvh,12px) 18px clamp(6px,1.1dvh,14px);background:#1e1916;color:#f5e9dd;border-radius:10px;border:1px solid #45372d}
 .os-home .setup-home :is(.setup-heading,.setup-row){border-color:#493c33}
 .os-home .setup-home :is(.setup-state,.setup-summary,.setup-name,.setup-actions button,.setup-hint){color:#ebd8c9}

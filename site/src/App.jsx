@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,Mouse,Play,LockKeyhole,Info,UsersRound,X,Copy,Check,RotateCcw,Pause,Move,Monitor,House,ArrowRight} from './pixels.jsx'
 import {createExperience} from './engine.js'
 import {LanguagePicker,useLanguage} from './Language.jsx'
-import {github,workshopUrl,bugUrl,ideaUrl} from './links.js'
+import {github,workshopUrl,fluxer} from './links.js'
 import './loader.css'
 
 const workshop=workshopUrl(location.href)
@@ -125,11 +125,11 @@ function Popup({kind,close,go,phone}){
         <div className="buttons"><button className="control orange" onClick={()=>go('shop')}>{t.go} <ArrowRight/></button><button className="control secondary" onClick={()=>go('join')}>{t.join}</button></div></>:
       isJoin?<><p>{t.joinText}</p>
         <div className="buttons">
-          <a className="control orange" href={bugUrl} target="_blank" rel="noopener noreferrer">{t.reportBug} <ArrowUpRight/></a>
-          <a className="control secondary" href={ideaUrl} target="_blank" rel="noopener noreferrer">{t.suggestFeature} <ArrowUpRight/></a>
+          <a className="control orange" href={fluxer} target="_blank" rel="noopener noreferrer">{t.openFluxer} <ArrowUpRight/></a>
+          <CopyButton text={fluxer}>{t.copyCommunity}</CopyButton>
         </div></>:
       locked?<><p>{t.lockedText}</p>
-        <div className="buttons"><button className="control orange" onClick={()=>go('shop')}>{t.go}</button><button className="control secondary" onClick={()=>go('join')}>{t.joinUs}</button></div></>:
+        <div className="buttons"><button className="control orange" onClick={()=>go('shop')}>{t.go}</button><button className="control secondary" onClick={()=>go('join')}>{t.join}</button></div></>:
       <><p>{t.detail}</p>
         {phone&&<p className="win"><Monitor/>{t.windowsDetail}</p>}
         <ShopLinks phone={phone}/></>}

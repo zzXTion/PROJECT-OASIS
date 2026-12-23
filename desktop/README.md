@@ -2,7 +2,7 @@
 
 **Mod Your Way**
 
-[Explore OASIS](https://zzxtion.github.io/PROJECT-OASIS/) · [Open the vehicle editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) · [Download for Windows x64](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) · [Release notes](https://github.com/zzXTion/PROJECT-OASIS/releases/latest)
+[Explore OASIS](https://zzxtion.github.io/PROJECT-OASIS/) · [Open the vehicle editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) · [Fluxer community](https://fluxer.gg/tcIoCmYG) · [Download for Windows x64](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) · [Release notes](https://github.com/zzXTion/PROJECT-OASIS/releases/latest)
 
 PROJECT OASIS helps you make your own game mods. Start with vehicles. You can edit a model in your browser, then use the Windows app to manage your garage and test your creation in the game.
 
@@ -41,5 +41,7 @@ If your copy predates the repository rename, [download the current Windows build
 After that, open **Release notes** under **Import vehicle** and choose **Check now**. Save your work before choosing **Update now**. OASIS verifies the package and restarts.
 
 ## Feedback
+
+Join the [PROJECT OASIS community on Fluxer](https://fluxer.gg/tcIoCmYG) to contact the team, ask for help or share your vehicle.
 
 [Report a bug](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=bug.yml) or [suggest a feature](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=idea.yml). GitHub issues are public. Leave out personal details, game files and saves.
