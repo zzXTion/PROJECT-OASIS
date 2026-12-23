@@ -18,13 +18,14 @@ function lampList(bounds,spec) {
   }
   return lampTypes.map(name=>[name,[estimate(bounds,name)]]);
 }
-// In the stock continuous strips, +14 carries bit 2 alongside interpolated
-// UV15 addresses. Independent bulbs and single emitters leave the bit off.
+// Some stock lamps interpolate UV15 without setting bit 2 at +14. Support
+// that layout without changing station count, addresses or the emitter mesh.
 // Preserve the exact flags of already installed siblings on a garage rebuild.
 const retainedFlags=Symbol('registered lamp flags');
 function controlFlag(summary,name,count){
   if(summary[retainedFlags])return summary[retainedFlags][name]??0;
   const l=summary.lamps;
+  if(l?.controlMode==='plain'||l?.controlMode==='single')return 0;
   const meta=l?.areas?.[name]??l?.strips?.[name];
   return l?.style==='surface'&&meta?.interpolated&&count>1&&count===meta.stations?4:0;
 }

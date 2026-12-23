@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const V=require('./workshop.cjs');
 const damageParts=require('./damage-parts.cjs');
 const lampStrips=require('./lamp-strips.cjs'),lampStyle=require('./lamp-style.cjs');
+const rear=require('./lamp-rear.cjs');
 const outletsEngine=require('./outlets.cjs'),platesEngine=require('./plates.cjs'),lampsEngine=require('./lamps.cjs');
 const {fitSeats}=require('./seat-fit.cjs');
 const {fitDoors}=require('./door-fit.cjs');
@@ -284,15 +285,23 @@ function vehicle(input,spec,previewModel){
   const outlets=outletsEngine.resolve({parts,bounds:box},spec.outlets,{src,point,extraJoints:spec.extraJoints});
   const plates=platesEngine.prepare(damage,box,spec.plates,warnings,outlets.items);
   if(plates.front.mode!=='source'||plates.rear.mode!=='source')outletsEngine.recheck(outlets,damage.parts,plates);
-  const lamps=lampsEngine.resolve({parts:damage.parts,bounds:box,children:damage.children},spec.lamps,spec.extraJoints,spec.beamAim);
+  // The editing view always works on the original, independent selections.
+  if(spec.lamps!==undefined)lampsEngine.validate(spec.lamps);
+  const rearPlan=previewModel?null:rear.plan(spec);
+  const overrides=rearPlan?{...rearPlan.lamps}:spec.lamps;
+  if(rearPlan?.shared)for(const side of rearPlan.automatic)delete overrides['brakelight_'+side];
+  const lamps=lampsEngine.resolve({parts:damage.parts,bounds:box,children:damage.children},overrides,spec.extraJoints,spec.beamAim);
   if(spec.lampAreas){
-    require('./lamp-areas.cjs').attach(lamps,model,{convert:point},damage.parts,spec,lampsEngine.lampTypes);
+    const fitted=rearPlan?.shared?{...spec,lamps:overrides,lampAreas:rearPlan.lampAreas}:spec;
+    require('./lamp-areas.cjs').attach(lamps,model,{convert:point},damage.parts,fitted,lampsEngine.lampTypes,rearPlan?.shared);
     lampsEngine.validate(lamps.points);
   }
   lampsEngine.planLayers(lamps,damage.parts,spec.extraJoints);
   if(!previewModel){
-    lampStrips.attach(lamps,damage.parts);
-    lampStyle.attach(lamps,spec.lampStyle);
+    lampStrips.attach(lamps,damage.parts,spec.lampStyle!=='dots');
+    rear.apply(lamps,rearPlan,spec.lampStyle);
+    lampsEngine.validate(lamps.points);
+    lampStyle.attach(lamps,spec.lampStyle,spec.lampOutput);
     lampsEngine.validate(lamps.points);
   }
   warnings.push(...outlets.warnings);
@@ -459,7 +468,7 @@ function inspectFixtures(model,settings){
   }
   function lampPreview(name,manual,area,style){
     const anchors=manual?.[name]??lamps.points[name];
-    const fill=area??lampStrips.fit(lamps,parts,name,anchors);
+    const fill=area??lampStrips.fit(lamps,parts,name,anchors,undefined,style!=='dots');
     return {...lampStyle.preview(name,anchors,fill,style),strip:!!fill&&!area};
   }
   return {bounds,lamps,outlets,plates,parents:damageParts.map(p=>p.name),fitPlates,stripPreview,lampPreview};

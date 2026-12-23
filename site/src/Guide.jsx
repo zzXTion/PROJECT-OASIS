@@ -49,7 +49,7 @@ function Spawn({t}){
     <ul className="verify">{[
       t('上下车一次，观察蝶翼门、侧窗和座椅是否对齐。','Get in and out. Check the doors, side windows and seating position.'),
       t('原地打满方向，再缓慢起步，观察车轮有没有穿过翼子板。','Turn to full lock, then pull away slowly. Watch for tyres clipping through the fenders.'),
-      t('夜间切换近光、远光，再踩刹车。核对实际灯带和点亮区域。','At night, switch from low to high beams, then brake. Check the lit areas and the shape of each strip.')
+      t('夜间切换近光和远光，检查前灯。保持近光，松开、踩下再松开刹车。使用「整条增亮」时，两侧尾灯应整条亮起，制动时增亮，松开后恢复原亮度。','At night, check low and high beams. Leave the low beams on and watch the rear as you press and release the brake. With Brighten full strip, both strips should brighten along their full length and then return to their original brightness.')
     ].map(s=><li key={s}><Check/>{s}</li>)}</ul>
     <p>{t('独立新增车进入改装店曾出现崩溃。试车时先避开改装店。','Mod shops have caused crashes with independent cars. Avoid them during your test drive.')}</p>
     <h3>{t('遇到问题','Troubleshooting')}</h3>

@@ -77,6 +77,45 @@ namespace Workshop {
         static uint Big(byte[] b,int p){return ((uint)b[p]<<24)|((uint)b[p+1]<<16)|((uint)b[p+2]<<8)|b[p+3];}
         static ulong Pair(int n){return (ulong)n*0x100000001UL;}
 
+        // A shared strip uses the normal brake action on the tail joints.
+        // It replaces the dedicated brake profile in the same slot, so the
+        // original eight-profile bound and the existing mix still apply.
+        internal static bool CheckLightProfiles(uint[] groups,uint[] mix,uint[] actions){
+            const uint shared=0x2c8e4080,brake=0x75a1f609;
+            bool combinedBrake=groups.Contains(shared),tails=groups.Contains(0x2e0e0ec9u);
+            uint[] profiles={0xd5f3c569,0xae7de710,0x251c2940,0x2e0e0ec9,
+                combinedBrake?shared:brake,0x9b80dbf4,0xf7ba7320,0x09e9d67c};
+            Check(groups.Length>0 && groups.All(profiles.Contains) && actions.Length>0 &&
+                tails==groups.Contains(0x09e9d67cu) &&
+                (tails?mix.SequenceEqual(new uint[]{0xcd04e3e6,0xd597f29d}):mix.Length==0));
+            if(combinedBrake)Check(tails && actions.Contains(0xc1bdcf61u) && actions.Contains(0xe181fe9bu) &&
+                profiles.Where(groups.Contains).SequenceEqual(groups));
+            return combinedBrake;
+        }
+        // Only a newly uploaded shared-brake definition opts into this
+        // cross-check. Existing vehicles retain their original lamp layout.
+        sealed class SharedBrake {
+            internal string Id;
+            internal int Tails;
+        }
+        internal static void CheckSharedBrakeBank(byte[] data,int start,int points,uint entries,int tails){
+            var keys=new HashSet<uint>();
+            for(int bank=0;bank<2;bank++){
+                int header=start+272*bank;
+                for(int i=0;i<16;i++){
+                    int row=header+16+16*i;
+                    uint key=U(data,row);
+                    if(key==0){Check(data[header+i]==128);continue;}
+                    int first=W(data,row+8),count=W(data,row+10);
+                    Check(keys.Add(key) && ((key>>7)&1)==bank && data[header+i]==(key&127) &&
+                        count>0 && count<=2048 && first+count<=points);
+                }
+            }
+            Check(keys.Count==entries && !keys.Contains(GarageNames.Meta("brakelight_l")) &&
+                !keys.Contains(GarageNames.Meta("brakelight_r")) && tails>0 &&
+                new[]{"taillight_l","taillight_r"}.Count(k=>keys.Contains(GarageNames.Meta(k)))==tails);
+        }
+
         // PRD and PSIN use different directories. References within the payload
         // use a one-based block number and a byte offset in both formats.
         sealed class Blocks {
@@ -129,7 +168,7 @@ namespace Workshop {
                 Check(!result.Contains(0u) && result.Distinct().Count()==count);
                 return result;
             }
-            internal void CheckVehicleRecords(string id){
+            internal SharedBrake CheckVehicleRecords(string id){
                 const uint lights=0xda592d57,source=0x689f5ca3,part=0x0caef606,spec=0x78814510;
                 uint[] baseRecords={part,0x77f2b89e,0x51019114,0xfc1c7000,spec,0xe59aa857};
                 int chassis=At(part,72),cache=At(spec,208)+192;
@@ -137,21 +176,18 @@ namespace Workshop {
                 if(!index.ContainsKey(lights)){
                     CheckRecords(baseRecords);
                     Check(keys.Length==0 && Q(Data,cache)==0 && Q(Data,cache+8)==0 && !index.ContainsKey(source));
-                    return;
+                    return null;
                 }
                 CheckRecords(new[]{lights}.Concat(baseRecords).ToArray());
                 int set=At(lights,80);
                 Check(Rows(lights,80)==1 && keys.Length==1 && keys[0]==GarageNames.Meta(id+"_lights") &&
                     U(Data,set+8)==keys[0]);
                 uint[] groups=LightKeys(set+16,8),mix=LightKeys(set+32,2),actions=LightKeys(set+48,16);
-                uint[] profiles={0xd5f3c569,0xae7de710,0x251c2940,0x2e0e0ec9,0x75a1f609,0x9b80dbf4,0xf7ba7320,0x09e9d67c};
+                bool combinedBrake=CheckLightProfiles(groups,mix,actions);
                 bool tails=groups.Contains(0x2e0e0ec9u),plate=groups.Contains(0xf7ba7320u);
-                Check(groups.Length>0 && groups.All(profiles.Contains) && actions.Length>0 &&
-                    tails==groups.Contains(0x09e9d67cu) &&
-                    (tails?mix.SequenceEqual(new uint[]{0xcd04e3e6,0xd597f29d}):mix.Length==0));
                 int n=(int)U(Data,cache);
                 Check(n>=0 && n<=7 && Q(Data,cache)==Pair(n));
-                if(n==0){Check(!index.ContainsKey(source) && !plate && !tails && Q(Data,cache+8)==0);return;}
+                if(n==0){Check(!index.ContainsKey(source) && !plate && !tails && Q(Data,cache+8)==0);return null;}
                 int p=Resolve(cache+8,source,n*64);
                 Check(Rows(source,64)==n);
                 int heads=0,rear=0,shared=0,plates=0;
@@ -175,6 +211,13 @@ namespace Workshop {
                 }
                 Check(heads<=2 && (heads==0 || groups.Contains(0xd5f3c569u)) && rear==shared &&
                     rear<=2 && (rear>0)==tails && plates==(plate?1:0));
+                return combinedBrake?new SharedBrake{Id=id,Tails=rear}:null;
+            }
+            internal void CheckBrakeControls(int variant,int tails){
+                int points=(int)U(Data,variant+112);
+                Check(points>0 && points<=16384 && Q(Data,variant+112)==Pair(points) && U(Data,variant+160)==2);
+                Resolve(variant+120,0x34,16*points);
+                CheckSharedBrakeBank(Data,Resolve(variant+168,0x101,544),points,U(Data,variant+164),tails);
             }
             internal Blocks(byte[] b,uint root=0){
                 Data=b;
@@ -226,11 +269,12 @@ namespace Workshop {
             Check(U(bytes,car+172)==GarageNames.Meta(id) && U(bytes,car+176)==GarageNames.Meta(id));
             return U(bytes,car+256);
         }
-        static int Definitions(Dictionary<string,byte[]> files,string id,string[] aliases,string geometry,bool textures){
+        static int Definitions(Dictionary<string,byte[]> files,string id,string[] aliases,string geometry,bool textures,
+            out SharedBrake shared){
             uint key=GarageNames.Meta(id);
             ulong owner=GarageNames.Model(id);
             var main=new Blocks(files[Definition(aliases[3])],DictionaryRoot);
-            main.CheckVehicleRecords(id);
+            shared=main.CheckVehicleRecords(id);
             var b=main.Data;
             int car=main.At(0xe59aa857,1152);
             Check(U(b,car+172)==key && U(b,car+176)==key && U(b,car+568)<Classes.Length);
@@ -296,7 +340,7 @@ namespace Workshop {
             return new[]{names[0],names[1],GarageStartupNames.Resolve(id+"/handlinginfo"),names[2]};
         }
         static List<string> CategoryCars(byte[] b,Dictionary<ulong,string> owners,HashSet<uint> geometries,
-            HashSet<ulong> excluded){
+            HashSet<ulong> excluded,SharedBrake shared){
             var table=new Blocks(b);
             int root=table.At(0x70a06c31,56),count=table.Rows(0x06b510a2,56);
             int refs=table.Rows(7,8);
@@ -318,6 +362,7 @@ namespace Workshop {
                 int lod=table.Resolve(model+16,0x4f,24);
                 Check(Q(b,variant+8)==owner && Q(b,lod)==GarageNames.Model(id+"_hi") &&
                     Q(b,lod+8)==GarageNames.Model(id+"_mid") && Q(b,lod+16)==owner);
+                if(shared!=null && shared.Id==id)table.CheckBrakeControls(variant,shared.Tails);
                 result.Add(id);
             }
             // A deleted car may also leave an orphaned variant or an LOD in
@@ -356,7 +401,7 @@ namespace Workshop {
                     names.Add(id,keys);
                 }
             }
-            Dictionary<string,string> Tables(Dictionary<string,byte[]> files,string prefix,string[] ids){
+            Dictionary<string,string> Tables(Dictionary<string,byte[]> files,string prefix,string[] ids,SharedBrake shared){
                 // The host separately compares GarageCatalog.Append against
                 // its base snapshot. Leave legitimate compatibility aliases
                 // and category rows intact while checking every managed ID.
@@ -370,7 +415,7 @@ namespace Workshop {
                 foreach(var name in Classes){
                     byte[] data;
                     if(!files.TryGetValue(prefix+Category(name),out data))continue;
-                    var rows=CategoryCars(data,owners,geometries,excluded);
+                    var rows=CategoryCars(data,owners,geometries,excluded,shared);
                     Check(rows.Count>0);
                     foreach(var id in rows){
                         Check(expected.Remove(id));
@@ -380,11 +425,11 @@ namespace Workshop {
                 Check(expected.Count==0);
                 return found;
             }
-            internal void Verify(Dictionary<string,byte[]> files,string incoming,int kind){
+            internal void Verify(Dictionary<string,byte[]> files,string incoming,int kind,SharedBrake shared=null){
                 if(All.Length==0){Check(files.Count==0);return;}
-                var complete=Tables(files,"",All);
+                var complete=Tables(files,"",All,shared);
                 if(incoming!=null)Check(complete[incoming]==Classes[kind]);
-                if(Split)foreach(var pair in Tables(files,"active/",Active))
+                if(Split)foreach(var pair in Tables(files,"active/",Active,shared))
                     Check(complete[pair.Key]==pair.Value);
             }
         }
@@ -419,8 +464,9 @@ namespace Workshop {
             for(int i=0;i<3;i++)limits.Add(badges[i],i==2?4096:16777728);
             var files=Unpack(path,sha256,limits,badges);
             bool textures=files.ContainsKey(badges[2]);
-            int kind=Definitions(files,id,aliases,geometry,textures);
-            if(roster!=null)roster.Verify(files,id,kind);
+            SharedBrake shared;
+            int kind=Definitions(files,id,aliases,geometry,textures,out shared);
+            if(roster!=null)roster.Verify(files,id,kind,shared);
             else{
                 var present=StartupNames(files[Content]);
                 Check(aliases.All(present.Contains));
@@ -430,7 +476,7 @@ namespace Workshop {
                 foreach(var name in Classes){
                     byte[] data;
                     if(files.TryGetValue(Category(name),out data))
-                        Check(CategoryCars(data,owner,null,null).Count==(name==Classes[kind]?1:0));
+                        Check(CategoryCars(data,owner,null,null,shared).Count==(name==Classes[kind]?1:0));
                 }
             }
             var lod=models.ToDictionary(n=>n,n=>files["addon/"+n]);

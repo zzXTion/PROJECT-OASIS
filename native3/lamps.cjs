@@ -199,7 +199,19 @@ function resolve(m,overrides={},joints={},beamAim){
 const detect=m=>resolve(m);
 // The saved recipe contains overrides only. A missing control means auto,
 // while [] must still suppress the automatically detected group on replay.
-function verifySettings(lamps,{lamps:custom={},extraJoints={},beamAim,lampAreas={},lampStyle}){
+function verifySettings(lamps,spec){
+  const {extraJoints={},beamAim,lampStyle}=spec;
+  const recipe=lamps.rearLampMode===undefined?spec:require('./lamp-rear.cjs').plan(spec);
+  const {lamps:custom={},lampAreas={}}=recipe;
+  if(lamps.rearLampMode!==undefined){
+    assert.equal(recipe.mode,lamps.rearLampMode,'changed rear light mode');
+    assert.equal(recipe.shared,!!lamps.sharedBrake,'changed brake light binding');
+    if(recipe.shared)for(const side of ['l','r']){
+      const key='taillight_'+side;
+      assert.equal(lamps.points['brakelight_'+side].length,0,'duplicate brake light');
+      assert.deepEqual(lamps.areas?.[key]?.pins,recipe.pins[key],'changed rear light pins');
+    }
+  }else assert(spec.rearLampMode===undefined&&!lamps.sharedBrake,'missing rear light mode');
   if(lamps.style!==undefined||lampStyle!==undefined)
     assert.equal(lamps.style,require('./lamp-style.cjs').styleOf(lampStyle),'changed lamp style');
   validate(custom);
@@ -254,13 +266,17 @@ function budget(lamps){
 function sections(lamps,bones,source){
   if(!lamps)return source;
   const output=[],rows=[],byId=new Map();
+  function emit(light){
+    if(lamps.surfaceUV==='mapped')light.surfaceUV='mapped';
+    output.push(light);
+  }
   for(const name of lampTypes){
     const key=lamps.parents[name],points=lamps.points[name];
     if(!key||lamps.sources[name]==='estimated')continue;
     const bone=bones.findIndex(b=>b.name===name);
     assert(bone>0&&bones[bone].lampControl,'缺少灯光关节 '+name);
     if(lamps.fills?.[name]){
-      output.push(require('./lamp-areas.cjs').section(name,lamps.fills[name],bone,address));
+      emit(require('./lamp-areas.cjs').section(name,lamps.fills[name],bone,address));
       // Keep the previous control boundaries for other functions sharing
       // this mesh. Removing an anchor would make reverse or turn controls
       // claim the entire strip now occupied by the running light.
@@ -352,7 +368,7 @@ function sections(lamps,bones,source){
     const light={id:'@light/'+name,name,link:name,bone,role:'车灯',paintable:false,
       positions:new Float32Array(positions),normals:new Float32Array(normals),indices:new Uint32Array(indices),
       lampName:name,lampUV:new Float32Array(uv),lampU:new Int16Array(u)};
-    output.push(light);
+    emit(light);
     const glass=lamps.lenses?.[name],start=lamps.points[name].length*3;
     if(glass&&indices.length>start){
       const outer=light.positions.slice();
@@ -394,6 +410,13 @@ function apply(vb,part,level){
     for(let i=0;i<vb.count;i++)bytes.setUint32(start+4*i,lanes[ch]+(ch===15?part.lampU[i]:0),true);
   }
   applySurface(vb,part);
+  if(part.surfaceUV==='mapped'){
+    // Copy the final signed, quantized pair, preserving source UV seams and
+    // the separate station addresses in channel 15.
+    const uv=vb.lanes.find(x=>x.ch===3),second=vb.lanes.find(x=>x.ch===4);
+    assert(second?.width===4,'missing secondary lamp UV channel');
+    vb.bytes.copyWithin(second.start,uv.start,uv.start+4*vb.count);
+  }
 }
 function verify({gpu,levels,buffer},bones,lamps){
   const {points,sources,parents}=lamps;
@@ -449,6 +472,8 @@ function verify({gpu,levels,buffer},bones,lamps){
       if(!target)continue;
       assert((effect===0x03b27476||effect===0x476ac73a)&&f[15]?.width===4&&f[15].format===40,
         'wrong lamp effect or address channel');
+      const mapped=lamps.surfaceUV==='mapped';
+      if(mapped)assert([3,4].every(ch=>f[ch]?.width===4&&f[ch].format===40),'missing mapped lamp UV channels');
       const positions=V.native._preview.geometry(gpu,vb).positions;
       V.compiler._drawable.verifyClusters(gpu,draw,joint);
       const ids=V.native.fragment.indices(gpu,draw);
@@ -466,6 +491,8 @@ function verify({gpu,levels,buffer},bones,lamps){
         }
       }
       for(const v of ids){
+        if(mapped)assert.equal(gpu.getUint32(f[4].offset+4*v,true),gpu.getUint32(f[3].offset+4*v,true),
+          'mapped lamp UV changed '+name);
         if(lamps.layered&&gpu.getUint32(f[3].offset+4*v,true))textured++;
         const q=f[15].offset+v*4,u=gpu.getInt16(q,true),p=target.get(u);
         assert(p&&gpu.getInt16(q+2,true)===8192&&gpu.getUint16(f[8].offset+2*v,true)===joint&&

@@ -14,8 +14,10 @@
 #nv-fittings button:disabled{cursor:default;opacity:.5}
 #nv-fittings :is(input,select,button):focus-visible{outline:2px solid #ffa182;outline-offset:1px}
 #nv-fit-body{padding:14px 0 0}
-#nv-fit-lampStyle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
-#nv-fit-lampStyle .oa-fit-heading{grid-column:1/-1;font-size:13px}
+#nv-fit-lampStyle,#nv-fit-rearLampMode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#nv-fittings .oa-fit-heading{grid-column:1/-1;font-size:13px}
+#nv-fittings #nv-fit-rearHint{grid-column:1/-1;margin:0;line-height:1.5}
+#nv-fit-rearLampMode button{white-space:normal}
 #nv-fit-lampStyle button svg{width:25px;height:13px;flex-shrink:0}
 #nv-fittings[data-lamp-style=surface] #nv-fit-areaTools{grid-template-columns:1fr}
 #nv-fittings[data-lamp-style=surface] #nv-fit-areaTools label{display:none}

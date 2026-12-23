@@ -1,4 +1,6 @@
-# PROJECT OASIS 0.16.16 for Windows x64
+# PROJECT OASIS 0.16.17 for Windows x64
+
+The full tail strip now doubles as the brake light by default. Choose separate control in Lights to keep independent areas. Existing garage cars retain their original lights until you rebuild and reinstall them.
 
 **Mod Your Way**
 

@@ -33,7 +33,7 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 ## Make your first mod
 
 1. **Import.** Choose **Edit sample** in the [web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) or drop in a four-wheel GLB with embedded textures.
-2. **Tune.** Check door hinges, wheel centres and the first-person view. Try **Continuous** on the AEON E’s low beams.
+2. **Tune.** Check door hinges, wheel centres and the first-person view. In **Lights**, try **Continuous** for smooth light strips. Choose **Brighten full strip** to use the whole tail light when braking, or **Separate** for a dedicated brake light.
 3. **Build.** In **Finish → Check & deliver**, choose a unique ID, run **Build & check** and review all three detail levels. Use **Save project** to keep the source and settings in an `.oasis` file.
 4. **Install.** Back up your saves and mods, close the game and run **Quick setup** in the Windows app. Reopen the project, build again and choose **Add new → Add this build to garage**.
 5. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Open **Add-on vehicles** in the workshop menu (F4) or **Vehicle Menu → Installed Add-ons** in VISE Menu (Insert). Select your car and confirm.
@@ -48,9 +48,9 @@ The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the 
 
 ### Install vehicles with VISE
 
-When switching VODKA versions in 0.16.16, **Quick setup** can copy a recent save from another garage for the same game folder. Check the source and timestamp before copying. Existing progress is kept by default. The garages save independently after the copy.
+When switching VODKA versions, **Quick setup** can copy a recent save from another garage for the same game folder. Check the source and timestamp before copying. Existing progress is kept by default. The garages save independently after the copy.
 
-The bundled AEON E now uses continuous lights. To update an older installation, save any edits first, rebuild the updated sample using its original ID (`tushek_aeon_e`), add it to the garage and restart the game.
+The bundled AEON E uses the updated light strips and full-strip braking. To update an installed add-on, save your edits and close the game. Rebuild with the original ID (`tushek_aeon_e` for the sample), add the build to your garage and restart the game.
 
 **VODKA is the only launcher we have tested on a real installation.** Our checks for LARP and other launchers cover detection in simulated folders. Finding the right files does not guarantee that vehicles will load in game.
 
@@ -120,7 +120,7 @@ This license covers original OASIS code. It grants no rights to project branding
 
 The editor uses [Three.js](vendor/three-0.160.1.LICENSE), [fflate](vendor/fflate-0.8.2.LICENSE) and [Lucide and Feather icons](vendor/lucide.LICENSE). Texture processing credits [bcpack-rs](https://github.com/Ahmet-Dedeler/bcpack-rs) by Ahmet Dedeler and [silicon-rans](https://github.com/microsoft/silicon-rans) by Microsoft under their [original licenses](vendor/bcpack.LICENSE). See also the notices for [React](docs/React-LICENSE.txt), [VISE](desktop/badges/sdk/LICENSE) and [ViceHook and its dependencies](desktop/menu/NOTICE.md).
 
-<sub>Workshop preview and sample project from 0.16.16. [2025 Tushek AEON E](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) by Ddiaz Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to GLB with changes to scale, surfaces, parts, lighting and add-on settings. The creator credits Asphalt Legends, 3D Models Destination and @amogusstrikesback2.</sub>
+<sub>Workshop preview and sample project featuring the [2025 Tushek AEON E](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) by Ddiaz Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to GLB with changes to scale, surfaces, parts, lighting and add-on settings. The creator credits Asphalt Legends, 3D Models Destination and @amogusstrikesback2.</sub>
 
 ## Contributors
 

@@ -112,6 +112,53 @@ function sample(mesh,anchors,pitch=mesh.dir<0?.0055:.008){
     faces.some(tri=>tri.some(q=>dist2(a,q)<.008**2))))return;
   return {points,cuts};
 }
+// Sample between neighbouring sections of the original centreline. Doing a
+// second, finer sweep from scratch picks up secondary reflectors and slivers
+// along cropped edges. Every new address must lie on an actual source face.
+function refineStrip(mesh,base,pitch){
+  const {axis,faces,lo,hi}=mesh;
+  const count=Math.ceil((hi[axis]-lo[axis])/pitch),step=(hi[axis]-lo[axis])/count;
+  const divisions=Math.round(step/.0033);
+  if(divisions<2||base.points.length<6||base.points.length*divisions>512)return base;
+  const points=base.points.slice(),cuts=new Map([...base.cuts].map(([t,c])=>[t,c.slice()]));
+  const sorted=base.points.slice().sort((a,b)=>a[axis]-b[axis]);
+  const used=new Set();
+  for(const [i,a] of sorted.entries()){
+    let b,best=(1.8*step)**2;
+    for(let j=i+1;j<sorted.length;j++){
+      const next=sorted[j],delta=next[axis]-a[axis];
+      if(delta>step*1.001)break;
+      if(delta<step*.999||used.has(next))continue;
+      const d=dist2(a,next);
+      if(d<best){best=d;b=next}
+    }
+    if(!b)continue;
+    used.add(b);
+    const hits=[];
+    for(let j=1;j<divisions;j++){
+      const p=mix(a,b,j/divisions);
+      let selected,depth=step*.4;
+      for(const tri of faces){
+        const [r,s,t]=tri,d=det(r,s,t);
+        if(Math.abs(d)<1e-12)continue;
+        const u=det(r,p,t)/d,v=det(r,s,p)/d;
+        if(u<0||v<0||u+v>1)continue;
+        const y=r[1]+u*(s[1]-r[1])+v*(t[1]-r[1]);
+        if(Math.abs(p[1]-y)>=depth)continue;
+        depth=Math.abs(p[1]-y);
+        selected={tri,q:r.map((x,k)=>x+u*(s[k]-x)+v*(t[k]-x))};
+      }
+      if(!selected)break;
+      hits.push(selected);
+    }
+    if(hits.length!==divisions-1)continue;
+    for(const {tri,q} of hits){
+      if(!cuts.has(tri))cuts.set(tri,[]);
+      cuts.get(tri).push({q,index:points.length});points.push(q.slice(0,3));
+    }
+  }
+  return {points,cuts};
+}
 // Insert each station as a vertex in its source triangle. Reuse the same
 // tessellation for every tier. No billboard or luminous line crosses a gap.
 function tessellate(mesh,samples,offset=mesh.dir*.0025){
@@ -156,7 +203,7 @@ function tessellate(mesh,samples,offset=mesh.dir*.0025){
 // A hand-drawn patch is already offset. Project it into its own camera
 // frame so the same strip sampler works for side lights and tilted views.
 // Broad panels and conflicting views retain the area sampler.
-function centerline(triangles,view,pitch){
+function centerline(triangles,view,pitch,refine=false){
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const [x,y,z]=view,h=Math.hypot(x,y);
   const u=h>1e-8?[y/h,-x/h,0]:[1,0,0],w=[u[1]*z,-u[0]*z,u[0]*y-u[1]*x];
@@ -173,7 +220,8 @@ function centerline(triangles,view,pitch){
   if(hi[axis]-lo[axis]<2*pitch||faces.some(t=>det(...t)>1e-10))return;
   const mesh={faces,lo,hi,axis,dir:1},samples=sample(mesh,null,pitch);
   if(!samples)return;
-  const fill=tessellate(mesh,samples,0);
+  const dense=refine?refineStrip(mesh,samples,pitch):samples;
+  const fill=tessellate(mesh,dense,0)??(dense!==samples&&tessellate(mesh,samples,0));
   if(!fill)return;
   const restore=(v,i=0)=>{
     const a=v[i],b=v[i+1],c=v[i+2];
@@ -309,11 +357,13 @@ function expose(items,parts,coords){
     if(keep.length===1&&Math.abs(view[1])>.8)projector(fill,Math.sign(view[1]),occluders);
   }
 }
-function fit(lamps,parts,name,anchors,queue){
+function fit(lamps,parts,name,anchors,queue,refine=true){
   const mesh=surface(lamps,parts,name,anchors);
   if(!mesh)return;
   const samples=sample(mesh,anchors);
-  const fill=samples&&tessellate(mesh,samples);
+  const dense=samples&&refine&&/^(headlight|taillight|brakelight)_[lr]$/.test(name)?
+    refineStrip(mesh,samples,mesh.dir<0?.0055:.008):samples;
+  const fill=samples&&(tessellate(mesh,dense)??(dense!==samples&&tessellate(mesh,samples)));
   if(fill){
     const item={fill,view:[0,mesh.dir,0]};
     if(queue)queue.push(item);
@@ -321,9 +371,11 @@ function fit(lamps,parts,name,anchors,queue){
   }
   return fill;
 }
-function attach(lamps,parts){
+function attach(lamps,parts,refine=true){
   let available=16384-Object.values(lamps.points).reduce((n,v)=>n+v.length,0),budget=6000;
-  const queue=[],list=Object.keys(lamps.surfaces).map(name=>[name,lamps.points[name],fit(lamps,parts,name,lamps.points[name],queue)]);
+  const queue=[],list=Object.keys(lamps.surfaces).map(name=>[name,lamps.points[name],
+    fit(lamps,parts,name,lamps.points[name],queue,refine)]);
+  if(refine&&list.reduce((n,[,,f])=>n+(f?.faces||0),0)>budget)return attach(lamps,parts,false);
   expose(queue,parts);
   for(const [name,anchors,fill] of list){
     if(!fill||fill.faces>budget||fill.points.length>available+anchors.length)continue;

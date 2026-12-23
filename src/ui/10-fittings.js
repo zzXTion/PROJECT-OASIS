@@ -20,10 +20,13 @@
   const copy=value=>JSON.parse(JSON.stringify(value));
   const pos=p=>p.position??p;
   const lampStyles=['surface','dots'];
+  const rearLampModes=['combined','separate'];
   function checkSettings(data,max){
     const {outlets,lamps,plates,beamAim,lampAreas}=data;
     if(data.lampStyle!==undefined&&!lampStyles.includes(data.lampStyle))
       throw Error(t('灯光样式无效。','Invalid light style.'));
+    if(data.rearLampMode!==undefined&&!rearLampModes.includes(data.rearLampMode))
+      throw Error(t('尾灯模式无效。','Invalid tail light mode.'));
     if(lampAreas!==undefined&&(!record(lampAreas)||Object.keys(lampAreas).some(k=>
       !Object.hasOwn(labels(),k)||Object.hasOwn(lamps??{},k))))
       throw Error(t('灯光选区无效，请在当前模型上重新圈选。','Invalid light area. Redraw it on the current model.'));
@@ -74,6 +77,10 @@
       '<div id="nv-fit-lampStyle" class="oa-fit-choices" role="group" aria-labelledby="nv-fit-styleLabel">'+
       '<div class="oa-fit-heading" id="nv-fit-styleLabel">'+t('全车灯效','Light style for all lights')+'</div>'+
       styleButton('surface',t('连续灯面','Continuous'))+styleButton('dots',t('点阵灯','Dot matrix'))+'</div>'+
+      '<div id="nv-fit-rearLampMode" class="oa-fit-choices" role="group" aria-labelledby="nv-fit-rearLabel" aria-describedby="nv-fit-rearHint">'+
+      '<div class="oa-fit-heading" id="nv-fit-rearLabel">'+t('尾灯和刹车灯','Tail and brake lights')+'</div>'+
+      btn('rear-combined',t('整条增亮','Brighten full strip'))+btn('rear-separate',t('分开点亮','Separate'))+
+      '<p id="nv-fit-rearHint"></p></div>'+
       div('lampFunction',select('lamp',t('灯光功能','Light function'),lights))+
       div('areaTools',btn('area',t('圈选填充','Draw area')),number('spacing',t('灯点间距 (mm)','Spacing (mm)'),8,80))+
       div('drawing',btn('undoArea',t('撤销一点','Undo point')),btn('applyArea',t('填充','Fill')),btn('cancelArea',t('取消','Cancel')))+
@@ -98,6 +105,7 @@
     const key=()=>$(plate()?'side':'lamp').value;
     const fill=()=>light()?fills[key()]:null;
     const lampStyle=()=>manual.lampStyle??'surface';
+    const rearLampMode=()=>manual.rearLampMode??'combined';
     // Reuse the engine's fitted coverage for both the status and the model.
     // Aiming the beam updates rays, not the underlying light geometry.
     function lampPreview(){
@@ -350,6 +358,8 @@
           ' · '+amount(list.length,' 个控制点','control point');
       }else delete root.dataset.lampMode;
       const lightNote=light()&&list.length?[
+        rearLampMode()==='combined'&&/^(?:tail|brake)light_[lr]$/.test(key())?
+          t('预览只显示正在编辑的灯组，生成时合用同侧灯位。','The preview shows the group you are editing. The build combines both groups on this side.'):'',
         !dirty()&&origin==='estimated'?t('未找到灯面，请点选实际灯位生成发光点。','No lens found. Pick a position to create a light point.'):'',
         headlight()&&list.length?(precise?t('近远光共用角度。正值向外、向上。','Both beams share angles. Positive points outward and up.'):
           t('近远光共用角度。','Both beams share angles.')):'',
@@ -380,10 +390,16 @@
       const current=list[selected],p=current&&pos(current);
       $('body').hidden=false;
       for(const k in captions)$(k).setAttribute('aria-pressed',String(tab===k));
-      $('lampStyle').hidden=$('lampFunction').hidden=$('areaTools').hidden=$('guide').hidden=!light();
+      $('lampStyle').hidden=$('rearLampMode').hidden=$('lampFunction').hidden=$('areaTools').hidden=$('guide').hidden=!light();
       if(light()){
         root.dataset.lampStyle=lampStyle();
         for(const style of lampStyles)$('style-'+style).setAttribute('aria-pressed',String(lampStyle()===style));
+        for(const mode of rearLampModes)$('rear-'+mode).setAttribute('aria-pressed',String(rearLampMode()===mode));
+        $('rearHint').textContent=rearLampMode()==='combined'?
+          t('开灯后同侧两区一起亮，刹车时整条增亮。转向灯和倒车灯独立，已停用的灯保持关闭。',
+            'Both areas on each side light up together and brighten under braking. Indicators and reverse lights stay independent. Disabled lights stay off.'):
+          t('尾灯和刹车灯按各自的选区点亮。切换模式会保留两组灯位。',
+            'Tail and brake lights use their own areas. Switching modes keeps both selections.');
       }else delete root.dataset.lampStyle;
       $('drawing').hidden=true;$('status').hidden=oasis()&&!light();
       $('areaHistory').hidden=!fill();
@@ -443,6 +459,13 @@
       manual=next;
       ctx.change();render();
     };
+    // Keep each function separately editable. Only the generator combines
+    // their output, so switching back restores the exact original areas.
+    for(const mode of rearLampModes)$('rear-'+mode).onclick=()=>{
+      if(!active()||ctx.locked()||!light()||drawing||rearLampMode()===mode)return;
+      manual.rearLampMode=mode;
+      ctx.change();render();
+    };
     for(const k of ['lamp','side'])$(k).onchange=()=>{selected=0;render()};
     for(const k of ['index','point'])$(k).onchange=()=>{selected=Number($(k).value);render()};
     $('focus').onclick=()=>ctx.viewer()?.view(front()?'front':'back');
@@ -465,7 +488,7 @@
             const patch=engine.lampAreas.capture(cacheModel,out,view);
             setArea([...(manual.lampAreas?.[key()]?.patches??[]),patch]);
           }});
-        for(const k of ['lampStyle','areaTools','actions','lampRows','placement','areaHistory','status'])$(k).hidden=true;
+        for(const k of ['lampStyle','rearLampMode','areaTools','actions','lampRows','placement','areaHistory','status'])$(k).hidden=true;
         $('drawing').hidden=false;
         quickRefresh();
         ctx.label(lights[key()]+' · '+$('guide').textContent);
@@ -560,7 +583,7 @@
     return {close,clear,active,
       read(){
         if(drawing)throw Error(t('请先完成或取消灯面圈选。','Finish or cancel the light selection first.'));
-        checkSettings(manual,max);return copy({lampStyle:'surface',...manual});
+        checkSettings(manual,max);return copy({lampStyle:'surface',rearLampMode:'combined',...manual});
       },
       check(data,model){
         checkSettings(data,max);
@@ -577,7 +600,7 @@
       restore(data){
         clear();auto=null;placement=null;cacheModel=null;manual={};
         fills={};
-        for(const k of [...Object.keys(captions),'beamAim','lampAreas','lampStyle'])if(data[k]!==undefined)manual[k]=copy(data[k]);
+        for(const k of [...Object.keys(captions),'beamAim','lampAreas','lampStyle','rearLampMode'])if(data[k]!==undefined)manual[k]=copy(data[k]);
       }};
   }
   V.ui.fittings=fittings;

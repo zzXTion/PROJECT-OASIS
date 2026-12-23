@@ -77,9 +77,13 @@ export const chapters=[
        'Open Lights and select Left low beam from Front. Choose Continuous for a light strip or Dot matrix for individual LEDs. Check that the orange selection stays on the lens.'],
       ['新灯区点「圈选填充」，已有灯面缺一块就点「追加区域」。沿着灯罩边缘逐点描出轮廓。点错可用退格键撤销一点，按 Enter 或点「填充」确认。',
        'Use Draw area for a new outline or Add area for a missing section. Click around the edge of the lens. Backspace removes the last point. Press Enter or choose Fill to apply.'],
-      ['选右近光单独检查，再从车尾核对尾灯、刹车灯和转向灯。点阵模式可以调灯点间距。切换样式会保留圈选区域。',
-       'Check the right low beam separately. From Rear, inspect tail lights, brake lights and indicators. Adjust Spacing in Dot matrix mode. Switching styles keeps the selected regions.']
-    ],['如果车漆也被点亮，放大后沿灯罩内缘重画。更改相关分件后，回这里检查灯面是否仍然贴合。','If painted panels light up, zoom in and redraw just inside the lens. Recheck the fit after changing any related parts.']),
+      ['检查右近光，再切到「车尾」。依次选「左尾灯」和「左刹车灯」，看两块橙色选区合起来是否覆盖整条红色灯带。右侧也检查一遍。',
+       'Check the right low beam, then switch to Rear. Select Left tail light and Left brake light in turn. Together, the two orange selections should cover the red strip. Repeat on the right.'],
+      ['在「尾灯和刹车灯」下保留默认的「整条增亮」。生成时，同侧两块选区会合并。开灯后整条亮起，踩刹车时整条增亮，松开后恢复尾灯亮度。',
+       'Under Tail and brake lights, keep Brighten full strip selected. The build combines both areas on each side. The full strip lights up with the lights on, brightens when you brake and dims again when you release the pedal.'],
+      ['如果刹车灯有独立灯位，选「分开点亮」。切换模式会保留原选区。转向灯和倒车灯始终单独设置，点阵灯的间距也可以单独调。',
+       'For dedicated brake lights, choose Separate. Switching modes keeps both selections. Indicators and reverse lights stay independent. In Dot matrix mode, use Spacing to adjust the distance between LEDs.']
+    ],['图中只高亮了正在编辑的左尾灯。要让整条灯带随刹车增亮，请保留尾灯和刹车灯两项功能。单独停用其中一项会让车辆改用分开控制。','The picture highlights only the left tail light currently being edited. Keep both tail and brake functions enabled for full-strip braking. Disabling just one function switches the vehicle to separate controls.']),
     panel('exhaust',['排气','Exhaust'],[
       ['切到「排气」。图中电动车用「关闭」。燃油车可先试「自动」，再按实际管口数选 1、2 或 4 个。',
        'Open Exhaust. The electric sample uses Off. For a combustion engine, try Auto first, or set Outlet count to 1, 2 or 4 to match the actual pipes.'],
@@ -165,7 +169,7 @@ export const chapters=[
        'Run Build & check in the Windows app. If the current build is already complete there, open Add new and choose whether to keep an editable copy on this device.'],
       ['点「将成品加入车库」。如果已选择自动入库，等待完成提示。先确认成品已加入，再关闭编辑器。',
        'Choose Add this build to garage. If automatic installation is selected, wait for confirmation. Check that the build was added before closing the editor.']
-    ],['只有重新生成的成品才会带上你的调整。想保留旧车时，先换新 ID。','Rebuild to include your edits. If you want to keep the previous car as well, change the ID first.']),
+    ],['升级工具会保留车库中的成品。要让已安装的独立车采用新版灯光，请先保存改动并退出游戏，沿用原 ID 重新生成、入库，再启动游戏。想保留两版对照时，给新车换一个 ID。','Updating the app keeps your installed cars. To apply the new lighting to an add-on, save your edits, close the game, rebuild with the same ID and add the car to the garage again. Restart the game. Use a different ID to keep both versions.']),
     panel('garage',['核对启用状态，再打开启动器','Confirm the car is enabled before launch'],[
       ['打开「我的车库」，对照刚才的名称、车型 ID 和「已启用」状态。如果同名车有好几辆，以 ID 为准。',
        'Open My Garage. Match the name and ID and look for Enabled. Use the ID to distinguish cars with the same display name.'],

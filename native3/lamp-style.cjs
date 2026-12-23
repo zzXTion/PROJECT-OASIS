@@ -7,6 +7,27 @@ function styleOf(value='surface'){
   assert(value==='surface'||value==='dots','未知车灯效果');
   return value;
 }
+// Old archives without explicit output controls must still verify against
+// their original GPU channels and catalogue. Apply defaults only on build.
+const surfaceDefault=Object.freeze({control:'plain',uv:'mapped'});
+function outputOf(style,options={}){
+  assert(options&&typeof options==='object'&&!Array.isArray(options)&&
+    Object.keys(options).every(k=>k==='uv'||k==='control'),'未知灯光输出选项');
+  const {uv,control}=options;
+  assert(uv===undefined||uv==='mapped','无效的灯面纹理坐标模式');
+  assert(control===undefined||control==='plain'||control==='single','无效的灯面控制方式');
+  assert(styleOf(style)==='surface'||(!uv&&!control),'灯面输出选项不适用于点阵灯');
+  return {uv,control};
+}
+function verifyOutput(lamps,spec){
+  const {uv,control}=outputOf(spec.lampStyle,spec.lampOutput);
+  assert.equal(lamps.surfaceUV,uv,'changed secondary lamp UV mode');
+  assert.equal(lamps.controlMode,control,'changed lamp control mode');
+  if(control==='single')for(const group of [lamps.areas,lamps.strips]){
+    for(const m of Object.values(group??{}))
+      assert(m.stations===1&&!m.interpolated,'single-address lamp did not retain its surface binding');
+  }
+}
 function nearest(points,q,skip){
   let best=Infinity,pick=-1;
   for(let j=0;j<points.length;j++){
@@ -35,6 +56,16 @@ function continuous(fill){
     stations.push(shared.get(key));
   }
   return {...fill,points:ordered,stations};
+}
+// One uniform address across the original lens. Use a real accepted station
+// near the centre so its position can still be recovered from the GPU mesh.
+// No vertex, face, normal, outline or source texture coordinate is removed.
+function singleStation(fill){
+  const centre=[0,0,0];
+  for(const q of fill.points)for(let i=0;i<3;i++)centre[i]+=q[i]/fill.points.length;
+  const selected=nearest(fill.points,centre);
+  assert(selected>=0,'灯面缺少有效控制点');
+  return {...fill,points:[fill.points[selected]],stations:Array(fill.positions.length/3).fill(0)};
 }
 // Small individual emitters for dot mode. A free pin with no fitted
 // surface gets a wider lens in surface mode. No line spans an empty gap.
@@ -71,8 +102,11 @@ function preview(name,anchors,fill,style){
   if(styleOf(style)==='dots')return {points:fill?.points??anchors};
   return {positions:fill?.positions??bulbs(name,anchors,style,8).positions,points:[]};
 }
-function attach(lamps,style){
+function attach(lamps,style,options){
   lamps.style=styleOf(style);
+  const {uv,control}=outputOf(style,options===undefined&&lamps.style==='surface'?surfaceDefault:options);
+  if(uv)lamps.surfaceUV=uv;
+  if(control)lamps.controlMode=control;
   const dots=lamps.style==='dots',groups=Object.keys(lamps.points).filter(k=>
     lamps.parents[k]&&lamps.sources[k]!=='estimated'&&lamps.points[k].length);
   const free=k=>!lamps.surfaces[k]&&!lamps.fills?.[k];
@@ -82,7 +116,8 @@ function attach(lamps,style){
   for(const k of groups){
     const fill=lamps.fills?.[k];
     if(!dots&&!fill&&!free(k))continue;
-    const data=dots||!fill?bulbs(k,lamps.points[k],lamps.style,steps,fill):continuous(fill);
+    const data=dots||!fill?bulbs(k,lamps.points[k],lamps.style,steps,fill):
+      control==='single'?singleStation(fill):continuous(fill);
     if(!lamps.fills)Object.defineProperty(lamps,'fills',{value:{}});
     lamps.fills[k]=data;
     lamps.points[k]=data.points;
@@ -96,4 +131,4 @@ function attach(lamps,style){
     else (lamps.bulbs??={})[k]={faces:data.faces};
   }
 }
-module.exports={attach,preview,styleOf,continuous};
+module.exports={attach,preview,styleOf,continuous,bulbs,verifyOutput};

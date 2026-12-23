@@ -106,7 +106,10 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
   if(bones.some(b=>b.plateRole))assert(summary.plates,'missing plate settings');
   if((summary.lamps||summary.plates)&&files['settings.json']){
     const settings=JSON.parse(new TextDecoder().decode(read('settings.json')));
-    if(summary.lamps)lampEngine.verifySettings(summary.lamps,settings);
+    if(summary.lamps){
+      lampEngine.verifySettings(summary.lamps,settings);
+      require('./lamp-style.cjs').verifyOutput(summary.lamps,settings);
+    }
     if(summary.plates)require('./plates.cjs').verifySettings(summary.plates,settings);
   }
   const raw=Object.fromEntries(['vehicleinfo','hullinfo','vehicleinfostr','handlinginfo'].map(kind=>[kind,read('definitions/'+id+'_'+kind+'.zmt')]));

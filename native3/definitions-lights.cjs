@@ -10,7 +10,7 @@ const {u,q,array,floats,hex}=require('./definitions-prd.cjs');
 const REG='da592d57',FAR='689f5ca3',HASH='0000004a';
 const PROFILES={
   heads:0xd5f3c569,frontTurn:0xae7de710,rearTurn:0x251c2940,tail:0x2e0e0ec9,
-  brake:0x75a1f609,reverse:0x9b80dbf4,plate:0xf7ba7320,combined:0x09e9d67c
+  brake:0x75a1f609,sharedBrake:0x2c8e4080,reverse:0x9b80dbf4,plate:0xf7ba7320,combined:0x09e9d67c
 };
 const MIX=[0xcd04e3e6,0xd597f29d];
 const projection=[0x2c9f9d6292f4c1acn,0x8857e9a0],tail=[0x4a467c56b1cfc52bn,0x31491b42],
@@ -46,7 +46,10 @@ function plan(lamps,plates){
   const rear=plates?.rear?.mode==='game'?plates.rear:null;
   const flags={heads:pair('headlight_')||pair('headlight_hi_'),frontTurn:on('indicator_lf')||on('indicator_rf'),
     rearTurn:on('indicator_lr')||on('indicator_rr'),tail:pair('taillight_'),brake:pair('brakelight_'),
-    reverse:pair('reversinglight_'),plate:!!rear,combined:pair('taillight_')};
+    sharedBrake:lamps.sharedBrake===true,reverse:pair('reversinglight_'),plate:!!rear,combined:pair('taillight_')};
+  // The native brake action can target either pair of joints. Writing both
+  // profiles would activate a second emitter on the same strip.
+  assert(!flags.sharedBrake||flags.tail&&!flags.brake,'invalid shared brake targets');
   const selected=Object.keys(PROFILES).filter(k=>flags[k]).map(k=>PROFILES[k]);
   if(!selected.length)return null;
   const sources=[];
@@ -104,6 +107,8 @@ function decode(m,id,part,spec,context){
   assert(selected.length>0&&selected.includes(PROFILES.tail)===selected.includes(PROFILES.combined),
     'missing tail light combination');
   assert.deepEqual(selected,Object.values(PROFILES).filter(k=>selected.includes(k)),'unsupported light profile');
+  assert(!selected.includes(PROFILES.sharedBrake)||selected.includes(PROFILES.tail)&&!selected.includes(PROFILES.brake),
+    'invalid shared brake profile');
   const result={...controls(selected),sources:[]};
   assert.deepEqual(list(reg,32),result.mix,'wrong light combination');
   assert.deepEqual(list(reg,48),result.switches,'wrong light action list');

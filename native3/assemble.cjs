@@ -160,7 +160,11 @@ async function build(input,spec,update=()=>{}){
   for(const [name,bytes] of Object.entries(files)){
     summary.resources[name]={bytes:bytes.length,sha256:await V.io.digest(bytes)};
   }
-  const saved={...spec};
+  // Preserve authored selections. Record resolved build modes so reading an
+  // archive never depends on the defaults of a newer editor.
+  const saved={...spec,rearLampMode:m.lamps.rearLampMode};
+  if(m.lamps.style==='surface'&&saved.lampOutput===undefined)
+    saved.lampOutput={control:m.lamps.controlMode,uv:m.lamps.surfaceUV};
   if(typeof input!=='string'&&input.splits?.length&&!input.cuts?.length)saved.splits=input.splits;
   files['settings.json']=utf8(JSON.stringify(saved,null,2));
   files['report.json']=utf8(JSON.stringify(summary,null,2));

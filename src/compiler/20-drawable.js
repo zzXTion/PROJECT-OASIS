@@ -69,6 +69,7 @@
           ...(source.nativePaint?{nativePaint:true}:{}),
           ...(source.sourceLens?{sourceLens:true}:{}),
           ...(lightUV?{lampUV:lightUV}:{}),
+          ...(lamp&&source.surfaceUV==='mapped'?{surfaceUV:'mapped'}:{}),
           name,member,id,material,damage,cabinFinish,liveryInk,pane,paneSide,lampU:lamp,lampName,lampHousing:source.lampHousing,lampLens:source.lampLens});
       }
     }

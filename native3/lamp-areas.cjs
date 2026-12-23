@@ -21,10 +21,10 @@ function capture(model,{selection,edges},view){
   assert(parts.length,'没有选中可见表面，请放大后重新圈选。');
   return {view,parts};
 }
-function compile(model,coords,area,style='surface',queue,surfacePitch=.024){
+function compile(model,coords,area,style='surface',queue,surfacePitch=.024,merged=false,refine=style==='surface'){
   const byId=new Map(model.parts.map(p=>[p.id,p]));
   assert(object(area)&&Number.isInteger(area.spacing)&&area.spacing>=8&&area.spacing<=80&&
-    Array.isArray(area.patches)&&area.patches.length>=1&&area.patches.length<=12,bad);
+    Array.isArray(area.patches)&&area.patches.length>=1&&area.patches.length<=(merged?24:12),bad);
   // Dot spacing stays in the saved selection for switching back. Do not
   // change continuous tessellation when editing a hidden dot-mode value.
   const pitch=style==='dots'?area.spacing/1000:surfacePitch;
@@ -116,9 +116,10 @@ function compile(model,coords,area,style='surface',queue,surfacePitch=.024){
     else strips.expose([item],model.parts,coords);
     return fill;
   }
-  const line=aligned&&strips.centerline(original,front,style==='dots'?pitch:.010);
-  // Never spend more than the existing patch's face budget.
-  if(line&&line.faces<=triangles.length)return finish(line);
+  const line=aligned&&strips.centerline(original,front,style==='dots'?pitch:.010,refine);
+  // Dense strips share the whole vehicle budget. On overflow build() falls
+  // back to the original per-patch budget before coarsening other panels.
+  if(line&&(refine||line.faces<=triangles.length))return finish(line);
   // Each address is a real corner of an emitted triangle. All triangles
   // remain lit, including the spaces between neighbouring control stations.
   const cells=new Map(),points=[],positions=[],normals=[],indices=[],stations=[],uv=[];
@@ -140,24 +141,25 @@ function compile(model,coords,area,style='surface',queue,surfacePitch=.024){
     positions:new Float32Array(positions),normals:new Float32Array(normals),
     indices:new Uint32Array(indices),stations,lampUV:new Float32Array(uv)});
 }
-function build(model,coords,areas,types,style='surface'){
+function build(model,coords,areas,types,style='surface',shared=false){
   if(areas===undefined)return {};
   assert(object(areas)&&Object.keys(areas).every(k=>types.includes(k)),bad);
   // A large older selection may only fit at a coarser tessellation.
   // Retain its outline without requiring a hidden dot spacing adjustment.
   if(style==='surface'){
-    for(const pitch of [.024,.048]){
-      try{return batch(model,coords,areas,style,pitch)}
+    for(const [pitch,refine] of [[.024,true],[.024,false],[.048,false]]){
+      try{return batch(model,coords,areas,style,pitch,shared,refine)}
       catch(error){if(error.message!==dense)throw error}
     }
   }
-  return batch(model,coords,areas,style,.080);
+  return batch(model,coords,areas,style,.080,shared,false);
 }
-function batch(model,coords,areas,style,pitch){
+function batch(model,coords,areas,style,pitch,shared,refine){
   const fills={},queue=[];
   let faces=0;
   for(const [name,area] of Object.entries(areas)){
-    const data=compile(model,coords,area,style,queue,pitch);
+    const data=compile(model,coords,area,style,queue,pitch,shared&&name.startsWith('taillight_'),
+      refine&&/^(headlight|taillight|brakelight)_[lr]$/.test(name));
     faces+=data.faces;
     assert(faces<=limit,dense);
     fills[name]=data;
@@ -165,9 +167,9 @@ function batch(model,coords,areas,style,pitch){
   strips.expose(queue,model.parts,coords);
   return fills;
 }
-function attach(lamps,model,coords,parts,settings,types){
+function attach(lamps,model,coords,parts,settings,types,shared=false){
   if(!settings.lampAreas)return;
-  const fills=build(model,coords,settings.lampAreas,types,settings.lampStyle),report={};
+  const fills=build(model,coords,settings.lampAreas,types,settings.lampStyle,shared),report={};
   for(const [name,fill] of Object.entries(fills)){
     assert(!Object.hasOwn(settings.lamps??{},name)&&!Object.hasOwn(settings.extraJoints??{},name),bad);
     const owner=parts.find(p=>p.id===fill.dominant||p.originId===fill.dominant);

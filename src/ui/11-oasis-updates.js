@@ -4,6 +4,8 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['0.16.17',t('整条尾灯随刹车增亮','Full-width brake lighting'),
+    t('连续灯带的发光点更密。默认合并同侧尾灯与刹车灯选区，开灯时整条亮起，刹车时整条增亮。可在灯光面板切回「分开点亮」。已安装的车需重新生成并入库。','Continuous strips use more closely spaced lights. By default the tail and brake areas on each side light up together and brighten under braking. Choose separate control in Lights to keep them independent. Rebuild and reinstall existing cars to apply the change.')],
    ['0.16.16',t('更换 VODKA 时继承存档','Carry saves over to a new VODKA launcher'),
     t('一键配置会显示同一游戏目录下其他车库的最新剧情进度。核对版本和时间后选择复制，两个车库之后各自保存。已有进度默认保留。','Quick setup shows the latest story save in other garages for the same game folder. Check the version and time before copying. Each garage saves separately. Existing progress is kept by default.')],
    ['0.16.15',t('加入 Fluxer 社区','Join the Fluxer community'),
