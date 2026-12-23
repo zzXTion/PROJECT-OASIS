@@ -83,7 +83,7 @@
      ${!direct&&needsSoundSetup&&!locked?'<p class="dw-warn">自定义录音需要独立试车配置和已启用的工坊菜单。</p>'+btn('fixprofile','检查设置','settings-2','wide'):''}
      ${result.lamps?'<div class="dw-detail">灯光文件 '+tag(esc(result.lamps),'green')+'</div><p>使用同一份灯光文件的车包只能同时启用一份。切换前请先停用原车包。</p>':''}
      ${result.badges?'<div class="dw-detail">内饰、车标与涂装贴图 '+tag('彩色、法线和三档依赖已核对','green')+'</div>'+
-       (direct?'<p>贴图需要游戏资源和贴图加载组件。请在游戏中确认实际外观。</p>':'<p>仅在独立试车配置安装。工坊会启用内置贴图加载组件，首次可能复制约 197 MiB 的原车贴图库。停用最后一辆带贴图的车会移除该组件。</p>'):''}
+       (direct?'<p>贴图需要游戏资源和贴图加载组件。请在游戏中确认实际外观。</p>':'<p>仅在独立试车配置安装。工坊会启用内置贴图加载组件，首次可能复制约 186 MiB 或 197 MiB 的车辆贴图库。停用最后一辆带贴图的车会移除该组件。</p>'):''}
      ${context?.store.data.built?.receipt?.length?`<details><summary>三档已回读的修改</summary>${context.store.data.built.receipt.map(t=>'<p>'+esc(t)+'</p>').join('')}</details>`:''}
      ${result.updating?'<p class="dw-warn">车库已包含此车型。更新前将保存上一版。</p>':''}
      ${[...alerts].map(s=>`<p class="dw-warn">${esc(s)}</p>`).join('')}

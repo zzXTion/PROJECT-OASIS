@@ -42,9 +42,15 @@ function surface(lamps,parts,name,anchors){
     faces.push(tri);
   }
   const span=hi.map((x,i)=>x-lo[i]),axis=span[0]>=span[2]?0:2;
+  // Multiple depth layers may cover the same small lens. Its apparent
+  // width cannot exceed the transverse extent of its projected bounds.
   if(!faces.length||span[axis]<.06||span[axis]>1.6||span[1]>.85||
-    projected<.00004||projected>.07||projected/span[axis]>.11)return;
-  return {faces,lo,hi,axis,dir};
+    projected<.00004||projected>.07||Math.min(span[2-axis],projected/span[axis])>.11)return;
+  return {faces,lo,hi,axis,dir,projected};
+}
+function followsEmitter(anchors,points,faces){
+  return anchors.every(a=>points.some(p=>dist2(a,p)<.035**2)||
+    faces.some(tri=>tri.some(q=>dist2(a,q)<.008**2)));
 }
 // Intersect the actual triangles with equally spaced planes. Each connected
 // interval gets its own centre. In a thick lens choose the outermost surface,
@@ -108,8 +114,7 @@ function sample(mesh,anchors,pitch=mesh.dir<0?.0055:.008){
   if(!sweep(axis,false)||!sweep(2-axis,true)||points.length<(anchors?6:2))return;
   // A manual light moved away from its LED is an explicit point. A point
   // placed on the back or edge of the same housing can still guide a strip.
-  if(anchors&&!anchors.every(a=>points.some(p=>dist2(a,p)<.035**2)||
-    faces.some(tri=>tri.some(q=>dist2(a,q)<.008**2))))return;
+  if(anchors&&!followsEmitter(anchors,points,faces))return;
   return {points,cuts};
 }
 // Sample between neighbouring sections of the original centreline. Doing a
@@ -169,7 +174,10 @@ function tessellate(mesh,samples,offset=mesh.dir*.0025){
   for(const tri of faces){
     const pieces=[tri];
     for(const {q,index} of cuts.get(tri)??[]){
-      const j=pieces.findIndex(t=>t.every((a,i)=>dir*det(a,t[(i+1)%3],q)<=1e-12));
+      // A cut on an edge creates a zero-area child. Later samples along
+      // that edge must be inserted into a real triangle that will survive.
+      const j=pieces.findIndex(t=>Math.abs(det(...t))>1e-12&&
+        t.every((a,i)=>dir*det(a,t[(i+1)%3],q)<=1e-12));
       if(j<0)return;
       const [a,b,c]=pieces[j];
       pieces[j]=[a,b,q];pieces.push([b,c,q],[c,a,q]);bound.set(q,index);
@@ -200,10 +208,64 @@ function tessellate(mesh,samples,offset=mesh.dir*.0025){
     normals:Float32Array.from(normals),indices:Uint32Array.from(indices),stations,lampUV:Float32Array.from(uv),
     faces:indices.length/3,areaMm2:Math.round(area*1e6)};
 }
+// A round lens can pass the strip test with just the four narrow tips at
+// the rim. Check area coverage, not the number of hits or mesh vertices.
+// Three interior samples per triangle also work on coarse two-face panels.
+function coversPanel(faces,points){
+  let area=0,missed=0;
+  for(const t of faces){
+    const size=Math.abs(det(...t));
+    area+=size;
+    const x=t[0][0]+t[1][0]+t[2][0],z=t[0][2]+t[1][2]+t[2][2];
+    for(const v of t){
+      const u=(x+3*v[0])/6,w=(z+3*v[2])/6;
+      if(!points.some(p=>(p[0]-u)**2+(p[2]-w)**2<=.010**2))missed+=size/3;
+    }
+  }
+  return missed<=area*.1;
+}
+// A staggered grid in the author's view keeps density independent of GLB
+// triangulation. Each accepted sample is a barycentric point on the nearest
+// selected face, including depth and UVs. Never span a hole or a cut edge.
+function panelSamples(mesh,pitch){
+  const {faces,lo,hi}=mesh,rows=new Map();
+  const projected=Math.min((hi[0]-lo[0])*(hi[2]-lo[2]),faces.reduce((s,t)=>s+Math.abs(det(...t))/2,0));
+  const step=Math.max(pitch,Math.sqrt(projected/(320*Math.sqrt(.75))));
+  const rise=step*Math.sqrt(.75),cx=(lo[0]+hi[0])/2,cz=(lo[2]+hi[2])/2;
+  let work=0;
+  for(const tri of faces){
+    const [a,b,c]=tri,d=det(a,b,c);
+    if(Math.abs(d)<1e-12)continue;
+    const min=Math.min(a[0],b[0],c[0]),max=Math.max(a[0],b[0],c[0]);
+    const bottom=Math.ceil((Math.min(a[2],b[2],c[2])-cz)/rise);
+    const top=Math.floor((Math.max(a[2],b[2],c[2])-cz)/rise);
+    for(let j=bottom;j<=top;j++){
+      const z=cz+j*rise,base=cx+(j&1)*step/2;
+      const start=Math.ceil((min-base)/step),end=Math.floor((max-base)/step);
+      work+=1+Math.max(0,end-start+1);
+      if(work>120000)return;
+      for(let i=start;i<=end;i++){
+        const p=[base+i*step,0,z],u=det(a,p,c)/d,v=det(a,b,p)/d;
+        if(u<0||v<0||u+v>1)continue;
+        const q=a.map((x,k)=>x+u*(b[k]-x)+v*(c[k]-x));
+        const key=j+'/'+i,prior=rows.get(key);
+        if(!prior||(q[1]-prior.q[1])*mesh.dir>0)rows.set(key,{tri,q});
+        if(rows.size>512)return;
+      }
+    }
+  }
+  if(rows.size<2)return;
+  const points=[],cuts=new Map();
+  for(const {tri,q} of rows.values()){
+    if(!cuts.has(tri))cuts.set(tri,[]);
+    cuts.get(tri).push({q,index:points.length});
+    points.push(q.slice(0,3));
+  }
+  return {points,cuts};
+}
 // A hand-drawn patch is already offset. Project it into its own camera
-// frame so the same strip sampler works for side lights and tilted views.
-// Broad panels and conflicting views retain the area sampler.
-function centerline(triangles,view,pitch,refine=false){
+// frame so the same samplers work for side lights and tilted views.
+function centerline(triangles,view,pitch,refine=false,panelPitch=0){
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const [x,y,z]=view,h=Math.hypot(x,y);
   const u=h>1e-8?[y/h,-x/h,0]:[1,0,0],w=[u[1]*z,-u[0]*z,u[0]*y-u[1]*x];
@@ -217,12 +279,16 @@ function centerline(triangles,view,pitch,refine=false){
     return [...q,.5+p[0]/9,.5-p[2]/9];
   }));
   const axis=hi[0]-lo[0]>=hi[2]-lo[2]?0:2;
-  if(hi[axis]-lo[axis]<2*pitch||faces.some(t=>det(...t)>1e-10))return;
-  const mesh={faces,lo,hi,axis,dir:1},samples=sample(mesh,null,pitch);
+  if(faces.some(t=>det(...t)>1e-10))return;
+  const mesh={faces,lo,hi,axis,dir:1};
+  let samples=hi[axis]-lo[axis]>=2*pitch&&sample(mesh,null,pitch);
+  const panel=panelPitch&&(!samples||!coversPanel(faces,samples.points));
+  if(panel)samples=panelSamples(mesh,panelPitch);
   if(!samples)return;
-  const dense=refine?refineStrip(mesh,samples,pitch):samples;
+  const dense=refine&&!panel?refineStrip(mesh,samples,pitch):samples;
   const fill=tessellate(mesh,dense,0)??(dense!==samples&&tessellate(mesh,samples,0));
   if(!fill)return;
+  if(panel)fill.panel=true;
   const restore=(v,i=0)=>{
     const a=v[i],b=v[i+1],c=v[i+2];
     for(let k=0;k<3;k++)v[i+k]=a*u[k]+b*view[k]+c*w[k];
@@ -336,6 +402,11 @@ function expose(items,parts,coords){
   for(const {fill,front,view} of items){
     const {points,visible}=fill;
     const keep=visible.flatMap((ok,i)=>ok?[i]:[]);
+    // A recessed hand-drawn panel can have a clear frontal view and a lip
+    // across its upper sight line. Keep frontal coverage if that lip alone
+    // would erase most of the light. Never restore a front-blocked point.
+    if(fill.panel&&front.length>=4&&keep.length*3<front.length)
+      keep.splice(0,keep.length,...front.sort((a,b)=>a-b));
     // A recessed projector needs one real anchor, not a row of coronas
     // shining through the hood. Keep its full selected luminous surface.
     if(!keep.length){
@@ -361,9 +432,22 @@ function fit(lamps,parts,name,anchors,queue,refine=true){
   const mesh=surface(lamps,parts,name,anchors);
   if(!mesh)return;
   const samples=sample(mesh,anchors);
-  const dense=samples&&refine&&/^(headlight|taillight|brakelight)_[lr]$/.test(name)?
-    refineStrip(mesh,samples,mesh.dir<0?.0055:.008):samples;
-  const fill=samples&&(tessellate(mesh,dense)??(dense!==samples&&tessellate(mesh,samples)));
+  const continuous=refine&&/^(headlight|taillight|brakelight)_[lr]$/.test(name);
+  let fill;
+  // The same wide lens may be a dedicated emitter in the GLB, without
+  // a painted area. Keep thin LEDs on their original fitted centreline.
+  if(continuous&&mesh.projected/(mesh.hi[mesh.axis]-mesh.lo[mesh.axis])>.025&&
+      (!samples||!coversPanel(mesh.faces,samples.points))){
+    const grid=panelSamples(mesh,.0048);
+    if(grid&&followsEmitter(anchors,grid.points,mesh.faces)){
+      fill=tessellate(mesh,grid);
+      if(fill)fill.panel=true;
+    }
+  }
+  if(!fill&&samples){
+    const dense=continuous?refineStrip(mesh,samples,mesh.dir<0?.0055:.008):samples;
+    fill=tessellate(mesh,dense)??(dense!==samples&&tessellate(mesh,samples));
+  }
   if(fill){
     const item={fill,view:[0,mesh.dir,0]};
     if(queue)queue.push(item);

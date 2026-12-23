@@ -126,9 +126,9 @@ namespace Workshop {
                 internal readonly string Key,Addition;
                 internal bool Added;
                 readonly List<KeyValuePair<int,int>> spans=new List<KeyValuePair<int,int>>();
-                internal Atlas(string key,string number,string map) {
+                internal Atlas(string key,int slot,string file) {
                     Key=key;
-                    Addition="adding "+key+" (texture "+number+") from "+number+"-roma-"+map+".dgtex: 16777216 bytes at address ";
+                    Addition="adding "+key+" (texture "+slot.ToString(CultureInfo.InvariantCulture)+") from "+file+": 16777216 bytes at address ";
                 }
                 internal void Read(Match match) {
                     if(!Added || !Same.Equals(Key,match.Groups[1].Value))return;
@@ -148,7 +148,7 @@ namespace Workshop {
                 }
             }
             static readonly Regex AtlasRead=new Regex(@"^read ([a-fA-F0-9]{16}): bytes ([0-9]{1,8})-([0-9]{1,8}) of its data$");
-            internal static object Textures(Report d,DateTime appliedUtc) {
+            internal static object Textures(Report d,DateTime appliedUtc,int poolRows) {
                 DateTime start=Started(d);
                 if(start==DateTime.MinValue || start<appliedUtc)return null;
                 string root=d.pair.runner;
@@ -158,8 +158,9 @@ namespace Workshop {
                 const string pool=TexturePools.Vehicles;
                 int i=Array.FindLastIndex(lines,s=>s.StartsWith(plugin,StringComparison.Ordinal));
                 if(i<0)return null;
-                var color=new Atlas("FFFEE626878DB74C","790","color");
-                var normal=new Atlas("FFFF56E7C92D3D03","791","normal");
+                // The filenames are fixed. The first added texture follows the base pool.
+                var color=new Atlas("FFFEE626878DB74C",poolRows,"790-roma-color.dgtex");
+                var normal=new Atlas("FFFF56E7C92D3D03",poolRows+1,"791-roma-normal.dgtex");
                 bool game=false,folder=false,vehiclePool=false,mounted=false,finished=false;
                 for(++i;i<lines.Length;i++){
                     var line=lines[i];
@@ -253,8 +254,8 @@ namespace Workshop {
                 return mounted?"Roma 资源已挂载，尚无游戏注册确认":"";
             }
         }
-        static object TextureEvidence(Report d,DateTime appliedUtc) {
-            try{return VehicleSession.Textures(d,appliedUtc);}
+        static object TextureEvidence(Report d,DateTime appliedUtc,int poolRows) {
+            try{return VehicleSession.Textures(d,appliedUtc,poolRows);}
             catch(Exception){return null;}
         }
         static string VehicleEvidence(Report d,string key,DateTime appliedUtc) {

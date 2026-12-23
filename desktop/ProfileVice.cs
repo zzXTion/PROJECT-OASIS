@@ -41,6 +41,13 @@ namespace Workshop {
                 return GetFileInformationByHandle(fs.SafeFileHandle,out info) && info.Links==1 &&
                     (info.Attr&(uint)FileAttributes.ReparsePoint)==0;
             }
+            // An original game asset can be shared between local installations.
+            // Only use on a read-only handle whose complete contents are pinned.
+            internal static bool ReadOnlyGameAsset(FileStream fs) {
+                FileInfoNative info;
+                return fs.CanRead && !fs.CanWrite && GetFileInformationByHandle(fs.SafeFileHandle,out info) &&
+                    info.Links>=1 && (info.Attr&(uint)(FileAttributes.Directory|FileAttributes.ReparsePoint))==0;
+            }
             internal static byte[] Read(string path,int limit,bool active=false) {
                 Require(IsFile(path),"菜单文件不存在或路径含有链接。");
                 using(var fs = new FileStream(path,FileMode.Open,FileAccess.Read,active?FileShare.ReadWrite|FileShare.Delete:FileShare.Read)) {

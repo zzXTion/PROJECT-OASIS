@@ -20,6 +20,8 @@
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
 
+**New in [1.0.0](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.0.0)** · Round and wide lenses get more even light coverage. In **Lights**, choose a function and select **Edit light sources** to add, remove, drag or mirror emitters. Use **Precise values** to move a point by millimetres, or **Restore layout** to return to the original selection.
+
 [![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](site/guide/images/en/showroom.jpg)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
 
 ## Where to start
@@ -50,7 +52,9 @@ The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the 
 
 When switching VODKA versions, **Quick setup** can copy a recent save from another garage for the same game folder. Check the source and timestamp before copying. Existing progress is kept by default. The garages save independently after the copy.
 
-The bundled AEON E uses the updated light strips and full-strip braking. To update an installed add-on, save your edits and close the game. Rebuild with the original ID (`tushek_aeon_e` for the sample), add the build to your garage and restart the game.
+The bundled AEON E uses continuous light strips and full-strip braking. To update an installed add-on, save your edits and close the game. Rebuild with the original ID, add the build to your garage and restart the game.
+
+OASIS recognises both the original 186 MiB and extended 197 MiB vehicle texture pools for game build 1.0.2.1. If a textured vehicle previously failed at **Add to garage**, try again with 1.0.0. Keep your existing game files.
 
 **VODKA is the only launcher we have tested on a real installation.** Our checks for LARP and other launchers cover detection in simulated folders. Finding the right files does not guarantee that vehicles will load in game.
 

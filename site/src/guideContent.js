@@ -84,6 +84,17 @@ export const chapters=[
       ['如果刹车灯有独立灯位，选「分开点亮」。切换模式会保留原选区。转向灯和倒车灯始终单独设置，点阵灯的间距也可以单独调。',
        'For dedicated brake lights, choose Separate. Switching modes keeps both selections. Indicators and reverse lights stay independent. In Dot matrix mode, use Spacing to adjust the distance between LEDs.']
     ],['图中只高亮了正在编辑的左尾灯。要让整条灯带随刹车增亮，请保留尾灯和刹车灯两项功能。单独停用其中一项会让车辆改用分开控制。','The picture highlights only the left tail light currently being edited. Keep both tail and brake functions enabled for full-strip braking. Disabling just one function switches the vehicle to separate controls.']),
+    panel('sources',['编辑光源','Edit light sources'],[
+      ['选「左近光」和「连续灯面」，放大车头。1.0.0 会沿窄灯带排点，在圆灯和宽灯面的中间也铺上光源。「编辑光源」旁的数字是当前灯组的光源数。',
+       'Choose Left low beam and Continuous, then zoom in on the front. Version 1.0.0 follows the centre of narrow strips and fills the middle of round and wide lenses. The number beside Edit light sources is the count for this function.'],
+      ['点「编辑光源」。点选橙点，或从「当前灯点」列表选择一个点，再拖动手柄。展开「精确输入」按毫米调整位置。X、Y、Z 的正方向分别是向右、向前、向上。',
+       'Choose Edit light sources. Click an orange point or choose one from Selected point, then drag the handle. Open Precise values to adjust the position in millimetres. Positive X moves right, Y moves forward and Z moves up.'],
+      ['点「添加光源」，再用「在车上点选」放到灯罩上。选中多余的点后用「删除光源」移除，删掉最后一个点会关闭该灯组。左右对称时，用「镜像到对侧」复制整组灯位。',
+       'Choose Add source, then Pick on model to place it on the lens. Select an unwanted source and choose Remove. Removing the last one turns that function off. For symmetrical lights, Mirror side copies the entire layout to the opposite side.'],
+      ['「撤销」只退回上一步。「恢复原布局」会清除这组的手动光源，找回之前的选区或自动灯位。想保留手动布局，直接「保存作品」即可。',
+       'Undo reverses the last change. Restore layout discards the manual sources for this function and brings back the previous area or automatic positions. To keep your manual layout, choose Save project.']
+    ],['图中选中的是左近光的第 43 个光源。光源位置决定灯面哪里发亮。要调整照在路面上的光束方向，请改「外偏角」和「俯仰角」。',
+       'The example shows point 43 on the left low beam. Source positions control where the lens lights up. To aim the beam on the road, adjust Spread and Pitch.']),
     panel('exhaust',['排气','Exhaust'],[
       ['切到「排气」。图中电动车用「关闭」。燃油车可先试「自动」，再按实际管口数选 1、2 或 4 个。',
        'Open Exhaust. The electric sample uses Off. For a combustion engine, try Auto first, or set Outlet count to 1, 2 or 4 to match the actual pipes.'],
@@ -167,6 +178,8 @@ export const chapters=[
        'Coming from the browser? Use Open project to load your latest .oasis. Check the paint and ID. For a fresh exercise, Edit sample is also available in the Windows app.'],
       ['在 Windows 版重新「生成并检查」。如果刚才就在此处完成生成，直接展开「独立新增」，确认是否保留本机可编辑副本。',
        'Run Build & check in the Windows app. If the current build is already complete there, open Add new and choose whether to keep an editable copy on this device.'],
+      ['带贴图的车辆入库时，工坊会自动校验原版（约 186 MiB）或扩展版（约 197 MiB）车辆贴图库。若提示校验失败，检查提示中的 ttdb_vehicles.ttpf 路径和车库所选的游戏目录，无需手动替换游戏文件。',
+       'For cars with custom textures, OASIS checks the original vehicle texture pool (about 186 MiB) or the extended one (about 197 MiB) automatically. If verification fails, check the ttdb_vehicles.ttpf path in the message and the game folder selected in My Garage. Keep your existing game files.'],
       ['点「将成品加入车库」。如果已选择自动入库，等待完成提示。先确认成品已加入，再关闭编辑器。',
        'Choose Add this build to garage. If automatic installation is selected, wait for confirmation. Check that the build was added before closing the editor.']
     ],['升级工具会保留车库中的成品。要让已安装的独立车采用新版灯光，请先保存改动并退出游戏，沿用原 ID 重新生成、入库，再启动游戏。想保留两版对照时，给新车换一个 ID。','Updating the app keeps your installed cars. To apply the new lighting to an add-on, save your edits, close the game, rebuild with the same ID and add the car to the garage again. Restart the game. Use a different ID to keep both versions.']),

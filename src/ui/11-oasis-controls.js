@@ -252,7 +252,9 @@
         outletSummary.textContent=f('info').textContent;
       }
       context.textContent=name==='lamps'?
-        (root.dataset.lampStyle==='dots'&&root.dataset.lampMode==='area'?
+        (root.dataset.lampMode==='sources'?
+          t('点选橙点后拖动，或在「精确输入」中改坐标。新增光源后可在车上点选位置。','Select an orange point and drag it, or edit its coordinates in Precise values. Use Pick on model to place a new source.'):
+        root.dataset.lampStyle==='dots'&&root.dataset.lampMode==='area'?
           t('橙色圆点是灯珠。放大查看间距。','Orange dots show the LEDs. Zoom in to check their spacing.'):
         root.dataset.lampStyle==='dots'&&root.dataset.lampMode==='strip'?
           t('橙色圆点沿灯带排列。拖动控制点可重新定位。','Orange dots follow the strip. Drag a control to reposition it.'):

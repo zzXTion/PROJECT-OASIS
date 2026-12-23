@@ -1,4 +1,12 @@
-# PROJECT OASIS 0.16.17 for Windows x64
+# PROJECT OASIS 1.0.0 for Windows x64
+
+**Edit light sources**
+
+In **Lights**, select a function. Continuous lighting now fills wide lenses as well as narrow strips. Choose **Edit light sources** to see the individual emitters. Select an orange point or use the list. Drag the selected handle, choose **Pick on model**, or enter millimetres under **Precise values**.
+
+Use **Add source**, **Remove**, **Undo** and **Mirror side** to adjust the layout. Removing the last point switches off that function. Projects retain your changes. **Restore layout** discards the edits for that function and brings back its previous selection. Beam aim controls road illumination separately. Rebuild and reinstall an independent car with its existing ID, then restart the game.
+
+OASIS now supports the original 1.0.2.1 vehicle texture pool and the extended pool. Keep your own game files. If a build previously failed at the garage step, use this version to add the vehicle again.
 
 The full tail strip now doubles as the brake light by default. Choose separate control in Lights to keep independent areas. Existing garage cars retain their original lights until you rebuild and reinstall them.
 
@@ -87,7 +95,7 @@ Open your launcher from **My Garage**. OASIS starts the selected executable in i
 
 Basic replacements use the configured VISE 0.9.0 stream folder. Independent vehicles and original textures also require the complete 1.0.2.1 game files. Independent vehicles need startup registration, file overrides and streaming, with `plugins`, `mods/stream`, and either `mods` or `mods/rpf` for loose files. The workshop reads the local game catalogs to merge registration and handling. It stops on conflicts with unrelated mods. Disable independent cars before changing a legacy package that supplies a shared table, then rebuild the independent set.
 
-Original textures require the supported VISE 0.9.0 core and `plugins/vise-textures.asi`. OASIS checks the vehicle texture index under the host or its sibling game directory. If needed, it can copy the verified index from your game to a separate host (about 197 MiB) and install the bundled texture provider. It leaves existing conflicting files untouched.
+Original textures require the supported VISE 0.9.0 core and `plugins/vise-textures.asi`. OASIS checks the vehicle texture index under the host or its sibling game directory. If needed, it can copy the verified index from your game to a separate host (about 186 MiB for the original pool or 197 MiB for the extended pool) and install the bundled texture provider. It leaves existing conflicting files untouched.
 
 With auto-sync enabled, saving and changing vehicles updates `%LOCALAPPDATA%\VehicleForge\addons.tsv` for this Windows account. If the host redirects LOCALAPPDATA, use **Change folder** to select its data root or its VehicleForge subfolder before saving. Existing files are backed up beside the index. The VISE menu accepts up to 256 entries. Unrelated entries remain in the list even if their vehicles belong to another host. Use **Check registration** in the active game. Disable unwanted vehicles and sync before changing profiles.
 

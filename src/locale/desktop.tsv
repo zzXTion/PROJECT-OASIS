@@ -132,7 +132,7 @@ VISE 加载设置	VISE loading settings
 使用同一份灯光文件的车包只能同时启用一份。切换前请先停用原车包。	Only one package using the same lighting file can be active at a time. Disable the current package before switching.
 内饰、车标与涂装贴图	Interior, badge and livery textures
 彩色、法线和三档依赖已核对	Color maps, normal maps and dependencies verified at all three detail levels
-仅在独立试车配置安装。工坊会启用内置贴图加载组件，首次可能复制约 197 MiB 的原车贴图库。停用最后一辆带贴图的车会移除该组件。	Install only in a separate test profile. PROJECT OASIS will enable its texture loader and may copy about 197 MiB of stock textures on first use. Disabling the last vehicle with textures removes the loader.
+仅在独立试车配置安装。工坊会启用内置贴图加载组件，首次可能复制约 186 MiB 或 197 MiB 的车辆贴图库。停用最后一辆带贴图的车会移除该组件。	Install only in a separate test profile. PROJECT OASIS will enable its texture loader and may copy the original (186 MiB) or extended (197 MiB) vehicle texture pool on first use. Disabling the last vehicle with textures removes the loader.
 车库已包含此车型。更新前将保存上一版。	This vehicle is already in My Garage. PROJECT OASIS will save the current version before updating.
 在设置中选择预热方式和存档，确认后会自动重新检查此车。	Choose a shader warm-up option and save file in Settings. PROJECT OASIS will check the vehicle again when you confirm.
 新增车沿用所选参考车的操控与零件关联。安装会重建独立配置的启动目录和菜单，刷车和驾驶仍需进游戏验证。	Add-ons inherit handling and part assignments from the selected donor. Installation rebuilds the test profile’s launch directory and menu. Test spawning and driving in game.

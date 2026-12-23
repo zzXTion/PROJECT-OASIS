@@ -116,10 +116,14 @@ function compile(model,coords,area,style='surface',queue,surfacePitch=.024,merge
     else strips.expose([item],model.parts,coords);
     return fill;
   }
-  const line=aligned&&strips.centerline(original,front,style==='dots'?pitch:.010,refine);
+  // Give wide selections their own on-surface grid. Retry at a larger
+  // pitch on budget overflow, retaining the old final fallback for large
+  // saved projects. Dot mode always follows the user's spacing.
+  const panelPitch=style==='surface'&&pitch<.08?pitch/(refine?5:3):0;
+  const line=aligned&&strips.centerline(original,front,style==='dots'?pitch:.010,refine,panelPitch);
   // Dense strips share the whole vehicle budget. On overflow build() falls
   // back to the original per-patch budget before coarsening other panels.
-  if(line&&(refine||line.faces<=triangles.length))return finish(line);
+  if(line&&(refine||line.panel||line.faces<=triangles.length))return finish(line);
   // Each address is a real corner of an emitted triangle. All triangles
   // remain lit, including the spaces between neighbouring control stations.
   const cells=new Map(),points=[],positions=[],normals=[],indices=[],stations=[],uv=[];

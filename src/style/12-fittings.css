@@ -23,6 +23,11 @@
 #nv-fittings[data-lamp-style=surface] #nv-fit-areaTools label{display:none}
 #nv-fit-tools,#nv-fit-mount,#nv-fit-angles,#nv-fit-beam,#nv-fit-lampRows,#nv-fit-xyz{margin-top:10px}
 #nv-fit-actions{grid-auto-columns:1fr;grid-template-columns:none;grid-auto-flow:column}
+#nv-fit-sourceTools{display:flex;gap:6px;margin-top:8px}
+#nv-fittings #nv-fit-sources{flex:1;font-weight:600;border-color:var(--os-sun,#cf8151);color:var(--os-sun,#ffac75);background:transparent}
+#nv-fittings #nv-fit-sources[aria-pressed=true]{background:var(--os-sun,#ffac75);color:var(--os-print,#21150e)}
+#nv-fittings[data-lamp-mode=sources] #nv-fit-actions{grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#nv-fittings[data-lamp-mode=sources] #nv-fit-mirror{grid-column:1/-1}
 #nv-fit-status{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;margin:4px 0;color:#c5d0da}
 #nv-fit-status button{border:none;color:#ffab8e;background:none;padding:3px 0;font-size:12px}
 #nv-fittings #nv-fit-pick{border:1px solid #8f5846;color:#ffae92;background:#352821}

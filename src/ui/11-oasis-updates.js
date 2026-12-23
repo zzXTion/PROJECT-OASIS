@@ -4,6 +4,10 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['1.0.0',t('灯面覆盖和手动光源','Improved light coverage and editable sources'),
+    t('圆灯和宽灯面的光源分布更均匀。在灯光面板选择灯组，点「编辑光源」即可增删、拖动、精确定位或镜像。可随时恢复原布局。已安装的车需按原 ID 重新生成并入库。兼容原版和扩展车辆贴图库。','Wide and round lenses now have more even coverage. In Lights, select a light function and choose Edit light sources to add, remove, move or mirror emitters. You can restore the original layout. Rebuild and reinstall existing cars under the same ID. Both original and extended vehicle texture pools are supported.')],
+   ['0.16.18',t('兼容原版与扩展车辆贴图库','Support for original and extended vehicle textures'),
+    t('修复使用原版 1.0.2.1 时，带贴图的车辆生成成功却无法加入车库的问题。工坊会自动识别约 186 MiB 的原版库和约 197 MiB 的扩展库，无需手动替换游戏文件。','Fixed a garage error that prevented vehicles with custom textures from being added on a clean 1.0.2.1 installation. OASIS now recognizes both the original 186 MiB pool and the extended 197 MiB pool automatically. You can keep your existing game files.')],
    ['0.16.17',t('整条尾灯随刹车增亮','Full-width brake lighting'),
     t('连续灯带的发光点更密。默认合并同侧尾灯与刹车灯选区，开灯时整条亮起，刹车时整条增亮。可在灯光面板切回「分开点亮」。已安装的车需重新生成并入库。','Continuous strips use more closely spaced lights. By default the tail and brake areas on each side light up together and brighten under braking. Choose separate control in Lights to keep them independent. Rebuild and reinstall existing cars to apply the change.')],
    ['0.16.16',t('更换 VODKA 时继承存档','Carry saves over to a new VODKA launcher'),

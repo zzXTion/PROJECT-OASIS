@@ -22,7 +22,7 @@
   const lampStyles=['surface','dots'];
   const rearLampModes=['combined','separate'];
   function checkSettings(data,max){
-    const {outlets,lamps,plates,beamAim,lampAreas}=data;
+    const {outlets,lamps,plates,beamAim,lampAreas,lampSources}=data;
     if(data.lampStyle!==undefined&&!lampStyles.includes(data.lampStyle))
       throw Error(t('灯光样式无效。','Invalid light style.'));
     if(data.rearLampMode!==undefined&&!rearLampModes.includes(data.rearLampMode))
@@ -37,9 +37,9 @@
       !outlets.every(p=>record(p)&&vector(p.position)&&
         (p.direction===undefined||vector(p.direction)&&Math.hypot(...p.direction)>1e-6))))
       throw Error(t('排气数量、位置或方向无效。','Invalid exhaust count, position or direction.'));
-    if(lamps!==undefined&&(!record(lamps)||Object.entries(lamps).some(([k,v])=>
-      !Object.hasOwn(labels(),k)||!Array.isArray(v)||v.length>2048||!v.every(vector))||
-      Object.keys(labels()).reduce((n,k)=>n+(lamps[k]?.length??1),0)>16384))
+    if([lamps,lampSources].some(table=>table!==undefined&&(!record(table)||Object.entries(table).some(([k,v])=>
+      !Object.hasOwn(labels(),k)||!Array.isArray(v)||v.length>2048||!v.every(vector))))||
+      Object.keys(labels()).reduce((n,k)=>n+(lampSources?.[k]?.length??lamps?.[k]?.length??1),0)>16384)
       throw Error(t('灯光设置无效，请核对灯位和坐标。','Check the light functions and coordinates.'));
     if(plates!==undefined&&(!record(plates)||Object.entries(plates).some(([k,p])=>
       !['front','rear'].includes(k)||!record(p)||!['game','source','off'].includes(p.mode)||
@@ -86,6 +86,7 @@
       div('drawing',btn('undoArea',t('撤销一点','Undo point')),btn('applyArea',t('填充','Fill')),btn('cancelArea',t('取消','Cancel')))+
       '<p id="nv-fit-guide">'+t('先转到灯面并放大，再拖框或点选轮廓。按回车填充，Esc 取消。','Zoom into the lens first. Drag a box or trace its edges. Enter fills and Esc cancels.')+'</p>'+
       div('areaHistory',btn('popArea',t('移除最后一块','Remove last area')))+
+      div('sourceTools',btn('sources',t('编辑光源','Edit light sources')),btn('undoSource',t('撤销','Undo')))+
       div('plateRows',select('side',t('牌位','Position'),ends),select('mode',t('车牌类型','Plate type'),{source,game,off}))+
       div('pipeRows',number('count',t('排气孔数量','Outlet count'),0,max),select('index',t('当前排气口','Selected outlet')))+
       div('lampRows',select('point',t('当前灯点','Selected point')))+
@@ -103,13 +104,21 @@
     let placement,blocked=[],checkTimer,fitError='',fills={},drawing,starterOutlets,previewCache,visibleSurface;
     const pipe=()=>tab==='outlets',plate=()=>tab==='plates',light=()=>tab==='lamps';
     const key=()=>$(plate()?'side':'lamp').value;
-    const fill=()=>light()?fills[key()]:null;
+    const exact=()=>light()&&Object.hasOwn(manual.lampSources??{},key());
+    const fill=()=>light()&&!exact()?fills[key()]:null;
+    const history=new Map();
+    let editingAxis=null;
     const lampStyle=()=>manual.lampStyle??'surface';
     const rearLampMode=()=>manual.rearLampMode??'combined';
     // Reuse the engine's fitted coverage for both the status and the model.
     // Aiming the beam updates rays, not the underlying light geometry.
     function lampPreview(){
       if(!light()||!entries().length||!dirty()&&auto.lamps.sources[key()]==='estimated')return;
+      if(exact()){
+        const points=entries();
+        if(previewCache?.exact!==points)previewCache={exact:points,result:{points,emitters:points}};
+        return previewCache.result;
+      }
       const name=key(),points=manual.lamps?.[name],area=fill(),style=lampStyle();
       if(previewCache?.name!==name||previewCache.points!==points||previewCache.area!==area||previewCache.style!==style){
         const result=auto.lampPreview(name,manual.lamps,area,style);
@@ -124,7 +133,7 @@
       ctx.viewer()?.surface?.fill(result?.positions,coords.local,result?.points);
     }
     const count=(data,areas)=>Object.keys(lights).reduce((n,k)=>n+
-      (areas[k]?.points.length??data.lamps?.[k]?.length??1),0);
+      (data.lampSources?.[k]?.length??areas[k]?.points.length??data.lamps?.[k]?.length??1),0);
     function compileAreas(data,model,transform,live=true){
       if(!data.lampAreas)return {};
       // During a project restore the full recipe is checked before replacing
@@ -151,11 +160,11 @@
     }
     const entries=()=>{
       if(pipe())return manual.outlets??auto.outlets.items;
-      if(light())return fill()?.points??manual.lamps?.[key()]??auto.lamps.points[key()]??[];
+      if(light())return manual.lampSources?.[key()]??fill()?.points??manual.lamps?.[key()]??auto.lamps.points[key()]??[];
       const side=key(),base=placement?.slots[side]??auto.plates[side],setting=manual.plates?.[side]??{};
       return [{...base,...setting,parent:setting.parent??'auto'}];
     };
-    const dirty=()=>pipe()?!!manual.outlets:!!fill()||Object.hasOwn(manual[tab]??{},key());
+    const dirty=()=>pipe()?!!manual.outlets:exact()||!!fill()||Object.hasOwn(manual[tab]??{},key());
     const front=()=>plate()?key()==='front':light()&&/^(?:headlight|indicator_[lr]f)/.test(key());
     const headlight=()=>light()&&key().startsWith('headlight');
     const oasis=()=>root.classList.contains('oa-fittings');
@@ -213,10 +222,24 @@
       if(!tab)return;
       clear();ctx.release();
     }
+    function clearSources(name){
+      history.delete(name);
+      if(!manual.lampSources)return;
+      delete manual.lampSources[name];
+      if(!Object.keys(manual.lampSources).length)delete manual.lampSources;
+    }
     function save(value){
       if(pipe()){
         if(value===undefined)delete manual.outlets;
         else manual.outlets=value.map(p=>({position:p.position,direction:p.direction??[0,-1,0]}));
+      }else if(exact()){
+        // Point edits are immutable. Keep a short undo list for each light.
+        const list=history.get(key())??[],previous=entries();
+        if(!editingAxis||list.at(-1)?.axis!==editingAxis)
+          list.push({points:previous,index:Math.max(0,Math.min(selected,previous.length-1)),axis:editingAxis});
+        if(list.length>24)list.shift();
+        history.set(key(),list);
+        manual.lampSources[key()]=value;
       }else{
         const group=manual[tab]??={};
         if(value===undefined)delete group[key()];else group[key()]=value;
@@ -252,13 +275,21 @@
     function mirrorLights(){
       const other=key().replace(/_([lr])([fr]?)$/,(_,side,end)=>'_'+(side==='l'?'r':'l')+end);
       if(!Object.hasOwn(lights,other)||fill()||!entries().length)return;
-      if(manual.lampAreas?.[other]){
-        toast(t('另一侧已有圈选灯面。请先到另一侧恢复自动，再镜像灯点。','The opposite light has a painted area. Reset that light before mirroring points.'),true);
+      if(!exact()&&(manual.lampAreas?.[other]||manual.lampSources?.[other])){
+        toast(t('另一侧已有灯面或手动光源。请先在另一侧恢复原布局或恢复自动。','The opposite light already has an area or custom sources. Restore its layout or reset it to automatic first.'),true);
         return;
       }
       const items=entries().map(([x,y,z])=>[-x,y,z]);
-      const next={...manual,lamps:{...manual.lamps,[other]:items}};
-      try{checkSettings(next,max)}catch(error){toast(error.message,true);return}
+      const group=exact()?'lampSources':'lamps';
+      const next={...manual,[group]:{...manual[group],[other]:items}};
+      try{
+        checkSettings(next,max);
+        if(count(next,fills)>16384)throw Error(t('全车灯点超过 16384 个','More than 16,384 light points.'));
+      }catch(error){toast(error.message,true);return}
+      if(exact()){
+        if(manual.lampSources[other])history.set(other,[{points:manual.lampSources[other],index:0}]);
+        else history.delete(other);
+      }
       manual=next;ctx.change();$('lamp').value=other;selected=0;
     }
     function preview(){
@@ -294,6 +325,16 @@
       }
       function mountPosition(hit){
         const p=coords.convert(hit);
+        if(exact()){
+          // Lift picked sources just above the visible surface. Typed values
+          // and restored/mirrored coordinates are always used verbatim.
+          const view=viewer.surface?.direction?.();
+          if(view){
+            const origin=coords.convert([0,0,0]),d=coords.convert(view).map((v,i)=>v-origin[i]);
+            const len=Math.hypot(...d);
+            if(len>0)for(let i=0;i<3;i++)p[i]+=.0025*d[i]/len;
+          }
+        }
         if(plate()){
           const normal=engine.plateFrame(key(),current).slice(4,7);
           normal.forEach((v,k)=>p[k]+=.008*v);
@@ -336,8 +377,18 @@
         }
       }:undefined;
       if(directPin)markers.shift();
+      function selectSource(_,hit){
+        if(!active()||!exact()||ctx.locked()||drawing||!list.length)return;
+        const target=coords.convert(hit);
+        let best=.08,index=-1;
+        list.forEach((q,i)=>{
+          const d=Math.hypot(...q.map((v,k)=>v-target[k]));
+          if(d<best){best=d;index=i}
+        });
+        if(index>=0){selected=index;render()}
+      }
       viewer.assist({front:ctx.front(),markers,nativePlate,exhaustPaths:paths,closeMarkers:pipe(),
-        directPin,pickPoint:picking?(_,hit)=>{if(picking)place(hit)}:undefined});
+        directPin,pickPoint:picking?(_,hit)=>{if(picking)place(hit)}:exact()?selectSource:undefined});
       showSurface(coverage);
     }
     function status(){
@@ -350,8 +401,15 @@
           t('自动识别','Detected'),pipe()?amount(list.length,' 个排气口','outlet'):amount(list.length,' 个灯点','point')].join(' · ');
       const precise=!oasis()||root.classList.contains('oa-fit-exact');
       if(light()){
-        root.dataset.lampMode=fill()?'area':strip()?'strip':!list.length?'off':
+        root.dataset.lampMode=exact()?'sources':fill()?'area':strip()?'strip':!list.length?'off':
           !dirty()&&origin==='estimated'?'estimate':'points';
+        const n=lampPreview()?.emitters?.length??0;
+        $('sources').setAttribute('aria-pressed',String(exact()));
+        $('sources').textContent=exact()?t('恢复原布局','Restore layout'):
+          t('编辑光源','Edit light sources')+(n?' · '+n:'');
+        $('undoSource').hidden=!exact();
+        $('undoSource').disabled=!history.get(key())?.length;
+        if(exact())$('info').textContent=t('手动 · ','Manual · ')+amount(list.length,' 个光源','light source');
         if(fill())$('info').textContent=amount(manual.lampAreas[key()].patches.length,' 块','area')+' · '+
           round(fill().areaMm2/100)+' cm²'+(lampStyle()==='dots'?' · '+amount(lampPreview()?.points?.length??0,' 个灯点','point'):'');
         else if(strip())$('info').textContent=(dirty()?t('手动定位','Manual position'):t('自动识别','Detected'))+
@@ -363,6 +421,7 @@
         !dirty()&&origin==='estimated'?t('未找到灯面，请点选实际灯位生成发光点。','No lens found. Pick a position to create a light point.'):'',
         headlight()&&list.length?(precise?t('近远光共用角度。正值向外、向上。','Both beams share angles. Positive points outward and up.'):
           t('近远光共用角度。','Both beams share angles.')):'',
+        exact()?t('「恢复原布局」会撤销这组光源编辑，恢复原选区或自动灯位。','Restore layout discards these source edits and brings back the previous area or positions.'):
         fill()?(oasis()?'':t('橙色为当前灯效，可以继续添加区域。','Orange shows this light. Add more areas as needed.')):
           strip()?t('圈选填充可替换这条灯带的轮廓。','Draw an area to replace this strip’s outline.'):
           t('圈选会替换当前功能的灯点。删完灯点可停用这项功能。','Drawing replaces this function’s points. Remove all points to turn it off.')
@@ -383,6 +442,7 @@
       $('note').classList.toggle('caution',!light()&&!!(fitError||issue||pipe()&&blocked.some(Boolean)));
     }
     function render(){
+      editingAxis=null;
       stopDraw();picking=false;
       if(!light())checkPaths();
       const list=entries(),n=list.length;
@@ -403,6 +463,12 @@
       }else delete root.dataset.lampStyle;
       $('drawing').hidden=true;$('status').hidden=oasis()&&!light();
       $('areaHistory').hidden=!fill();
+      $('sourceTools').hidden=!light();
+      $('areaTools').hidden=!light()||exact();
+      $('guide').hidden=!light()||exact();
+      $('auto').hidden=exact();
+      $('add').textContent=exact()?t('＋ 添加光源','＋ Add source'):t('＋ 添加','＋ Add');
+      $('remove').textContent=exact()?t('删除光源','Remove'):t('删除当前','Remove');
       $('area').disabled=!ctx.viewer()?.surface||!V.ui.drawLampArea;
       $('area').textContent=fill()?t('追加区域','Add area'):t('圈选填充','Draw area');
       $('spacing').value=manual.lampAreas?.[key()]?.spacing??28;
@@ -470,9 +536,34 @@
     for(const k of ['index','point'])$(k).onchange=()=>{selected=Number($(k).value);render()};
     $('focus').onclick=()=>ctx.viewer()?.view(front()?'front':'back');
     $('pick').onclick=()=>{picking=!picking;preview()};
-    $('auto').onclick=()=>{if(light())forgetArea(key());save(undefined);selected=0;render()};
+    $('auto').onclick=()=>{
+      if(light()){clearSources(key());forgetArea(key())}
+      save(undefined);selected=0;render();
+    };
+    $('sources').onclick=()=>{
+      if(!active()||!light()||drawing||ctx.locked())return;
+      if(exact())clearSources(key());
+      else{
+        // Start from actual visible stations rather than the one or two
+        // control handles that fitted the strip. Keep the selection intact.
+        const points=copy(lampPreview()?.emitters??entries());
+        const next={...manual,lampSources:{...manual.lampSources,[key()]:points}};
+        try{
+          checkSettings(next,max);
+          if(count(next,fills)>16384)throw Error(t('全车灯点超过 16384 个','More than 16,384 light points.'));
+        }catch(e){toast(e.message,true);return}
+        manual=next;
+      }
+      selected=0;ctx.change();render();
+    };
+    $('undoSource').onclick=()=>{
+      if(!active()||!exact()||drawing||ctx.locked())return;
+      const step=history.get(key())?.pop();
+      if(!step)return;
+      manual.lampSources[key()]=step.points;selected=step.index;ctx.change();render();
+    };
     $('area').onclick=()=>{
-      if(!active()||ctx.locked()||!light()||drawing)return;
+      if(!active()||ctx.locked()||!light()||drawing||exact())return;
       if(!$('spacing').reportValidity())return;
       try{
         if(picking){picking=false;preview()}
@@ -488,7 +579,7 @@
             const patch=engine.lampAreas.capture(cacheModel,out,view);
             setArea([...(manual.lampAreas?.[key()]?.patches??[]),patch]);
           }});
-        for(const k of ['lampStyle','rearLampMode','areaTools','actions','lampRows','placement','areaHistory','status'])$(k).hidden=true;
+        for(const k of ['lampStyle','rearLampMode','areaTools','sourceTools','actions','lampRows','placement','areaHistory','status'])$(k).hidden=true;
         $('drawing').hidden=false;
         quickRefresh();
         ctx.label(lights[key()]+' · '+$('guide').textContent);
@@ -534,6 +625,11 @@
     };
     for(const k of ['x','y','z','yaw','pitch','turn','tilt','beamPitch','beamYaw']){
       const input=$(k);
+      if(Object.hasOwn(fields,k)){
+        // Typing one coordinate is a single edit, including partial numbers.
+        input.addEventListener('focus',()=>{if(exact())editingAxis={}});
+        input.addEventListener('blur',()=>{editingAxis=null});
+      }
       input.oninput=()=>{
         const n=input.valueAsNumber;
         if(!active()||!Number.isFinite(n)||!input.validity.valid)return;
@@ -599,8 +695,9 @@
       },
       restore(data){
         clear();auto=null;placement=null;cacheModel=null;manual={};
+        history.clear();
         fills={};
-        for(const k of [...Object.keys(captions),'beamAim','lampAreas','lampStyle','rearLampMode'])if(data[k]!==undefined)manual[k]=copy(data[k]);
+        for(const k of [...Object.keys(captions),'beamAim','lampAreas','lampSources','lampStyle','rearLampMode'])if(data[k]!==undefined)manual[k]=copy(data[k]);
       }};
   }
   V.ui.fittings=fittings;

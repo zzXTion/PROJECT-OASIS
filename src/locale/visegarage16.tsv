@@ -7,7 +7,11 @@ VISE 的 mods_dir 与安装车辆时不同，请恢复原目录再操作。	The 
 带贴图的车包需要选择匹配的 1.0.2.1 游戏目录，并使用标准 VISE 目录。	For packages with textures, select a matching 1.0.2.1 game folder and use the standard VISE directories.
 贴图组件与已验证的 VISE 0.9.0 不匹配，请核对本机组件。	The texture components do not match the verified VISE 0.9.0 files. Check your local installation.
 当前目录已有其他贴图组件，请先检查冲突。	Another texture provider is present. Check for conflicts first.
-未找到匹配的车辆贴图库。请核对 VISE 目录、同级 game 目录或已保存的游戏目录。	No matching vehicle texture pool was found. Check the VISE folder, its sibling game folder or the saved game path.
-VISE 目录需要约 197 MiB 可用空间来准备车辆贴图库。	The VISE folder needs about 197 MiB of free space for the vehicle texture pool.
+当前配置中的车辆贴图库与所选游戏不匹配。已保留现有文件，请检查配置。	The vehicle texture pool in this profile does not match the selected game. Existing files were preserved. Check your profile settings.
+游戏目录中的车辆贴图库缺失或校验失败。请检查所选游戏目录下的 ttdb_vehicles.ttpf。	The game’s vehicle texture pool is missing or failed verification. Check ttdb_vehicles.ttpf in the selected game folder.
+当前优先读取的目录缺少车辆贴图库。请检查文件路径。	The first folder checked by VISE is missing the vehicle texture pool. Check the path below.
+车辆贴图库校验失败。仅支持已验证的原版和扩展版文件。	The vehicle texture pool failed verification. Use a supported original or extended file.
+车辆贴图库空间不足。请为原版预留 187 MiB，扩展版预留 198 MiB。	Allow 187 MiB of free space for the original vehicle texture pool or 198 MiB for the extended pool.
+下次从车库打开启动器时，会在独立配置中复制约 186 MiB 车辆贴图库。	Next time you open the launcher from My Garage, PROJECT OASIS will copy about 186 MiB of vehicle textures to the Test profile.
 请先退出游戏，再更新 VISE 车库。	Close the game before updating the VISE garage.
 新增车辆需要匹配的游戏目录和 VISE 文件覆盖设置，请重新检查直连配置。	Adding a vehicle requires a matching game folder and VISE file overrides. Check your direct connection settings.

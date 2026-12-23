@@ -287,17 +287,24 @@ function vehicle(input,spec,previewModel){
   if(plates.front.mode!=='source'||plates.rear.mode!=='source')outletsEngine.recheck(outlets,damage.parts,plates);
   // The editing view always works on the original, independent selections.
   if(spec.lamps!==undefined)lampsEngine.validate(spec.lamps);
-  const rearPlan=previewModel?null:rear.plan(spec);
+  const lighting=previewModel?spec:lampsEngine.sourceRecipe(spec);
+  const rearPlan=previewModel?null:rear.plan(lighting);
   const overrides=rearPlan?{...rearPlan.lamps}:spec.lamps;
   if(rearPlan?.shared)for(const side of rearPlan.automatic)delete overrides['brakelight_'+side];
   const lamps=lampsEngine.resolve({parts:damage.parts,bounds:box,children:damage.children},overrides,spec.extraJoints,spec.beamAim);
-  if(spec.lampAreas){
-    const fitted=rearPlan?.shared?{...spec,lamps:overrides,lampAreas:rearPlan.lampAreas}:spec;
+  if(lighting.lampAreas){
+    const fitted=rearPlan?.shared?{...lighting,lamps:overrides,lampAreas:rearPlan.lampAreas}:lighting;
     require('./lamp-areas.cjs').attach(lamps,model,{convert:point},damage.parts,fitted,lampsEngine.lampTypes,rearPlan?.shared);
     lampsEngine.validate(lamps.points);
   }
   lampsEngine.planLayers(lamps,damage.parts,spec.extraJoints);
   if(!previewModel){
+    // Keep housing and damage mounts, but never resample exact emitters
+    // back onto an automatic strip, even if they sit on the original mesh.
+    for(const name of lampsEngine.sourceKeys(spec,rearPlan.shared)){
+      delete lamps.surfaces[name];
+      if(lamps.lenses)delete lamps.lenses[name];
+    }
     lampStrips.attach(lamps,damage.parts,spec.lampStyle!=='dots');
     rear.apply(lamps,rearPlan,spec.lampStyle);
     lampsEngine.validate(lamps.points);
@@ -469,7 +476,7 @@ function inspectFixtures(model,settings){
   function lampPreview(name,manual,area,style){
     const anchors=manual?.[name]??lamps.points[name];
     const fill=area??lampStrips.fit(lamps,parts,name,anchors,undefined,style!=='dots');
-    return {...lampStyle.preview(name,anchors,fill,style),strip:!!fill&&!area};
+    return {...lampStyle.preview(name,anchors,fill,style),strip:!!fill&&!area,emitters:fill?.points??anchors};
   }
   return {bounds,lamps,outlets,plates,parents:damageParts.map(p=>p.name),fitPlates,stripPreview,lampPreview};
 }

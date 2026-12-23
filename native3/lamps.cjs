@@ -197,11 +197,36 @@ function resolve(m,overrides={},joints={},beamAim){
   return {points,sources,parents,surfaces,...(beamAim===undefined?{}:{beamAim:aimAngles(beamAim)})};
 }
 const detect=m=>resolve(m);
+// Keep the editable selection and its original anchors in the project.
+// A per-function list of emitters overrides them only at generation time.
+// In particular [] is an explicit off switch, not a request for detection.
+function sourceRecipe(spec){
+  const exact=spec.lampSources;
+  if(exact===undefined)return spec;
+  validate(exact);
+  if(spec.lamps!==undefined)validate(spec.lamps);
+  const lamps={...spec.lamps,...exact};
+  validate(lamps);
+  const areas=spec.lampAreas;
+  assert(areas===undefined||areas&&typeof areas==='object'&&!Array.isArray(areas),'无效的灯光选区');
+  const lampAreas={...areas};
+  for(const name of Object.keys(exact)){
+    assert(!Object.hasOwn(spec.extraJoints??{},name),'灯光关节已被占用 '+name);
+    delete lampAreas[name];
+  }
+  return {...spec,lamps,lampAreas:Object.keys(lampAreas).length?lampAreas:undefined};
+}
+function sourceKeys(spec,shared){
+  return new Set(Object.keys(spec.lampSources??{}).map(name=>
+    shared?name.replace(/^brakelight_/,'taillight_'):name));
+}
 // The saved recipe contains overrides only. A missing control means auto,
 // while [] must still suppress the automatically detected group on replay.
 function verifySettings(lamps,spec){
   const {extraJoints={},beamAim,lampStyle}=spec;
-  const recipe=lamps.rearLampMode===undefined?spec:require('./lamp-rear.cjs').plan(spec);
+  const effective=sourceRecipe(spec);
+  const recipe=lamps.rearLampMode===undefined?effective:require('./lamp-rear.cjs').plan(effective);
+  const exact=sourceKeys(spec,recipe.shared);
   const {lamps:custom={},lampAreas={}}=recipe;
   if(lamps.rearLampMode!==undefined){
     assert.equal(recipe.mode,lamps.rearLampMode,'changed rear light mode');
@@ -225,6 +250,7 @@ function verifySettings(lamps,spec){
     }
     assert.equal(manual,source==='manual'||source==='off','changed lamp setting '+name);
     const strip=lamps.strips?.[name],anchors=strip?.anchors??list;
+    if(exact.has(name))assert(!strip&&(source==='area'||!list.length||lamps.bulbs?.[name]),'changed explicit light sources '+name);
     if(strip){
       assert((source==='model'||source==='manual')&&strip.stations===list.length&&list.length>=(lamps.style?1:6)&&
         lamps.surfaces[name]&&anchors.length>0&&anchors.length<=32,'invalid lamp strip');
@@ -522,4 +548,4 @@ function verify({gpu,levels,buffer},bones,lamps){
   return {controls,points:total,emitters:targets.size,triangles,faces,...(lamps.layered?{layers}: {}),
     ...require('./lamp-lenses.cjs').verify({gpu,levels,buffer},bones,lamps)};
 }
-module.exports={lampTypes,estimate,validate,direction,resolve,detect,verifySettings,append,budget,visible,sections,apply,verify,applySurface,planLayers};
+module.exports={lampTypes,estimate,validate,direction,resolve,detect,verifySettings,append,budget,visible,sections,apply,verify,applySurface,planLayers,sourceRecipe,sourceKeys};
