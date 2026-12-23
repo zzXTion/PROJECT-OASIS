@@ -61,7 +61,7 @@ namespace Workshop {
             static string ModDir(Report d) {
                 string root=d.pair.runner, dir=Join(root,"mods");
                 var config=ReadMap(Join(root,Config));
-                Require(d.ready && d.portable && d.launcherVersion=="0.7.7" &&
+                Require(d.ready && d.portable &&
                     Same.Equals(Local(Get(Child(config,"paths"),"modsDir")),dir) &&
                     Local(dir)!="" && Directory.Exists(dir),"启动器版本或原生 MOD 目录不匹配。");
                 return dir;
@@ -72,7 +72,7 @@ namespace Workshop {
                 Require(launch!=null,"启动器设置不完整。");
                 return launch.TryGetValue("disableNativeMods",out disabled) && !Object.Equals(disabled,false);
             }
-            static bool HasOption(string text,string section,string key,string value) {
+            static string Option(string text,string section,string key) {
                 string current="",found="";
                 foreach(string line in text.TrimStart('\ufeff').Split('\n')) {
                     string trimmed=line.Trim();
@@ -81,17 +81,18 @@ namespace Workshop {
                     if(at>0 && Same.Equals(section,current) && Same.Equals(trimmed.Substring(0,at).Trim(),key))
                         found=trimmed.Substring(at+1).Trim();
                 }
-                return Same.Equals(found,value);
+                return found;
             }
             internal static Dictionary<string,byte[]> Source(string home,Report d) {
                 string original=OriginalRunner(home,d);
                 Require(original!="","未找到已确认的原配置，无法从本机恢复 75 号菜单。");
                 var source=Scan(d.pair.game,original);
                 string dir=ModDir(source);
-                Require(source.locked && Has(original,"native75.json") && Digest(Read(Join(original,"native75.json"),1048576))==Receipt,
+                Require(source.launcherVersion=="0.7.7" && d.launcherVersion==source.launcherVersion &&
+                    source.locked && Has(original,"native75.json") && Digest(Read(Join(original,"native75.json"),1048576))==Receipt,
                     "来源不是已核对的 75 号配置，不能自动恢复菜单。");
                 var text=Encoding.UTF8.GetString(Read(Join(dir,SettingsFile),65536));
-                Require(HasOption(text,"menu","language","zh-CN") && HasOption(text,"keys","open","F4"),
+                Require(Same.Equals(Option(text,"menu","language"),"zh-CN") && Same.Equals(Option(text,"keys","open"),"F4"),
                     "原菜单的语言或打开键已自定义，未复制个人设置。");
                 // Only carry over the verified language and opening key, never
                 // prior vehicle selections, recent entries, scripts or other mods.
@@ -112,6 +113,11 @@ namespace Workshop {
                 return Same.Equals(Path.GetExtension(path),".asi") || Same.Equals(Path.GetExtension(path),".dll");
             }
             internal static string Inventory(Report d,string dir) {
+                string ignored;
+                return Inventory(d,dir,out ignored);
+            }
+            internal static string Inventory(Report d,string dir,out string menuKey) {
+                menuKey="F4";
                 string root=d.pair.runner;
                 if(NativeDisabled(d))return "disabled";
                 foreach(string path in Directory.EnumerateFileSystemEntries(dir)) {
@@ -152,7 +158,11 @@ namespace Workshop {
                 Verified(Join(dir,Hook),1125376,HookHash);
                 var menu=Digest(Read(Join(dir,Menu),8*1024*1024,true));
                 Require(menu==MenuHash||menu==Setup.PreviousMenuHash||menu==Setup.MenuHash,"当前为其他版本的 ViceMenu，已保留，不能直接升级。");
-                Read(Join(dir,SettingsFile),65536,true);
+                var ini=Encoding.UTF8.GetString(Read(Join(dir,SettingsFile),65536,true));
+                // Expose only a known key name from a verified installation.
+                string key=Option(ini,"keys","open").ToUpperInvariant();
+                if(Regex.IsMatch(key,@"\A(?:F(?:[1-9]|1[0-9]|2[0-4])|[A-Z0-9]|NUMPAD[0-9]|INSERT|DELETE|HOME|END|PAGEUP|PAGEDOWN|TAB|SPACE|BACKSPACE|PAUSE|SCROLLLOCK)\z"))
+                    menuKey=key;
                 return "installed";
             }
             // Match only the latest session header for this exact directory.

@@ -12,6 +12,9 @@ namespace Workshop {
             return new [] {"vodka","larp","vesper","victory","game_scarlett_master"}.Any(n=>Active(n,null));
         }
         static bool TrialBusy() { return TrialGameRunning() || Active("vodka-launcher",null); }
+        static bool GarageBusy(string root,bool checkHost=true) {
+            return GarageStream.IsDirect(root) ? GarageStream.Running(checkHost?root:"") : TrialBusy();
+        }
 
         // The Roma 75 launcher uses this single graphics option. A custom identity
         // alone is insufficient to assume the same option for other launchers.
@@ -39,7 +42,7 @@ namespace Workshop {
         sealed class Trial {
             public string token=Guid.NewGuid().ToString("N"),id,previousData,previousCache,sourceFiles,targetFiles;
             public Report source,target;
-            public bool hasWarm,hasSave,packages,link;
+            public bool hasWarm,hasSave,packages,link,needD3D;
             public string config;
         }
         static Trial Offered;
@@ -48,10 +51,11 @@ namespace Workshop {
         // a portable marker. It can supply local runtime files and player
         // data for isolation. OriginalRunner remains the stricter source for mods.
         static bool ImportSource(Report d) {
-            try {
-                return d!=null && !d.isolated && d.compatible && d.matched && d.hasLauncher &&
-                    d.launcherVersion=="0.7.7" && Child(ReadMap(ConfigPath(d.pair.runner)),"launch")!=null;
-            } catch {return false;}
+            return d!=null && !d.isolated && d.compatible && d.matched && d.launcherCompatible;
+        }
+        static bool SameBuild(Report a,Report b) {
+            return a!=null && b!=null && (a.launcherCompatible||a.canBootstrap) && (b.launcherCompatible||b.canBootstrap) &&
+                a.launcherVersion==b.launcherVersion && a.runtimeVersion==b.runtimeVersion;
         }
         static void RecordImport(JsonMap meta,Report source) {
             meta["importRunner"]=source.pair.runner;
@@ -70,14 +74,16 @@ namespace Workshop {
             string path=Local(Get(meta,"importRunner"));
             if(path=="") {
                 path=OriginalRunner(home,d);
-                return path==""?null:Scan(d.pair.game,path);
+                var original=path==""?null:Scan(d.pair.game,path);
+                return SameBuild(d,original)?original:null;
             }
             var source=Scan(d.pair.game,path);
-            return ImportSource(source) && Separate(d,source) && Same.Equals(Get(meta,"importConfig"),ConfigPath(path)) &&
+            return ImportSource(source) && SameBuild(d,source) && Separate(d,source) && Same.Equals(Get(meta,"importConfig"),ConfigPath(path)) &&
                 Same.Equals(Get(meta,"originalData"),source.data) && Same.Equals(Get(meta,"originalCache"),source.cache) ? source : null;
         }
         static Trial DescribeTrial(string home, Report selected,Report link=null) {
             var d=Scan(selected.pair.game,selected.pair.runner);
+            Require(!selected.requiresSelection && selected.initialConfig==d.initialConfig,"试车配置已变更，请重新检测。");
             var t=new Trial{id=selected.id,packages=Setup.CanPrepare(d)};
             Require((d.ready && d.portable) || t.packages,"请选择路径匹配的便携版 VODKA 和 VISE。");
             if(d.isolated) {
@@ -89,23 +95,24 @@ namespace Workshop {
                     var linked=ReadMap(Join(d.pair.runner,"workshop-profile.json"));
                     t.source=Scan(d.pair.game,link.pair.runner);
                     Require(linked!=null && Get(linked,"source")=="" && Get(linked,"importRunner")=="" &&
-                        ImportSource(t.source) && Separate(d,t.source) && d.launcherVersion==t.source.launcherVersion &&
+                        ImportSource(t.source) && Separate(d,t.source) && SameBuild(d,t.source) &&
                         d.pair.Equal(Saved(home)) && CurrentPaths(home,d),
-                        "请选择指向同一游戏目录的原 VODKA 0.7.7，或重新检测已有来源。");
+                        "请选择与车库版本相同、指向同一游戏目录的原 VODKA 配置。");
                     t.link=true;
                 }
             } else {
                 t.source=d;
                 t.target=FindTrial(home,d);
-                if(t.target!=null)Require(Unchanged(PreferenceSource(home,t.target),d),
-                    "来源配置的路径已变更。请改选已有的独立配置核对。");
+                if(t.target!=null)Require(InitialTrial(t.target,d) || Unchanged(PreferenceSource(home,t.target),d),
+                    "来源路径或版本已改变。请改选已有的独立车库，原存档和缓存会保留。");
             }
+            t.needD3D=t.packages && t.target==null && !Setup.LocalD3D(d.pair.runner);
             t.config=t.source==null?"":ConfigPath(t.source.pair.runner);
             JsonMap meta=t.target==null?null:ReadMap(Join(t.target.pair.runner,"workshop-profile.json"));
             t.previousData=PreviousSlot(t.target,meta,"data");
             t.previousCache=PreviousSlot(t.target,meta,"cache");
-            t.hasSave=t.source!=null && t.source.save!=DateTime.MinValue;
-            t.hasWarm=t.source!=null && HasWarm(t.source);
+            t.hasSave=t.source!=null && !t.source.canBootstrap && t.source.save!=DateTime.MinValue;
+            t.hasWarm=t.source!=null && !t.source.canBootstrap && HasWarm(t.source);
             t.sourceFiles=t.hasSave?SaveInventory(t.source.data):"";
             t.targetFiles=t.target==null?"":SaveInventory(t.target.data);
             return t;
@@ -116,11 +123,11 @@ namespace Workshop {
             string sourceIdentity=t.hasWarm?WarmIdentity(t.source):"";
             string activeIdentity=t.target==null?"":WarmIdentity(t.target);
             var meta=t.target==null?null:ReadMap(Join(t.target.pair.runner,"workshop-profile.json"));
-            var stats=t.source==null?null:Prefs.Inventory(t.source);
+            var stats=t.source==null||t.source.canBootstrap?null:Prefs.Inventory(t.source);
             Offered=t;
             return new {
                 t.token, existing=t.target!=null, t.hasSave, t.hasWarm,
-                packages=t.target==null && t.packages,t.link,stats,
+                packages=t.target==null && t.packages,t.needD3D,t.link,stats,
                 canLink=t.target!=null && t.source==null && meta!=null && Get(meta,"source")=="" && Get(meta,"importRunner")=="",
                 sourceConfig=t.config,sourceData=t.source==null?"":t.source.data,sourceCache=t.source==null?"":t.source.cache,
                 trialCache=t.target==null?"":t.target.cache,reuse=t.target==null?null:VehicleSession.WarmReuse(t.target),
@@ -135,7 +142,7 @@ namespace Workshop {
             };
         }
         static bool Unchanged(Report before,Report after) {
-            return before==null ? after==null : after!=null && before.pair.Equal(after.pair)
+            return before==null ? after==null : SameBuild(before,after) && before.initialConfig==after.initialConfig && before.pair.Equal(after.pair)
                 && Same.Equals(before.data,after.data) && Same.Equals(before.cache,after.cache) && before.save==after.save;
         }
         static void ApplyTrial(string home,JsonMap args) {
@@ -144,7 +151,7 @@ namespace Workshop {
             Require(old!=null && Get(args,"token")==old.token && Draft.id==old.id,"试车配置已变更，请重新检测。");
             var t=DescribeTrial(home,Draft,old.link?old.source:null);
             Require(Unchanged(old.source,t.source) && Unchanged(old.target,t.target) && old.sourceFiles==t.sourceFiles && old.targetFiles==t.targetFiles &&
-                t.packages==old.packages && t.link==old.link && Same.Equals(old.config,t.config) &&
+                t.packages==old.packages && t.needD3D==old.needD3D && t.link==old.link && Same.Equals(old.config,t.config) &&
                 t.previousData==old.previousData && t.previousCache==old.previousCache,
                 "存档或配置刚刚发生变化，请重新检测并确认。");
             string save=Get(args,"save"),warm=Get(args,"warm");
@@ -153,10 +160,16 @@ namespace Workshop {
             Require(warm=="fresh" || (warm=="inherit" && t.hasWarm) || (warm=="keep" && t.target!=null)
                 || (warm=="previous" && t.previousCache!=""),"请选择可用的预热方式。");
             if(t.target==null && t.packages) {
-                Confirm(home,FreshTrial(home,t.source,t,save=="inherit",warm=="inherit"));
-                Setup.Install(home);
+                var created=FreshTrial(home,t.source,t,save=="inherit",warm=="inherit");
+                Confirm(home,created);
+                Setup.Install(home,created);
             }
-            else if(t.target==null) Confirm(home,Isolate(home,t.source,save=="inherit",warm=="inherit"));
+            else if(t.target==null) {
+                bool setupMenu=Get(args,"setupMenu")=="yes";
+                var created=Isolate(home,t.source,save=="inherit",warm=="inherit",setupMenu);
+                Confirm(home,created);
+                if(setupMenu)Setup.Install(home,created);
+            }
             else if(!t.link && warm=="keep" && save=="keep") Confirm(home,t.target);
             else ChangeSlots(home,t,save,warm);
             Offered=null;
@@ -227,7 +240,7 @@ namespace Workshop {
                 Atomic(record,Json.Serialize(meta));wroteMeta=true;
                 if(warm!="keep" || save!="keep"){Atomic(config,Json.Serialize(cfg));wroteConfig=true;}
                 var updated=Scan(d.pair.game,root);
-                Require(updated.ready && updated.isolated && Same.Equals(updated.data,data) && Same.Equals(updated.cache,cache)
+                Require(updated.ready && updated.isolated && SameBuild(updated,d) && Same.Equals(updated.data,data) && Same.Equals(updated.cache,cache)
                     && !TrialBusy(),"无法确认试车配置，已保留旧目录。");
                 Confirm(home,updated);
             } catch {

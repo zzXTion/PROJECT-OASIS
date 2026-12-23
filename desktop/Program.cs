@@ -9,7 +9,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle(Workshop.Profile.AppTitle)]
 [assembly: AssemblyCompany("zzXTion")]
 [assembly: AssemblyDescription("PROJECT OASIS · by zzXTion")]
-[assembly: AssemblyVersion("0.16.8.0")]
+[assembly: AssemblyVersion("0.16.13.0")]
 [assembly: AssemblyProduct(Workshop.Profile.AppTitle)]
 namespace Workshop
 {
@@ -18,6 +18,10 @@ namespace Workshop
         [STAThread]
         static void Main(string[] args)
         {
+            // The rollback copy can cross MAX_PATH even when the installed
+            // vehicle fits. Opt into the .NET 4.8 long-path implementation.
+            AppContext.SetSwitch("Switch.System.IO.UseLegacyPathHandling",false);
+            AppContext.SetSwitch("Switch.System.IO.BlockLongPaths",false);
             if(OasisInstaller.TryRun(args))return;
             RunApp(args);
         }

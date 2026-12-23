@@ -77,7 +77,10 @@ namespace Workshop {
                 string name=Path.GetFileName(path);
                 string slot=name==GarageBadges.Plugin||name==GarageRomaTextures.RomaPlugin?Art:name;
                 if(!Slots.Contains(slot)&&!name.StartsWith("vehicles_cars_",StringComparison.Ordinal))return path;
-                var saved=Saved(home);if(saved==null||!Scoped(saved.runner))return path;
+                var saved=Saved(home);
+                if(saved==null||String.IsNullOrEmpty(saved.runner))return path;
+                if(!Scoped(saved.runner))
+                    return IsDirectRoot(home,saved.runner)?CatalogueBase(saved.runner,path):path;
                 string root=saved.runner;
                 if(!Has(root,Journal)||!Slots.Contains(slot))return CatalogueBase(root,path);
                 for(int i=0;i<2;i++)if(Same.Equals(path,PathFor(root,slot,i))){
@@ -92,6 +95,11 @@ namespace Workshop {
             }
             internal static void Bind(string folder){
                 home=folder;
+                GarageStream.IsDirect=r=>IsDirectRoot(home,r);
+                GarageStream.HostBusy=HostDiscovery.Busy;
+                GarageRegistration.DirectGame=DirectGame;
+                GarageStorage.CheckDirect=(root,registration,art)=>Independent.CheckDirectChange(home,root,registration,art);
+                GarageStorage.DirectIndex=(root,previous,current)=>SyncDirectMenus(home,root,previous,current);
                 GarageBadges.CheckProfile=CheckBadgeTarget;
                 BadgeLaunch=(h,r)=>{
                     var store=new GarageStorage(r,h);
@@ -108,6 +116,7 @@ namespace Workshop {
                     GarageRomaTables.Build(d.pair.game,book.Cars.ToArray(),folderPath);
                 };
                 GarageRegistration.CheckJoint=(root,game,cars)=>{
+                    if(IsDirectRoot(home,root))Independent.CheckDirectChange(home,root,true,null);
                     if(Roma(root)){
                         GaragePackage.LoadLamps(root,home,cars);
                         GarageRomaTables.Build(game,cars,Join(root,Base));
@@ -136,6 +145,11 @@ namespace Workshop {
                 };
                 CombinedPlugin=(root,path)=>Roma(root)&&Same.Equals(path,PathFor(root,Art,2))&&
                     (Has(root,Journal)&&Read(root).Any(x=>x.Slot==Art)||IndependentCombined(root))&&Match(path,GarageRomaTextures.Digest);
+            }
+            internal static bool DirectBase(string root,string file,byte[] bytes){
+                var registration=ReadBook(root).Registration;
+                string digest;
+                return registration!=null && registration.Files.TryGetValue(file,out digest) && GarageFile.Hash(bytes)==digest;
             }
             internal static void Restore(string root){
                 if(!Scoped(root)||!Has(root,Journal))return;

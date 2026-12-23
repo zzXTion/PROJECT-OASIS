@@ -69,7 +69,7 @@ namespace Workshop {
                             (url.Host=="api.nuget.org"||url.Host=="github.com"||url.Host=="release-assets.githubusercontent.com"||url.Host=="objects.githubusercontent.com"),
                             "下载地址不在允许的发布站点中。");
                         var req=(HttpWebRequest)WebRequest.Create(url);
-                        req.UserAgent="PROJECT-OASIS/0.16.8";req.AllowAutoRedirect=false;
+                        req.UserAgent="PROJECT-OASIS/"+BuildVersion;req.AllowAutoRedirect=false;
                         req.Timeout=30000;req.ReadWriteTimeout=30000;
                         using(var res=(HttpWebResponse)req.GetResponse()){
                             if((int)res.StatusCode>=300&&(int)res.StatusCode<400){
@@ -91,7 +91,10 @@ namespace Workshop {
                         }
                     }
                     throw new IOException("下载重定向次数过多。");
-                }catch(WebException ex){throw new IOException("下载失败，请检查网络，或使用官网链接。"+ex.Message);}
+                }catch(WebException ex){
+                    string component=key=="d3d"?"Direct3D 12":key=="vise"?"VISE":"ViceHook";
+                    throw new IOException(component+" · 下载失败，请检查网络，或使用官网链接。"+ex.Message);
+                }
                 finally{if(IsFile(tmp))File.Delete(tmp);}
             }
             internal static string PackagePath(string home,string key){
@@ -103,8 +106,16 @@ namespace Workshop {
                 return new {message="已校验并打开下载目录。请按官方说明配置，完成后重新检测。"};
             }
             internal static bool CanPrepare(Report d){
-                return ImportSource(d)&&!d.locked&&(!d.ready||!d.portable||
+                if(d==null || d.locked)return false;
+                if(d.canBootstrap)return true;
+                return ImportSource(d)&&(!d.ready||!d.portable||
                     !Has(d.pair.runner,@"plugins\vise-textures.asi")||!Has(d.pair.runner,@"D3D12\D3D12Core.dll"));
+            }
+            internal static bool LocalD3D(string root) {
+                // Runtime-only distributions include the binary license but
+                // may omit the separate SDK source code notice.
+                return Valid(Join(root,@"D3D12\D3D12Core.dll"),"70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0") &&
+                    Valid(Join(root,@"D3D12\LICENSE.txt"),"C30B054818F141F016901BBB6260069BED3BDB0EE30BBAD52F389258EC1A50AF");
             }
             internal static object Describe(string home,Report d,bool saved,bool busy){
                 string root=d.pair.runner;
@@ -116,24 +127,26 @@ namespace Workshop {
                     bool cached=download&&Valid(Join(home,@"Downloads\"+p.Name),p.Hash);
                     items.Add(new {key,label,status,detail,install,actionText=text,link=pkg||key=="webview"||key=="d3d",download,cached});
                 };
-                bool game=d.compatible,exe=d.hasLauncher&&d.launcherVersion=="0.7.7";
+                bool game=d.compatible,exe=d.launcherCompatible;
                 add("game","游戏资源",game?"ready":d.hasGame?"blocked":"missing",game?"已匹配 1.0.2.1 和制作资源。":"选择已安装的 1.0.2.1 游戏目录，工坊不提供游戏本体。",false,"");
                 add("runner","VODKA",exe&&d.matched?"ready":d.hasLauncher?"blocked":"missing",
-                    !exe?"请选择本机已有的 VODKA 0.7.7 配置。":d.matched?"已关联游戏目录。":"请选择与游戏目录匹配的本机 VODKA 配置。",false,"");
-                if(!Has(root,@"D3D12\D3D12Core.dll"))
-                    add("d3d","Direct3D 12","missing","独立试车需要 Microsoft Agility SDK 1.620.2。",false,"");
+                    !exe?(d.launcherIssue!=""?d.launcherIssue:GarageLauncher.Missing):d.matched?"已关联游戏目录。"+d.launcherNote:
+                    "请选择与游戏目录匹配的本机 VODKA 配置。",false,"");
+                bool d3d=Has(root,@"D3D12\D3D12Core.dll");
+                add("d3d","Direct3D 12",d3d?"ready":"missing",d3d?"已检测到 Direct3D 12。":"独立试车需要 Microsoft Agility SDK 1.620.2。",false,"");
                 bool textures=Has(root,@"plugins\vise-textures.asi");
-                add("vise","VISE",d.hasVise&&textures?"ready":d.hasVise?"blocked":"missing",
-                    d.hasVise&&textures?"流式加载与贴图组件已找到。":"需要 0.9.0 的流式与贴图组件。使用启动器配置，勿直接覆盖已有模组。",false,"");
+                add("vise","VISE",d.hasVise&&textures&&d.streamIssue==""?"ready":d.hasVise?"blocked":"missing",
+                    d.streamIssue!=""?d.streamIssue:d.hasVise&&textures?"流式加载与贴图组件已找到。":
+                    "需要 0.9.0 的流式与贴图组件。使用启动器配置，勿直接覆盖已有模组。",false,"");
                 var dir=Join(root,"mods");
                 bool hook=Valid(Join(dir,Vice.Hook),HookHash),modern=Valid(Join(dir,Vice.Menu),MenuHash);
                 bool eligible=saved&&d.ready&&d.isolated&&!d.locked;
-                string reason="",inventory="";
-                if(eligible)try{inventory=Vice.Inventory(d,Vice.Target(home,d));}
+                string reason="",inventory="",menuKey="F4";
+                if(eligible)try{inventory=Vice.Inventory(d,Vice.Target(home,d),out menuKey);}
                     catch(Exception e){reason=e.Message;}
                 bool usable=inventory=="installed"&&modern;
                 bool canInstall=eligible&&!busy&&(inventory=="missing"||inventory=="installed"&&!modern);
-                string info=usable?"按 F4 打开「新增载具」，列表随启用车辆更新。":
+                string info=usable?"按 F4 打开「新增载具」，列表随启用车辆更新。".Replace("F4",menuKey):
                     !eligible?"先确认游戏与启动器，再创建独立试车配置。":reason!=""?reason:
                     inventory=="disabled"?"请先在启动器中开启原生模组和菜单。":busy?Vice.Close:
                     hook?"升级后菜单默认跟随系统语言，保留个人设置。":"内置中英文菜单和已核验的 ViceHook，可离线安装。";
@@ -142,7 +155,7 @@ namespace Workshop {
                     info,canInstall,hook?"升级 F4 菜单":"安装 F4 菜单");
                 add("webview","WebView2","ready","当前界面已使用 WebView2 加载。",false,"");
                 bool fresh=!busy&&CanPrepare(d);
-                return new {items,busy,fresh};
+                return new {items,busy,fresh,menuKey};
             }
             internal static byte[] Embedded(string resource,string digest){
                 using(var source=typeof(Profile).Assembly.GetManifestResourceStream(resource)){
@@ -153,15 +166,16 @@ namespace Workshop {
                     }
                 }
             }
-            internal static object Install(string home){
+            internal static object Install(string home,Report expected=null){
                 Require(!TrialBusy(),Vice.Close);
                 var d=Confirmed(home);
+                if(expected!=null)Require(Unchanged(expected,d),"配置已更改，请重新检测。");
                 string dir=Vice.Target(home,d),path=Join(dir,Vice.Menu),inventory=Vice.Inventory(d,dir);
                 var menu=Embedded("VI.Menu.asi",MenuHash);
                 Action check=()=>{
                     Require(!TrialBusy(),Vice.Close);
                     var current=Confirmed(home);
-                    Require(Same.Equals(dir,Vice.Target(home,current))&&Vice.Inventory(current,dir)==inventory,"配置已更改，请重新检测。");
+                    Require(Unchanged(d,current)&&Same.Equals(dir,Vice.Target(home,current))&&Vice.Inventory(current,dir)==inventory,"配置已更改，请重新检测。");
                 };
                 if(inventory=="missing"){
                     var files=new Dictionary<string,byte[]>(Same){

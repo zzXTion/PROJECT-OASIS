@@ -1,0 +1,9 @@
+无法确认当前用户的 VISE 菜单目录。	Cannot verify the VISE menu folder for the current user.
+VISE 菜单应为无 BOM 的 UTF-8 文件，每行包含车型编号、校验值和显示名称。	Use UTF-8 without a BOM for the VISE menu. Each row needs a model ID, matching hash and display name.
+已同步的车辆记录被修改或移除。请核对 VISE 菜单及备份后重试。	A synced vehicle entry changed or disappeared. Check the VISE menu and its backups before trying again.
+VISE 菜单中的车型编号重复或与其他来源冲突，请先核对。	Check for duplicate model IDs in the VISE menu or a conflict with another source.
+VISE 菜单合并后最多可包含 256 辆车。	The combined VISE menu can contain up to 256 vehicles.
+VISE 菜单已与当前车库一致。	The VISE menu is already in sync with this garage.
+已同步 VISE 菜单。	The VISE menu is up to date.
+已合并旧版 VISE 菜单，保留了原文件。	The legacy VISE menu was merged. The original file is unchanged.
+其他来源的条目已保留，请在游戏中检查注册状态。	Entries from other sources were preserved. Check vehicle registration in the game.

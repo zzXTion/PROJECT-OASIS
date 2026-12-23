@@ -21,9 +21,12 @@
    }catch{/* Private sessions may only keep the preference in memory. */}
  }
  function block(cfg,list,group){
-   if(cfg.running||cfg.launcherOpen||list?.running)
-     return t('请先退出游戏和启动器，再刷新车库。','Close the game and launcher, then refresh the garage.');
-   if(!cfg.id||!cfg.saved||!cfg.isolated||!cfg.ready||cfg.locked||!list?.viseReady||!group||
+   const direct=D.directVise(cfg);
+   if(direct&&!D.viseAddons(cfg))return cfg.directIssue||cfg.streamIssue||'请检查游戏和 VISE 目录。';
+   if(direct&&cfg.directTextures===false)return '带贴图的车包需要 plugins 目录中的 vise-textures.asi。';
+   if(cfg.running||(direct?cfg.setup?.busy:cfg.launcherOpen)||list?.running)
+     return direct?'请先退出游戏，再刷新车库。':t('请先退出游戏和启动器，再刷新车库。','Close the game and launcher, then refresh the garage.');
+   if(!cfg.id||!cfg.saved||!direct&&!cfg.isolated||!cfg.ready||cfg.locked||!list?.viseReady||!group||
       cfg.hasLevels===false||cfg.hasPacks===false||cfg.hasHandling===false)
      return t('请在设置中确认独立车库和游戏配置。','Check the independent garage and game profile in Settings.');
    // No group means there is nothing to manage yet. In that case the host

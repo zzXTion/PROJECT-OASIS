@@ -1,0 +1,26 @@
+已检测到启动器，尚未保存启动设置。工坊只在独立车库中配置，原启动器保持不变。	Launcher detected. No launch settings have been saved yet. OASIS will configure only the separate garage and leave the original launcher unchanged.
+已检测到启动器	Launcher detected
+尚未保存启动设置	No launch settings saved yet
+工坊只在独立车库中配置	OASIS will configure only the separate garage
+原启动器保持不变	The original launcher stays unchanged
+来自启动器设置	From launcher settings
+工坊已保存的目录	Saved in OASIS
+在启动器附近找到	Found near the launcher
+在本机找到	Detected on this PC
+请从已检测到的游戏目录中选择	Select a detected game folder
+启动器尚未关联此游戏目录。	The launcher is not linked to this game folder yet.
+启动器尚未关联此游戏目录	The launcher is not linked to this game folder yet
+已找到启动器，无需重新选择启动器目录。	Launcher found. You can keep the selected launcher folder.
+已找到启动器	Launcher found
+无需重新选择启动器目录	You can keep the selected launcher folder
+本机游戏目录	Local game folders
+请选择游戏目录	Select a game folder
+核对启动器设置	Check launcher settings
+已找到游戏和启动器	Both the game and launcher were found
+请核对启动器设置，关闭启动器后重新检测。	Check the launcher settings, close the launcher and check again.
+请核对启动器设置	Check the launcher settings
+将下载并核验 VISE 0.9.0，沿用本机的 Direct3D 12。	VISE 0.9.0 will be downloaded and verified. OASIS will use your local copy of Direct3D 12.
+沿用本机的	use your local copy of
+已检测到本机文件，独立车库将另行下载兼容版本。	Local files detected. OASIS will download a compatible version for the separate garage.
+已检测到本机文件	Local files detected
+独立车库将另行下载兼容版本	OASIS will download a compatible version for the separate garage

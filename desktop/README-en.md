@@ -1,4 +1,4 @@
-# PROJECT OASIS 0.16.8 for Windows x64
+# PROJECT OASIS 0.16.13 for Windows x64
 
 **Mod Your Way**
 
@@ -70,10 +70,20 @@ Created by **zzXTion**
 
 PROJECT OASIS and the bundled ViceMenu follow your **Windows display language**. Chinese variants use Simplified Chinese. All other languages use English. After changing your Windows display language, restart PROJECT OASIS and the game. In ViceMenu, choose **Language → Automatic** to follow Windows again after a manual selection.
 
-## Set up your first test drive
+## Using VISE with your own host
 
-1. In **Launch settings**, select your game folder for version **1.0.2.1**. Test drives require an existing local VODKA 0.7.7 profile for that game. If OASIS cannot find it, select **Change** next to **VODKA launcher** and choose the existing launcher folder.
-2. Add-ons require a separate garage profile with the portable launcher and VISE 0.9.0 enabled. If VISE or Direct3D 12 is missing, choose **Set up for test drives**. After you confirm, OASIS copies the required VODKA runtime files from your selected local folder into the new profile. The original folder stays unchanged. OASIS downloads and verifies VISE and Direct3D 12 and installs the bundled F4 menu and ViceHook.
+See [Use existing VISE](README.md#install-through-your-existing-vise-setup) for the normal install flow. OASIS writes mod files and keeps its vehicle records under the selected profile. Back up existing mods and close the game before using the garage. The host must load VISE and support startup registration. Quick setup lists the matching launchers and VISE folders. Select the paths you use and save. Open launcher starts the selected executable in its own folder. Press Play there. Keep using your original shortcut if it supplies custom arguments. This mode leaves launcher settings, saves, and shader caches alone. The workshop's custom audio session and launch-time observation need the managed profile.
+
+Basic replacements use the configured stream folder below the selected host. Independent vehicles require VISE file overrides and streaming, with `plugins`, `mods/stream`, and either `mods` or `mods/rpf` for loose files. The workshop reads the local game catalogs to merge registration and handling. It stops on conflicts with unrelated mods. Disable independent cars before changing a legacy package that supplies a shared table, then rebuild the independent set.
+
+Original textures require the supported VISE 0.9.0 core and `plugins/vise-textures.asi`. OASIS checks the vehicle texture index under the host or its sibling game directory. If needed, it can copy the verified index from your game to a separate host (about 197 MiB) and install the bundled texture provider. It leaves existing conflicting files untouched.
+
+With auto-sync enabled, saving and changing vehicles updates `%LOCALAPPDATA%\VehicleForge\addons.tsv` for this Windows account. If the host redirects LOCALAPPDATA, use **Change folder** to select its data root or its VehicleForge subfolder before saving. Existing files are backed up beside the index. The VISE menu accepts up to 256 entries. Unrelated entries remain in the list even if their vehicles belong to another host. Use **Check registration** in the active game. Disable unwanted vehicles and sync before changing profiles.
+
+## Optional VODKA test-drive profile
+
+1. In **Launch settings**, select your game folder for version **1.0.2.1**. For test drives, select your existing VODKA profile for that game. Quick setup checks the launcher, runtime and profile paths. A successful check confirms the folder layout. Verify the menu and vehicle in the game after setup. If OASIS cannot find the profile, select **Change** next to **VODKA launcher** and choose the existing launcher folder.
+2. For this option, use a separate garage profile with the portable launcher and VISE 0.9.0 enabled. If VISE or Direct3D 12 is missing, choose **Set up for test drives**. After you confirm, OASIS copies the required VODKA runtime files from your selected local folder into the new profile. The original folder stays unchanged. OASIS reuses the verified local Direct3D 12 runtime when available, fetches and verifies missing components and installs the bundled F4 menu and ViceHook. When the launcher has no saved settings, confirm the detected game folder and create a separate garage with a new game. To copy progress, first save your settings in the original launcher and run detection again.
 3. Choose a new save or import a snapshot of previous progress. You can reuse available caches independently. These choices also apply to **Create separate test profile**.
 
 ## Before sharing

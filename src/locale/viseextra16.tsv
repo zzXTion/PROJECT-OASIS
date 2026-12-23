@@ -1,0 +1,81 @@
+直接使用已有	Use existing
+版可直接选择	users can choose a
+目录安装普通替换车	folder to install basic replacements
+选择匹配的游戏目录后可制作独立新增车并手动同步	Choose a matching game folder to install add-ons and manually sync
+请按原方式启动游戏并检查注册	Start the game as usual and check registration
+此模式只管理车辆	This mode manages vehicles only
+请用原来的方式启动游戏	Start the game as usual
+请先确认	First confirm the
+目录或启动配置	folder or launcher profile
+新增车辆需要匹配的游戏目录和	Add-ons require a matching game folder and
+文件覆盖设置	file overrides
+请重新检查直连配置	Check your VISE settings
+流式目录已核对	streaming folder checked
+加载结果需在游戏中确认	Verify loading in the game
+配置路径异常	configuration path is invalid
+流式目录与其他组件冲突	streaming folder overlaps another component
+已关闭文件覆盖	file overrides are disabled
+独立车需要	Add-ons require
+请核对文件覆盖设置	Check the file override settings
+缺少必要文件	is missing a required file
+请恢复已保存的	Restore the saved
+目录后再同步车库	folder before syncing the garage
+带贴图的车包需要选择匹配的	Textured packages require a matching
+并使用标准	and the standard
+带贴图的车包需要	Textured packages require
+目录中的	folder containing
+贴图组件与已验证的	The texture components do not match the verified
+请核对本机组件	Check the local components
+当前目录已有其他贴图组件	Another texture provider is already installed
+请先检查冲突	Check for conflicts first
+配置已变化	settings changed
+请重新检查并保存	Review and save again
+普通替换可只选	Basic replacements only need
+新增车和原色贴图还需选择	Add-ons and original textures also require a
+自定义目录仅支持普通替换	Custom layouts support basic replacements only
+请选择含	Select a folder containing
+这里有工坊管理的试车配置	This folder contains a workshop-managed test profile
+请在原配置中管理	Use the original profile
+或另选	or choose another
+未找到	Could not find
+版本清单	version manifest
+仅检查目录结构	Only the folder layout was checked
+请确认宿主已加载兼容的	Check that the host loaded a compatible version of
+已找到贴图插件	Texture plugin found
+原色贴图会在安装时核对本机索引	Original textures require a local index check during installation
+原色贴图需要	Original textures require
+普通模型可单独替换	Basic models can be replaced independently
+已找到	Found
+同步列表后请重启游戏并检查注册	Restart the game after syncing and verify registration
+车辆仍可安装	You can still install vehicles
+生成车辆需要可用的菜单或其他工具	Spawning requires a compatible menu or another tool
+再更新	before updating
+车库	Garage
+与安装车辆时不同	changed since vehicle installation
+请恢复原目录再操作	Restore the original folder before continuing
+独立车正在使用同一份登记表或贴图组件	Independent cars share this catalog or texture provider
+请先停用独立车	Disable independent cars first
+更新兼容车包后再重新生成独立车	Update compatible packages and then rebuild independent cars
+已有其他模组使用同一份车辆登记表	Another mod uses this vehicle catalog
+车库索引与已启用的车辆不一致	garage index does not match the enabled vehicles
+未找到匹配的车辆贴图库	No matching vehicle texture pool found
+同级	sibling
+目录或已保存的游戏目录	folder or saved game folder
+目录需要约	folder requires about
+可用空间来准备车辆贴图库	of free space to prepare the vehicle texture pool
+无法确认当前用户的	Could not verify the current user’s
+菜单目录	menu folder
+菜单应为无	menu must use a file without
+每行包含车型编号	Each row contains a model ID
+校验值和显示名称	checksum and display name
+已同步的车辆记录被修改或移除	A synced vehicle entry changed or was removed
+菜单及备份后重试	menu and backups before retrying
+菜单中的车型编号重复或与其他来源冲突	menu has a duplicate or conflicting model ID
+菜单合并后最多可包含	menu can contain up to
+菜单已与当前车库一致	menu is in sync with the current garage
+已同步	Synced
+菜单未同步	menu could not be synced
+已合并旧版	Merged the legacy
+保留了原文件	The original file was kept
+其他来源的条目已保留	Entries from other sources were kept
+请在游戏中检查注册状态	Check registration in game

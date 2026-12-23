@@ -28,16 +28,23 @@ namespace Workshop {
         static GarageCar[] Active(GarageBook b) {
             return b.Cars.Where(c=>c.Enabled&&c.Route=="addon").OrderBy(c=>c.Id,StringComparer.Ordinal).ToArray();
         }
+        // Standalone garage tests and tools do not have a profile selector.
+        // Only the desktop host can resolve a confirmed direct installation.
+        internal static Func<string,string,string> DirectGame=(home,runner)=>"";
         internal static string Game(string runner,string home) {
             GarageFile.Safe(runner);
+            if(GarageStream.IsDirect(runner)){
+                var direct=DirectGame(home,runner);
+                Require(!String.IsNullOrEmpty(direct),
+                    "新增车辆需要匹配的游戏目录和 VISE 文件覆盖设置，请重新检查直连配置。");
+                return direct;
+            }
             Require(String.Equals(Path.GetDirectoryName(runner),Path.Combine(home,"drives"),StringComparison.OrdinalIgnoreCase)
                 && runner.EndsWith(".vi",StringComparison.OrdinalIgnoreCase) && File.Exists(Path.Combine(runner,"workshop-profile.json")),
                 "新增车辆只在工坊独立试车配置中启用，请先在设置中创建。");
-            var exe=Path.Combine(runner,"vodka-launcher.exe");
-            GarageFile.Safe(exe);
-            Require(File.Exists(exe)&&System.Diagnostics.FileVersionInfo.GetVersionInfo(exe).ProductVersion=="0.7.7",
-                "新增车辆流式注册当前仅支持 VODKA 0.7.7。");
             var config=GarageFile.Json.Deserialize<Dictionary<string,object>>(GarageFile.Read(Path.Combine(runner,"launcher-config.json"),1048576));
+            var launcher=GarageLauncher.Inspect(runner,config,true);
+            Require(launcher.Issue=="",launcher.Issue);
             var paths=config["paths"] as Dictionary<string,object>;
             var game=GarageFile.Get(paths,"gameDir");
             Require(Path.IsPathRooted(game)&&game.Length>3,"找不到独立配置的游戏数据。");

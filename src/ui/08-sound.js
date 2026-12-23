@@ -6,7 +6,8 @@
  const button=(id,text,glyph='',style='g-option')=>btn('walk:sound:'+id,text,glyph,style);
  const label=(p)=>p.sound?.kind==='custom'?esc(p.sound.name):
    p.sound?.kind==='stock'?esc(V.vehicles.get(p.sound.id)?.name||p.sound.id):'游戏默认声浪';
- const customInfo='录音会叠加在游戏原声上。用 Windows 版安装工坊 F4 菜单，从工坊启动并保持工坊运行。';
+ const customInfo=()=>V.desktop?.setup?.profile?.directVise?'VISE 模式不支持自定义录音。请移除录音后重新导出车包。':
+   '录音会叠加在游戏原声上。用 Windows 版安装工坊 F4 菜单，从工坊启动并保持工坊运行。';
  const originalInfo='原车声浪请进游戏试听。没有发动机或独立音效的车型可能无声或沿用默认声浪。';
  // Type 0xDA entries in the 1.0.2.1 audio index use an indirect record.
  const indirect=new Set(['airmule','bus2_dmg','metromule','metrotrain2','train','traincar2']);
@@ -20,7 +21,7 @@
      '</small></div>'+(sound?button('reset','恢复默认','','g-link'):'')+'</div>'+
      '<div class="g-row g-pair">'+button('stock','选择原车声浪','search')+button('import',custom?'换一段录音':'导入录音','file-up')+'</div>'+
      (custom?button('edit','试听与调整音量','activity','g-option g-fill'):'')+
-     '<p class="g-small">'+(custom?customInfo:stock?sourceInfo(sound.id):'可搜索全部 '+V.vehicles.items.length+' 款游戏载具，或用一段自己的录音制作循环声浪。')+'</p></section>';
+     '<p class="g-small">'+(custom?customInfo():stock?sourceInfo(sound.id):'可搜索全部 '+V.vehicles.items.length+' 款游戏载具，或用一段自己的录音制作循环声浪。')+'</p></section>';
  }
  function chooser(p,apply){
    const {items,categories,get,search}=V.vehicles;
@@ -98,7 +99,7 @@
      (pcm?'':'<p>选一段转速稳定的声音。点击波形定位，接缝会自动淡化。</p>'+
        '<div class="es-pair">'+range('es-from','起点',0,seconds-1,0,.01)+range('es-duration','片段长度',1,duration,duration,.01)+'</div>')+
      '<div class="es-pair">'+range('es-rpm','试听转速',950,7500,3000,50)+range('es-volume','录音音量',1,100,volume,1)+'</div>'+
-     '<p>'+customInfo+'</p><p class="es-error" role="alert"></p>'+
+     '<p>'+customInfo()+'</p><p class="es-error" role="alert"></p>'+
      '<div class="es-actions"><button class="button primary" id="es-play" type="button"></button>'+
      btn('close','取消','','light')+'<button class="button accent" id="es-apply" type="button">'+(pcm?'保存音量':'使用录音')+'</button></div></div>');
    const d=$('#dialog'),from=$('#es-from'),durationField=$('#es-duration'),rpm=$('#es-rpm'),gain=$('#es-volume'),play=$('#es-play');

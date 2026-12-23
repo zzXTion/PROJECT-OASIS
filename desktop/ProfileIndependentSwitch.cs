@@ -70,7 +70,7 @@ namespace Workshop {
                     Same.Equals(Path.GetDirectoryName(Path.GetFullPath(to)),parent)&&
                     !Directory.Exists(to)&&!File.Exists(to)&&Token(from)==digest&&
                     !File.Exists(Place(from,"pending"))&&!File.Exists(Place(from,"enabled")),Changed);
-                Require(!TrialBusy(),Vice.Close);
+                Require(!GarageBusy(root),Vice.Close);
                 Directory.Move(from,to);
             }
             // Nested journals serve different purposes. 'pending' protects
@@ -79,7 +79,7 @@ namespace Workshop {
             static void RecoverSwitch(string root){
                 string journal=Place(root,SwitchJournal);
                 if(!File.Exists(journal))return;
-                Require(!TrialBusy(),Vice.Close);
+                Require(!GarageBusy(root),Vice.Close);
                 var rec=GarageFile.Json.Deserialize<SwitchRecord>(GarageFile.Read(journal,1024));
                 Require(rec!=null&&Regex.IsMatch(rec.Nonce??"",@"\A[0-9a-f]{32}\z")&&
                     Digest(rec.Next)&&(rec.Previous==null?!rec.WasActive:Digest(rec.Previous))&&rec.Previous!=rec.Next,Changed);
@@ -111,7 +111,7 @@ namespace Workshop {
                 var dir=Store(root);
                 var next=NextDir(root,nonce);
                 var journal=Place(root,SwitchJournal);
-                Require(!File.Exists(journal)&&!TrialBusy(),Vice.Close);
+                Require(!File.Exists(journal)&&!GarageBusy(root),Vice.Close);
                 Require((p.Receipt==null?!Directory.Exists(dir):Token(dir)==p.Receipt&&p.Active==Enabled(root))&&
                     Token(next)==digest,Stale);
                 if(digest==p.Receipt){
@@ -131,7 +131,7 @@ namespace Workshop {
                     File.Delete(journal);
                     Remember(root,rec);
                 }catch{
-                    if(!TrialBusy()&&File.Exists(journal))RecoverSwitch(root);
+                    if(!GarageBusy(root)&&File.Exists(journal))RecoverSwitch(root);
                     throw;
                 }
             }

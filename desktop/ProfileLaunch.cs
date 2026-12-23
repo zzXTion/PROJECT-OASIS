@@ -70,7 +70,7 @@ namespace Workshop {
 
         internal static Action<string> BeforeGameStart=null;
         static ProcessStartInfo LaunchPlan(string home,Report d) {
-            Require(d!=null && d.pair.Equal(Saved(home)) && CurrentPaths(home,d) && d.hasLauncher &&
+            Require(d!=null && d.pair.Equal(Saved(home)) && CurrentPaths(home,d) && d.launcherCompatible &&
                 d.hasGame && d.matched && d.compatible && !d.locked,"请确认已保存的启动配置。");
             string root=d.pair.runner;
             Originals.CheckLaunch(home,d);
@@ -81,14 +81,15 @@ namespace Workshop {
             if(BeforeGameStart!=null)BeforeGameStart(root);
             if(d.isolated) {
                 info.EnvironmentVariables.Remove("LARP_PROMOTE_BINDINGS");
-                if(Get(ReadMap(Join(root,"workshop-profile.json")),"bindingsMode")=="roma75")
+                if(d.launcherVersion=="0.7.7" && Get(ReadMap(Join(root,"workshop-profile.json")),"bindingsMode")=="roma75")
                     info.EnvironmentVariables["LARP_PROMOTE_BINDINGS"]="0";
             }
             return info;
         }
         static object Start(string home,bool observe=true) {
             Report d = Confirmed(home);
-            Require(d != null && d.hasLauncher && d.hasGame && d.compatible && d.matched && CurrentPaths(home,d),
+            Require(d==null || !d.directVise,ViseOnly);
+            Require(d != null && d.launcherCompatible && d.hasGame && d.compatible && d.matched && CurrentPaths(home,d),
                 "请先保存与游戏目录匹配的 VODKA 配置，再打开启动器。");
             string root = d.pair.runner;
             Require(!TrialGameRunning(), "已检测到运行中的游戏。请先退出游戏再试。");
@@ -111,6 +112,12 @@ namespace Workshop {
         static object Status(string home) {
             Pair pair = Saved(home);
             string root = pair == null ? "" : pair.runner;
+            if(pair!=null && pair.direct) {
+                bool busy=TrialGameRunning()||HostDiscovery.Busy(root);
+                bool open=HostActive(pair.hostPath);
+                return new {running=busy,launcherOpen=open,started=false,phase=busy?"running":open?"waiting":"idle",
+                    message=busy?"请在游戏中检查车辆。":open?"启动器已打开。":"游戏尚未启动。",log="",viseLog="",logTime=""};
+            }
             bool launched = Session != null && Same.Equals(Session.runner,root);
             var watch = launched ? Session : new Watch(root,false);
             bool running = root != "" && Active("vodka",Join(root,"vodka.exe"));

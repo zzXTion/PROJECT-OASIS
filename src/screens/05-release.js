@@ -10,7 +10,7 @@
         ${c.files.length?btn('screen:native','查看已选文件','layers','plain block'):btn('native','选择资源','folder-plus','plain block')}
         ${rows(c.checks)}`;
       right.innerHTML=`<h3>运行日志</h3><p>选择同一场游戏的 vise.log 或 ViceHook.log。逐份分析最近会话。</p>
-        ${V.desktop?.available?btn('garage-log','读取本次启动日志','file-text','primary block'):''}
+        ${V.desktop?.available&&!V.desktop.setup?.profile?.directVise?btn('garage-log','读取本次启动日志','file-text','primary block'):''}
         ${btn('read-log','选择日志','file-text','light block')}
         ${c.logs.length?rows(c.logs):hint('日志只保留在本次窗口。车标显色、灯光和维修效果需要进游戏观察。')}
         ${btn('screen:trials','填写试车记录','clipboard-check','light block')}`;
@@ -27,7 +27,7 @@
       right.innerHTML=`<h3>修订 ${p.version} · 试车记录</h3>${[['pass','通过'],['fail','异常'],['skip','略过'],[undefined,'待测']].map(([k,l])=>kv(l,tasks.filter(t=>p.trials[t.id]===k).length)).join('')}
         ${hint('修改车型、模型、操控或原生文件会重置本版试车结论。改动前请保存当前工程。')}
         <label class="field">复现步骤与备注<textarea rows="6" id="notes" maxlength="6000" placeholder="环境、操作顺序、预期与实际表现">${esc(p.notes)}</textarea></label>
-        ${V.desktop?.available?btn('trial-save','记入我的车库','clipboard-check','primary block'):''}
+        ${V.desktop?.available&&!V.desktop.setup?.profile?.directVise?btn('trial-save','记入我的车库','clipboard-check','primary block'):''}
         ${btn('download:report','导出诊断记录','file-text','light block')}<p>报告包含备注、车型名、源摘要和检查标题。分享前请检查个人信息。</p>`;
       $('#notes').onchange=e=>c.store.commit(x=>x.notes=e.target.value,'record');
     },

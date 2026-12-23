@@ -13,7 +13,7 @@ namespace Workshop {
     // Never use a path supplied by a web message. Selection IDs are opaque,
     // local to this process and invalidated on a new discovery scan.
     internal static partial class Profile {
-        const string Config = "launcher-config.json", Launcher = "vodka-launcher.exe";
+        const string Config = "launcher-config.json", Launcher = GarageLauncher.Name;
         const string Master = "game_scarlett_master.exe", Supported = "1.0.2.1";
         static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
         static readonly object Sync = new object();
@@ -100,34 +100,73 @@ namespace Workshop {
 
         sealed class Pair {
             public string game, runner;
-            public Pair(string g, string r) { game = g; runner = r; }
-            public bool Equal(Pair other) { return other != null && Same.Equals(game, other.game) && Same.Equals(runner, other.runner); }
+            public string menuRoot="", hostPath="", hostHash="";
+            public bool direct;
+            public Pair(string g, string r, bool viaVise=false) { game = g; runner = r; direct = viaVise; }
+            public bool Equal(Pair other) { return other != null && direct==other.direct && Same.Equals(game, other.game) &&
+                Same.Equals(runner, other.runner) && Same.Equals(menuRoot,other.menuRoot) && Same.Equals(hostPath,other.hostPath); }
         }
         sealed class Report {
             public Pair pair;
             public string data = "", cache = "", version = "", launcherVersion = "", viseVersion = "", warning = "";
             public bool hasGame, hasLauncher, hasVise, compatible, matched, hasLevels, hasPacks, hasHandling, locked, portable, isolated;
-            public bool ready { get { return hasLauncher && hasGame && matched && compatible && hasVise; } }
+            public string launcherIssue = "", runtimeVersion = "", streamIssue = "";
+            public bool launcherCompatible { get { return hasLauncher && launcherIssue==""; } }
+            public string launcherNote { get {
+                return launcherCompatible && matched && launcherVersion!="0.7.7" ? "配置格式匹配。请在游戏内确认车辆和菜单能否加载。" : "";
+            } }
+            public bool directVise { get { return pair!=null && pair.direct; } }
+            public bool directTextures, directMenu;
+            public string directIssue="", directLayout="";
+            public bool quick, requiresSelection;
+            public string gameSource="", initialConfig="";
+            public GameChoice[] gameChoices=new GameChoice[0];
+            public bool inferredGame { get { return gameSource=="saved" || gameSource=="nearby" || gameSource=="detected"; } }
+            public bool canBootstrap { get { return initialConfig!="" && compatible && !isolated && !locked && hasLauncher; } }
+            public string evidence="", hostStamp="";
+            public DateTime lastUsed;
+            public string HostPath { get { return directVise ? pair.hostPath : hasLauncher ? Join(pair.runner,Launcher) : ""; } }
+            public string HostName { get { return Path.GetFileNameWithoutExtension(HostPath); } }
+            public bool ready { get { return directVise ?
+                hasVise && !locked && streamIssue=="" && (pair.game=="" || compatible) :
+                launcherCompatible && hasGame && matched && compatible && hasVise && streamIssue==""; } }
             public DateTime save, activity;
             public string id = Guid.NewGuid().ToString("N");
             public string Label {
                 get {
+                    if (directVise) return "VISE · "+Path.GetFileName(pair.runner);
                     if (isolated) return "我的车库 · 独立试车";
                     string path = pair.runner != "" ? pair.runner : pair.game;
                     return Same.Equals(Path.GetFileName(path), "Runner") ? Path.GetFileName(Path.GetDirectoryName(path)) : Path.GetFileName(path);
                 }
             }
         }
-        static string ConfigPath(string runner) {
+        static IEnumerable<string> LauncherConfigs(IEnumerable<string> roots) {
+            foreach(var root in roots.Select(Local).Where(p=>p!="").Distinct(Same))
+                foreach(string name in new[]{"app.skuza.vodka","vodka","larp","VODKA Launcher"}){
+                    var path=Path.Combine(root,name,Config);
+                    if(IsFile(path))yield return path;
+                }
+        }
+        static IEnumerable<string> AppFolders() {
+            return new[]{Environment.SpecialFolder.LocalApplicationData,Environment.SpecialFolder.ApplicationData}
+                .Select(f=>Environment.GetFolderPath(f));
+        }
+        static string ConfigPath(string runner) {return ProfileConfig(runner,AppFolders());}
+        static string ProfileConfig(string runner,IEnumerable<string> roots) {
             if (runner == "") return "";
             string here = Join(runner, Config);
             if (Has(runner, "vodka-portable.txt")) return here;
-            foreach (var folder in new [] { Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolder.ApplicationData })
-                foreach (string name in new [] { "vodka", "larp", "VODKA Launcher" }) {
-                    string file = Path.Combine(Environment.GetFolderPath(folder), name, Config);
-                    if (IsFile(file)) return file;
-                }
-            return here;
+            var files=LauncherConfigs(roots).ToList();
+            if(files.Count==0)return here;
+            if(files.Count==1)return files[0];
+            // Never silently take the first player's saves when several
+            // global launcher configurations coexist.
+            var matches=files.Where(file=>{
+                try{return Same.Equals(Local(Get(Child(ReadMap(file),"paths"),"larpExe")),Join(runner,GarageLauncher.Runtime));}
+                catch{return false;}
+            }).ToArray();
+            return matches.Length==1?matches[0]:"";
         }
 
         static Report Scan(string game, string runner) {
@@ -135,51 +174,76 @@ namespace Workshop {
             runner = Local(runner);
             var issues = new List<string>();
             try {
-                var paths = Child(ReadMap(ConfigPath(runner)), "paths");
+                string configFile=ConfigPath(runner);
+                JsonMap config=null;
+                try {config=ReadMap(configFile);} catch { }
+                d.isolated = Has(runner,"workshop-profile.json");
+                var check=GarageLauncher.Inspect(runner,config,d.isolated);
+                d.launcherVersion=check.Version;
+                d.runtimeVersion=check.RuntimeVersion;
+                d.hasLauncher=check.Found;
+                d.launcherIssue=runner==""?"":configFile==""?
+                    "检测到多份启动配置，无法确认存档来源。请在启动器中核对运行程序路径。":check.Issue;
+                var paths = Child(config, "paths");
                 string configured = Local(Get(paths, "gameDir"));
                 if (String.IsNullOrEmpty(game)) game = configured;
-                string exe = Join(runner, "vodka.exe");
+                if(configured!="" && Same.Equals(configured,Local(game)))d.gameSource="configured";
+                string exe = Join(runner, GarageLauncher.Runtime);
                 d.matched = configured.Length > 0 && Same.Equals(configured, Local(game)) &&
                     (Get(paths,"larpExe") == "" || Same.Equals(Local(Get(paths,"larpExe")), exe));
                 d.portable = Has(runner, "vodka-portable.txt");
                 d.data = DataPath(paths, runner, "data");
                 d.cache = DataPath(paths, runner, "cache");
                 if (d.data == "" || d.cache == "") d.matched = false;
-                if (IsFile(exe) && Has(runner, Launcher)) {
-                    var vi = FileVersionInfo.GetVersionInfo(Join(runner, Launcher));
-                    d.launcherVersion = vi.ProductVersion ?? "";
-                    d.hasLauncher = Same.Equals(vi.FileDescription, "VODKA") && d.launcherVersion != "";
-                }
-                d.isolated = Has(runner,"workshop-profile.json");
                 if (d.isolated && (!SlotPath(runner,d.data,"data") || !SlotPath(runner,d.cache,"cache")
                     || !Same.Equals(Local(Get(paths,"modsDir")),Join(runner,"mods")) || !d.portable)) {
                     d.matched = false;
                     issues.Add("独立配置的存档、缓存或模组目录已改动，请检查工坊试车目录。");
                 }
                 d.locked = runner != "" && Directory.EnumerateFiles(runner, "native*.json").Any();
+                // Only a verified pair without a profile can be initialized in
+                // a private copy. Never turn a broken file into a blank profile.
+                if(!d.isolated && !d.locked && check.Issue==GarageLauncher.Settings && configFile!="" &&
+                    Local(configFile)!="" && !File.Exists(configFile+".bak") && !Directory.Exists(configFile)){
+                    if(!File.Exists(configFile))d.initialConfig="absent";
+                    else if(paths!=null && paths.ContainsKey("gameDir") && paths["gameDir"] is string &&
+                        (string)paths["gameDir"]=="" && Child(config,"launch")!=null && Local(game)!=""){
+                        var provisional=new JsonMap(config);
+                        var target=new JsonMap(paths);
+                        target["gameDir"]=Local(game);
+                        provisional["paths"]=target;
+                        if(GarageLauncher.Inspect(runner,provisional,false).Issue=="")
+                            d.initialConfig=GarageFile.Hash(Utf8.GetBytes(Json.Serialize(config)));
+                    }
+                }
                 if (Has(runner,@"logs\launcher.log")) d.activity = File.GetLastWriteTime(Join(runner, @"logs\launcher.log"));
                 var bundle = ReadMap(Join(runner,"vise-bundle.json"));
                 d.viseVersion = Get(bundle,"version");
                 d.hasVise = d.viseVersion == "0.9.0" && Get(bundle,"target_build") == Supported && Has(runner,"vise_core.dll") &&
                     Has(runner,"xinput1_4.dll") && Has(runner,@"plugins\vise-vfs.asi") && Has(runner,"vise.ini");
+                // An isolated garage must use the same stream folder as the
+                // vehicle and menu indexes. Source profiles get a fresh INI.
+                if(d.isolated && d.hasVise) {
+                    var stream=new GarageStream(runner);
+                    if(!stream.StreamReady)d.streamIssue=stream.Problem;
+                    else if(!Same.Equals(stream.Root,Join(runner,@"mods\stream")))
+                        d.streamIssue="独立车库的流式目录应为 mods/stream，请检查 vise-vfs.ini。";
+                }
             } catch { issues.Add("无法读取启动器设置或 VISE 清单。"); }
             game = Local(game);
             d.pair = new Pair(game,runner);
             try {
-                d.hasGame = Has(game, Master);
-                d.version = Version(game);
-                d.hasLevels = Size(game,"levels.rpf",76155065056L);
-                d.hasPacks = Size(game,"packs.rpf",4798213264L);
-                d.hasHandling = Size(game,"data.rpf",481544304L);
-                d.compatible = d.hasGame && d.version == Supported && d.hasLevels && d.hasPacks && d.hasHandling;
-                d.save = LatestSave(d.data);
+                InspectGame(d);
+                if(d.initialConfig=="")d.save = LatestSave(d.data);
             } catch { issues.Add("部分本地文件无法读取，请检查文件夹权限。"); }
             if (!d.hasGame) issues.Add("请选择包含游戏文件的目录。");
             else if (!d.compatible) issues.Add("需要 1.0.2.1 和匹配的 levels、packs、data 资源。");
-            if (!d.hasLauncher) issues.Add("请选择包含 VODKA 启动器和运行程序的目录。");
+            if(d.canBootstrap)d.launcherIssue="未保存启动设置。可在独立车库中配置。";
+            if (!d.launcherCompatible) issues.Add(d.launcherIssue!=""?d.launcherIssue:GarageLauncher.Missing);
             else {
                 if (!d.matched) issues.Add("请在启动器中确认游戏目录和运行程序，再重新检测。");
                 if (!d.hasVise) issues.Add("未找到匹配的 VISE 0.9.0 和流式加载组件。");
+                else if(d.streamIssue!="")issues.Add(d.streamIssue);
                 if (d.locked) issues.Add("此配置有固定的文件校验。请先创建独立试车环境，原配置将保留。");
             }
             d.warning = String.Join(" ", issues);
@@ -192,23 +256,41 @@ namespace Workshop {
             catch (ArgumentException) { return null; }
             catch (InvalidOperationException) { return null; }
         }
-        static Pair Saved(string home) {
-            var map = Selection(home);
-            if (map == null || Local(Get(map,"game")) == "") return null;
-            return new Pair(Local(Get(map,"game")), Local(Get(map,"runner")));
+        static void InspectGame(Report d) {
+            string game=d.pair.game;
+            d.hasGame = Has(game, Master);
+            d.version = Version(game);
+            d.hasLevels = Size(game,"levels.rpf",76155065056L);
+            d.hasPacks = Size(game,"packs.rpf",4798213264L);
+            d.hasHandling = Size(game,"data.rpf",481544304L);
+            d.compatible = d.hasGame && d.version == Supported && d.hasLevels && d.hasPacks && d.hasHandling;
         }
+        static Pair ReadPair(JsonMap map) {
+            if (map == null) return null;
+            bool direct=Get(map,"mode")=="vise";
+            string game=Local(Get(map,"game")),runner=Local(Get(map,"runner"));
+            if (direct ? runner=="" || (game=="" && Get(map,"game")!="") : game=="")return null;
+            return new Pair(game,runner,direct){menuRoot=direct?Get(map,"menuRoot"):"",
+                hostPath=direct?Local(Get(map,"hostPath")):"",hostHash=direct?Get(map,"hostHash"):""};
+        }
+        static Pair Saved(string home) {return ReadPair(Selection(home));}
         static bool CurrentPaths(string home, Report d) {
             var map = Selection(home);
+            if(d.directVise)return d.pair.Equal(ReadPair(map)) && d.directLayout!="" && d.directLayout==Get(map,"layout");
             return Same.Equals(Get(map,"data"),d.data) && Same.Equals(Get(map,"cache"),d.cache);
+        }
+        static Report Rescan(Pair pair) {
+            return pair.direct?WithHost(ScanVise(pair.game,pair.runner,pair.menuRoot),pair.hostPath,pair.hostHash):Scan(pair.game,pair.runner);
         }
         static Report Confirmed(string home) {
             var saved = Saved(home);
-            return saved == null ? null : Scan(saved.game,saved.runner);
+            return saved == null ? null : Rescan(saved);
         }
         public static string Runner(string home) {
             lock (Sync) {
                 var d = Confirmed(home);
-                return d != null && d.hasLauncher && d.matched && d.compatible && CurrentPaths(home,d) ? d.pair.runner : "";
+                if(d!=null && d.directVise)return d.ready && CurrentPaths(home,d) ? d.pair.runner : "";
+                return d != null && d.launcherCompatible && d.matched && d.compatible && CurrentPaths(home,d) ? d.pair.runner : "";
             }
         }
         public static string Resource(string home, string key, bool gallery=false) {

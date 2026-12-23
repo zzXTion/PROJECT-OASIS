@@ -10,10 +10,29 @@ namespace Workshop {
         }
         internal static void CheckBadgeTarget(string home,string root,bool prepare){
             var d=Confirmed(home);
+            if(d!=null&&d.directVise){
+                Require(!String.IsNullOrEmpty(DirectGame(home,root)),
+                    "带贴图的车包需要选择匹配的 1.0.2.1 游戏目录，并使用标准 VISE 目录。");
+                Originals.CheckDirectBadges(home,d,prepare);
+                return;
+            }
             Require(d!=null&&Same.Equals(root,d.pair.runner)&&d.ready&&d.compatible,"请先确认独立试车环境。");
             Originals.CheckBadges(home,d,prepare);
         }
         static partial class Originals {
+            internal static void CheckDirectBadges(string home,Report d,bool prepare){
+                string root=d.pair.runner;
+                var vfs=new GarageStream(root,true);
+                Require(vfs.Ready&&vfs.HasTextures&&Same.Equals(vfs.PluginRoot,Join(root,"plugins")),
+                    "带贴图的车包需要 plugins 目录中的 vise-textures.asi。");
+                foreach(var key in new[]{@"plugins\vise-textures.asi","vise_core.dll"})
+                    Require(Vice.Digest(Vice.Read(Join(root,key),32*1024*1024,true))==Hashes[key],
+                        "贴图组件与已验证的 VISE 0.9.0 不匹配，请核对本机组件。");
+                Require(!Has(root,Dep)&&!Has(root,@"plugins\workshop-combined.asi"),
+                    "当前目录已有其他贴图组件，请先检查冲突。");
+                if(prepare)TexturePools.Prepare(home,d);
+                else TexturePools.Preflight(d);
+            }
             internal static void CheckBadges(string home,Report d,bool prepare){
                 ValidateRoot(home,d);
                 NoPending(d);

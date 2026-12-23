@@ -103,6 +103,7 @@ namespace Workshop {
 
     internal sealed class GaragePlan {
         public string Token,Stream;
+        public bool DirectMenu;
         public List<Change> Cars=new List<Change>();
         public List<GarageBadges.Change> Artwork=new List<GarageBadges.Change>();
         public sealed class Change {public string Id;public GarageVersion Old,Next;}
@@ -111,6 +112,8 @@ namespace Workshop {
     // Only rename complete verified directories on the same volume. The final JSON replace is
     // the commit point. Before it we can restore the original directories, after it only clean up.
     internal sealed class GarageStorage {
+        internal static Action<string,bool,List<GarageBadges.Change>> CheckDirect=null;
+        internal static Action<string,GarageVersion,GarageVersion> DirectIndex=null;
         internal readonly string Runner,Home;
         readonly string app;
         internal readonly GarageStream Vfs;
@@ -131,7 +134,7 @@ namespace Workshop {
             GarageEngineSound.CheckState(Book);
             GarageNames.Require((Book.Registration!=null)==GarageAddons.Active(Book).Any(),"新增安装记录与车库状态不匹配。");
             if(File.Exists(journal)){
-                GarageNames.Require(!GarageStream.Running(),"上一次安装未完成，请关闭游戏后重新打开车库，自动恢复之前的状态。");
+                GarageNames.Require(!GarageStream.Running(Runner),"上一次安装未完成，请关闭游戏后重新打开车库，自动恢复之前的状态。");
                 Recover();
             }
         }
@@ -226,7 +229,14 @@ namespace Workshop {
         }
         string Temp(GaragePlan plan){return Path.Combine(Runner,"vi-txn-"+Token(plan.Token));}
         static string Folder(string dir,string kind,string id){return Path.Combine(dir,kind+"-"+GarageNames.Valid(id));}
-        static void CheckClosed() {GarageNames.Require(!GarageStream.Running(),"请退出正在运行的游戏再管理车辆。");}
+        void CheckClosed() {GarageNames.Require(!GarageStream.Running(Runner),"请退出正在运行的游戏再管理车辆。");}
+        void SyncMenus(GaragePlan plan,bool forward){
+            if(!plan.DirectMenu)return;
+            var change=plan.Cars.Single(c=>c.Id==GarageAddons.SetId);
+            GarageNames.Require(GarageStream.IsDirect(Runner)&&DirectIndex!=null,
+                "请恢复已保存的 VISE 目录后再同步车库。");
+            DirectIndex(Runner,forward?change.Old:change.Next,forward?change.Next:change.Old);
+        }
         void Recover() {
             var plan=GarageFile.Json.Deserialize<GaragePlan>(GarageFile.Read(journal,48*1024*1024));
             GarageNames.Require(!Vfs.Fixed && String.Equals(plan.Stream,Vfs.Root,StringComparison.OrdinalIgnoreCase)
@@ -258,6 +268,9 @@ namespace Workshop {
                 if(change.Old!=null && committed)RemoveVerified(old,change.Old);
                 if(change.Next!=null)RemoveVerified(fresh,change.Next);
             }
+            // The published registration determines the menu after recovery.
+            // Repair either partially written copy before retiring the journal.
+            SyncMenus(plan,committed);
             if(Directory.Exists(temp))Directory.Delete(temp,false);
             File.Delete(journal);
         }
@@ -308,6 +321,11 @@ namespace Workshop {
                 "检测到流式目录发生变化，请先恢复安装时的目录。");
             after.Stream=Vfs.Root;
             plan.Artwork=GarageBadges.Plan(this,app,Book,after,true);
+            if(GarageStream.IsDirect(Runner)){
+                GarageNames.Require(CheckDirect!=null,"请恢复已保存的 VISE 目录后再同步车库。");
+                CheckDirect(Runner,switchSet,plan.Artwork);
+                plan.DirectMenu=switchSet;
+            }
             foreach(var change in plan.Cars) {
                 if(change.Old!=null)GarageNames.Require(GarageStream.Matches(Destination(change.Id),change.Old),
                     "车辆文件已被外部修改，为避免丢失改动，未写入。");
@@ -389,6 +407,7 @@ namespace Workshop {
                 }
                 CheckClosed();
                 GarageBadges.Apply(Runner,plan.Artwork,temp);
+                SyncMenus(plan,true);
                 GarageFile.Save(state,data);
                 Book=after;
             } finally {Recover();}

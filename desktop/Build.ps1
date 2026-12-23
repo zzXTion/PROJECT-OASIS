@@ -1,5 +1,5 @@
 param(
- [ValidatePattern('^(PROJECT-OASIS|Windows)(-[0-9]+\.[0-9]+\.[0-9]+)?$')][string]$ReleaseFolder='PROJECT-OASIS-0.16.8',
+ [ValidatePattern('^(PROJECT-OASIS|Windows)(-[0-9]+\.[0-9]+\.[0-9]+)?$')][string]$ReleaseFolder='PROJECT-OASIS-0.16.13',
  [ValidatePattern('^[A-Fa-f0-9]{40}$')][string]$SignThumbprint,
  [uri]$TimestampUrl
 )

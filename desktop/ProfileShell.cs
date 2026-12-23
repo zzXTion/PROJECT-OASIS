@@ -49,7 +49,7 @@ namespace Workshop {
                 string path = Local(Get(meta,"source"));
                 if (path == "" || Same.Equals(path,active.pair.runner)) return "";
                 Report source = Scan(active.pair.game,path);
-                if (source.isolated || !source.hasLauncher || !source.matched || !source.portable ||
+                if (source.isolated || !source.launcherCompatible || !source.matched || !source.portable ||
                     Same.Equals(source.data,active.data) || !Same.Equals(source.data, Get(meta,"originalData")) ||
                     !Same.Equals(source.cache,Get(meta,"originalCache"))) return "";
                 return source.pair.runner;
@@ -57,7 +57,7 @@ namespace Workshop {
         }
         static object CreateLinks(string home) {
             var d = Confirmed(home);
-            Require(d != null && d.hasLauncher && d.matched && d.compatible && CurrentPaths(home,d),"请先确认启动器目录。");
+            Require(d != null && d.launcherCompatible && d.matched && d.compatible && CurrentPaths(home,d),"请先确认启动器目录。");
             Require(Shortcut(true,""), "无法创建车库快捷方式。请检查桌面是否已有同名入口。");
             string message = "「GTA6 - 我的车库」已就绪。";
             string origin = OriginalRunner(home,d);

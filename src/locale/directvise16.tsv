@@ -1,0 +1,100 @@
+使用已有	Use existing
+已保存	Saved
+切换配置	Switch profile
+仅替换原车	Replacements only
+可新增和替换	Add-ons and replacements
+确认车辆安装位置	Confirm the install location
+普通模型替换可跳过	Optional for model-only replacements
+版本未确认	Version unverified
+可登记独立车辆	Add-on registration available
+已检测到菜单文件	Menu files found
+入库后可手动同步	You can sync the menu after installing a car
+未检测到菜单文件	Menu files not found
+不影响安装车辆	You can still install vehicles
+普通模型替换只需	Model-only replacements require only
+独立新增和贴图需要完整的	Add-ons and textures require the complete
+根目录	root folder
+保存后	Once saved
+车辆将安装到所选目录	Vehicles will be installed in the selected folder
+工坊不会配置启动器	OASIS will leave the launcher alone
+存档或缓存	saves or caches
+安装后按原方式重启游戏	After installation, restart the game as usual
+确认车辆是否加载	Check whether the vehicle loads
+保存并继续导入	Save and continue importing
+保存并打开车库	Save and open garage
+仅保存	Save only
+改用启动器配置	Switch to a launcher profile
+已选择	Selected
+请检查游戏和	Check the game and
+模式不支持自定义录音	mode does not support custom recordings
+请移除录音后重新导出车包	Remove the recording and export the package again
+贴图需要游戏资源和贴图加载组件	Textures require game assets and a texture loader
+请在游戏中确认实际外观	Check the appearance in game
+更新车辆	Update vehicle
+安装车辆	Install vehicle
+选择车辆安装位置	Choose where to install vehicles
+可以直接使用已有	You can use your existing
+也可以选择启动器配置	or choose a launcher profile
+启停或删除车辆后	After enabling, disabling or removing a car
+请重新同步菜单	sync the menu again
+重启游戏后按	Restart the game and press
+按原方式重启游戏	Restart the game as usual
+替换车请按原车名查找	Find replacements under the stock name
+同步	Sync
+将已启用的新增车辆同步到当前	Sync enabled add-ons with the current
+用户的	user’s
+工坊会备份现有文件并保留其他条目	OASIS will back up the existing file and keep other entries
+没有检测到	Could not detect
+新增车辆可按车型编号在兼容菜单中查找	Look up add-ons by vehicle ID in a compatible menu
+按原方式重启游戏后按	Restart the game as usual and press
+用兼容菜单按车型编号查找车辆	Look up the vehicle ID in a compatible menu
+退出游戏和正在使用的启动器	Close the game and any open launcher
+首页点	select on the home screen
+的目录	folder
+保存后按下方步骤入库或安装替换包	Save, then add a vehicle or install a replacement using the steps below
+菜单时	menu
+同步新增车辆	Sync add-ons
+其他兼容菜单可按车型编号找车	In other compatible menus, look up the vehicle ID
+打开替换	Open the replacement
+若使用	When using
+的流式加载目录	streaming folder
+默认为	defaults to
+使用已有 VISE	Use existing VISE
+选择 VISE 目录	Choose VISE folder
+仅保存 VISE 目录	Save VISE folder only
+已保存 VISE 目录	VISE folder saved
+检查 VISE 目录	Check the VISE folder
+检查 VISE 配置	Check VISE settings
+VISE 配置	VISE settings
+VISE 菜单 · 可选	VISE menu · Optional
+同步 VISE 菜单	Sync VISE menu
+自动同步	Auto-sync
+自动同步 VISE 菜单	Auto-sync VISE menu
+启停或删除车辆时更新菜单	Update the menu when enabling, disabling or removing cars
+保存配置及新增	When saving the profile or adding vehicles
+保存配置及新增、启停或删除车辆时更新菜单。工坊会备份现有文件并保留其他条目。	Sync when saving this profile or adding, enabling, disabling or removing cars. OASIS backs up the file and keeps other entries.
+更改目录	Change folder
+保存后更改菜单目录	The menu folder will change when you save
+保存后更改菜单目录。	The menu folder will change when you save.
+已开启自动同步	Auto-sync is on
+已开启自动同步。重启游戏后按 F4 或 Insert 检查。	Auto-sync is on. Restart the game and press F4 or Insert to check.
+重试同步	Retry sync
+车辆已写入	Vehicle installed
+重试同步菜单	Retry menu sync
+请在我的车库检查菜单状态	Check the menu status in My Garage
+已检测到菜单文件，入库后可手动同步。	Menu files found. You can sync the menu after adding vehicles.
+未检测到菜单文件，不影响安装车辆。	Menu files not found. You can still install vehicles.
+普通模型替换只需 VISE。独立新增和贴图需要完整的 1.0.2.1 游戏目录。	Model-only replacements need only VISE. For add-ons or textures, also choose the complete 1.0.2.1 game folder.
+选择包含 vise_core.dll 和 plugins/vise-vfs.asi 的 VISE 根目录。	Select the VISE root folder containing vise_core.dll and plugins/vise-vfs.asi.
+保存后，车辆将安装到所选目录。工坊不会配置启动器、存档或缓存。	Vehicles will install in the selected folder. OASIS leaves your launcher, saves and cache unchanged.
+安装后按原方式重启游戏，确认车辆是否加载。	Restart the game as usual after installation and check that the vehicle loads.
+已选择 VISE 目录。安装后按原方式重启游戏，确认车辆是否加载。	VISE folder selected. Restart the game as usual after installation and check that the vehicle loads.
+请检查游戏和 VISE 目录。	Check the game and VISE folders.
+VISE 模式不支持自定义录音。请移除录音后重新导出车包。	VISE mode does not support custom recordings. Remove the recording and export the package again.
+贴图需要游戏资源和贴图加载组件。请在游戏中确认实际外观。	Textures require game assets and a texture loader. Check the appearance in game.
+可以直接使用已有 VISE，也可以选择启动器配置。	Use your existing VISE setup or choose a launcher profile.
+新增、启停或删除车辆后，请重新同步菜单。重启游戏后按 F4 或 Insert 检查。	Sync the menu after adding, enabling, disabling or removing vehicles. Restart the game and press F4 or Insert to check.
+按原方式重启游戏，确认车辆是否加载。替换车请按原车名查找。	Restart the game as usual and check that the vehicle loads. Look up replacements by their stock names.
+将已启用的新增车辆同步到当前 Windows 用户的 VISE 菜单？工坊会备份现有文件并保留其他条目。	Sync enabled add-ons to the current Windows user’s VISE menu? OASIS will back up the existing file and keep other entries.
+没有检测到 VISE 菜单。新增车辆可按车型编号在兼容菜单中查找。	VISE menu not found. Look up add-ons by vehicle ID in a compatible menu.
+请先退出游戏，再刷新车库。	Close the game and refresh your garage.

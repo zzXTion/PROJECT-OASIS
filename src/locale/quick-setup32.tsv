@@ -1,0 +1,59 @@
+一键配置	Quick setup
+打开「一键配置」，选择本机已有的 VODKA 0.7.7 配置。	Open Quick setup and select an existing VODKA 0.7.7 profile on this PC.
+打开「一键配置」，确认本机游戏和启动器目录。	Open Quick setup to confirm your game and launcher folders.
+打开「一键配置」，选择或创建独立试车配置并安装 F4 菜单。	Use Quick setup to select or create a separate test profile and install the F4 menu.
+选择或创建独立试车配置并安装	Select or create a separate test profile and install
+需要完整的	Requires the full
+选择已有启动器	Select an existing launcher
+不下载或安装	does not download or install
+请在启动器中保存上方游戏目录	Save the selected game folder in the launcher
+退出启动器后重新检测	close the launcher and check again
+选择启动器目录	Choose launcher folder
+配置已完成	Setup complete
+启用车辆并启动试车	enable the vehicle and open the launcher
+在启动器中点击	click
+进入游戏后按	In game, press
+请先关闭游戏和启动器	Close the game and launcher
+启动器后重新检测	launcher and check again
+无需重复创建车库	You can keep your garage
+使用已创建的独立车库	Use your existing garage
+保留当前进度	keep your progress
+缓存和已有菜单设置	cache and menu settings
+没有检测到可复制的存档	No save found to copy
+将从新游戏开始	You will start a new game
+复制已有预热缓存	Copy existing shader cache
+可能占用数	may require several
+使用已有车库	Use existing garage
+创建独立车库	Create a separate garage
+将复制本机启动器运行文件	Copy the launcher files
+在独立副本中启用原生模组	enable native mods in the separate copy
+原目录和存档保持不变	The original folder and saves stay intact
+将下载并校验	Download and verify
+自动检查并按需安装内置	Check and install the bundled
+插件会随游戏加载	Plugins load with the game
+开始配置	Start setup
+安装工坊菜单	Install workshop menu
+仅在当前独立车库安装内置	Install the bundled components in this garage only
+需要手动确认	Review your settings
+请核对启动配置	Check your launch settings
+不会覆盖已有模组或更改受保护的配置	Existing mods and protected profiles will stay intact
+可以配置	Ready to configure
+将自动补齐	Installed during setup
+独立车库	Separate garage
+将自动检查并按需安装	Checked and installed as needed
+正在准备独立车库	Preparing a separate garage
+版首页新增一键配置	Quick setup on the home screen
+确认游戏和已有启动器目录后	After confirming your game and launcher folders
+自动准备独立车库并检查	prepare a separate garage and check
+选择包含 levels.rpf 的 Game 文件夹。需要完整的 1.0.2.1 游戏资源。	Choose the Game folder containing levels.rpf. OASIS requires the full game files for version 1.0.2.1.
+选择包含 vodka-launcher.exe 的 VODKA 0.7.7 文件夹。OASIS 不下载或安装 VODKA。	Choose the VODKA 0.7.7 folder containing vodka-launcher.exe. OASIS does not download or install VODKA.
+请在启动器中保存上方游戏目录，退出启动器后重新检测。	Save the game folder shown here in the launcher, then close the launcher and check again.
+在「我的车库」启用车辆并启动试车，在启动器中点击 Play。	Enable your vehicle in My Garage, open the launcher and click Play.
+退出游戏和 VODKA 启动器后重新检测。无需重复创建车库。	Quit the game and VODKA launcher, then check again. You can keep your existing garage.
+使用已创建的独立车库，保留当前进度、缓存和已有菜单设置。	Use your existing garage and keep its progress, cache and menu settings.
+没有检测到可复制的存档。将从新游戏开始。	No save was found to copy. You will start a new game.
+复制已有预热缓存（可能占用数 GB）	Copy the existing shader cache (may take several GB)
+将复制本机启动器运行文件，在独立副本中启用原生模组。原目录和存档保持不变。	Native mods will be enabled in a separate copy of your launcher. Your original folder and saves stay intact.
+将下载并校验 VISE 0.9.0 和 Direct3D 12。	OASIS will download and verify VISE 0.9.0 and Direct3D 12.
+自动检查并按需安装内置 ViceHook 和 F4 工坊菜单。插件会随游戏加载。	OASIS will check and install the bundled ViceHook and F4 menu as needed. These plugins load with the game.
+仅在当前独立车库安装内置 ViceHook 和 F4 工坊菜单。保留个人设置，插件会随游戏加载。	Install the bundled ViceHook and F4 menu in this garage only. Your settings stay intact. These plugins load with the game.

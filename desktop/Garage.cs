@@ -116,7 +116,7 @@ namespace Workshop {
         internal static object Handle(string action,string runner,string home,Map args,string input,string output) {
             var store=new GarageStorage(runner,home);
             var vfs=store.Vfs;
-            bool running=GarageStream.Running();
+            bool running=GarageStream.Running(runner);
             var book=store.Book;
             bool changed=book.Cars.Any(c=>c.Enabled) && !String.Equals(book.Stream,vfs.Root,StringComparison.OrdinalIgnoreCase);
             if(action=="list") {

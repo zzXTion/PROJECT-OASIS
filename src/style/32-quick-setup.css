@@ -1,0 +1,45 @@
+.os-home .setup-home .setup-heading .setup-actions button:is([data-setup=quick],[data-setup=fresh]){
+  background:#ff651c;color:#1d120b;font-weight:800;padding-inline:13px
+}
+.os-home .setup-home .setup-heading .setup-actions button:is([data-setup=quick],[data-setup=fresh]):hover{background:#ff8949}
+.os-home .setup-home .setup-heading .setup-actions button:is([data-setup=quick],[data-setup=fresh]) svg{color:inherit}
+#desk .dw-body.quick{max-width:1040px}
+#desk .quick .dw-columns{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr)}
+#desk .quick .dw-card{overflow-wrap:anywhere}
+#desk .quick .dw-row .dw-button{padding:7px 10px;flex-shrink:0}
+#desk .quick .dw-card p{line-height:1.6}
+#desk .quick .dw-tag{white-space:nowrap}
+#desk .quick .dw-controls{margin-top:14px}
+#desk .quick .dw-card.qs-next{margin-top:0;border-top:3px solid #ff651c}
+#desk .quick .qs-next.complete{border-top-color:#87dcaf}
+#desk .quick .qs-next p{font-size:14px;margin-top:10px}
+#desk .quick .qs-next select{max-width:100%;width:100%}
+#desk .quick .qs-cache{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px}
+#desk .quick .qs-cache input{accent-color:#ff651c;flex:0 0 auto;width:15px;height:15px}
+#desk .dw-vise .dw-label select{display:block;width:100%;max-width:100%;text-overflow:ellipsis}
+#desk .dw-vise .dw-button.wide{white-space:normal}
+#desk .dw-vise .dw-between,#desk .dw-vise .dw-between>div{display:flex;flex-wrap:wrap;gap:4px}
+#desk .dw-vise .dw-between .dw-button{padding:7px 10px}
+#desk .dw-vise .qs-origin{color:var(--os-sun);font-size:13px}
+#desk .dw-vise .qs-host-tools{flex:0 0 auto;display:grid}
+#desk .dw-vise .qs-host-tools .muted{min-height:26px;padding:2px 6px;font-size:12px}
+#desk .dw-vise .qs-targets .dw-row:last-child{border:0;padding-bottom:0}
+#desk .dw-vise .qs-targets .dw-row p{margin-top:5px}
+#desk .dw-vise .qs-targets [translate=no],#desk .qs-program{overflow-wrap:anywhere;user-select:text}
+#desk .dw-vise .qs-vise-menu{border-block:1px solid var(--line);margin:14px 0;padding-bottom:12px}
+#desk .dw-vise .qs-vise-menu label{cursor:pointer;font-weight:700}
+#desk .dw-vise .qs-vise-menu p{font-size:12px;margin:5px 0 0 23px}
+#desk .dw-vise .qs-vise-menu span{font-family:Consolas,monospace;user-select:text}
+#desk .dw-vise .qs-menu-tools{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 0 23px}
+#desk .dw-vise .qs-menu-tools .dw-button{font-size:12px;padding:4px 8px;min-height:28px;gap:4px}
+#desk .dw-vise .qs-menu-tools svg{width:14px;height:14px}
+#desk .dw-vise .qs-vise-menu [role=status]{color:var(--os-caution)}
+.os-home .setup-home.vise-direct:not(.expanded) #setup-items{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){
+ .os-home .setup-heading{column-gap:8px}
+ .os-home .setup-heading>.setup-actions{gap:2px}
+ .os-home .setup-heading>.setup-actions svg{display:none}
+ .os-home .setup-heading>.setup-actions button{padding-inline:5px}
+}
+@media(max-width:670px){.os-home .setup-home.vise-direct:not(.expanded) #setup-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:810px){#desk .quick .dw-columns{grid-template-columns:1fr}}

@@ -4,15 +4,18 @@
  if(!D.available)return;
  const {btn}=D;
  const localNote='独立车库会复制所选目录中的 VODKA 运行文件，原目录保持不变。';
- const packageNote='将下载并核验 VISE 0.9.0 和 Direct3D 12，在新车库启用原生模组并安装 F4 菜单。';
+ const packageNote=t=>t.needD3D===false?'将下载并核验 VISE 0.9.0，沿用本机的 Direct3D 12。':
+   '将下载并核验 VISE 0.9.0 和 Direct3D 12，在新车库启用原生模组并安装 F4 菜单。';
  function picker(key,name,values,selected){
    return `<label class="dw-label">${name}<select id="dw-${key}">${values.filter(Boolean).map(([id,text])=>
      `<option value="${id}" ${id===selected?'selected':''}>${esc(text)}</option>`).join('')}</select></label>`;
  }
  async function choices(p,linked){
+   if(p.hasLauncher&&p.hasGame&&p.compatible&&!D.launcherPaired(p)&&!D.canBootstrap(p))
+     return {html:'<h2>核对启动器设置</h2><p>已找到游戏和启动器。</p><p>请核对启动器设置，关闭启动器后重新检测。</p>'};
+   if(!D.launcherPaired(p)&&!D.canBootstrap(p))
+     return {html:'<h2>试车环境</h2><p>普通模型替换只需 VISE。独立新增和贴图需要完整的 1.0.2.1 游戏目录。</p><p>创建独立车库时，请选择与游戏匹配的 VODKA 目录。</p>'};
    if(!p.canIsolate&&!(p.isolated&&p.ready&&!p.locked)){
-     if(!p.hasLauncher||!p.matched||p.launcherVersion!=='0.7.7')
-       return {html:'<h2>试车环境</h2><p>试车需要本机已有的 VODKA 0.7.7。请在「VODKA 启动器」旁点「更改」，选择与游戏匹配的启动器目录。</p>'};
      return {html:'<h2>试车环境</h2><p>请先选择与游戏匹配的便携版 VODKA，确认 VISE 和游戏资源齐全。</p>'};
    }
    let t;
@@ -36,7 +39,7 @@
    const intro=existing?`试车存档　${esc(t.trialSave||'尚无进度')}<br>预热缓存　${t.trialWarm?'已检测到':'未检测到可复用文件'}<br>${evidence}<br>切换进度时保留已有的个人设置。`:
      '两种存档方式都会沿用可识别的个人设置。预热缓存可单独选择。';
    const path=value=>`<span translate="no">${esc(value)}</span>`;
-   return {t,html:`<h2>试车预热与存档</h2><p>${intro}</p>
+   return {t,html:`<h2>试车预热与存档</h2>${D.canBootstrap(p)?'<p>'+D.bootstrapNote+'</p>':''}<p>${intro}</p>
      ${t.source?`<p>来源　${path(t.source)}<br>原存档　${esc(t.sourceSave||'未找到进度')}<br>原缓存　${t.hasWarm?'已检测到':'未检测到可复用文件'}</p>
        <details><summary>核对来源与设置</summary><p>启动器　${path(t.sourceConfig)}<br>原存档　${path(t.sourceData)}<br>原缓存　${path(t.sourceCache)}
          ${t.trialCache?'<br>试车缓存　'+path(t.trialCache):''}</p>
@@ -47,7 +50,7 @@
      ${t.link?'<p>确认后记住此来源，可再点「补齐原设置」。</p>':''}
      ${save}<p id="dw-save-note"></p>
      ${warm}<p id="dw-warm-note"></p>
-     ${!existing?'<p>'+localNote+(t.packages?packageNote:'')+'</p>':''}
+     ${!existing?'<p>'+localNote+(t.packages?packageNote(t):'')+'</p>':''}
      ${blocked?`<p class="dw-warn">请先退出${p.running?'游戏':''}${p.running&&p.launcherOpen?'和':''}${p.launcherOpen?'VODKA 启动器':''}，再点「重新检测」。</p>`:''}
      ${btn('isolate',t.link?'关联来源并应用选择':existing?(p.isolated?'应用试车设置':'使用已有试车配置'):t.packages?'一键准备试车环境':'创建独立试车配置','folder-plus','primary wide',blocked)}
      ${blocked?btn('detect','重新检测','scan-line','wide'):''}`};
@@ -71,9 +74,9 @@
        previous:'切回上一份试车进度，当前进度会保留。'
      }[save.value];
      apply.disabled=p.running||p.launcherOpen||!save.value||(!t.link&&p.saved&&p.isolated&&save.value==='keep'&&warm.value==='keep');
-     left.disabled=!p.hasGame||t.link||warm.value!==startWarm||save.value!==startSave;
+     if(left)left.disabled=!p.hasGame||t.link||warm.value!==startWarm||save.value!==startSave;
      const merge=$('[data-work="mergePreferences"]');
-     if(merge)merge.disabled=left.disabled;
+     if(merge)merge.disabled=!left||left.disabled;
    }
    warm.onchange=save.onchange=changed;changed();
  }
@@ -85,7 +88,7 @@
      t.sourceConfig?'来源　'+t.sourceConfig:'',
      t.link?'确认后记住此来源，可再点「补齐原设置」。':'',
      !t.existing?'两种存档方式都会沿用可识别的个人设置。预热缓存可单独选择。':'',
-     !t.existing?localNote:'',t.packages?packageNote:'',
+     D.canBootstrap(p)?D.bootstrapNote:'',!t.existing?localNote:'',t.packages?packageNote(t):'',
      '预热　'+warm.selectedOptions[0].textContent,'存档　'+save.selectedOptions[0].textContent,
      warm.value==='inherit'?$('#dw-warm-note').textContent:'',
      save.value==='inherit'?'将复制 '+t.source+' 在 '+t.sourceSave+' 的存档。':'',

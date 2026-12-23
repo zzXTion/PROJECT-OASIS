@@ -2,6 +2,23 @@
  'use strict';
  const V=globalThis.VW,D=V.desktop,{esc,icon,$,toast}=V.ui;
  if(!D.available)return;
+ // The native host checks both executables and the active launcher config.
+ // Old hosts only knew the original 0.7.7 layout.
+ D.directVise=p=>p?.directVise===true;
+ D.launcherPaired=p=>!!(!D.directVise(p)&&p?.hasLauncher&&p.matched&&
+   (p.launcherCompatible===true||(p.launcherCompatible===undefined&&p.launcherVersion==='0.7.7')));
+ // Only a native trial token may configure an unpaired source in a new copy.
+ D.canBootstrap=p=>!!(p?.canBootstrap===true&&!D.directVise(p)&&p.canIsolate&&p.id&&p.hasLauncher&&
+   !p.matched&&!p.isolated&&!p.locked&&p.hasGame&&p.compatible);
+ D.bootstrapNote='已检测到启动器，尚未保存启动设置。工坊只在独立车库中配置，原启动器保持不变。';
+ D.gameSource=p=>({configured:'来自启动器设置',saved:'工坊已保存的目录',nearby:'在启动器附近找到',detected:'在本机找到',manual:'手动选择'})[p.gameSource]||
+   (p.inferredGame?'在本机找到':'');
+ // Vehicle access is independent of the optional launcher chosen by the user.
+ D.hostSupported=p=>D.directVise(p)&&Object.hasOwn(p,'hostPath');
+ D.viseReady=p=>!!(D.directVise(p)&&p.id&&p.runner&&p.hasVise&&p.ready&&!p.locked&&!p.streamIssue);
+ D.viseAddons=p=>!!(D.viseReady(p)&&p.hasGame&&p.compatible&&!p.directIssue);
+ D.viseMenu=p=>!!(D.viseAddons(p)&&p.hasMenu&&p.menuPath);
+ D.garageReady=p=>!!(p?.saved&&(D.viseReady(p)||D.launcherPaired(p)));
  const btn=(act,name,glyph='',cls='',disabled=false)=>`<button type="button" data-work="${esc(act)}" class="dw-button ${cls}" ${disabled?'disabled':''}>${glyph?icon(glyph):''}${esc(name)}</button>`;
  const tag=(label,cls='')=>`<span class="dw-tag ${cls}">${esc(label)}</span>`;
  let root,lock=false,focus,prev;
@@ -71,9 +88,9 @@
      catch(e){D.setup?.fail(e);throw e}
      D.pending=mode;
      if(profile.hasGame)await D.refresh();
-     if(!profile.saved||!profile.hasGame||!profile.hasLauncher){
+     if(!D.garageReady(profile)||!profile.hasGame&&!D.directVise(profile)){
        if(mode==='home')return;
-       return D.settings('current');
+       return mode==='package'&&D.actions.quickSetup?D.actions.quickSetup():D.settings('current');
      }
      await D.resume();
    },'正在确认本机配置…');

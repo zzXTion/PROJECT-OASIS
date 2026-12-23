@@ -46,6 +46,11 @@ namespace Workshop {
             d=current;
             Require(!TrialBusy(),"请先退出游戏并关闭启动器，再创建独立试车环境。");
             var runner=Plan(d,inheritSave:false,runnerOnly:true);
+            if(!import.needD3D){
+                Require(Setup.LocalD3D(d.pair.runner),"试车配置已变更，请重新检测。");
+                foreach(string name in new[]{@"D3D12\D3D12Core.dll",@"D3D12\LICENSE.txt",@"D3D12\LICENSE-CODE.txt"})
+                    if(Has(d.pair.runner,name))runner.Add(name,Join(d.pair.runner,name));
+            }
             long bytes=runner.Values.Sum(path=>new FileInfo(path).Length);
             Require(bytes>0 && bytes<(2L<<30) && new DriveInfo(home.Substring(0,3)).AvailableFreeSpace>bytes+(512L<<20),
                 "运行时文件异常或磁盘空间不足，请预留至少 1 GB 空间。");
@@ -67,11 +72,12 @@ namespace Workshop {
                     created.Add(file.Key);
                     CopyChecked(file.Value,Join(stage,file.Key));
                 }
-                FreshPackage(home,"d3d",zip=>{
+                if(import.needD3D)FreshPackage(home,"d3d",zip=>{
                     FreshEntry(zip,"build/native/bin/x64/D3D12Core.dll",stage,@"D3D12\D3D12Core.dll",created);
                     foreach(string name in new[]{"LICENSE.txt","LICENSE-CODE.txt"})
                         FreshEntry(zip,name,stage,@"D3D12\"+name,created);
                 });
+                Require(Setup.LocalD3D(stage),"试车组件回读失败，请检查磁盘空间。");
                 FreshPackage(home,"vise",zip=>{
                     const string root="VISE-Runner-Bundle-0.9.0-windows-x64/";
                     // ViceHook and the F4 menu are owned by Setup.Install.
@@ -99,8 +105,8 @@ namespace Workshop {
                 Directory.Move(stage,target);
                 var result=Scan(d.pair.game,target);
                 Require(result.ready && result.isolated && result.portable && !result.locked &&
-                    result.launcherVersion=="0.7.7" && result.save==(inheritSave?d.save:DateTime.MinValue) &&
-                    Unchanged(d,PreferenceSource(home,result)) &&
+                    SameBuild(result,d) && result.save==(inheritSave?d.save:DateTime.MinValue) &&
+                    (d.canBootstrap?InitialTrial(result,d):Unchanged(d,PreferenceSource(home,result))) &&
                     Same.Equals(result.data,Join(target,"data")) && Same.Equals(result.cache,Join(target,"cache")),
                     "新试车环境回读未通过，保留原有启动配置。");
                 return result;

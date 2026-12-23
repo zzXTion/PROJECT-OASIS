@@ -36,6 +36,8 @@ namespace Workshop {
             }
             internal sealed class InstallPlan {
                 internal string Token=Guid.NewGuid().ToString("N"),Root,Game,Receipt,Id,DisplayName,MenuText;
+                internal string HandlingTarget=Handling;
+                internal bool Direct;
                 internal bool Active,Updated;
                 internal string Action;
                 internal Group Old;
@@ -62,6 +64,7 @@ namespace Workshop {
                 }
                 internal bool SameInputs(InstallPlan p){
                     return Id==p.Id&&Action==p.Action&&Root==p.Root&&Game==p.Game&&Receipt==p.Receipt&&Active==p.Active&&MenuText==p.MenuText&&
+                        Direct==p.Direct&&HandlingTarget==p.HandlingTarget&&
                         Tables.Count==p.Tables.Count&&Tables.All(k=>p.Tables.ContainsKey(k.Key)&&p.Tables[k.Key].SequenceEqual(k.Value))&&
                         Paths.Count==p.Paths.Count&&Paths.All(k=>p.Paths.ContainsKey(k.Key)&&p.Paths[k.Key]==k.Value);
                 }
@@ -80,6 +83,8 @@ namespace Workshop {
                         string path=prefix+name;
                         var bytes=Basis(path,4*1024*1024);
                         if(bytes==null)continue;
+                        if(Direct)Require(prefix==Legacy&&Joint.DirectBase(Root,name,bytes),
+                            "已有其他模组使用同一份车辆登记表，未覆盖。");
                         Require(!Tables.ContainsKey(key),Rebuild);
                         Tables.Add(key,bytes);Paths.Add(name,path);
                     }
@@ -88,8 +93,15 @@ namespace Workshop {
             static InstallPlan Gather(string root,string game,string id,string displayName,string menu){
                 GarageNames.CheckTarget(id,true);
                 var old=Load(root);
-                var p=new InstallPlan{Root=root,Game=game,Id=id,MenuText=menu,Old=old,Active=old!=null&&Enabled(root),
+                var p=new InstallPlan{Root=root,Game=game,Id=id,MenuText=menu,Old=old,Active=old!=null&&Enabled(root),Direct=GarageStream.IsDirect(root),
                     Receipt=old==null?null:Token(Store(root))};
+                if(p.Direct){
+                    var vfs=new GarageStream(root);
+                    Require(vfs.Ready,vfs.Message);
+                    p.HandlingTarget=HandlingPath(root,vfs);
+                    if(old!=null&&p.Active&&old.Files.Length>0)CheckLayout(root,old);
+                    Require(p.Basis(p.HandlingTarget,16*1024*1024)==null,"已有其他模组使用同一份车辆登记表，未覆盖。");
+                }
                 var found=p.Previous.FirstOrDefault(c=>c.Id==id);
                 p.Updated=found!=null;
                 Require(p.Updated||p.Previous.Length<32,"独立车辆组已达到 32 辆上限。");
@@ -103,7 +115,7 @@ namespace Workshop {
                 }
                 if(old!=null)foreach(var f in old.All){
                     string leaf=Path.GetFileName(f.Path);
-                    string key=f.Path==Handling?"handling":IsClass(leaf)?"class/"+leaf:null;
+                    string key=f.Path==Handling||f.Path==FlatHandling?"handling":IsClass(leaf)?"class/"+leaf:null;
                     if(key==null)continue;
                     byte[] bytes=Small(Source(Store(root),f,true),16*1024*1024);
                     Require(GarageFile.Hash(bytes)==f.After,Changed);
@@ -135,7 +147,7 @@ namespace Workshop {
                 var old=Load(root);
                 if(old!=null)Recover(root,old);
                 var d=Confirmed(home);
-                Require(d!=null&&Same.Equals(root,d.pair.runner)&&d.ready&&d.hasGame&&d.hasLauncher,Rebuild);
+                Require(d!=null&&Same.Equals(root,d.pair.runner)&&d.ready&&d.hasGame&&(d.directVise||d.hasLauncher),Rebuild);
                 var vfs=new GarageStream(root);
                 Require(vfs.Ready&&Same.Equals(vfs.Root,Place(root,"mods/stream")),Rebuild);
                 return Gather(root,d.pair.game,id,displayName,MenuContents(home,root));

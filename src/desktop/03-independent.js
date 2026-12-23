@@ -31,6 +31,9 @@
     writing=true;
     try{
       progress('正在核对正式车库和游戏目录…');
+      const profile=D.setup?.profile;
+      if(D.directVise?.(profile)&&(!profile.saved||!D.viseAddons(profile)))
+        throw Error(profile.directIssue||profile.streamIssue||'请检查游戏和 VISE 目录。');
       await D.refresh();
       const {levels,packs,data}=D.resources;
       if(!levels||!packs||!data)throw Error('请先在桌面设置中选择完整的游戏目录。');

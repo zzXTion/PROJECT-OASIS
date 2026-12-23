@@ -158,13 +158,14 @@
           <div class="nv-settings"><button type="button" id="nv-save">${t('保存设置','Save settings')}</button><button type="button" id="nv-import">${t('载入设置','Load settings')}</button><input type="file" hidden accept=".json" id="nv-load"></div>
           ${installable?`<div class="nv-auto">
             <label><input id="nv-auto" type="checkbox" checked aria-describedby="nv-auto-note">${t('生成后自动加入车库','Add to My Garage after building')}</label>
-            <p id="nv-auto-note">${t('将启用这辆车并更新相同 ID 的独立车。请先退出游戏和启动器。','Enables this car and updates the same ID. Close the game and launcher first.')}</p>
+            <p id="nv-auto-note">${t('请先退出游戏。将启用这辆车并更新相同 ID 的独立车。','Close the game first. Enables this car and updates the same ID.')}</p>
           </div>`:''}
           <button id="nv-run" type="submit" class="button primary">${t('生成并检查三档模型','Build and check all tiers')}</button>
           ${installable?`<div id="nv-delivery" hidden>
             <p id="nv-status" role="status"></p>
             <button type="button" class="button light block" id="nv-review" hidden>${t('去分件检查绑定','Open Parts to check bindings')}</button>
             <button type="button" class="button light block" id="nv-install" hidden></button>
+            ${btn('desktop:settings',t('检查 VISE 配置','Check VISE settings'),'settings-2','light block','id="nv-vise" hidden')}
             ${btn('desktop:launcher',t('打开启动器','Open launcher'),'play','light block','id="nv-launch" hidden')}
           </div>`:''}
           ${desktop?btn('desktop:garage',t('打开我的车库','Open My Garage'),'car','light block','id="nv-garage"'):''}
@@ -821,15 +822,19 @@
     }
     function offerInstall(message=''){
       const warning=motionWarning(result.summary);
+      const profile=V.desktop?.setup?.profile;
+      const issue=profile?.directVise&&!V.desktop.viseAddons(profile)?
+        V.i18n.text(profile.directIssue||profile.streamIssue||'请检查游戏和 VISE 目录。'):'';
+      el('vise').hidden=!issue;
       el('launch').hidden=true;el('install').hidden=false;
       el('review').hidden=!warning;
       el('install').textContent=warning?t('仍然加入车库','Add to garage anyway'):
         message?t('重试加入车库','Retry adding to garage'):t('将成品加入车库','Add this build to garage');
-      el('status').textContent=warning||message?
+      el('status').textContent=issue|| (warning||message?
         [message?t('模型已生成，入库未完成。','Model built. Garage update incomplete.'):
           t('模型已生成，尚未加入车库。','Model built. It has not been added to your garage.'),message,warning].filter(Boolean).join('\n'):
-        t('成品可直接加入车库。将启用这辆车并更新相同 ID 的独立车。','This build is ready to install. Adding it enables this car and updates the same ID.');
-      el('delivery').classList.toggle('failed',!!(message||warning));
+        t('成品可直接加入车库。将启用这辆车并更新相同 ID 的独立车。','This build is ready to install. Adding it enables this car and updates the same ID.'));
+      el('delivery').classList.toggle('failed',!!(message||warning||issue));
       el('delivery').hidden=false;
     }
     if(installable)el('review').onclick=()=>{
@@ -855,7 +860,18 @@
               const status=$('#busy span');
               if(status&&!closed&&target===result)status.textContent=V.i18n.text(text);
             });
-            return {receipt};
+            let profile=V.desktop.setup?.profile;
+            // Registration can succeed even if syncing the optional menu failed.
+            // Do not request another vehicle installation for a menu error.
+            if(profile?.directVise&&profile.autoMenu){
+              try{
+                profile=await V.desktop.call('profile.current');
+                V.desktop.setup.update(profile);
+              }catch{
+                profile={...profile,menuIssue:'请在我的车库检查菜单状态。'};
+              }
+            }
+            return {receipt,profile};
           }catch(error){return {error}}
         },label);
         if(closed||target!==result)return;
@@ -873,10 +889,19 @@
           }
         }
         const action=r.updated?t('已更新并启用','Updated and enabled'):t('已加入车库并启用','Added to garage and enabled');
-        el('status').textContent=action+' · '+(r.displayName||r.id)+'\n'+(localNote?localNote+'\n':'')+
-          t('请在启动器点击 Play。进游戏按 F4 → 新增载具。','Click Play in the launcher. In game, press F4 → Add-on vehicles.');
-        el('delivery').classList.remove('failed');
-        el('launch').hidden=false;el('review').hidden=true;el('install').hidden=true;el('delivery').hidden=false;
+        const profile=outcome.profile;
+        const next=!profile?.directVise?t('请在启动器点击 Play。进游戏按 F4 → 新增载具。','Click Play in the launcher. In game, press F4 → Add-on vehicles.'):
+          profile.menuIssue?V.i18n.text(profile.menuIssue)+'\n'+t('车辆已写入。请在「我的车库」重试同步菜单。','Vehicle installed. Retry menu sync in My Garage.'):
+          !profile.hasMenu?t('按原方式重启游戏，用兼容菜单按车型编号查找车辆。','Restart the game as usual. Look up the vehicle ID in a compatible menu.'):
+          profile.autoMenu?t('已开启自动同步。重启游戏后按 F4 或 Insert 检查。','Auto-sync is on. Restart the game and press F4 or Insert to check.'):
+          t('在「我的车库」同步 VISE 菜单。按原方式重启游戏后按 F4 或 Insert 检查。','Sync the VISE menu in My Garage. Restart the game as usual and check with F4 or Insert.');
+        el('status').textContent=action+' · '+(r.displayName||r.id)+'\n'+(localNote?localNote+'\n':'')+next;
+        el('delivery').classList.toggle('failed',!!profile?.menuIssue);
+        const launcher=el('launch');
+        launcher.dataset.do=profile?.directVise?'desktop:openHost':'desktop:launcher';
+        launcher.dataset.profile=profile?.id||'';
+        launcher.hidden=!!profile?.directVise&&!V.desktop.hostSupported?.(profile);
+        el('vise').hidden=true;el('review').hidden=true;el('install').hidden=true;el('delivery').hidden=false;
       }catch(e){
         if(!closed&&target===result)offerInstall(V.i18n.text(e.message||String(e)));
       }

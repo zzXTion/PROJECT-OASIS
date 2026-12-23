@@ -36,13 +36,17 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 
 Extract the whole ZIP to a writable folder and run `PROJECT OASIS.exe`. Keep the included DLLs beside the app. Windows requires .NET Framework 4.8 and [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-**Moving from an earlier build?** Download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) once and extract it into a new folder. Starting with 0.16.8, open **Release notes → Check now** in OASIS. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting.
+**Updating OASIS?** On 0.16.8 or later, open **Release notes → Check now**. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting. For earlier versions, download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) and extract it into a new folder.
 
 The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the published checksums](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/SHA256SUMS.txt).
 
 ### Before driving
 
-Back up your saves. Test drives require your own game files (build 1.0.2.1) and an existing local VODKA 0.7.7 profile. Choose the matching folders in **Launch settings**. OASIS does not distribute or install VODKA. The Windows package includes a vehicle guide.
+Back up your saves. Open **Quick setup** to find your launcher, VISE and game files. If several installations match, choose the paths you normally use. You can also select a missing folder manually.
+
+With a compatible VISE 0.9.0 setup, you can install basic model replacements without selecting VODKA. Independent add-ons and original textures also require game files for build 1.0.2.1. To drive, open your selected launcher from OASIS and press **Play** there. The launcher keeps its existing settings.
+
+If you use VODKA, you can also set up a separate garage. OASIS does not distribute or install VODKA. See the [Windows guide](desktop/README-en.md) for details.
 
 Avoid taking independent vehicles into mod shops. A crash has been observed there.
 

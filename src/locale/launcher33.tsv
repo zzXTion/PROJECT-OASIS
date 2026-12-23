@@ -1,0 +1,47 @@
+独立车库的流式目录应为 mods/stream，请检查 vise-vfs.ini。	This garage uses mods/stream. Check the stream folder in vise-vfs.ini.
+独立车库的流式目录应为	This garage requires the stream folder
+请检查 vodka.exe 是否为完整的 Windows 64 位运行程序。	Check that vodka.exe is a working 64-bit Windows executable.
+是否为完整的	is a complete
+位运行程序	bit executable
+请选择同时包含 vodka-launcher.exe 和 vodka.exe 的本机目录。	Select the local folder containing both vodka-launcher.exe and vodka.exe.
+请选择同时包含	Select the folder containing both
+的本机目录	on this PC
+请在 VODKA 中保存游戏路径和启动设置，关闭启动器后重新检测。	Save your game folder and launch settings in VODKA, then close the launcher and check again.
+中保存游戏路径和启动设置	save your game folder and launch settings
+关闭启动器后重新检测	close the launcher and check again
+无法核对启动器文件或本机路径	Could not check the launcher files or local paths
+请检查权限和目录链接	Check permissions and folder links
+无法识别此目录中的 VODKA 启动器。	The VODKA launcher in this folder was not recognized.
+无法识别此目录中的	Unrecognized
+无法识别	Unrecognized
+无法识别 VODKA 版本，请核对启动器文件。	Could not identify the VODKA version. Check the launcher files.
+请核对启动器文件	Check the launcher files
+启动器与运行程序版本不一致	The launcher and runtime versions differ
+请选择同一版本的两个文件所在目录	Select a folder containing both files from the same release
+请在启动器中检查本机路径	Check the local path in the launcher
+无法识别原生模组开关	The native mods setting is invalid
+请在启动器中重新保存设置	Save your launcher settings again
+运行程序路径不匹配	The runtime path does not match
+请核对启动器中的	Check the launcher path for
+独立车库的便携标记或模组目录已改变	The portable marker or mods folder in this garage has changed
+此版本需要明确的运行程序	This version requires an explicit runtime path
+模组目录和原生模组开关	mods folder and native mods setting
+请在启动器中保存设置后重新检测	Save the launcher settings and check again
+配置格式匹配。请在游戏内确认车辆和菜单能否加载。	The profile format matches. Check that the vehicle and menu load in the game.
+配置格式匹配	The profile format matches
+请在游戏内确认车辆和菜单能否加载	Check that the vehicle and menu load in the game
+检测到多份启动配置	Multiple launcher profiles found
+无法确认存档来源	Could not determine which saves to use
+请在启动器中核对运行程序路径	Check the runtime path in the launcher
+请选择与车库版本相同	Select the same launcher version as your garage
+指向同一游戏目录的原	using the original profile for this game folder
+请选择与车库版本相同、指向同一游戏目录的原 VODKA 配置。	Select an original VODKA profile with the same launcher version and game folder as this garage.
+来源路径或版本已改变	The original path or version changed
+请改选已有的独立车库	Select your existing garage
+原存档和缓存会保留	Your saves and cache will be kept
+启动器兼容性	Launcher compatibility
+一键配置会核对启动器	Quick setup checks your launcher
+运行程序和游戏路径	runtime and game paths
+若配置不匹配	If the profile does not match
+可仅保存游戏目录	you can save just the game folder
+继续制作车辆	keep editing vehicles

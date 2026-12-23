@@ -93,7 +93,7 @@ namespace Workshop {
                     string name=pair.Key.Substring(prefix.Length);
                     if(name.StartsWith("addon/",StringComparison.Ordinal)||name.StartsWith("badges/",StringComparison.Ordinal))continue;
                     if(name=="vehiclehandling.zmt"){
-                        writer.Put(Stream+name,pair.Value);writer.Put(Handling,pair.Value);
+                        writer.Put(Stream+name,pair.Value);writer.Put(p.HandlingTarget,pair.Value);
                     }else{
                         Require(name=="vehiclecontent.zmt"||IsClass(name),Changed);
                         string target;

@@ -14,6 +14,9 @@ namespace Workshop {
             const string Textures="mods/textures/VI-Workshop/";
             const string Content="mods/stream/vi-workshop-addons/vehiclecontent.zmt";
             const string Handling="mods/rpf/platform/data/vehiclehandling.zmt";
+            const string FlatHandling="mods/platform/data/vehiclehandling.zmt";
+            const string LayoutError="VISE 的 mods_dir 与安装车辆时不同，请恢复原目录再操作。";
+            const string SharedError="独立车正在使用同一份登记表或贴图组件。请先停用独立车，更新兼容车包后再重新生成独立车。";
             const string Menu="mods/VIWorkshop/addons.tsv",Session="WorkshopSession/VehicleForge/addons.tsv";
             const string Changed="车辆组文件与登记不符，已保留现有内容。";
             const string Rebuild="车库目录或菜单已变化，请重新合并独立车辆组。";
@@ -62,7 +65,8 @@ namespace Workshop {
             }
             static void CheckSet(Car[] cars,Entry[] files,int format){
                 if(cars.Length==0){Require(files.Length==0,Changed);return;}
-                var required=new HashSet<string>{Menu,Session,Handling,Stream+"vehiclehandling.zmt"};
+                var handling=files.Any(f=>f!=null&&f.Path==FlatHandling)?FlatHandling:Handling;
+                var required=new HashSet<string>{Menu,Session,handling,Stream+"vehiclehandling.zmt"};
                 var tables=new HashSet<string>();
                 var art=new HashSet<string>();
                 foreach(var car in cars){
@@ -96,7 +100,7 @@ namespace Workshop {
                     !(names.Contains(SingleProvider)&&names.Contains(CombinedProvider))&&
                     (lists>0||!names.Contains(SingleProvider)&&!names.Contains(CombinedProvider)),Changed);
                 Require(required.Count==0&&tables.Contains("vehiclecontent.zmt")&&classes>=1&&classes<=cars.Length&&images==2*lists&&
-                    files.Single(f=>f.Path==Handling).After==files.Single(f=>f.Path==Stream+"vehiclehandling.zmt").After,Changed);
+                    files.Single(f=>f.Path==handling).After==files.Single(f=>f.Path==Stream+"vehiclehandling.zmt").After,Changed);
             }
             static string Source(string dir,Entry f,bool on){
                 return Place(dir,(f.Filtered?"selected/":"")+(on?"payload/":"original/")+f.Path);
@@ -136,11 +140,56 @@ namespace Workshop {
                 return true;
             }
             static void CheckRoot(string home,string root){
+                if(IsDirectRoot(home,root)){
+                    Require(!GarageBusy(root),"请先退出游戏，再更新 VISE 车库。");
+                    Require(!String.IsNullOrEmpty(DirectGame(home,root)),
+                        "新增车辆需要匹配的游戏目录和 VISE 文件覆盖设置，请重新检查直连配置。");
+                    return;
+                }
                 var d=Confirmed(home);
-                Require(d!=null&&d.isolated&&d.compatible&&d.matched&&!d.locked&&Same.Equals(root,d.pair.runner)&&
-                    Same.Equals(Path.GetDirectoryName(root),Join(home,"drives"))&&CurrentPaths(home,d)&&!TrialBusy(),Vice.Close);
+                Require(d!=null&&d.isolated&&d.launcherCompatible&&d.compatible&&d.matched&&!d.locked&&Same.Equals(root,d.pair.runner)&&
+                    Same.Equals(Path.GetDirectoryName(root),Join(home,"drives"))&&CurrentPaths(home,d)&&!GarageBusy(root),Vice.Close);
+            }
+            static string HandlingPath(string root,GarageStream vfs){
+                if(!GarageStream.IsDirect(root))return Handling;
+                if(Same.Equals(vfs.ModsRoot,Place(root,"mods")))return FlatHandling;
+                Require(Same.Equals(vfs.ModsRoot,Place(root,"mods/rpf")),LayoutError);
+                return Handling;
+            }
+            static void CheckLayout(string root,Group g){
+                if(g.Files.Length==0)return;
+                string expected=GarageStream.IsDirect(root)?HandlingPath(root,new GarageStream(root)):Handling;
+                Require(g.All.Any(f=>f.Path==expected),LayoutError);
+            }
+            internal static string VerifiedMenus(string root,string basis){
+                Require(!File.Exists(Place(root,SwitchJournal))&&!File.Exists(Place(Store(root),"pending")),DirectMenuError);
+                var g=Load(root);
+                if(g!=null&&Enabled(root)){
+                    CheckInventory(root,g,true);
+                    basis+=String.Concat(g.Selected.Select(c=>c.Id+"\t"+c.Key+"\t"+c.DisplayName+"\n"));
+                }
+                string expected=GarageFile.Hash(Utf8.GetBytes(basis));
+                foreach(string file in new[]{Menu,Session}){
+                    var hash=Hash(Place(root,file));
+                    Require(hash==expected||hash==null&&basis=="",DirectMenuError);
+                }
+                return basis;
+            }
+            internal static void CheckDirectChange(string home,string root,bool registration,List<GarageBadges.Change> art){
+                Require(!GarageBusy(root),"请先退出游戏，再更新 VISE 车库。");
+                Require(IsDirectRoot(home,root)&&Same.Equals(Runner(home),root),DirectMenuError);
+                var g=Load(root);
+                if(g!=null&&Enabled(root)&&g.Selected.Length>0){
+                    // A plain replacement can coexist with the independent
+                    // group. Replacing its base table needs a fresh merge.
+                    Require(!registration,SharedError);
+                    if(g.Files.Any(f=>f.Path.StartsWith(Textures,StringComparison.Ordinal))&&art!=null)
+                        Require(!art.Any(c=>c.Name==GarageBadges.Plugin&&c.Next==null),SharedError);
+                }
+                if(registration)DirectMenu(home,root);
             }
             static void CheckInventory(string root,Group g,bool on){
+                CheckLayout(root,g);
                 foreach(var f in g.Files){
                     Require(Hash(Place(root,f.Path))==(on?f.After:f.Before),on?Changed:Rebuild);
                 }
@@ -155,7 +204,15 @@ namespace Workshop {
                     Require(!names.ContainsKey(leaf)&&!names.ContainsKey(key),Rebuild);
                     names.Add(leaf,allowed);names.Add(key,allowed);
                 }
-                var pending=new Stack<string>();pending.Push(Place(root,"mods/stream"));
+                var pending=new Stack<string>();
+                var stream=Place(root,"mods/stream");
+                // Count each overlaid table only once. The stream directory
+                // may not have been created on a fresh direct installation.
+                int limit=GarageStream.IsDirect(root)?new GarageStream(root).MaxFiles:Int32.MaxValue;
+                int count=g.Files.Count(f=>f.Path.StartsWith(BaseStream,StringComparison.Ordinal)&&f.Before==null);
+                Require(count<=limit,"流式资源数量可能超过 VISE 限制。");
+                Require(!File.Exists(stream),Rebuild);
+                if(Directory.Exists(stream))pending.Push(stream);
                 while(pending.Count!=0){
                     var folder=pending.Pop();GarageFile.Safe(folder);
                     foreach(string p in Directory.EnumerateFileSystemEntries(folder)){
@@ -163,6 +220,7 @@ namespace Workshop {
                         Require((attr&FileAttributes.ReparsePoint)==0,Changed);
                         if((attr&FileAttributes.Directory)!=0)pending.Push(p);
                         else{
+                            Require(++count<=limit,"流式资源数量可能超过 VISE 限制。");
                             string allowed,leaf=Path.GetFileName(p);
                             if(names.TryGetValue(leaf,out allowed)||names.TryGetValue(Regex.Replace(leaf,"^0[xX]",""),out allowed))
                                 Require(Same.Equals(p,allowed),Rebuild);
@@ -185,13 +243,14 @@ namespace Workshop {
             // persistent marker changes last. On interruption it describes
             // the exact generation to restore from the two immutable sets.
             static void Publish(string root,Group g,bool on){
+                CheckLayout(root,g);
                 var dir=Store(root);
                 foreach(var f in on?g.Files.AsEnumerable():g.Files.Reverse()){
                     var path=Place(root,f.Path);
                     string current=Hash(path),wanted=on?f.After:f.Before;
                     if(current==wanted)continue;
                     Require(current==(on?f.Before:f.After),Changed);
-                    Require(!TrialBusy(),Vice.Close);
+                    Require(!GarageBusy(root,false),Vice.Close);
                     if(wanted==null){
                         Require((!on&&f.Before==null&&current==f.After||on&&f.Path==ParkedProvider&&current==GarageRomaTextures.RomaDigest)&&
                             Hash(path)==current,Changed);
@@ -200,7 +259,7 @@ namespace Workshop {
                         string temp=Place(dir,Guid.NewGuid().ToString("N")+".tmp");
                         Copy(Source(dir,f,on),temp,wanted);
                         GarageFile.Make(Path.GetDirectoryName(path));
-                        Require(Hash(path)==current&&!TrialBusy(),Changed);
+                        Require(Hash(path)==current&&!GarageBusy(root,false),Changed);
                         if(current==null)File.Move(temp,path);
                         else File.Replace(temp,path,null);
                     }
@@ -211,13 +270,13 @@ namespace Workshop {
             static void Recover(string root,Group g){
                 string dir=Store(root),tx=Place(dir,"pending");
                 if(!File.Exists(tx))return;
-                Require(!TrialBusy()&&GarageFile.Read(tx,64)==Token(dir),Changed);
+                Require(!GarageBusy(root)&&GarageFile.Read(tx,64)==Token(dir),Changed);
                 Sources(dir,g);
                 Publish(root,g,Enabled(root));
                 File.Delete(tx);
             }
             static void Set(string root,Group g,bool on){
-                Require(!TrialBusy(),Vice.Close);
+                Require(!GarageBusy(root),Vice.Close);
                 var dir=Store(root);
                 Recover(root,g);
                 var was=Enabled(root);
@@ -226,14 +285,14 @@ namespace Workshop {
                 Sources(dir,g);
                 if(on)Conflicts(root,g);
                 string tx=Place(dir,"pending"),flag=Place(dir,"enabled");
-                Require(!TrialBusy(),Vice.Close);
+                Require(!GarageBusy(root),Vice.Close);
                 GarageFile.Save(tx,Token(dir));
                 try{
                     Publish(root,g,on);
                     if(on)GarageFile.Save(flag,Token(dir));else File.Delete(flag);
                     File.Delete(tx);
                 }catch{
-                    if(!TrialBusy()&&File.Exists(tx))Recover(root,g);
+                    if(!GarageBusy(root)&&File.Exists(tx))Recover(root,g);
                     throw;
                 }
             }
@@ -260,15 +319,17 @@ namespace Workshop {
             }
             internal static object Handle(string home,string action){
                 string root=Runner(home);
-                if(!String.IsNullOrEmpty(root)&&!TrialBusy())RecoverSwitch(root);
+                if(!String.IsNullOrEmpty(root)&&!GarageBusy(root))RecoverSwitch(root);
                 var g=Load(root);
                 bool change=action!="garage.independent";
                 if(change){
                     CheckRoot(home,root);
                     Require(g!=null&&(action=="garage.independentEnable"||action=="garage.independentDisable"),Changed);
+                    if(action=="garage.independentEnable"&&IsDirectRoot(home,root)&&
+                        g.Files.Any(f=>f.Path.StartsWith(Textures,StringComparison.Ordinal)))CheckBadgeTarget(home,root,true);
                     Set(root,g,action=="garage.independentEnable");
                 }
-                bool canChange=g!=null&&!TrialBusy();
+                bool canChange=g!=null&&!GarageBusy(root);
                 if(canChange&&File.Exists(Place(Store(root),"pending")))Recover(root,g);
                 bool enabled=g!=null&&Enabled(root);
                 return new {enabled,canChange,receipt=g==null?null:Token(Store(root)),cars=(g==null?new Car[0]:g.Cars)
@@ -320,9 +381,14 @@ namespace Workshop {
                 if(!String.IsNullOrEmpty(root))RecoverSwitch(root);
                 var g=Load(root);
                 if(g==null)return run();
-                Require(!TrialBusy(),Vice.Close);
+                Require(!GarageBusy(root),Vice.Close);
                 Recover(root,g);
                 if(!Enabled(root)||g.Files.Length==0)return run();
+                if(GarageStream.IsDirect(root)){
+                    Require(!launching,DirectMenuError);
+                    CheckLayout(root,g);
+                    return run();
+                }
                 Set(root,g,false);
                 bool attached=false;
                 Action<string> attach=r=>{
@@ -336,7 +402,7 @@ namespace Workshop {
                     return result;
                 }finally{
                     BeforeGameStart=null;
-                    if(!attached&&!TrialBusy()){
+                    if(!attached&&!GarageBusy(root)){
                         // Ordinary garage changes may intentionally replace
                         // the old roster. Keep that valid result if so.
                         if(g.Files.All(f=>Hash(Place(root,f.Path))==f.Before))attach(root);

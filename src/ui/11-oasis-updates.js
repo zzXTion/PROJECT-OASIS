@@ -4,6 +4,16 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['0.16.13',t('自动匹配游戏目录','Automatic game folder matching'),
+    t('选择启动器后自动查找完整的游戏目录。多个目录可供选择。首次配置可在独立车库中完成。','Select a launcher to find matching game folders. Choose one if several match. First-time setup can run in a separate garage.')],
+   ['0.16.12',t('自动识别启动器和 VISE','Launcher and VISE detection'),
+    t('一键配置会查找本机的启动器和 VISE。找到多个配置时，请选择常用的那一套。安装车辆后可直接打开已选启动器，沿用原有设置。','Quick setup finds local launchers and VISE installations. If several match, choose the one you use. After installing a vehicle, open the selected launcher with your existing settings.')],
+   ['0.16.11',t('直接使用已有 VISE','Use an existing VISE installation'),
+    t('Windows 版可直接选择 VISE 目录安装普通替换车。选择匹配的游戏目录后可安装独立新增车并自动同步 VISE 菜单。请按原方式启动游戏并检查注册。','On Windows, select a VISE folder for basic replacements. Add the matching game folder to install independent vehicles and auto-sync the VISE menu. Start the game as usual and check registration.')],
+   ['0.16.10',t('启动器兼容性','Launcher compatibility'),
+    t('一键配置会核对启动器、运行程序和游戏路径。若配置不匹配，可仅保存游戏目录，继续制作车辆。','Quick setup checks your launcher, runtime and game paths. If they do not match, you can save just the game folder and keep editing.')],
+   ['0.16.9',t('一键配置','Quick setup'),
+    t('Windows 版首页新增一键配置。确认游戏和已有启动器目录后，自动准备独立车库并检查 F4 菜单。','Use Quick setup on the Windows home screen to check your game and existing launcher, prepare a separate garage and configure the F4 menu.')],
    ['0.16.8',t('试车依赖','Test drive requirements'),
     t('Windows 版试车需要本机已有的 VODKA 0.7.7。未检测到时，请在「启动配置」中选择与游戏匹配的启动器目录。OASIS 不提供 VODKA 下载或安装。','Test drives on Windows require an existing local copy of VODKA 0.7.7. If it is not detected, select the launcher folder for your game in Launch settings. OASIS does not download or install VODKA.')],
    ['0.16.7',t('第一人称取点','First-person placement'),

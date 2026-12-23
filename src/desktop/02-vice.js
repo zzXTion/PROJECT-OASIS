@@ -27,7 +27,7 @@
    if(D.page==='garage')return D.garage();
    const cfg=await call('profile.current');
    const panel=$('#desk .dw-vice');
-   if(panel&&cfg.id===D.selected?.id&&cfg.vice)panel.outerHTML=D.vicePanel(cfg.vice,cfg.id);
+   if(panel&&cfg.id===D.selected?.id&&cfg.vice&&D.launcherPaired(cfg))panel.outerHTML=D.vicePanel(cfg.vice,cfg.id);
    else await D.settings('current');
  };
  actions.restoreVice=async id=>{

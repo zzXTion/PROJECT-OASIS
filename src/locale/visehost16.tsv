@@ -1,0 +1,25 @@
+VISE 流式目录已核对，加载结果需在游戏中确认。	VISE streaming paths checked. Verify loading in the game.
+VISE 配置路径异常。	Invalid VISE configuration path.
+VISE 流式目录与其他组件冲突。	The VISE stream folder overlaps another component.
+VISE 已关闭文件覆盖，独立车需要 [vfs] enabled=true。	Loose file overrides are off. Independent cars require [vfs] enabled=true.
+无法确认 VISE 的 mods_dir，请核对文件覆盖设置。	Check mods_dir in your VISE file override settings.
+请在 vise-vfs.ini 中开启 enable_stream_overrides。	Turn on enable_stream_overrides in vise-vfs.ini.
+VISE 缺少必要文件。	Required VISE file missing.
+VISE 配置已变化，请重新检查并保存。	The VISE settings changed. Review and save again.
+此模式只管理车辆。请用原来的方式启动游戏。	This mode manages vehicles only. Start the game as usual.
+普通替换可只选 VISE。新增车和原色贴图还需选择 1.0.2.1 游戏目录。	Basic replacements only need VISE. Select your 1.0.2.1 game folder for add-ons and original textures.
+新增车需要 plugins、mods/stream 和 mods 或 mods/rpf。自定义目录仅支持普通替换。	Add-ons use plugins, mods/stream and either mods or mods/rpf. Custom layouts support basic replacements only.
+请选择含 vise_core.dll 的 VISE 根目录。	Choose the VISE root folder containing vise_core.dll.
+这里有工坊管理的试车配置。请在原配置中管理，或另选 VISE 文件夹。	This folder has a workshop-managed profile. Use that profile or choose another VISE folder.
+未找到 VISE 版本清单。仅检查目录结构，请确认宿主已加载兼容的 VISE。	No VISE manifest found. Only the layout was checked. Confirm your host loads a compatible VISE version.
+已找到贴图插件。原色贴图会在安装时核对本机索引。	Texture plugin found. Original colours need a local index check at installation.
+原色贴图需要 vise-textures.asi，普通模型可单独替换。	Original colours require vise-textures.asi. You can still replace plain models.
+已找到 VISE 菜单。同步列表后请重启游戏并检查注册。	VISE Menu found. After syncing, restart the game and check registration.
+未找到 vise-menu.asi。车辆仍可安装，生成车辆需要可用的菜单或其他工具。	vise-menu.asi is missing. You can install vehicles and spawn them with a compatible menu or another tool.
+请先确认 VISE 目录或启动配置。	Confirm your VISE folder or launcher profile first.
+VISE 菜单未同步。	The VISE menu was not synced.
+选择宿主的	Select the host's
+目录或其中的	folder or its
+选择匹配的游戏目录后可安装独立新增车并自动同步	Choose the matching game folder to install add-ons and auto-sync
+勾选并保存	checked and save
+按下方步骤入库或安装替换包	follow the steps below to add a car or install a replacement

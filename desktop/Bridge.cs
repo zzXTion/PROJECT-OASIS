@@ -78,6 +78,7 @@ namespace Workshop
                     Require(groupDigest!=null&&new FileInfo(GroupInput).Length==groupSize,"车辆包传输中断，请重试。");
                     try{
                         var installed=Profile.Independent.Install(home,plan,GroupInput,groupDigest);
+                        Profile.SyncAfterChange(home,plan.Root);
                         return plan.Action==null?Profile.Independent.WithPreviewKeys(plan.Root,installed,plan.Id):installed;
                     }
                     finally{CloseGroup();}
@@ -170,9 +171,10 @@ namespace Workshop
                 exclusive=true;
                 if(RestartPending)return null;
                 Important=method=="profile.setupInstall"||method=="profile.setupDownload"||method.StartsWith("garage.")||method=="profile.isolate"||method=="profile.save"||method=="profile.restoreVice"
-                    ||method=="profile.changeOriginals"||method=="profile.mergePreferences"||method=="profile.launch";
+                    ||method=="profile.changeOriginals"||method=="profile.mergePreferences"||method=="profile.launch"||method=="profile.openHost"||method=="profile.syncViseMenu";
                 object result;
-                if(method=="profile.chooseGame"||method=="profile.chooseRunner"||method=="profile.shortcuts"||method=="profile.associate")
+                if(method=="profile.chooseGame"||method=="profile.chooseRunner"||method=="profile.chooseVise"||method=="profile.chooseHost"||
+                    method=="profile.chooseViseMenu"||method=="profile.resetViseMenu"||method=="profile.shortcuts"||method=="profile.associate")
                     result=Profile.Handle(method.Substring(8),home,args);
                 else result=await Task.Run(()=>Dispatch(method,args));
                 return json.Serialize(new {id=id,ok=true,value=result});
@@ -186,15 +188,16 @@ namespace Workshop
                     UiReady=Get(a,"ready")=="True";
                     return new {mode=initial,updates=CheckUpdate!=null&&InstallUpdate!=null};
                 case "app.dirty": Dirty=Get(a,"dirty")=="True";return true;
-                case "profile.setupLink":case "profile.setupDownload":
+                case "profile.setupLink":case "profile.setupDownload":case "profile.clearHost":
                 case "profile.current":case "profile.detect":case "profile.status":case "profile.trial":case "profile.originals":
                     return Profile.Handle(method.Substring(8),home,a);
-                case "profile.setupInstall":case "profile.launch":case "profile.restoreVice":case "profile.save":case "profile.isolate":
-                case "profile.changeOriginals":case "profile.mergePreferences":
+                case "profile.setupInstall":case "profile.launch":case "profile.openHost":case "profile.restoreVice":case "profile.save":case "profile.isolate":
+                case "profile.changeOriginals":case "profile.mergePreferences":case "profile.syncViseMenu":
                     return Exclusive(()=>{
                         Func<object> run=()=>Profile.Handle(method.Substring(8),home,a);
                         if(method=="profile.changeOriginals"||method=="profile.launch"){
                             string runner=Profile.Runner(home);
+                            Require(!Profile.IsDirectRoot(home,runner),"此模式只管理车辆。请用原来的方式启动游戏。");
                             bool launch=method=="profile.launch";
                             return Profile.Independent.Around(runner,launch,()=>launch?Profile.Joint.Launch(runner,run):Profile.Joint.Change(runner,run));
                         }
@@ -207,6 +210,7 @@ namespace Workshop
                 case "garage.independent":case "garage.independentEnable":case "garage.independentDisable":
                     return Exclusive(()=>{
                         var result=Profile.Independent.Handle(home,method);
+                        if(method!="garage.independent")Profile.SyncAfterChange(home,Profile.Runner(home));
                         return Profile.Independent.WithPreviewKeys(Profile.Runner(home),result);
                     });
                 case "garage.packagePreview":case "garage.originalPreview":case "garage.independentAtlas":case "garage.independentPaint":
@@ -316,7 +320,7 @@ namespace Workshop
                     return Exclusive(()=>{
                         string action=method.Substring(7);
                         var runner=Profile.Runner(home);
-                        Require(!String.IsNullOrEmpty(runner),"请先在「设置」中确认游戏和启动器。");
+                        Require(!String.IsNullOrEmpty(runner),"请先确认 VISE 目录或启动配置。");
                         if(action=="install"||action=="inspect")Require(complete,"请重新选择车辆包。");
                         bool file=action=="export"||action=="project";
                         if(file){
@@ -326,6 +330,7 @@ namespace Workshop
                         Func<object> run=()=>Garage.Handle(action,runner,home,a,input,output);
                         bool write=action=="repairRegistration"||action=="install"||action=="enable"||action=="disable"||action=="uninstall"||action=="rollback"||action=="restore";
                         var result=write?Profile.Independent.Around(runner,false,()=>Profile.Joint.Change(runner,run)):run();
+                        if(write)Profile.SyncAfterChange(home,runner);
                         if(file)return (object)new { size=new FileInfo(output).Length };
                         return result;
                     });

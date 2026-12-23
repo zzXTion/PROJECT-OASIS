@@ -247,7 +247,7 @@ namespace Workshop {
                     Root=trial.pair.runner;
                     var source=PreferenceSource(home,trial);
                     Require(source!=null,"没有找到匹配的原启动器，现有设置已保留。");
-                    Require((source.ready || ImportSource(source)) && source.launcherVersion==trial.launcherVersion,
+                    Require((source.ready || ImportSource(source)) && SameBuild(source,trial),
                         "原启动器版本或路径已改变，请先检查。");
                     int iniCount;
                     string picture=Decode(Read(Join(source.data,Ini)));

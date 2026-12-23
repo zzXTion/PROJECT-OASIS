@@ -17,6 +17,7 @@ namespace Workshop {
             const string Occupied="独立配置中的车辆贴图库与 Roma 75 不匹配。工坊已保留现有文件，请检查冲突或停用 Roma。";
             const string SourceError="游戏目录中的车辆贴图库缺失或版本不符。请核对 75 号游戏目录，或先停用 Roma。";
             const string Unsafe="车辆贴图目录含有链接或同名文件，未写入。请检查试车配置。";
+            const string PoolError="未找到匹配的车辆贴图库。请核对 VISE 目录、同级 game 目录或已保存的游戏目录。";
             static readonly Dictionary<string,string> Verified=new Dictionary<string,string>(Same);
             static bool Exists(string root) {
                 Require(Local(root)!="",Unsafe);
@@ -47,6 +48,28 @@ namespace Workshop {
                 }
             }
             static bool Inspect(Report d,bool fresh) {
+                if(d!=null&&d.directVise){
+                    Require(d.ready&&!d.locked,Unsafe);
+                    string root=d.pair.runner;
+                    var sibling=Join(Path.GetDirectoryName(root),"game");
+                    // vise-textures resolves the first *directory*, so a
+                    // partial ttdb tree shadows a complete sibling game.
+                    foreach(var origin in new[]{root,sibling}){
+                        string path=Join(origin,@"data\ttdb");
+                        GarageFile.Safe(path);
+                        if(!Directory.Exists(path))continue;
+                        Require(Exists(origin),PoolError);
+                        Verify(Join(origin,Vehicles),PoolError,fresh);
+                        return true;
+                    }
+                    // Only prepare a missing pool in a separate host. Never
+                    // repair the game itself or change a sibling data tree.
+                    Require(d.compatible&&!Same.Equals(root,d.pair.game)&&!Has(root,Master)&&Exists(d.pair.game),PoolError);
+                    Verify(Join(d.pair.game,Vehicles),PoolError,fresh);
+                    Require(new DriveInfo(Path.GetPathRoot(root)).AvailableFreeSpace>Bytes,
+                        "VISE 目录需要约 197 MiB 可用空间来准备车辆贴图库。");
+                    return false;
+                }
                 Require(d!=null && d.ready && d.isolated && !d.locked &&
                     !Same.Equals(d.pair.runner,d.pair.game),Unsafe);
                 Require(Exists(d.pair.game),SourceError);
@@ -80,12 +103,16 @@ namespace Workshop {
             static void CheckTarget(string home,Report d) {
                 Require(!TrialBusy(),Vice.Close);
                 var current=Confirmed(home);
+                if(d.directVise){
+                    Require(current!=null&&d.pair.Equal(current.pair)&&d.directLayout==current.directLayout&&
+                        current.ready&&CurrentPaths(home,current)&&Same.Equals(d.pair.runner,Runner(home)),Unsafe);
+                    return;
+                }
                 Vice.Target(home,current);
                 Require(d.pair.Equal(current.pair) && CurrentPaths(home,d) &&
                     SlotPath(d.pair.runner,d.data,"data") && SlotPath(d.pair.runner,d.cache,"cache"),Unsafe);
             }
             internal static void Prepare(string home,Report d) {
-                // Only after the selected active Roma and all its files passed CheckLaunch.
                 CheckTarget(home,d);
                 if(Inspect(d,true))return;
                 string root=d.pair.runner,source=Join(d.pair.game,Vehicles),dest=Join(root,Vehicles);
@@ -102,6 +129,7 @@ namespace Workshop {
                     }
                     Verify(stage,SourceError,true);
                     CheckTarget(home,d);
+                    if(d.directVise)Require(!Directory.Exists(Join(root,@"data\ttdb"))&&!Has(root,Master),PoolError);
                     Require(!Exists(root),Occupied);
                     Folder(root,Path.GetDirectoryName(Vehicles));
                     Require(!Exists(root) && Local(stage)!="" && !TrialBusy(),Vice.Close);

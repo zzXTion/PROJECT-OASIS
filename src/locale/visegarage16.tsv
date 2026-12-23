@@ -1,0 +1,13 @@
+请恢复已保存的 VISE 目录后再同步车库。	Restore the saved VISE folder before syncing the garage.
+VISE 车库索引与已启用的车辆不一致，已保留现有文件。	The VISE garage index does not match the enabled vehicles. Existing files were kept.
+VISE 的 mods_dir 与安装车辆时不同，请恢复原目录再操作。	The VISE mods_dir has changed since installation. Restore its previous value first.
+独立车正在使用同一份登记表或贴图组件。请先停用独立车，更新兼容车包后再重新生成独立车。	Independent vehicles are using this catalog or texture provider. Disable them first, update the compatible package, then rebuild the independent vehicles.
+已有其他模组使用同一份车辆登记表，未覆盖。	Another mod is using this vehicle catalog. It was left unchanged.
+带贴图的车包需要 plugins 目录中的 vise-textures.asi。	Packages with textures require vise-textures.asi in the plugins folder.
+带贴图的车包需要选择匹配的 1.0.2.1 游戏目录，并使用标准 VISE 目录。	For packages with textures, select a matching 1.0.2.1 game folder and use the standard VISE directories.
+贴图组件与已验证的 VISE 0.9.0 不匹配，请核对本机组件。	The texture components do not match the verified VISE 0.9.0 files. Check your local installation.
+当前目录已有其他贴图组件，请先检查冲突。	Another texture provider is present. Check for conflicts first.
+未找到匹配的车辆贴图库。请核对 VISE 目录、同级 game 目录或已保存的游戏目录。	No matching vehicle texture pool was found. Check the VISE folder, its sibling game folder or the saved game path.
+VISE 目录需要约 197 MiB 可用空间来准备车辆贴图库。	The VISE folder needs about 197 MiB of free space for the vehicle texture pool.
+请先退出游戏，再更新 VISE 车库。	Close the game before updating the VISE garage.
+新增车辆需要匹配的游戏目录和 VISE 文件覆盖设置，请重新检查直连配置。	Adding a vehicle requires a matching game folder and VISE file overrides. Check your direct connection settings.

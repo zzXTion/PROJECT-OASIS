@@ -10,7 +10,7 @@ namespace Workshop {
     internal static partial class Profile {
         // Explicit allowlist, not a recursive clone. No source mods, custom plugins,
         // scripts, render cache, profiles from other builds or original links.
-        static readonly string[] RunnerFiles = { "vodka.exe", Launcher };
+        static readonly string[] RunnerFiles = { GarageLauncher.Runtime, Launcher };
         static readonly string[] Required = RunnerFiles.Concat(new[] {
             @"D3D12\D3D12Core.dll", "vise_core.dll", "xinput1_4.dll", "vise-bundle.json",
             @"plugins\vise-vfs.asi", @"profiles\1.0.2.1.json", @"profiles\natives.1.0.2.1.json"
@@ -19,8 +19,11 @@ namespace Workshop {
             "LICENSE", @"licenses\D3D12MA-LICENSE.txt", @"licenses\D3D12MA-NOTICES.txt", @"licenses\VI-Ultrawide-CREDITS.txt"
         };
         static readonly string[] Runtime = {
-            "README.md", "CHANGELOG.md", "SDL3.dll", "sdl3-license.txt", @"licenses\VISE.txt",
-            @"D3D12\LICENSE.txt", @"D3D12\LICENSE-CODE.txt", @"plugins\vise-textures.asi", @"plugins\vise-menu.asi",
+            "README.md", "CHANGELOG.md", @"licenses\VISE.txt", @"D3D12\LICENSE.txt", @"D3D12\LICENSE-CODE.txt",
+            @"plugins\vise-textures.asi", @"plugins\vise-menu.asi"
+        };
+        static readonly string[] GraphicsRuntime = {
+            "SDL3.dll", "sdl3-license.txt",
             @"dlss\nvngx_dlss.dll", @"dlss\nvngx_dlssd.dll", @"dlss\nvngx_latewarp.dll", @"dlss\LICENSE.txt",
             @"streamline\nvngx_dlssg.dll", @"streamline\sl.common.dll", @"streamline\sl.dlss_g.dll", @"streamline\sl.reflex.dll",
             @"streamline\sl.interposer.dll", @"streamline\sl.pcl.dll", @"streamline\3rd-party-licenses.md",
@@ -90,7 +93,7 @@ namespace Workshop {
                 Require(Has(source,name), "无法创建独立试车环境，缺少 " + name);
                 files.Add(name,Join(source,name));
             }
-            foreach (string name in RunnerLicenses) if (Has(source,name)) files.Add(name, Join(source,name));
+            foreach (string name in RunnerLicenses.Concat(GraphicsRuntime)) if (Has(source,name)) files.Add(name, Join(source,name));
             if (!runnerOnly) foreach (string name in Runtime) if (Has(source,name)) files.Add(name, Join(source,name));
             foreach (string sub in new [] {"shader-replace", @"shader-replace\nvidia-od"}) {
                 string folder = Join(source,sub);
@@ -108,16 +111,22 @@ namespace Workshop {
             return files;
         }
 
-        static void PrepareConfig(Report d, string stage, string target, bool inheritSave, bool inheritWarm, bool import=false) {
+        static void PrepareConfig(Report d, string stage, string target, bool inheritSave, bool inheritWarm, bool import=false, bool setupMenu=false) {
             JsonMap source = ReadMap(ConfigPath(d.pair.runner));
+            if(d.canBootstrap){
+                Require(import && !inheritSave && !inheritWarm && (d.initialConfig=="absent" ? source==null :
+                    source!=null && GarageFile.Hash(Utf8.GetBytes(Json.Serialize(source)))==d.initialConfig),
+                    "启动器或游戏设置刚刚发生变化，请关闭游戏和启动器后重新检测。");
+                if(source==null)source=new JsonMap{{"launch",new JsonMap()}};
+            }
             var original = Child(source,"launch");
             Require(original != null, "VODKA 便携版启动配置缺失。");
             // Preserve ordinary launcher preferences, never external module paths or other profiles.
             var launch = Prefs.Launch(original);
-            if(import)launch["disableNativeMods"]=false;
+            if(import || setupMenu)launch["disableNativeMods"]=false;
             launch["mfgUnlocker"] = "";
             if (!inheritWarm) launch["prepareMode"] = "full";
-            string from=Prefs.Controls(d,source);
+            string from=d.canBootstrap?"":Prefs.Controls(d,source);
             string controls = from!="" ? Join(target,"bindings.ini") : "";
             if (controls != "") CopyChecked(from,Join(stage,"bindings.ini"));
             var settings = new JsonMap {
@@ -128,7 +137,7 @@ namespace Workshop {
             };
             Prefs.Appearance(source,settings);
             if(!settings.ContainsKey("rememberWindowState"))settings["rememberWindowState"]=true;
-            var picture=Prefs.ForSlot(Join(stage,"data"),d.data,null);
+            var picture=d.canBootstrap?null:Prefs.ForSlot(Join(stage,"data"),d.data,null);
             if(picture!=null)picture.Publish();
             Atomic(Join(stage,Config), Json.Serialize(settings));
             Atomic(Join(stage,"vodka-portable.txt"),"");
@@ -141,16 +150,25 @@ namespace Workshop {
                 {"snapshot",inheritSave ? Stamp(d.save) : ""},{"warm",inheritWarm ? "inherit" : "fresh"},
                 {"bindingsMode",inheritWarm && RomaBindings(d,WarmIdentity(d)) ? "roma75" : "default"},{"created",Stamp(DateTime.Now)}
             };
-            if(import)RecordImport(meta,d);
+            if(d.canBootstrap){
+                meta["initialRunner"]=d.pair.runner;
+                meta["originalData"]=meta["originalCache"]="";
+            }else if(import)RecordImport(meta,d);
             Atomic(Join(stage,"workshop-profile.json"),Json.Serialize(meta));
         }
 
+        static bool InitialTrial(Report trial,Report source){
+            return trial!=null && trial.isolated && SameBuild(trial,source) && Same.Equals(trial.pair.game,source.pair.game) &&
+                Same.Equals(Get(ReadMap(Join(trial.pair.runner,"workshop-profile.json")),"initialRunner"),source.pair.runner);
+        }
         static Report FindTrial(string home, Report d) {
             string runners = Join(home,"drives");
             foreach (var sibling in Children(runners)) {
                 if (!sibling.EndsWith(".vi", StringComparison.OrdinalIgnoreCase)) continue;
                 var meta = ReadMap(Join(sibling,"workshop-profile.json"));
-                if (!Same.Equals(Get(meta,"source"),d.pair.runner) && !Same.Equals(Get(meta,"importRunner"),d.pair.runner)) continue;
+                bool initial=Same.Equals(Get(meta,"initialRunner"),d.pair.runner);
+                if (!initial && !Same.Equals(Get(meta,"source"),d.pair.runner) && !Same.Equals(Get(meta,"importRunner"),d.pair.runner)) continue;
+                if(initial && !Same.Equals(Get(Child(ReadMap(Join(sibling,Config)),"paths"),"gameDir"),d.pair.game))continue;
                 var existing = Scan(d.pair.game,sibling);
                 Require(existing.ready && existing.isolated && !existing.locked, "原有的独立试车环境不完整，请先检查配置。");
                 return existing;
@@ -158,7 +176,7 @@ namespace Workshop {
             return null;
         }
 
-        static Report Isolate(string home, Report d, bool inheritSave, bool inheritWarm) {
+        static Report Isolate(string home, Report d, bool inheritSave, bool inheritWarm, bool setupMenu=false) {
             Require(d != null && d.ready && d.portable && !d.isolated && d.data != "",
                 "请先选定已配置的 VODKA 便携版与 VISE 0.9.0。");
             Require(!TrialBusy(), "请先退出游戏并关闭启动器，再创建独立试车环境。");
@@ -179,14 +197,14 @@ namespace Workshop {
                 foreach (string name in new [] { "cache", "data", "logs", "shader-replace", @"mods\stream", @"mods\rpf" }) Folder(stage,name);
                 foreach (var item in plan) CopyChecked(item.Value,Join(stage,item.Key));
                 if(inheritWarm) CopyWarm(d,Join(stage,"cache"));
-                PrepareConfig(d,stage,final,inheritSave,inheritWarm);
+                PrepareConfig(d,stage,final,inheritSave,inheritWarm,setupMenu:setupMenu);
                 Require(!TrialBusy() && (!inheritSave || (LatestSave(d.data) == d.save && SaveInventory(d.data)==saves &&
                     SaveInventory(Join(stage,"data"))==saves)) &&
                     LatestSave(Join(stage,"data")) == expectedSave,"检测到游戏活动或存档变动，请退出游戏后重试。");
-                Require(Local(stage) != "" && Local(final) != "", "试车目录已变更。");
+                Require(Unchanged(d,Scan(d.pair.game,d.pair.runner)) && Local(stage) != "" && Local(final) != "", "试车目录已变更。");
                 Directory.Move(stage,final);
                 var result = Scan(d.pair.game,final);
-                Require(result.ready && result.isolated && result.save == expectedSave && Same.Equals(result.data,Join(final,"data")),
+                Require(result.ready && result.isolated && SameBuild(result,d) && result.save == expectedSave && Same.Equals(result.data,Join(final,"data")),
                     "独立试车环境未通过回读核验，保留之前的启动配置。");
                 return result;
             } catch {
