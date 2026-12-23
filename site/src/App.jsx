@@ -1,11 +1,12 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {ArrowUpRight,Mouse,Play,LockKeyhole,Info,UsersRound,X,Copy,Check,RotateCcw,Pause,Move,Monitor,House,ArrowRight} from './pixels.jsx'
+import {ArrowUpRight,Mouse,Play,LockKeyhole,Info,UsersRound,X,Copy,Check,RotateCcw,Pause,Move,Monitor,House,ArrowRight,Book} from './pixels.jsx'
 import {createExperience} from './engine.js'
 import {LanguagePicker,useLanguage} from './Language.jsx'
-import {github,workshopUrl,fluxer} from './links.js'
+import {github,workshopUrl,guideUrl,fluxer} from './links.js'
 import './loader.css'
 
 const workshop=workshopUrl(location.href)
+const guide=guideUrl(location.href)
 const smallDevice=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||
   (navigator.maxTouchPoints>1&&(/Macintosh/.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches))||
   Math.min(innerWidth,innerHeight)<=480 && Math.max(innerWidth,innerHeight)<1050 && Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight)>1.55
@@ -145,7 +146,7 @@ export function App(){
   const [focus,setFocus]=useState('')
   const [modal,setModal]=useState('')
   const [still,toggle]=useState(false)
-  const canvas=useRef(),mount=useRef(),game=useRef()
+  const canvas=useRef(),mount=useRef(),game=useRef(),guideSign=useRef()
   useEffect(()=>{
     function resize(){size({phone:smallDevice(),turned:smallDevice()&&innerHeight>innerWidth})}
     addEventListener('resize',resize)
@@ -204,7 +205,8 @@ export function App(){
     const key=e=>{
       if(e.key==='Escape')setModal('')
       else if(phase==='playing'&&!modal&&!e.repeat){
-        if(e.code==='KeyE'&&focus)setModal(focus)
+        if(e.code==='KeyE'&&focus==='guide')guideSign.current?.click()
+        else if(e.code==='KeyE'&&focus)setModal(focus)
         else if(e.code==='KeyE'&&zone==='shop')setModal('shop')
         else if(e.code==='KeyH')go('hub')
       }
@@ -234,6 +236,7 @@ export function App(){
       </div>
       {Object.entries(t.areas).map(([name,label])=><button key={name} data-tag={name} hidden onClick={()=>setModal(name)} className="tag locked"><LockKeyhole/><span>{label}<small>{t.locked}</small></span></button>)}
       {['about','join'].map(name=><button key={name} data-tag={name} hidden onClick={()=>setModal(name)} className={'tag board '+(name===focus?'active':'')}>{name==='about'?<Info/>:<UsersRound/>}{t[name]}{focus===name&&!phone&&<kbd>E</kbd>}</button>)}
+      <a ref={guideSign} data-tag="guide" hidden href={guide} target="_blank" rel="noopener" className={'tag board guideSign '+(focus==='guide'?'active':'')}><Book/>{t.guide}{focus==='guide'&&!phone?<kbd>E</kbd>:<ArrowUpRight/>}</a>
       {phone?<Stick game={game} rotated={turned}/>:<div className="help">
         <div className="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>{t.move} <i/><Mouse/>{t.look}
       </div>}
@@ -246,6 +249,7 @@ export function App(){
     {phase==='unavailable'&&<div className="veil"><section className="dialog">
       <div className="dialogTop"><PixelLogo/><LanguagePicker/></div><h2>{t.error}</h2>
       <p>{t.help}</p>
+      <a href={guide} className="control secondary"><Book/>{t.guide}</a>
       {phone&&<p>{t.windows}</p>}<ShopLinks phone={phone}/>
       <button className="control secondary retry" onClick={home}>{t.home}</button>
     </section></div>}

@@ -5,6 +5,7 @@ export default defineConfig({
   base: './',
   build: {
     outDir: "dist/client",
+    rollupOptions: {input: {lobby:"index.html",guide:"guide/index.html"}},
   },
   optimizeDeps: {
     include: ["react", "react-dom/client"],

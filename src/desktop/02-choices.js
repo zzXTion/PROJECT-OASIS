@@ -6,9 +6,25 @@
  const localNote='独立车库会复制所选环境的运行文件，原目录保持不变。';
  const packageNote=t=>t.needD3D===false?'将下载并核验 VISE 0.9.0，沿用本机的 Direct3D 12。':
    '将下载并核验 VISE 0.9.0 和 Direct3D 12，在新车库启用原生模组并安装 F4 菜单。';
- function picker(key,name,values,selected){
-   return `<label class="dw-label">${name}<select id="dw-${key}">${values.filter(Boolean).map(([id,text])=>
+ function picker(key,name,values,selected,prefix='dw'){
+   return `<label class="dw-label">${name}<select id="${prefix}-${key}">${values.filter(Boolean).map(([id,text])=>
      `<option value="${id}" ${id===selected?'selected':''}>${esc(text)}</option>`).join('')}</select></label>`;
+ }
+ function savePicker(t,quick=false){
+   const ask=!t.existing||(quick&&!t.trialSave);
+   return picker('save','游戏存档',[
+      ask&&['','请选择存档方式'],
+      t.existing&&['keep',t.trialSave?'保留当前试车进度':'保留当前空存档'],
+      t.garageSave&&['garage','继承其他车库进度 · VODKA '+t.garageVersion+' · '+t.garageSave],
+      t.hasSave&&['inherit','继承原配置存档 · '+t.sourceSave],
+      (!quick||!t.existing)&&['fresh','新建存档，从新游戏开始'],
+      !quick&&t.previousSave&&['previous','切回上一份进度'+(t.previousTime?' · '+t.previousTime:'（空存档）')]
+   ],ask?'':'keep',quick?'qs':'dw');
+ }
+ function garageInfo(t){
+   const warning=t.garageSkipped?'<p class="dw-warn">已跳过无法安全复制的存档。请核对来源和时间。</p>':'';
+   return warning+(t.garageSave?`<p>其他车库可复制的最新进度 · VODKA ${esc(t.garageVersion)}<br>${esc(t.garageSave)}<br>只复制一次存档，之后分开保存。</p>
+     <details><summary>查看存档来源</summary><p translate="no">${esc(t.garageData)}</p></details>`:'');
  }
  async function choices(p,linked){
    if(p.hasLauncher&&p.hasGame&&p.compatible&&!D.launcherPaired(p)&&!D.canBootstrap(p))
@@ -27,28 +43,22 @@
       ['fresh','重新预热'],
       t.previousWarm&&['previous','切回上一次的缓存']
    ],existing?'keep':t.hasWarm?'inherit':'fresh');
-   const save=picker('save','游戏存档',[
-      !existing&&['','请选择存档方式'],
-      existing&&['keep','保留当前试车进度'],
-      t.hasSave&&['inherit','继承原配置存档 · '+t.sourceSave],
-      ['fresh','新建存档，从新游戏开始'],
-      t.previousSave&&['previous','切回上一份进度'+(t.previousTime?' · '+t.previousTime:'（空存档）')]
-   ],existing?'keep':'');
+   const save=savePicker(t);
    const stats=t.stats,r=t.reuse;
    const evidence=r?`上次启动 · 着色器命中 ${r.hits}，未命中 ${r.misses} · 管线复用 ${r.loaded}，新建 ${r.made}`:'暂无匹配本次配置的启动记录，尚不能确认缓存命中。';
    const intro=existing?`试车存档　${esc(t.trialSave||'尚无进度')}<br>预热缓存　${t.trialWarm?'已检测到':'未检测到可复用文件'}<br>${evidence}<br>切换进度时保留已有的个人设置。`:
-     '两种存档方式都会沿用可识别的个人设置。预热缓存可单独选择。';
+     '预热缓存可单独选择。';
    const path=value=>`<span translate="no">${esc(value)}</span>`;
    return {t,html:`<h2>试车预热与存档</h2>${D.canBootstrap(p)?'<p>'+D.bootstrapNote+'</p>':''}<p>${intro}</p>
      ${t.source?`<p>来源　${path(t.source)}<br>原存档　${esc(t.sourceSave||'未找到进度')}<br>原缓存　${t.hasWarm?'已检测到':'未检测到可复用文件'}</p>
        <details><summary>核对来源与设置</summary><p>启动器　${path(t.sourceConfig)}<br>原存档　${path(t.sourceData)}<br>原缓存　${path(t.sourceCache)}
          ${t.trialCache?'<br>试车缓存　'+path(t.trialCache):''}</p>
          ${stats?`<p>原配置中识别到 ${stats.launcher} 项启动器设置与 ${stats.picture} 项游戏设置。${stats.bindings?'已找到独立键位文件。':'未找到可复制的键位文件。'}</p>`:''}</details>
-       ${!t.hasSave?'<p class="dw-warn">没有找到完整存档。请核对原启动器与存档目录，或选择新建存档。</p>':''}`:
-       '<p>未找到匹配的原配置，暂时不能从原配置复制。</p>'}
+       ${!t.hasSave&&!t.garageSave?'<p class="dw-warn">没有找到完整存档。请核对原启动器与存档目录，或选择新建存档。</p>':''}`:
+       t.garageSave?'':'<p>未找到匹配的原配置，暂时不能从原配置复制。</p>'}
      ${t.canLink&&p.saved?btn('trialSource','选择原启动器继承存档','folder-open','soft'):''}
      ${t.link?'<p>确认后记住此来源，可再点「补齐原设置」。</p>':''}
-     ${save}<p id="dw-save-note"></p>
+     ${garageInfo(t)}${save}<p id="dw-save-note"></p>
      ${warm}<p id="dw-warm-note"></p>
      ${!existing?'<p>'+localNote+(t.packages?packageNote(t):'')+'</p>':''}
      ${blocked?`<p class="dw-warn">请先退出${p.running?'游戏':''}${p.running&&p.launcherOpen?'和':''}${p.launcherOpen?esc(D.launcherName(p)):''}，再点「重新检测」。</p>`:''}
@@ -67,8 +77,9 @@
        previous:'切回上一次使用的缓存，保留当前缓存。'
      }[warm.value];
      $('#dw-save-note').textContent={
-       '':t.hasSave?'可复制原进度，也可以从新游戏开始。原存档不变。':'选择新建存档，或更改原启动器目录。',
+       '':t.hasSave||t.garageSave?'可复制原进度，也可以从新游戏开始。原存档不变。':'选择新建存档，或更改原启动器目录。',
        keep:'继续当前试车进度，不同步原存档。',
+       garage:(t.trialSave&&t.trialSave>t.garageSave?'当前试车进度更新。':'')+'只复制一次存档，之后分开保存。'+(t.existing?'可切回当前进度。':''),
        inherit:(t.trialSave&&t.trialSave>t.sourceSave?'当前试车进度更新。':'')+'复制一次原进度，之后分开保存。画面设置单独保留。'+(t.existing?'可切回当前进度。':''),
        fresh:t.existing?'切换到空存档，原存档和当前进度均保留。':'试车将从新游戏开始，原存档不变。',
        previous:'切回上一份试车进度，当前进度会保留。'
@@ -87,7 +98,7 @@
    const prompt=[t.existing?'切换或更新独立试车配置？':'创建独立试车配置？',
      t.sourceConfig?'来源　'+t.sourceConfig:'',
      t.link?'确认后记住此来源，可再点「补齐原设置」。':'',
-     !t.existing?'两种存档方式都会沿用可识别的个人设置。预热缓存可单独选择。':'',
+     save.value==='garage'?'查看存档来源 · VODKA '+t.garageVersion+' · '+t.garageSave+'\n'+t.garageData:'',
      D.canBootstrap(p)?D.bootstrapNote:'',!t.existing?localNote:'',t.packages?packageNote(t):'',
      '预热　'+warm.selectedOptions[0].textContent,'存档　'+save.selectedOptions[0].textContent,
      warm.value==='inherit'?$('#dw-warm-note').textContent:'',
@@ -97,5 +108,5 @@
    $('#busy span').textContent=t.packages?'正在核验 VISE 和 Direct3D 12，准备独立试车环境…':warm.value==='inherit'?'正在复制并核对预热缓存，可能需要几分钟…':'正在核对试车环境和存档…';
    return D.call('profile.isolate',{token:t.token,warm:warm.value,save:save.value});
  }
- D.trial={choices,bind,applyTrial};
+ D.trial={choices,bind,applyTrial,savePicker,garageInfo};
 })();

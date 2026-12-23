@@ -4,6 +4,8 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['0.16.16',t('更换 VODKA 时继承存档','Carry saves over to a new VODKA launcher'),
+    t('一键配置会显示同一游戏目录下其他车库的最新剧情进度。核对版本和时间后选择复制，两个车库之后各自保存。已有进度默认保留。','Quick setup shows the latest story save in other garages for the same game folder. Check the version and time before copying. Each garage saves separately. Existing progress is kept by default.')],
    ['0.16.15',t('加入 Fluxer 社区','Join the Fluxer community'),
     t('从首页或 Windows 版的「社区车辆」打开邀请链接，联系开发者、提问或分享作品。','Open the Fluxer invite from Home or Community on Windows to ask questions, contact the developer or share your work.')],
    ['0.16.14',t('自动匹配启动器与 VISE','Match launchers to VISE'),

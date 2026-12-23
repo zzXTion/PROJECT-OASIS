@@ -35,14 +35,16 @@ namespace Workshop {
             }
         }
 
-        static Report FreshTrial(string home,Report d,Trial import,bool inheritSave=false,bool inheritWarm=false){
+        static Report FreshTrial(string home,Report d,Trial import,string save="fresh",bool inheritWarm=false){
             home=Local(home);
             Require(home!="" && d!=null && d.compatible,"请先选择已安装的完整 1.0.2.1 游戏目录。");
             var current=Scan(d.pair.game,d.pair.runner);
             Require(Setup.CanPrepare(current),"请选择与游戏目录匹配的启动配置。");
             Require(import!=null && import.packages && import.target==null && Unchanged(import.source,current) &&
                 Unchanged(d,current) && Same.Equals(import.config,ConfigPath(current.pair.runner)) &&
-                (!inheritSave || import.hasSave) && (!inheritWarm || import.hasWarm),"试车配置已变更，请重新检测。");
+                (save=="fresh" || (save=="inherit" && import.hasSave) || (save=="garage" && import.garage!=null))
+                && (!inheritWarm || import.hasWarm),"试车配置已变更，请重新检测。");
+            var progress=save=="garage"?import.garage:save=="inherit"?import.source:null;
             d=current;
             Require(!TrialBusy(),"请先退出游戏并关闭启动器，再创建独立试车环境。");
             var runner=Plan(d,inheritSave:false,runnerOnly:true);
@@ -91,21 +93,20 @@ namespace Workshop {
                 current=Scan(d.pair.game,d.pair.runner);
                 Require(!TrialBusy() && Setup.CanPrepare(current) && Unchanged(d,current) &&
                     Same.Equals(import.config,ConfigPath(d.pair.runner)),"试车配置已变更，请重新检测。");
-                if(inheritSave)CopyProgress(d,Join(stage,"data"));
-                PrepareConfig(d,stage,target,inheritSave,inheritWarm,import:true);
+                if(progress!=null)CopyProgress(progress,Join(stage,"data"));
+                PrepareConfig(d,stage,target,progress,inheritWarm,import:true);
                 if(inheritWarm)CopyWarm(d,Join(stage,"cache"));
                 current=Scan(d.pair.game,d.pair.runner);
                 Require(Setup.CanPrepare(current) && Unchanged(d,current) &&
                     Same.Equals(import.config,ConfigPath(d.pair.runner)) &&
-                    (!inheritSave || (import.sourceFiles==SaveInventory(d.data) &&
-                    import.sourceFiles==SaveInventory(Join(stage,"data")))),
+                    ProgressMatches(progress,save=="garage"?import.garageFiles:import.sourceFiles,Join(stage,"data")),
                     "存档或配置刚刚发生变化，请重新检测并确认。");
                 Require(Required.All(name=>Has(stage,name)) && Has(stage,@"plugins\vise-textures.asi") &&
                     Local(target)!="" && !TrialBusy(),"试车环境或运行状态已变更，请关闭游戏和启动器后重新检测。");
                 Directory.Move(stage,target);
                 var result=Scan(d.pair.game,target);
                 Require(result.ready && result.isolated && result.portable && !result.locked &&
-                    SameBuild(result,d) && result.save==(inheritSave?d.save:DateTime.MinValue) &&
+                    SameBuild(result,d) && result.save==(progress==null?DateTime.MinValue:progress.save) &&
                     (d.canBootstrap?InitialTrial(result,d):Unchanged(d,PreferenceSource(home,result))) &&
                     Same.Equals(result.data,Join(target,"data")) && Same.Equals(result.cache,Join(target,"cache")),
                     "新试车环境回读未通过，保留原有启动配置。");

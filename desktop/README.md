@@ -28,6 +28,8 @@ This mode targets [VISE 0.9.0 streaming](https://github.com/letilav0/VISE/blob/v
 
 ## Optional separate garage
 
+When switching VODKA versions, choose **Copy progress from another garage** in **Quick setup**. Check the version, timestamp and source folder first. OASIS offers the latest story save from active save folders in other independent garages for the same game folder. The copy is independent and excludes the other garage's launcher files, mods and shader cache. Existing progress is kept by default. To change it later, open game settings and select a save in the test drive section.
+
 You can keep using your existing garage. To prepare a separate copy, close the game and launcher, then open **Quick setup**. OASIS can fill in missing game settings and add verified VISE 0.9.0 components to the copy. You can also add Direct3D 12, copy recognised saves and warm-up caches, and install ViceHook with the workshop F4 menu if your runner supports native mods.
 
 OASIS can include a portable launcher when it can verify the match. Otherwise, point your launcher to the runner in the copy’s `bin` folder. Confirm the data and cache paths used by the launcher before playing.

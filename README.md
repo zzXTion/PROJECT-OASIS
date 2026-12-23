@@ -14,24 +14,34 @@
   &nbsp; · &nbsp; <a href="https://fluxer.gg/tcIoCmYG">Fluxer community</a>
   &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest">Release notes</a>
 </p>
+<p align="center">
+  <a href="https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=zh"><strong>中文图文教程 · 从导入到刷车</strong></a>
+  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=en"><strong>English guide · Import to spawn</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/download/v0.16.16/Tushek-AEON-E-0.16.16.oasis">AEON E (.oasis) ↓</a>
+</p>
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
 
-[![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](.github/workshop.png)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
+[![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](site/guide/images/en/showroom.jpg)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
 
 ## Where to start
 
 | I want to… | Open |
 | --- | --- |
 | Explore the pixel world, share feedback or see what's coming | [OASIS lobby](https://zzxtion.github.io/PROJECT-OASIS/) on desktop or phone |
+| Follow the AEON E walkthrough with screenshots | [中文教程](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=zh) · [English guide](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=en) |
 | Try the sample car, import a GLB or edit a project | [Vehicle workshop](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) in a desktop browser |
 | Manage my garage, install a vehicle or take a test drive | [Windows x64 app](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) |
 
 ## Make your first mod
 
-1. Choose **Edit sample** or drop in a four-wheel GLB with embedded textures.
-2. Check the wheel positions and door hinges. In **Cabin**, switch to **First person** to place the seat and steering wheel.
-3. Save your project. Open **Check and deliver** to review the build before adding it to your garage.
+[跟着 AEON E 做第一辆车](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=zh) · 导入模型，调好车门、车轮和灯光，生成并检查，再用 Windows 版加入车库，进游戏刷出新车。
+
+1. **Import.** Choose **Edit sample** in the [web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) or drop in a four-wheel GLB with embedded textures.
+2. **Tune.** Check door hinges, wheel centres and the first-person view. Try **Continuous** on the AEON E’s low beams.
+3. **Build.** In **Finish → Check & deliver**, choose a unique ID, run **Build & check** and review all three detail levels. Use **Save project** to keep the source and settings in an `.oasis` file.
+4. **Install.** Back up your saves and mods, close the game and run **Quick setup** in the Windows app. Reopen the project, build again and choose **Add new → Add this build to garage**.
+5. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Follow the [menu walkthrough](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=en#spawn) for the workshop menu (F4) or VISE Menu (Insert).
 
 ## Windows setup and updates
 
@@ -43,7 +53,9 @@ The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the 
 
 ### Install vehicles with VISE
 
-Version 0.16.15 includes the automatic launcher matching and separate garage options introduced in the 0.16.14 source build. If you use 0.16.13, you can still select your VISE folder, launcher and game folder manually.
+When switching VODKA versions in 0.16.16, **Quick setup** can copy a recent save from another garage for the same game folder. Check the source and timestamp before copying. Existing progress is kept by default. The garages save independently after the copy.
+
+The bundled AEON E now uses continuous lights. To update an older installation, save any edits first, rebuild the updated sample using its original ID (`tushek_aeon_e`), add it to the garage and restart the game.
 
 **VODKA is the only launcher we have tested on a real installation.** Our checks for LARP and other launchers cover detection in simulated folders. Finding the right files does not guarantee that vehicles will load in game.
 
@@ -64,7 +76,7 @@ Avoid taking independent vehicles into mod shops. A crash has been observed ther
 
 ## Feedback
 
-Join the [PROJECT OASIS community on Fluxer](https://fluxer.gg/tcIoCmYG) to contact the team, ask for help or show what you’ve built. In 0.16.15, select **Fluxer** on the home screen or open **Community** in the Windows app.
+Join the [PROJECT OASIS community on Fluxer](https://fluxer.gg/tcIoCmYG) to contact the team, ask for help or show what you’ve built. Select **Fluxer** on the home screen or open **Community** in the Windows app.
 
 [Report a bug](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=bug.yml) or [suggest a feature](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=idea.yml). Include the version and what you were trying to make. Keep game files, saves and private information out of public reports.
 
@@ -80,7 +92,7 @@ Open `dist/PROJECT-OASIS.html` and import your own GLB. The [hosted editor](http
 
 ### Website
 
-After building the editor, use pnpm 11 to build the [3D lobby](site/) with the editor at `/vehicles/`.
+After building the editor, use pnpm 11 to build the [3D lobby](site/), the bilingual guide at `/guide/` and the editor at `/vehicles/`.
 
 ```sh
 cd site
@@ -113,7 +125,7 @@ This license covers original OASIS code. It grants no rights to project branding
 
 The editor uses [Three.js](vendor/three-0.160.1.LICENSE), [fflate](vendor/fflate-0.8.2.LICENSE) and [Lucide and Feather icons](vendor/lucide.LICENSE). Texture processing credits [bcpack-rs](https://github.com/Ahmet-Dedeler/bcpack-rs) by Ahmet Dedeler and [silicon-rans](https://github.com/microsoft/silicon-rans) by Microsoft under their [original licenses](vendor/bcpack.LICENSE). See also the notices for [React](docs/React-LICENSE.txt), [VISE](desktop/badges/sdk/LICENSE) and [ViceHook and its dependencies](desktop/menu/NOTICE.md).
 
-<sub>Workshop preview from 0.16.6. [2025 Tushek AEON E](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) by Ddiaz Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to GLB with changes to scale, surfaces, parts and add-on settings. The creator credits Asphalt Legends, 3D Models Destination and @amogusstrikesback2.</sub>
+<sub>Workshop preview and sample project from 0.16.16. [2025 Tushek AEON E](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) by Ddiaz Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to GLB with changes to scale, surfaces, parts, lighting and add-on settings. The creator credits Asphalt Legends, 3D Models Destination and @amogusstrikesback2.</sub>
 
 ## Contributors
 

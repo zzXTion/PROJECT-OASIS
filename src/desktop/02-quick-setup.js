@@ -236,6 +236,7 @@
      line(graphics,'Direct3D 12',graphics&&t?.needD3D===true?'已检测到本机文件，独立车库将另行下载兼容版本。':
        graphics?'已就绪':t?.packages&&t.needD3D!==false?'将自动补齐':esc(d3d?.detail||'待配置'));
  }
+ const askSave=t=>!!(t&&!t.trialSave&&(t.hasSave||t.garageSave||t.garageSkipped));
  function panel(p,t){
    const menu=item(p,'menu');
    if(noTarget(p))return ['未自动识别 VISE',
@@ -263,25 +264,22 @@
    if(!paired(p)&&!D.canBootstrap(p))return ['选择已有启动器',
      '<p>选择常用的启动器程序，自动查找对应的 VISE 和游戏目录。</p>'+
      choice('findLauncher','手动选择启动器')+btn('quickRunner','选择启动器目录','folder-open','soft wide')+gameOnly];
-   if(complete(p))return [p.vice?.status==='loaded'?'本次已加载':'配置已完成',
+   if(complete(p)&&!askSave(t))return [p.vice?.status==='loaded'?'本次已加载':'配置已完成',
      '<p>在「我的车库」启用车辆并启动试车，在启动器中点击 Play。</p>'+
      '<p>进入游戏后按 <strong translate="no">'+esc(p.setup.menuKey||'F4')+'</strong> → 新增载具。</p>'+
      btn('garage','我的车库','car','primary wide')+btn('close','返回首页','','muted wide')];
    if(busy(p))return ['请先关闭游戏和启动器','<p>请先退出游戏和启动器，再重新检测。</p>'+btn('quickRetry','重新检测','refresh-cw','primary wide')];
    if(t?.token){
-     const save=t.existing?'<p>使用已创建的独立车库，保留当前进度、缓存和已有菜单设置。</p>':
-       (t.hasSave?`<label class="dw-label">游戏存档<select id="qs-save">
-         <option value="">请选择存档方式</option>
-         <option value="inherit">继承原配置存档 · ${esc(t.sourceSave)}</option>
-         <option value="fresh">新建存档，从新游戏开始</option></select></label>`:
+     const save=(askSave(t)?D.trial.garageInfo(t)+D.trial.savePicker(t,true):
+       t.existing?'<p>使用已创建的独立车库，保留当前进度、缓存和已有菜单设置。</p>':
          '<p>没有检测到可复制的存档。将从新游戏开始。</p>')+
-       (t.hasWarm?'<label class="qs-cache"><input type="checkbox" id="qs-warm">复制已有预热缓存（可能占用数 GB）</label>':'');
+       (!t.existing&&t.hasWarm?'<label class="qs-cache"><input type="checkbox" id="qs-warm">复制已有预热缓存（可能占用数 GB）</label>':'');
      return [t.existing?'使用已有车库':'创建独立车库',
        (D.canBootstrap(p)?'<p>'+D.bootstrapNote+'</p>':'')+
        save+(!t.existing?'<p>将复制本机启动器运行文件，在独立副本中启用原生模组。原目录和存档保持不变。</p>':'')+
        (t.packages?t.needD3D===false?'<p>将下载并核验 VISE 0.9.0，沿用本机的 Direct3D 12。</p>':'<p>将下载并校验 VISE 0.9.0 和 Direct3D 12。</p>':'')+
        '<p>自动检查并按需安装内置 ViceHook 和 F4 工坊菜单。插件会随游戏加载。</p>'+
-       btn('quickApply','开始配置','settings-2','primary wide',!t.existing&&t.hasSave)];
+       btn('quickApply','开始配置','settings-2','primary wide',askSave(t))];
    }
    if(canInstall(p))return ['安装工坊菜单','<p>仅在当前独立车库安装内置 ViceHook 和 F4 工坊菜单。保留个人设置，插件会随游戏加载。</p>'+
      btn('quickApply','开始配置','settings-2','primary wide')];
@@ -301,15 +299,15 @@
      if(id)D.work(()=>load('detect',quick?{id,quick:'yes'}:{id},open),'正在检查配置…');
    };
  }
- async function show(p,error='',open=false){
+ async function show(p,error='',open=false,applied=false){
    if(p.requiresSelection&&p.choices?.length)return pickProfile(p,open);
    if(D.directVise(p))return D.viseSettings(p,undefined,false,open);
    offer=selection=null;
    let t;
-   if(supported(p)&&!busy(p)&&p.id&&(p.canIsolate||(!p.saved&&p.isolated&&p.ready&&!p.locked))){
+   if(!applied&&supported(p)&&!busy(p)&&p.id&&(p.canIsolate||((!p.saved||p.hasSave===false)&&p.isolated&&p.ready&&!p.locked))){
      try{t=await call('profile.trial')}catch(e){error=error||e.message}
    }
-   const [title,body]=panel(p,t),ready=complete(p),menu=item(p,'menu');
+   const [title,body]=panel(p,t),ready=complete(p)&&!askSave(t),menu=item(p,'menu');
    const options=p.choices||[];
    const profiles=options.length>1?`<label class="dw-label">选择启动配置<select id="qs-profile">
      ${options.some(c=>c.id===p.id)?'':'<option value="">手动选择</option>'}
@@ -349,8 +347,9 @@
    if(D.page!=='quick'||!offer)return;
    const {p,t}=offer;
    if(!supported(p)||busy(p)||!p.id||(!t?.token&&!canInstall(p)))return;
-   const save=t?.existing?'keep':t?.hasSave?$('#qs-save')?.value:'fresh';
-   if(t&&!t.existing&&save!=='fresh'&&!(t.hasSave&&save==='inherit'))throw Error('请选择存档方式。');
+   const save=askSave(t)?$('#qs-save')?.value:t?.existing?'keep':'fresh';
+   if(askSave(t)&&!(save==='garage'&&t.garageSave||save==='inherit'&&t.hasSave||
+       save==='fresh'&&!t.existing||save==='keep'&&t.existing))throw Error('请选择存档方式。');
    const warm=t?.existing?'keep':t?.hasWarm&&$('#qs-warm')?.checked?'inherit':'fresh';
    offer=null;
    let current=p,stage='正在准备独立车库…',failure='';
@@ -369,7 +368,7 @@
    // profile instead of using an old token or creating another garage.
    const checked=await call('profile.current');
    D.setup?.update(checked);
-   await show(checked,failure);
+   await show(checked,failure,false,!failure);
    if(checked.saved&&checked.hasGame){
      await D.refresh(true);
      const ctx=V.app.current();if(ctx){D.attachResources(ctx);ctx.draw()}

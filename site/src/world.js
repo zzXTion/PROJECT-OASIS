@@ -3,6 +3,8 @@ import '../car.js'
 import '../robot.js'
 import {firmament} from './optics.js'
 
+export const boards={about:[-3.64,1.12,-2.86],join:[3.64,1.12,-2.86],guide:[2.22,1.12,.78]}
+
 // Deterministic construction. All static blocks share two instanced draws.
 export function buildWorld(T,scene,mark){
   let seed=1689
@@ -186,12 +188,11 @@ export function buildWorld(T,scene,mark){
   car.position.y=.232
   disc.add(car)
   scene.add(disc)
-  for(const sign of [-1,1]){
-    // Posts for the two interactive placards near the central hub.
-    box(sign*3.64,.43,-2.86,.106,.86,.106,mid)
-    box(sign*3.64,.81,-2.86,.135,.17,.135,0xffb443,true)
-    box(sign*3.64,.07,-2.86,.53,.14,.53,mid)
-    lightAt(sign*3.64,.8,-2.86,1.05,0xff7628)
+  for(const [x,,z] of Object.values(boards)){
+    box(x,.43,z,.106,.86,.106,mid)
+    box(x,.81,z,.135,.17,.135,0xffb443,true)
+    box(x,.07,z,.53,.14,.53,mid)
+    lightAt(x,.8,z,1.05,0xff7628)
   }
   for (const [i,list] of blocks.entries()){
     const mat=i?new T.MeshBasicMaterial():new T.MeshLambertMaterial()

@@ -41,11 +41,46 @@ namespace Workshop {
         }
         sealed class Trial {
             public string token=Guid.NewGuid().ToString("N"),id,previousData,previousCache,sourceFiles,targetFiles;
-            public Report source,target;
-            public bool hasWarm,hasSave,packages,link,needD3D;
+            public Report source,target,garage;
+            public string garageFiles;
+            public bool hasWarm,hasSave,packages,link,needD3D,garageSkipped;
             public string config;
         }
         static Trial Offered;
+
+        // Only progress can cross builds. Keep the runner, preference and warm-cache
+        // source bound to the selected installation, including on first setup.
+        static bool GarageHasSaves(string path,string game) {
+            try {
+                var paths=Child(ReadMap(Join(path,Config)),"paths");
+                if(!Same.Equals(Local(Get(paths,"gameDir")),game))return false;
+                var data=DataPath(paths,path,"data");
+                return SlotPath(path,data,"data") && Directory.Exists(Join(data,@"7952987A\saves"));
+            } catch(SystemException) { return false; } // An unreadable sibling is not a candidate.
+        }
+        static void FindGarageProgress(string home,Report selected,Trial t) {
+            var saved=Saved(home);
+            var garages=Children(Join(home,"drives"))
+                .Where(path=>path.EndsWith(".vi",StringComparison.OrdinalIgnoreCase) &&
+                    (t.target==null || !Same.Equals(path,t.target.pair.runner)) && Has(path,"workshop-profile.json")
+                    && GarageHasSaves(path,selected.pair.game))
+                .Select(path=>Scan(selected.pair.game,path))
+                .Where(g=>g.ready && g.isolated && !g.locked && g.save!=DateTime.MinValue &&
+                    !Same.Equals(g.data,selected.data) && (t.target==null || !Same.Equals(g.data,t.target.data)))
+                .OrderByDescending(g=>g.save).ThenByDescending(g=>g.pair.Equal(saved))
+                .ThenBy(g=>g.pair.runner,Same);
+            foreach(var candidate in garages) {
+                try {
+                    t.garageFiles=SaveInventory(candidate.data);
+                    Require(t.garageFiles!="" && LatestSave(candidate.data)==candidate.save,"存档清单已改变，未切换目录，请重新检测。");
+                    t.garage=candidate;
+                    return;
+                } catch(SystemException) {
+                    // One uncopyable save must not hide a valid older source or trigger a silent fresh start.
+                    t.garageSkipped=true;
+                }
+            }
+        }
 
         // A player can have a perfectly usable VODKA profile without VISE or
         // a portable marker. It can supply local runtime files and player
@@ -115,6 +150,7 @@ namespace Workshop {
             t.hasWarm=t.source!=null && !t.source.canBootstrap && HasWarm(t.source);
             t.sourceFiles=t.hasSave?SaveInventory(t.source.data):"";
             t.targetFiles=t.target==null?"":SaveInventory(t.target.data);
+            FindGarageProgress(home,d,t);
             return t;
         }
         static object TrialOptions(string home,Report selected,Report link=null) {
@@ -133,6 +169,9 @@ namespace Workshop {
                 trialCache=t.target==null?"":t.target.cache,reuse=t.target==null?null:VehicleSession.WarmReuse(t.target),
                 source=t.source==null?"":t.source.Label,
                 sourceSave=t.hasSave?Stamp(t.source.save):"",
+                t.garageSkipped,garageSave=t.garage==null?"":Stamp(t.garage.save),
+                garageVersion=t.garage==null?"":t.garage.launcherVersion,
+                garageData=t.garage==null?"":t.garage.data,
                 trialSave=t.target==null?"":Stamp(t.target.save),
                 trialWarm=t.target!=null && HasWarm(t.target),
                 previousSave=t.previousData!="", previousTime=Stamp(LatestSave(t.previousData)),
@@ -155,18 +194,20 @@ namespace Workshop {
                 t.previousData==old.previousData && t.previousCache==old.previousCache,
                 "存档或配置刚刚发生变化，请重新检测并确认。");
             string save=Get(args,"save"),warm=Get(args,"warm");
-            Require(save=="fresh" || (save=="inherit" && t.hasSave) || (save=="keep" && t.target!=null)
+            Require(save=="fresh" || (save=="inherit" && t.hasSave) || (save=="garage" && t.garage!=null) || (save=="keep" && t.target!=null)
                 || (save=="previous" && t.previousData!=""),"请选择可用的存档。");
+            if(save=="garage")Require(Unchanged(old.garage,t.garage) && old.garageFiles==t.garageFiles,
+                "存档或配置刚刚发生变化，请重新检测并确认。");
             Require(warm=="fresh" || (warm=="inherit" && t.hasWarm) || (warm=="keep" && t.target!=null)
                 || (warm=="previous" && t.previousCache!=""),"请选择可用的预热方式。");
             if(t.target==null && t.packages) {
-                var created=FreshTrial(home,t.source,t,save=="inherit",warm=="inherit");
+                var created=FreshTrial(home,t.source,t,save,warm=="inherit");
                 Confirm(home,created);
                 Setup.Install(home,created);
             }
             else if(t.target==null) {
                 bool setupMenu=Get(args,"setupMenu")=="yes";
-                var created=Isolate(home,t.source,save=="inherit",warm=="inherit",setupMenu);
+                var created=Isolate(home,t.source,save=="inherit",warm=="inherit",setupMenu,save=="garage"?t:null);
                 Confirm(home,created);
                 if(setupMenu)Setup.Install(home,created);
             }
@@ -189,6 +230,15 @@ namespace Workshop {
             foreach(var item in saves) CopyChecked(item.Value,Join(dest,item.Key.Substring(5)));
             Require(LatestSave(dest)==source.save && LatestSave(source.data)==source.save,"来源存档已经更新，请重新检测。");
         }
+        static bool ProgressMatches(Report source,string files,string dest) {
+            if(source==null)return true;
+            if(source.isolated) {
+                var current=Scan(source.pair.game,source.pair.runner);
+                if(!current.ready || !current.isolated || current.locked || !Unchanged(source,current))return false;
+            }
+            return files==SaveInventory(source.data) && files==SaveInventory(dest) &&
+                LatestSave(source.data)==source.save && LatestSave(dest)==source.save;
+        }
 
         // Prepare into new folders first. Existing saves, shader caches and installed mods
         // remain in place. Only change the launcher's selection after verifying both slots.
@@ -207,9 +257,10 @@ namespace Workshop {
                 RecordImport(meta,t.source);
             }
             string data=d.data,cache=d.cache;
+            var progress=save=="garage"?t.garage:save=="inherit"?t.source:null;
             if(save!="keep") {
                 data=save=="previous"?t.previousData:NewSlot(d,"data");
-                if(save=="inherit")CopyProgress(t.source,data);
+                if(progress!=null)CopyProgress(progress,data);
                 meta["previous_data"]=Path.GetFileName(d.data);
                 meta["snapshot"]=Stamp(LatestSave(data));
                 paths["dataDir"]=data;
@@ -226,7 +277,7 @@ namespace Workshop {
                 meta["warm"]=warm;
                 paths["cacheDir"]=cache;
             }
-            if(save=="inherit")Require(t.sourceFiles==SaveInventory(t.source.data) && t.sourceFiles==SaveInventory(data),
+            Require(ProgressMatches(progress,save=="garage"?t.garageFiles:t.sourceFiles,data),
                 "存档清单已改变，未切换目录，请重新检测。");
             Require(!TrialBusy() && Unchanged(d,Scan(d.pair.game,root)) && t.targetFiles==SaveInventory(d.data) && Json.Serialize(ReadMap(config))==beforeConfig &&
                 Json.Serialize(ReadMap(record))==beforeMeta,"试车期间配置或进度已变更，未切换目录，请退出后重新检测。");

@@ -111,10 +111,10 @@ namespace Workshop {
             return files;
         }
 
-        static void PrepareConfig(Report d, string stage, string target, bool inheritSave, bool inheritWarm, bool import=false, bool setupMenu=false) {
+        static void PrepareConfig(Report d, string stage, string target, Report progress, bool inheritWarm, bool import=false, bool setupMenu=false) {
             JsonMap source = ReadMap(ConfigPath(d.pair.runner));
             if(d.canBootstrap){
-                Require(import && !inheritSave && !inheritWarm && (d.initialConfig=="absent" ? source==null :
+                Require(import && (progress==null || progress.isolated) && !inheritWarm && (d.initialConfig=="absent" ? source==null :
                     source!=null && GarageFile.Hash(Utf8.GetBytes(Json.Serialize(source)))==d.initialConfig),
                     "启动器或游戏设置刚刚发生变化，请关闭游戏和启动器后重新检测。");
                 if(source==null)source=new JsonMap{{"launch",new JsonMap()}};
@@ -147,7 +147,7 @@ namespace Workshop {
                 "enable_stream_overrides=true\r\nstream_dir=mods/stream\r\nlog_redirects=true\r\n");
             var meta=new JsonMap {
                 {"version",1},{"source",import?"":d.pair.runner},{"originalData",d.data},{"originalCache",d.cache},
-                {"snapshot",inheritSave ? Stamp(d.save) : ""},{"warm",inheritWarm ? "inherit" : "fresh"},
+                {"snapshot",progress!=null ? Stamp(progress.save) : ""},{"warm",inheritWarm ? "inherit" : "fresh"},
                 {"bindingsMode",inheritWarm && RomaBindings(d,WarmIdentity(d)) ? "roma75" : "default"},{"created",Stamp(DateTime.Now)}
             };
             if(d.canBootstrap){
@@ -171,21 +171,25 @@ namespace Workshop {
                 if(initial && !Same.Equals(Get(Child(ReadMap(Join(sibling,Config)),"paths"),"gameDir"),d.pair.game))continue;
                 var existing = Scan(d.pair.game,sibling);
                 Require(existing.ready && existing.isolated && !existing.locked, "原有的独立试车环境不完整，请先检查配置。");
+                // An in-place launcher upgrade reuses the path, but needs its own runtime.
+                if(existing.launcherVersion!=d.launcherVersion)continue;
                 return existing;
             }
             return null;
         }
 
-        static Report Isolate(string home, Report d, bool inheritSave, bool inheritWarm, bool setupMenu=false) {
+        static Report Isolate(string home, Report d, bool inheritSave, bool inheritWarm, bool setupMenu=false, Trial garageTransfer=null) {
             Require(d != null && d.ready && d.portable && !d.isolated && d.data != "",
                 "请先选择已配置的便携环境和 VISE 0.9.0。");
             Require(!TrialBusy(), "请先退出游戏并关闭启动器，再创建独立试车环境。");
             string runners = Join(home,"drives");
             Folder(home,"drives");
             Require(FindTrial(home,d)==null,"试车环境已经创建，请重新检测。");
+            var progress=garageTransfer!=null?garageTransfer.garage:inheritSave?d:null;
             var plan = Plan(d,inheritSave);
-            string saves = inheritSave ? SaveInventory(d.data) : "";
-            var expectedSave = inheritSave ? d.save : DateTime.MinValue;
+            if(garageTransfer!=null)AddSaves(progress.data,plan);
+            string saves = garageTransfer!=null?garageTransfer.garageFiles:inheritSave?SaveInventory(d.data):"";
+            var expectedSave = progress!=null ? progress.save : DateTime.MinValue;
             long bytes = plan.Values.Sum(p => new FileInfo(p).Length);
             Require(bytes > 0 && bytes < (2L << 30) && new DriveInfo(home.Substring(0,3)).AvailableFreeSpace > bytes + (512L<<20),
                 "运行时文件异常或磁盘空间不足，请预留至少 1 GB 空间。");
@@ -197,9 +201,8 @@ namespace Workshop {
                 foreach (string name in new [] { "cache", "data", "logs", "shader-replace", @"mods\stream", @"mods\rpf" }) Folder(stage,name);
                 foreach (var item in plan) CopyChecked(item.Value,Join(stage,item.Key));
                 if(inheritWarm) CopyWarm(d,Join(stage,"cache"));
-                PrepareConfig(d,stage,final,inheritSave,inheritWarm,setupMenu:setupMenu);
-                Require(!TrialBusy() && (!inheritSave || (LatestSave(d.data) == d.save && SaveInventory(d.data)==saves &&
-                    SaveInventory(Join(stage,"data"))==saves)) &&
+                PrepareConfig(d,stage,final,progress,inheritWarm,setupMenu:setupMenu);
+                Require(!TrialBusy() && ProgressMatches(progress,saves,Join(stage,"data")) &&
                     LatestSave(Join(stage,"data")) == expectedSave,"检测到游戏活动或存档变动，请退出游戏后重试。");
                 Require(Unchanged(d,Scan(d.pair.game,d.pair.runner)) && Local(stage) != "" && Local(final) != "", "试车目录已变更。");
                 Directory.Move(stage,final);

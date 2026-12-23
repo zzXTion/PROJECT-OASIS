@@ -1,4 +1,4 @@
-import {buildWorld} from './world.js'
+import {boards,buildWorld} from './world.js'
 import {makePavement} from './optics.js'
 
 const clamp=(a,min,max)=>Math.min(Math.max(a,min),max)
@@ -6,14 +6,23 @@ const smooth=a=>a*a*(3-2*a)
 const dist=Math.hypot
 const mix=(a,b,u)=>a+(b-a)*u
 const signs={
-  about:[-3.64,1.12,-2.86],join:[3.64,1.12,-2.86],
+  ...boards,
   people:[-7.2,1.53,-8.9],shirt:[7.2,1.53,-8.9],building:[18.45,3.68,-20.8],
   landscape:[-18.6,3.72,-21.3]
 }
+const placards=Object.entries(boards)
+function nearestBoard(x,z,radius){
+  let closest=''
+  for(const [name,[px,,pz]] of placards){
+    const d=dist(x-px,z-pz)
+    if(d<radius){closest=name;radius=d}
+  }
+  return closest
+}
 function walkable(x,z){
+  if(nearestBoard(x,z,.47))return false
   if (Math.abs(x)<2.46 && z<0 && z>-24) return true
   if (dist(x,z)<7.07) {
-    if(dist(Math.abs(x)-3.64,z+2.86)<.47)return false
     return !(Math.abs(x)>5.56&&Math.abs(z)>1.72||Math.abs(x)<1.02&&z>5.8)
   }
   if(dist(x,z+32)>9.48||z<-30.75||dist(x,z+32)<4.18) return false
@@ -155,7 +164,7 @@ export async function createExperience(canvas,{phone,onLocation,onLost,onEntered
     const taken=[]
     for(const [name,element,anchor] of tags){
       if(!element)continue
-      const board=name==='join'||name==='about'
+      const board=Object.hasOwn(boards,name)
       const visible=pos.z>-5.5&&!travel
       if(visible){
         v.copy(anchor).project(camera)
@@ -169,7 +178,7 @@ export async function createExperience(canvas,{phone,onLocation,onLost,onEntered
           const factor=board?clamp(10.5/camera.position.distanceTo(anchor),.85,1.12):1
           const margin=w*factor+Math.max(3,width*.014)
           x=clamp(x,margin,width-margin)
-          if(!board){
+          if(!board||name==='guide'){
             for(const prev of taken){
               if(Math.abs(x-prev.x)<prev.w+w&&Math.abs(y-prev.y)<prev.h+h)y=prev.y-prev.h-h
             }
@@ -211,7 +220,7 @@ export async function createExperience(canvas,{phone,onLocation,onLost,onEntered
     const z=pos.z
     const near=smooth(clamp((-z-18)/6.4,0,1))
     const area=z<=-23.4?'shop':z< -5.6?'road':'hub'
-    const selected=dist(Math.abs(pos.x)-3.64,z+2.86)<2.1?(pos.x<0?'about':'join'):''
+    const selected=nearestBoard(pos.x,z,2.1)
     if(location!==area||focus!==selected){
       location=area;focus=selected
       onLocation(area,selected)

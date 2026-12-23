@@ -145,6 +145,10 @@ kbd{display:inline-grid;place-items:center;min-width:1.48em;line-height:1.24;bor
 .tag{top:0;left:0;display:flex;align-items:center;justify-content:center;gap:.45em;font-size:1.02em;padding:.45em .8em .55em;white-space:nowrap;will-change:transform}
 .board{border-color:#ffb967;box-shadow:inset 0 -4px #593455,0 4px #09082c,0 0 1.3em #ff54003d}
 .board svg{color:#ff992f}
+.guideSign{background:#ffb545;color:#191039;border-color:#ffe3a2;box-shadow:inset 0 -4px #ef711f,0 4px #09082c,0 0 1.35em #ff6d0040}
+.guideSign svg{color:inherit}
+.guideSign:hover,.guideSign.active,.guideSign:focus-visible{color:#171140;background:#ffeab3;border-color:#fff}
+.guideSign kbd{color:#fff}
 .locked{font-size:.855em;line-height:1.22;color:#e2e0ff;background:#181a49e6;border-color:#929ada;box-shadow:0 3px #171244;gap:.58em}
 .locked small{display:block;font-size:.77em;color:#c1c6ff}
 .locked svg{width:1.35em;height:1.35em}

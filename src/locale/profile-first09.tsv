@@ -48,3 +48,9 @@
 只保存原启动配置	Save original launcher only
 先选择继承原存档或从新游戏开始	Choose between importing your save and starting a new game
 再准备独立车库	before setting up your own garage
+继承其他车库进度	Copy progress from another garage
+保留当前空存档	Keep the current empty save
+其他车库可复制的最新进度	Latest available save in other garages
+已跳过无法安全复制的存档。请核对来源和时间。	Some saves could not be copied safely. Check the source and time.
+只复制一次存档，之后分开保存。	Saves are copied once. Progress stays separate afterwards.
+查看存档来源	View save source
