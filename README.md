@@ -11,13 +11,9 @@
   <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip"><strong>Download for Windows x64 ↓</strong></a>
   &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/">Explore OASIS</a>
   &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/vehicles/">Open the web editor</a>
+  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/guide/"><strong>Guide</strong></a>
   &nbsp; · &nbsp; <a href="https://fluxer.gg/tcIoCmYG">Fluxer community</a>
   &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest">Release notes</a>
-</p>
-<p align="center">
-  <a href="https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=zh"><strong>中文图文教程 · 从导入到刷车</strong></a>
-  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=en"><strong>English guide · Import to spawn</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/download/v0.16.16/Tushek-AEON-E-0.16.16.oasis">AEON E (.oasis) ↓</a>
 </p>
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
@@ -29,19 +25,16 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 | I want to… | Open |
 | --- | --- |
 | Explore the pixel world, share feedback or see what's coming | [OASIS lobby](https://zzxtion.github.io/PROJECT-OASIS/) on desktop or phone |
-| Follow the AEON E walkthrough with screenshots | [中文教程](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=zh) · [English guide](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=en) |
 | Try the sample car, import a GLB or edit a project | [Vehicle workshop](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) in a desktop browser |
 | Manage my garage, install a vehicle or take a test drive | [Windows x64 app](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) |
 
 ## Make your first mod
 
-[跟着 AEON E 做第一辆车](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=zh) · 导入模型，调好车门、车轮和灯光，生成并检查，再用 Windows 版加入车库，进游戏刷出新车。
-
 1. **Import.** Choose **Edit sample** in the [web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) or drop in a four-wheel GLB with embedded textures.
 2. **Tune.** Check door hinges, wheel centres and the first-person view. Try **Continuous** on the AEON E’s low beams.
 3. **Build.** In **Finish → Check & deliver**, choose a unique ID, run **Build & check** and review all three detail levels. Use **Save project** to keep the source and settings in an `.oasis` file.
 4. **Install.** Back up your saves and mods, close the game and run **Quick setup** in the Windows app. Reopen the project, build again and choose **Add new → Add this build to garage**.
-5. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Follow the [menu walkthrough](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=en#spawn) for the workshop menu (F4) or VISE Menu (Insert).
+5. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Open **Add-on vehicles** in the workshop menu (F4) or **Vehicle Menu → Installed Add-ons** in VISE Menu (Insert). Select your car and confirm.
 
 ## Windows setup and updates
 

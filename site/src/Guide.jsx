@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {loadLanguage,saveLanguage,resolveLanguage} from './language.js'
+import {saveLanguage,resolveLanguage} from './language.js'
 import {github,fluxer} from './links.js'
 import {ArrowUpRight,ArrowRight,Book,Globe,Check,X} from './pixels.jsx'
 import {chapters} from './guideContent.js'
@@ -13,7 +13,8 @@ const sample=github+'/releases/download/v0.16.16/Tushek-AEON-E-0.16.16.oasis'
 const num=n=>String(n+1).padStart(2,'0')
 const tabs=['zh','en']
 const langFromUrl=()=>new URL(location.href).searchParams.get('lang')
-const currentLang=()=>tabs.includes(langFromUrl())?langFromUrl():resolveLanguage(loadLanguage(window),navigator)
+// The shared guide URL follows the browser even if another visit set a lobby preference.
+const currentLang=()=>tabs.includes(langFromUrl())?langFromUrl():resolveLanguage('auto',navigator)
 const stages={web:['网页版 / Windows','Web / Windows'],windows:['Windows 桌面版','Windows app'],game:['游戏内','In game']}
 
 function ViewImage({url,caption,t,close}){
