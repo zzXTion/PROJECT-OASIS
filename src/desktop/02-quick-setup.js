@@ -20,6 +20,68 @@
  const change=(action)=>btn(action,'更改','folder-open','soft');
  const choice=(action,name)=>btn(action,name,'folder-open','primary wide');
  const path=s=>s?'<span translate="no">'+esc(s)+'</span>':'';
+ const t=(zh,en)=>V.i18n.locale==='en'?en:zh;
+ let copyOffer=null;
+ function trialTools(p){
+   if(!p.hostTools)return !p.runner?btn('chooseRunner','选择启动器或运行程序目录','folder-open','wide soft'):'';
+   return (p.hostCopy&&p.saved?btn('hostMerge',t('补齐副本的游戏设置','Fill missing game settings'),'settings-2','wide soft'):'')+
+     btn('hostTrial',p.hostCopy?t('创建另一套独立车库','Create another garage'):t('创建独立车库','Create separate garage'),'folder-plus','wide soft',busy(p))+
+     (busy(p)?'<p>'+t('创建副本前请先关闭游戏和启动器。','Close the game and launcher before creating a copy.')+'</p>':'');
+ }
+ function copyView(p,offer,previous={}){
+   if(!offer)return;
+   copyOffer={p,offer};
+   const programs=offer.programs||[];
+   const select=programs.length>1;
+   const yes=b=>b?'checked':'';
+   const opt=(key,title,checked)=>'<label class="qs-cache"><input type="checkbox" id="hc-'+key+'" '+yes(checked)+'>'+esc(title)+'</label>';
+   const folder=(key,label,where)=>'<div class="dw-row"><div><strong>'+esc(label)+'</strong><p>'+ (path(where)||t('未识别','Not detected'))+'</p></div>'+change('hostSource:'+key)+'</div>';
+   D.pageView('quick',t('创建独立车库','Create separate garage'),'<div class="dw-columns dw-vise"><section class="dw-card"><h2>'+esc(D.launcherName(p))+'</h2>'+
+     '<p>'+t('运行程序','Runner')+'</p>'+
+     (select?'<select id="hc-program"><option value="">'+t('请选择运行程序','Choose a runner')+'</option>'+
+       programs.map((name,i)=>'<option translate="no" value="'+i+'">'+esc(name)+'</option>').join('')+'</select>':'<p>'+path(programs[0])+'</p>')+
+     folder('data',t('数据与存档','Data and saves'),offer.data)+folder('cache',t('预热缓存','Shader cache'),offer.cache)+
+     (offer.sourceSave?'<label class="dw-label">'+t('游戏存档','Game saves')+'<select id="hc-save"><option value="">'+t('请选择存档方式','Choose how to start')+'</option><option value="inherit">'+
+       t('复制原进度','Copy existing progress')+' · '+esc(offer.sourceSave)+'</option><option value="fresh">'+t('从新游戏开始','Start a new game')+'</option></select></label>':
+       '<p>'+t('未找到可复制的存档。副本数据目录将不含游戏进度。','No compatible save found. The new data folder will contain no saved progress.')+'</p>')+
+     (offer.hasWarm?opt('warm',t('复制兼容的预热缓存，可能需要数 GB 空间','Copy compatible caches. This may take several GB.'),previous.warm):'')+
+     '</section><aside class="dw-card qs-next"><h2>'+t('仅写入新副本','New copy only')+'</h2><p>'+
+     t('复制所选运行程序，核验并补齐 VISE 0.9.0。缺少的组件会从上游下载。保留原配置、存档和模组。','Copy the selected runner and verify VISE 0.9.0. Missing components will be downloaded from upstream. Your original settings, saves and mods stay intact.')+'</p>'+
+     opt('d3d',t('准备 Direct3D 12','Prepare Direct3D 12'),previous.d3d??offer.hasD3D)+
+     opt('menu',t('安装工坊 F4 菜单和 ViceHook，需要支持原生模组','Install the workshop F4 menu and ViceHook. Requires native mod support.'),previous.menu??offer.hasMenu)+
+     '<p>'+t('请在启动器中确认使用副本的运行程序、数据和缓存目录。启动器无法自动关联时，需要手动选择副本。','Confirm the copied runner, data and cache paths in your launcher. If automatic linking is unavailable, select the copy manually.')+'</p>'+
+     btn('hostApply',t('创建并检查副本','Create and check copy'),'folder-plus','primary wide')+btn('hostBack','取消','','wide soft')+'</aside></div>');
+   const check=()=>{$('[data-work="hostApply"]').disabled=!!((select&&!$('#hc-program').value)||(offer.sourceSave&&!$('#hc-save').value))};
+   for(const id of ['#hc-program','#hc-save'])if($(id))$(id).onchange=check;
+   check();
+ }
+ actions.hostTrial=async()=>{
+   const p=D.selected;
+   if(!p?.hostTools||!p.id||D.page!=='quick')return;
+   copyView(p,await call('profile.hostTrial',{id:p.id}));
+ };
+ actions.hostSource=async kind=>{
+   if(!copyOffer||!['data','cache'].includes(kind))return;
+   const {p,offer}=copyOffer;
+   const next=await call('profile.hostSource',{id:p.id,token:offer.token,kind});
+   if(next)copyView(p,next,{d3d:$('#hc-d3d').checked,menu:$('#hc-menu').checked});
+ };
+ actions.hostBack=()=>copyOffer&&show(copyOffer.p);
+ actions.hostApply=async()=>{
+   if(!copyOffer||D.page!=='quick')return;
+   const {p,offer}=copyOffer;
+   const args={id:p.id,token:offer.token,program:$('#hc-program')?.value??'0',save:$('#hc-save')?.value??'fresh',
+     warm:$('#hc-warm')?.checked?'inherit':'fresh',menu:$('#hc-menu').checked?'yes':'no',d3d:$('#hc-d3d').checked?'yes':'no'};
+   if(!args.save||!args.program)return;
+   $('#busy span').textContent=t('正在核验组件和创建副本…','Verifying components and preparing the copy…');
+   try{await load('hostCopy',args)}catch(e){await show(p);throw e}
+ };
+ actions.hostMerge=async()=>{
+   const p=D.selected;
+   if(!p?.hostCopy||!p.saved||!confirm(t('仅补齐副本缺少的游戏设置，保留已有值。继续吗？','Fill in missing game settings in the copy and keep existing values?')))return;
+   const result=await call('profile.hostMerge',{id:p.id});
+   V.ui.toast(result.changed?t('已补齐副本设置','Missing settings copied'):t('没有缺少的设置','No missing settings'));
+ };
  function line(ok,label,detail,control=''){
    return `<div class="dw-row"><span class="dw-check ${ok?'yes':''}">${icon(ok?'circle-check':'info',18)}</span>
      <div><strong>${esc(label)}</strong><p>${detail}</p></div>${control}</div>`;
@@ -32,20 +94,20 @@
    selection={choices,open,p};
    D.pageView('quick','一键配置',`<div class="dw-columns dw-vise">
      <section class="dw-card qs-targets">
-       <div class="dw-between"><h2>${open?'选择启动器':'选择车辆安装位置'}</h2>${btn('quickSetup','重新检测','refresh-cw','muted')}</div>
+       <div class="dw-between"><h2>${open?'选择启动器':'选择启动器和车辆安装位置'}</h2>${btn('quickSetup','重新检测','refresh-cw','muted')}</div>
        ${choices.map((c,i)=>`<div class="dw-row"><div>
-         <strong>${path(c.hostName||c.label)||'VISE'}</strong>
+         <strong>${path(c.hostPath||c.hostName?D.launcherLabel(c):c.label)||'VISE'}</strong>
          ${c.locked?tag('受保护','amber'):c.directVise&&!c.ready?tag('待配置','amber'):''}
          ${origin(c)?'<p>'+origin(c)+'</p>':''}
          ${c.hostPath?'<p>启动器 · '+path(c.hostPath)+'</p>':''}
-         <p>${c.directVise?'VISE':c.isolated?'独立车库':'VODKA'} · ${path(c.runner)}</p>
+         <p>${c.directVise?'VISE':c.isolated?'独立车库':esc(D.launcherName(c))} · ${path(c.runner)}</p>
          ${c.game?'<p>GTA6 · '+path(c.game)+'</p>':''}
        </div>${btn('pickProfile:'+i,'选择','arrow-right','emphasis')}</div>`).join('')}
      </section>
      <aside class="dw-card qs-next"><h2>确认使用的配置</h2>
        <p>请核对启动器和 VISE 目录。选择后可以先检查，再保存。</p>
        ${open&&D.hostSupported(p)&&p.id?choice('pickHostFile','手动选择启动器'):
-         btn('chooseVise','使用已有 VISE','folder-open','soft wide')+btn('chooseRunner','配置独立车库','folder-open','soft wide')}
+         choice('findLauncher','手动选择启动器')+btn('chooseVise','使用已有 VISE','folder-open','soft wide')+btn('chooseRunner','配置独立车库','folder-open','soft wide')}
        ${btn('close','取消','','muted wide')}
      </aside></div>`);
  }
@@ -53,9 +115,13 @@
    const c=selection?.choices[index];
    if(D.page==='quick'&&c?.id)return load('detect',{id:c.id,quick:'yes'},selection.open);
  };
+ actions.findLauncher=()=>{
+   const p=selection?.p||offer?.p;
+   if(D.page==='quick'&&p?.id)return load('chooseHost',{id:p.id,discover:'yes'});
+ };
  // A VISE profile never requests a managed trial or component installation.
  D.viseSettings=(p,autoMenu=!p.saved&&!p.menuKnown||p.autoMenu,changed=false,open=false)=>{
-   offer=selection=null;opening=open;
+   copyOffer=offer=selection=null;opening=open;
    D.selected=p;D.trialChoice=null;
    const ready=D.viseReady(p),saved=ready&&p.saved,game=p.hasGame&&p.compatible;
    const pending=D.importPending(),menu=D.viseAddons(p)&&p.hasMenu;
@@ -64,7 +130,7 @@
      ${options.some(c=>c.id===p.id)?'':'<option value="">手动选择</option>'}
      ${options.map(c=>`<option value="${esc(c.id)}" ${c.id===p.id?'selected':''}>${esc([c.label,c.hostPath||c.runner].filter(Boolean).join(' · '))}</option>`).join('')}</select></label>`:'';
    const host=D.hostSupported(p);
-   const hostLine=host?line(!!p.hostPath,'启动器 · 可选',
+   const hostLine=host?line(!!p.hostPath,p.hostPath?D.launcherLabel(p):'启动器 · 可选',
      (p.hostPath?path(p.hostPath):'未选择启动器，仍可安装车辆。')+
      (p.hostOpen?'<br>启动器已打开':''),
      `<div class="qs-host-tools">${p.hostPath?change('chooseHost')+btn('clearHost','取消关联','','muted'):btn('chooseHost','选择','folder-open','soft')}</div>`):'';
@@ -76,9 +142,10 @@
          ${!p.quick?btn('quickSetup','一键配置','settings-2','emphasis'):''}
          ${btn(p.quick?'quickSetup':'viseRetry','重新检测','refresh-cw','muted')}
        </div></div>
-       ${origin(p)?'<p class="qs-origin">'+origin(p)+'</p>':''}
+     ${origin(p)?'<p class="qs-origin">'+origin(p)+'</p>':''}
+     ${p.hostPath&&!/^vodka-launcher$/i.test(p.hostName||'')?'<p class="dw-warn">此启动器未经实机测试，请在游戏内确认车辆能否加载。</p>':''}
        ${profiles}
-       ${line(game,'GTA6 · '+(p.gameVersion||'1.0.2.1'),p.game?gameLocation(p):'普通模型替换可跳过',change('chooseGame'))}
+       ${line(game,'GTA6 · '+(p.gameVersion||'1.0.2.1'),p.game||p.gameSource==='conflict'||p.gameChoices?.length?gameLocation(p):'普通模型替换可跳过',change('chooseGame'))}
        ${gamePicker(p)}
        ${line(p.hasVise&&!p.streamIssue,'VISE · '+(p.viseVersion||'版本未确认'),path(p.runner)||'尚未找到',change('chooseVise'))}
        ${hostLine}
@@ -90,6 +157,7 @@
      </section>
      <aside class="dw-card qs-next ${saved?'complete':''}">
        <h2>${next}</h2>
+       ${p.hostCopy?'<p>'+t('独立车库。请核对下方运行目录对应的启动器、数据和缓存路径，确认后保存。','Separate garage. Confirm its runner, launcher, data and cache paths before saving.')+'</p>':''}
        ${!game?'<p>普通模型替换只需 VISE。独立新增和贴图需要完整的 1.0.2.1 游戏目录。</p>':''}
        ${!ready?'<p>选择包含 vise_core.dll 和 plugins/vise-vfs.asi 的 VISE 根目录。</p>':''}
        <p>保存后，车辆将安装到所选目录。工坊不会配置启动器、存档或缓存。</p>
@@ -104,13 +172,14 @@
        </div>`:''}
        ${p.menuIssue?'<p class="dw-warn">'+esc(p.menuIssue)+'</p>':''}
        <p>${p.hostPath?'启动时沿用原有设置，请在启动器内手动开始游戏。':'安装后按原方式重启游戏，确认车辆是否加载。'}</p>
+       ${/^AmericasLauncher$/i.test(p.hostName||'')?'<p>请在 AmericasLauncher 中选择上方 VISE 目录对应的运行程序。</p>':''}
        ${!ready?p.game&&!game?choice('chooseGame','选择游戏目录'):choice('chooseVise','选择 VISE 目录'):
          open&&!p.hostPath?choice('chooseHost','选择启动器'):
-         open&&!p.running&&!p.hostOpen?btn('viseSaveOpen','保存并打开启动器','arrow-right','primary wide'):
+         open&&!p.running&&!p.hostOpen?btn('viseSaveOpen',D.launcherAction(p,'save'),'arrow-right','primary wide'):
          saved&&!pending&&!menu?btn('garage','我的车库','car','primary wide'):
            btn('viseSave',pending?'保存并继续导入':'保存并打开车库','arrow-right','primary wide')}
        ${p.game&&p.hasVise&&!p.streamIssue?btn('viseOnly','仅保存 VISE 目录','folder-open','wide soft'):''}
-       ${btn('chooseRunner','配置独立车库','folder-open','wide soft')}
+       ${trialTools(p)}
        ${btn('close','取消','','muted wide')}
      </aside>
    </div>`,tag(status,D.viseAddons(p)?'green':'amber'));
@@ -120,14 +189,18 @@
    if(!D.hostSupported(p)||!p.id)return;
    const auto=$('#dw-vise-auto')?.checked??p.autoMenu;
    const changed=!!$('.qs-vise-menu [role="status"]');
-   const next=await call(clear?'profile.clearHost':'profile.chooseHost',{id:p.id});
-   if(next&&D.directVise(next))D.viseSettings(next,auto,changed,open&&!clear);
+   const allowMatch=D.page==='quick'&&!clear&&!open&&!p.hostCopy;
+   const next=await call(clear?'profile.clearHost':'profile.chooseHost',{id:p.id,...(allowMatch?{match:'yes'}:{})});
+   if(!next)return;
+   if(next.requiresSelection||next.runner!==p.runner||next.menuPath!==p.menuPath)return show(next,'',open&&!clear);
+   if(D.directVise(next))D.viseSettings(next,auto,changed,open&&!clear);
  }
  actions.chooseHost=()=>D.page==='quick'&&chooseHost(D.selected,false,opening);
  actions.pickHostFile=()=>D.page==='quick'&&selection?.open&&chooseHost(selection.p,false,true);
  actions.clearHost=()=>D.page==='quick'&&chooseHost(D.selected,true);
  actions.chooseGarageHost=()=>D.page==='garage'&&chooseHost(D.setup?.profile);
  D.reviewHost=p=>show(p,'',true);
+ D.reviewSetup=p=>show(p);
  async function menuFolder(reset){
    const p=D.selected,toggle=$('#dw-vise-auto');
    if(D.page!=='quick'||!toggle||!D.viseAddons(p)||!p.hasMenu||reset&&!p.customMenu)return;
@@ -141,6 +214,7 @@
  actions.chooseViseMenu=()=>menuFolder(false);
  actions.resetViseMenu=()=>menuFolder(true);
  function gameLocation(p){
+   if(!p.game&&p.gameSource==='conflict')return '启动器中的游戏路径无效或不一致，请手动选择游戏目录。';
    if(!p.game)return p.gameChoices?.length?'请从已检测到的游戏目录中选择':'尚未找到';
    const source=D.gameSource(p);
    return path(p.game)+(source?'<br>'+esc(source):'');
@@ -165,9 +239,11 @@
  function panel(p,t){
    const menu=item(p,'menu');
    if(noTarget(p))return ['未自动识别 VISE',
+     '<p>选择常用的启动器程序，自动查找对应的 VISE 和游戏目录。</p>'+
+     choice('findLauncher','手动选择启动器')+
      '<p>选择包含 vise_core.dll 和 plugins/vise-vfs.asi 的 VISE 根目录。</p>'+
-     choice('chooseVise','选择 VISE 目录')+
-     '<p>创建独立车库时，请选择与游戏匹配的 VODKA 目录。</p>'+
+     btn('chooseVise','选择 VISE 目录','folder-open','soft wide')+
+     '<p>创建独立车库前，请先选择启动器或 VISE 目录。</p>'+
      btn('quickRunner','配置独立车库','folder-open','soft wide')+
      (D.canSaveGameOnly(p)?btn('quickGameOnly','仅保存游戏目录','folder-open','soft wide'):'')];
    if(!p.hasGame||!p.compatible){
@@ -185,13 +261,13 @@
        '<p>请核对启动器设置，关闭启动器后重新检测。</p>')+
      btn('quickRetry','重新检测','refresh-cw','primary wide')+gameOnly];
    if(!paired(p)&&!D.canBootstrap(p))return ['选择已有启动器',
-     '<p>选择包含 vodka-launcher.exe 和 vodka.exe 的文件夹。OASIS 不下载或安装 VODKA。</p>'+
-     choice('quickRunner','选择启动器目录')+gameOnly];
+     '<p>选择常用的启动器程序，自动查找对应的 VISE 和游戏目录。</p>'+
+     choice('findLauncher','手动选择启动器')+btn('quickRunner','选择启动器目录','folder-open','soft wide')+gameOnly];
    if(complete(p))return [p.vice?.status==='loaded'?'本次已加载':'配置已完成',
      '<p>在「我的车库」启用车辆并启动试车，在启动器中点击 Play。</p>'+
      '<p>进入游戏后按 <strong translate="no">'+esc(p.setup.menuKey||'F4')+'</strong> → 新增载具。</p>'+
      btn('garage','我的车库','car','primary wide')+btn('close','返回首页','','muted wide')];
-   if(busy(p))return ['请先关闭游戏和启动器','<p>退出游戏和 VODKA 启动器后重新检测。无需重复创建车库。</p>'+btn('quickRetry','重新检测','refresh-cw','primary wide')];
+   if(busy(p))return ['请先关闭游戏和启动器','<p>请先退出游戏和启动器，再重新检测。</p>'+btn('quickRetry','重新检测','refresh-cw','primary wide')];
    if(t?.token){
      const save=t.existing?'<p>使用已创建的独立车库，保留当前进度、缓存和已有菜单设置。</p>':
        (t.hasSave?`<label class="dw-label">游戏存档<select id="qs-save">
@@ -245,10 +321,11 @@
      ${line(p.hasGame&&p.compatible,'GTA6 · '+(p.gameVersion||'1.0.2.1'),gameLocation(p),change('quickGame'))}
      ${noTarget(p)?line(false,'VISE','尚未找到')+
        '<p>普通模型替换只需 VISE。独立新增和贴图需要完整的 1.0.2.1 游戏目录。</p>':`
-     ${line(paired(p),'VODKA'+(p.launcherVersion?' · '+p.launcherVersion:''),launcherLocation(p),change('quickRunner'))}
+     ${line(paired(p),D.launcherLabel(p),launcherLocation(p),change('quickRunner'))}
      ${componentRows(p,t)}
      ${line(writable(p),'独立车库',writable(p)?'已就绪':t?.existing?'使用已有车库':t?.token?'创建独立车库':'待配置')}
      ${line(ready,'ViceHook · '+(p.setup?.menuKey||'F4'),ready?esc(p.vice?.message||'已安装，待游戏验证'):t?.token||canInstall(p)?'将自动检查并按需安装':esc(menu?.detail||'待配置'))}
+     ${p.hasLauncher?btn('findLauncher','手动选择启动器','folder-open','wide soft'):''}
      ${btn('chooseVise','使用已有 VISE','folder-open','wide emphasis')}`}
      </section><aside class="dw-card qs-next ${ready?'complete':''}"><h2>${esc(title)}</h2>${body}</aside></div>`,
      tag(status,ready?'green':'amber'));

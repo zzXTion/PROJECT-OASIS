@@ -12,7 +12,7 @@ namespace Workshop {
     internal static partial class Profile {
         // VISE 0.9.0 scripts/vise-manage.py: the runner, launcher and raw game
         // may all be in different directories. Discovery never starts a program.
-        internal static class HostDiscovery {
+        internal static partial class HostDiscovery {
             internal sealed class Candidate {
                 public string Root="", Host="", Game="", GameSource="", Evidence="layout", Brand="";
                 public DateTime LastUsed;
@@ -21,6 +21,7 @@ namespace Workshop {
             static readonly Dictionary<string,string> Fronts=new Dictionary<string,string>(Same) {
                 {"vodka-launcher","VODKA"},{"AmericasLauncher","AmericasLauncher"},
                 {"Ignition","Ignition"},{"LarpLauncher","LarpLauncher"},{"larp-launcher","LarpLauncher"},
+                {"LARP Launcher","LarpLauncher"},
                 {"XSEmu","XSEmu"},{"VILauncher","VILauncher"},{"ViceLauncher","ViceLauncher"},
                 {"MiniXS Launcher","MiniXS Launcher"},{"MiniXS-Launcher","MiniXS Launcher"},
                 {"MiniVI Launcher","MiniVI Launcher"},{"MiniVI-Launcher","MiniVI Launcher"},
@@ -91,6 +92,32 @@ namespace Workshop {
                 return Directory.EnumerateFiles(root,"*.exe").Take(128)
                     .Where(p=>Same.Equals(Path.GetExtension(p),".exe")&&!Excluded.IsMatch(Path.GetFileNameWithoutExtension(p))&&IsFile(p)).ToArray();
             }
+            internal static string[] RunnerFilesAt(string root,string front) {
+                try{
+                    if(Local(root)=="")return new string[0];
+                    var eligible=Binaries(root).Where(f=>!Same.Equals(f,front) &&
+                        !Fronts.ContainsKey(Path.GetFileNameWithoutExtension(f)) &&
+                        GarageLauncher.WindowsProgram(f)).OrderBy(f=>f,Same).ToArray();
+                    var known=eligible.Where(IsRuntime).ToArray();
+                    return known.Length>0?known:eligible;
+                }catch(SystemException){return new string[0];}
+            }
+            // Busy also guards writes on access errors. Drive status and audio
+            // need positive proof that a runner in this exact folder is active.
+            internal static bool Running(string root,string hostPath) {
+                root=Local(root);
+                if(root==""||!Directory.Exists(root))return false;
+                try {
+                    var files=new HashSet<string>(RunnerFilesAt(root,hostPath),Same);
+                    var names=new HashSet<string>(files.Select(Path.GetFileNameWithoutExtension),Same);
+                    if(names.Count==0)return false;
+                    bool found=false;
+                    foreach(var process in Process.GetProcesses())using(process)try {
+                        if(!found&&names.Contains(process.ProcessName)&&files.Contains(Image(process)))found=true;
+                    } catch(SystemException){}
+                    return found;
+                } catch(SystemException){return false;}
+            }
             internal static bool Busy(string root) {
                 root=Local(root);
                 if(root==""||!Directory.Exists(root))return false;
@@ -148,7 +175,7 @@ namespace Workshop {
             }
             static string ConfigGame(JsonMap map) {
                 if(map==null)return "";
-                return GameAt(FirstPath(Child(map,"paths")??map,"gameDir","gamePath","GameDir","GamePath","game_dir","game_path","GameDirectory"));
+                return GameAt(FirstPath(Child(map,"paths")??map,"gameDir","gamePath","GameDir","GamePath","game_dir","game_path","GameDirectory","GameFolder","GameExe"));
             }
             static string Nearby(string root,string package,string launcher) {
                 foreach(var dir in new[]{root,Path.GetDirectoryName(root),package,launcher}.Distinct(Same)) {
@@ -176,12 +203,14 @@ namespace Workshop {
                         yield return Join(child,"bin");
                     }
             }
-            static IEnumerable<string> Packages(string root,string family,JsonMap map) {
+            static IEnumerable<string> Packages(string root,string family,JsonMap map,HashSet<string> exact) {
+                if(family=="AmericasLauncher"){
+                    foreach(var path in AmericasPackages(root,map,exact).Distinct(Same))yield return path;
+                    yield break;
+                }
                 yield return root;
                 string container="",custom="";
                 switch(family) {
-                    case "AmericasLauncher":
-                        container="sources";custom=Join(FirstPath(map,"CustomRunnersDir","customRunnersDir"),container);break;
                     case "XSEmu":container="runners";break;
                     case "VILauncher":container="target";custom=Join(FirstPath(map,"install_dir"),container);break;
                     case "ViceLauncher":container="ports";custom=FirstPath(map,"WorkspaceRoot","workspaceRoot");break;
@@ -201,6 +230,16 @@ namespace Workshop {
                     var path=Join(root,pair.Key+".exe");
                     if(!IsFile(path)||!GarageLauncher.WindowsProgram(path))continue;
                     yield return path;
+                }
+                if(forced!=""||Local(root)==""||(!Has(root,"vise_core.dll")&&!Has(root,@"bin\vise_core.dll")&&
+                    !Has(root,@"engine\vise_core.dll")&&!Has(root,@"runtime\vise_core.dll")))yield break;
+                string[] files;
+                try{files=Directory.EnumerateFiles(root,"*.exe").Take(64).ToArray();}catch(SystemException){yield break;}
+                foreach(var path in files){
+                    var name=Path.GetFileNameWithoutExtension(path);
+                    if(Fronts.ContainsKey(name)||!name.EndsWith("launcher",StringComparison.OrdinalIgnoreCase)||
+                        Regex.IsMatch(name,@"setup|install|updat|unins|crash|helper|^game_",RegexOptions.IgnoreCase))continue;
+                    if(IsFile(path)&&GarageLauncher.WindowsProgram(path))yield return path;
                 }
             }
             static IEnumerable<string> AppInstalls(string app) {
@@ -232,7 +271,7 @@ namespace Workshop {
                     foreach(string root in AppInstalls(app)){
                         search.Install(root);
                         string brand=Family(Path.GetFileName(root));
-                        if(brand!=""&&brand!="VODKA")
+                        if(brand!=""&&brand!="VODKA"&&brand!="AmericasLauncher")
                             foreach(string program in programs.Where(p=>Family(Path.GetFileName(p))==brand))
                                 foreach(string front in FrontsAt(program,brand))search.Visit(root,brand,front,"");
                     }
@@ -246,8 +285,29 @@ namespace Workshop {
                 }
                 foreach(string package in Subdirs(Local(xsemu)))search.Install(package,"XSEmu");
                 foreach(string root in (extraRoots??new string[0]).Take(256))search.FromFolder(root);
+                return Preferred(search);
+            }
+            static IEnumerable<Candidate> Preferred(Search search) {
                 return search.Results.Values.GroupBy(c=>c.Root,Same)
                     .SelectMany(group=>group.Any(c=>c.Host!="")?group.Where(c=>c.Host!=""):group);
+            }
+            // A file picked in the native dialog is a new search anchor.
+            // Never attach an unrelated app found elsewhere on the same drive.
+            internal static Candidate[] ForSelection(string front,string vise,IEnumerable<string> apps) {
+                var search=new Search(new string[0],false,apps.Select(Local).Where(p=>p!="").Distinct(Same).ToArray());
+                if(front!="") {
+                    var folder=Path.GetDirectoryName(front);
+                    string family=Family(Path.GetFileNameWithoutExtension(front));
+                    search.Visit(folder,family,front,"");
+                }else if(vise!="")search.FromFolder(vise);
+                return Preferred(search).Where(c=>(front==""||Same.Equals(c.Host,front)) &&
+                    (vise==""||Same.Equals(c.Root,vise))).ToArray();
+            }
+            internal static Candidate[] Under(string root,bool includeRunner=false) {
+                var search=new Search(new string[0],false,AppFolders().ToArray());
+                search.Install(root);
+                return Preferred(search).Where(c=>includeRunner ||
+                    (c.Root.StartsWith(root+"\\",StringComparison.OrdinalIgnoreCase)&&Has(c.Root,"vise_core.dll"))).ToArray();
             }
 
             sealed class Search {
@@ -272,7 +332,7 @@ namespace Workshop {
                     // must resolve back to this root for the two to be linked.
                     string parent=Path.GetDirectoryName(root);
                     for(int n=0;n<6&&parent!=null&&parent.Length>3;n++,parent=Path.GetDirectoryName(parent)){
-                        if(Family(Path.GetFileName(parent))==""&&!Has(parent,"Ignition.exe")&&!Has(parent,"LarpLauncher.exe"))continue;
+                        if(Family(Path.GetFileName(parent))==""&&!FrontsAt(parent,"").Any())continue;
                         Install(parent);
                         break;
                     }
@@ -286,12 +346,19 @@ namespace Workshop {
                     string family=forced!=""?forced:Family(Path.GetFileName(root));
                     var fronts=FrontsAt(root,forced).ToArray();
                     foreach(string front in fronts)Visit(root,Family(Path.GetFileNameWithoutExtension(front)),front,game);
+                    if(Directory.Exists(Join(root,"bin")))
+                        foreach(string front in FrontsAt(Join(root,"bin"),"LarpLauncher"))
+                            Visit(Join(root,"bin"),"LarpLauncher",front,game);
                     if(fronts.Length==0||(family!=""&&!fronts.Any(f=>Family(Path.GetFileNameWithoutExtension(f))==family)))
                         Visit(root,family,"",game);
                 }
                 internal void Visit(string root,string family,string front,string game) {
                     if(Local(root)==""||Has(root,"workshop-profile.json"))return;
-                    var map=family==""?null:ConfigData(root,family=="VODKA"?Config:
+                    if(family=="AmericasLauncher" && front!="") {
+                        root=AmericasHome(root,appFolders);
+                        if(root==""||Has(root,"workshop-profile.json"))return;
+                    }
+                    var map=family==""&&front==""?null:ConfigData(root,family=="VODKA"?Config:
                         family=="VILauncher"||family=="ViceLauncher"?"settings.json":"config.json");
                     if(family=="VODKA"){
                         if(front!=""){
@@ -304,7 +371,7 @@ namespace Workshop {
                             // The selected front end can manage a core elsewhere.
                             // Only use its path to locate VISE, never to start it.
                             var file=Local(runtime);
-                            var target=Path.GetDirectoryName(file);
+                            var target=file==""?"":Path.GetDirectoryName(file);
                             if(front!="" && Same.Equals(Path.GetFileName(file),GarageLauncher.Runtime) &&
                                 IsFile(file) && GarageLauncher.WindowsProgram(file) &&
                                 Has(target,"vise_core.dll") && !Has(target,"workshop-profile.json")){
@@ -315,12 +382,21 @@ namespace Workshop {
                         }
                         if(!Has(root,GarageLauncher.Runtime))front="";
                     }
-                    if(game=="")game=ConfigGame(map);
-                    foreach(string package in Packages(root,family,map)) {
+                    if(game==""&&family!="LarpLauncher")
+                        game=family=="AmericasLauncher"?AmericasGame(map):ConfigGame(map);
+                    var exact=new HashSet<string>(Same);
+                    foreach(string package in Packages(root,family,map,exact)) {
                         if(!Directory.Exists(package)||Local(package)=="")continue;
-                        foreach(string folder in Layouts(package)) {
+                        foreach(string folder in exact.Contains(package)?new[]{package}:Layouts(package)) {
                             if(++probes>16384||Results.Count>=80)return;
-                            if(!Has(folder,"vise_core.dll")||Has(folder,"workshop-profile.json"))continue;
+                            if(Has(folder,"workshop-profile.json"))continue;
+                            if(!Has(folder,"vise_core.dll")){
+                                // Surface a known runner even before VISE is installed.
+                                // ScanVise will report the missing components and disable saving.
+                                if(front==""||family=="VODKA"||!Directory.Exists(folder)||Local(folder)=="")continue;
+                                try{if(!Binaries(folder).Any(p=>IsRuntime(p)&&GarageLauncher.WindowsProgram(p)))continue;}
+                                catch(SystemException){continue;}
+                            }
                             try {Probe(folder,package,root,family,front,game);}
                             catch(SystemException){} // A stale or locked installation does not hide others.
                         }
@@ -354,9 +430,16 @@ namespace Workshop {
                             Evidence=running?"running":used!=DateTime.MinValue?"log":"layout"};
                         Results.Add(key,item);
                     }
+                    if(game=="" && (family=="LarpLauncher" || (family=="" && files.Any(IsLarp))))
+                        game=LarpGame(folder,package,launcher);
+                    if(game=="" && family=="LarpLauncher")game=ConfigGame(ConfigData(launcher,"config.json"));
                     if(game=="")game=ConfigGame(ConfigData(folder,"settings.json"));
                     if(game=="")game=ConfigGame(ConfigData(folder,"config.json"));
-                    if(game!=""||item.Game==""){
+                    // Null means an explicit path conflicts or went stale. Do not
+                    // silently replace it with another library's game or saves.
+                    if(game==null){
+                        item.Game="";item.GameSource="conflict";
+                    }else if(game!=""||item.Game==""){
                         item.Game=game!=""?game:Nearby(folder,package,launcher);
                         item.GameSource=game!=""?"configured":item.Game==""?"":"nearby";
                     }

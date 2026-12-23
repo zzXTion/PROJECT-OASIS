@@ -5,6 +5,22 @@
  // The native host checks both executables and the active launcher config.
  // Old hosts only knew the original 0.7.7 layout.
  D.directVise=p=>p?.directVise===true;
+ // Only report the selected front end. VISE and the runner have their own versions.
+ D.launcherName=p=>{
+   const name=String(p?.hostName||String(p?.hostPath||'').split(/[\\/]/).pop()||'').replace(/\.exe$/i,'').trim();
+   const known=/^larp[ -]?launcher$/i.test(name)?'LARP Launcher':
+     /^vodka-launcher$/i.test(name)?'VODKA':/^americaslauncher$/i.test(name)?'AmericasLauncher':name;
+   return known?V.i18n.keep(known):V.i18n.locale==='en'?'Launcher':'启动器';
+ };
+ D.launcherLabel=p=>[D.launcherName(p),(p?.hostName||p?.hostPath||p?.hasLauncher)&&p?.launcherVersion].filter(Boolean).join(' · ');
+ D.launcherAction=(p,action='open')=>{
+   const n=D.launcherName(p);
+   if(V.i18n.locale==='en'){
+     const label=n==='Launcher'?'launcher':n;
+     return action==='opened'?n+' is open':(action==='save'?'Save and open ':action==='install'?'Install and open ':'Open ')+label;
+   }
+   return action==='opened'?n+'已打开':(action==='save'?'保存并打开':action==='install'?'安装并打开':'打开')+n;
+ };
  D.launcherPaired=p=>!!(!D.directVise(p)&&p?.hasLauncher&&p.matched&&
    (p.launcherCompatible===true||(p.launcherCompatible===undefined&&p.launcherVersion==='0.7.7')));
  // Only a native trial token may configure an unpaired source in a new copy.

@@ -15,7 +15,7 @@
          <li><b>${t('替换原车','Replace')}</b>
            ${t('用首页的「导入车包」打开替换 ZIP。核对目标车型和冲突后，点「安装车辆」或「仅安装」。','Open the replacement ZIP with Import package on the home screen. Check the target and conflicts, then select Install vehicle or Install only.')}</li>
        </ul>
-       <p>${t('若使用 VODKA 配置，从「我的车库」打开启动器，手动点 Play 进入游戏。按 F4 →「新增载具」找独立新车。替换车按原车名查找。独立车请暂时避开改装店，以免闪退。','For VODKA profiles, open the launcher from My Garage and click Play. For add-ons, press F4 and choose Add-on vehicles. Find replacements under the stock name. Avoid mod shops with add-ons due to a known crash.')}</p>
+       <p>${t('从「我的车库」打开所选启动器，手动点 Play 进入游戏。在已安装的菜单中查找独立新车。替换车按原车名查找。独立车请暂时避开改装店，以免闪退。','Open your chosen launcher from My Garage and press Play. Look for add-ons in your installed menu. Find replacements under the stock name. Avoid mod shops with add-ons due to a known crash.')}</p>
      </section>
      <section>
        <h3>${icon('folder-open',21)}${t('手动导入','Manual import')}</h3>

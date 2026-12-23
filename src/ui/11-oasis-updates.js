@@ -4,6 +4,8 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['0.16.14',t('自动匹配启动器与 VISE','Match launchers to VISE'),
+    t('一键配置会读取 VODKA、LARP 和 AmericasLauncher 的路径设置，找到多套配置时由你选择。仅 VODKA 经过实机测试。','Quick setup reads VODKA, LARP and AmericasLauncher paths. Choose the installation you use if several match. Only VODKA has been tested on a real installation.')],
    ['0.16.13',t('自动匹配游戏目录','Automatic game folder matching'),
     t('选择启动器后自动查找完整的游戏目录。多个目录可供选择。首次配置可在独立车库中完成。','Select a launcher to find matching game folders. Choose one if several match. First-time setup can run in a separate garage.')],
    ['0.16.12',t('自动识别启动器和 VISE','Launcher and VISE detection'),
@@ -15,7 +17,7 @@
    ['0.16.9',t('一键配置','Quick setup'),
     t('Windows 版首页新增一键配置。确认游戏和已有启动器目录后，自动准备独立车库并检查 F4 菜单。','Use Quick setup on the Windows home screen to check your game and existing launcher, prepare a separate garage and configure the F4 menu.')],
    ['0.16.8',t('试车依赖','Test drive requirements'),
-    t('Windows 版试车需要本机已有的 VODKA 0.7.7。未检测到时，请在「启动配置」中选择与游戏匹配的启动器目录。OASIS 不提供 VODKA 下载或安装。','Test drives on Windows require an existing local copy of VODKA 0.7.7. If it is not detected, select the launcher folder for your game in Launch settings. OASIS does not download or install VODKA.')],
+    t('这一旧版改用已有的本地启动器。当前版本请用「一键配置」选择实际使用的启动器和 VISE。','This earlier release switched to a locally installed launcher. In the current version, use Quick setup to choose your launcher and VISE installation.')],
    ['0.16.7',t('第一人称取点','First-person placement'),
     t('顶部视角栏新增「第一人称」。在「座舱」选择座位或方向盘，点「在模型取点」，就能在车内拖动环视、单击取点。坐高预览改为「杰森」和「露西亚」。','Choose First person next to Top. In Cabin, select a seat or the steering wheel and choose Pick surface. Drag to look around and click to place the anchor. The two seated height previews are now labeled Jason and Lucia.')],
    ['0.16.6',t('更新与公告','Updates and release notes'),

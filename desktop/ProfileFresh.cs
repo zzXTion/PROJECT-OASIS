@@ -39,7 +39,7 @@ namespace Workshop {
             home=Local(home);
             Require(home!="" && d!=null && d.compatible,"请先选择已安装的完整 1.0.2.1 游戏目录。");
             var current=Scan(d.pair.game,d.pair.runner);
-            Require(Setup.CanPrepare(current),"请选择与游戏目录匹配的本机 VODKA 配置。");
+            Require(Setup.CanPrepare(current),"请选择与游戏目录匹配的启动配置。");
             Require(import!=null && import.packages && import.target==null && Unchanged(import.source,current) &&
                 Unchanged(d,current) && Same.Equals(import.config,ConfigPath(current.pair.runner)) &&
                 (!inheritSave || import.hasSave) && (!inheritWarm || import.hasWarm),"试车配置已变更，请重新检测。");

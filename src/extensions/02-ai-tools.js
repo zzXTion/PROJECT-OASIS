@@ -214,7 +214,7 @@
      case 'render':return render(c,a);
      case 'build':return build(c,valid,progress);
      case 'observe':{
-       if(V.desktop.setup?.profile?.directVise)return {measured:false,rows:[]};
+       if(V.desktop.setup?.profile?.directVise&&!V.desktop.setup.profile.hostSession)return {measured:false,rows:[]};
        const r=await V.desktop.call('profile.status');
        const rows=V.observation.summarize(r.observation).filter(x=>x.car?.model===p.id);
        return {measured:rows.length>0,rows:rows.map(({n,seat,base,root,cam,seatDelta,shifts,left,right,light})=>

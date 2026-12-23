@@ -18,7 +18,7 @@
    const [glyph,label]=states[x.status]||['info','未确认'];
    const version=({game:profile.gameVersion,runner:profile.launcherVersion,vise:profile.viseVersion})[x.key];
    const status=version&&(x.status==='ready'||x.key==='runner')?version:label;
-   const path=x.key==='game'?profile.game:x.key==='runner'||x.key==='vise'&&D.directVise(profile)?profile.runner:'';
+   const path=x.key==='game'?profile.game:x.key==='runner'?profile.hostPath||(!D.directVise(profile)&&profile.runner)||'':x.key==='vise'&&D.directVise(profile)?profile.runner:'';
    const controls=[];
    if(install===x)controls.push(button('install',x.actionText||'安装 F4 菜单','package',x.key));
    // The bundled installer already supplies ViceHook. The separate upstream
@@ -30,7 +30,7 @@
    const note=x.key==='runner'&&(profile.launcherIssue||profile.launcherNote);
    const info=[x.detail,note&&!x.detail?.includes(note)?note:'',path&&!x.detail?.includes(path)?path:''].filter(Boolean);
    return `<li class="setup-row ${esc(x.status)}">
-     <div class="setup-name">${icon(glyph,16)}<span>${esc(x.label)}</span></div>
+     <div class="setup-name">${icon(glyph,16)}<span>${esc(x.key==='runner'?D.launcherName(profile):x.label)}</span></div>
      <span class="setup-state">${esc(status)}</span>
      ${expanded?`<p>${info.map(v=>v===path?'<span translate="no">'+esc(v)+'</span>':esc(v)).join('<br>')}</p>`:''}
      ${controls.length?`<div class="setup-actions">${controls.join('')}</div>`:''}

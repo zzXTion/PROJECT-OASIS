@@ -108,12 +108,14 @@ namespace Workshop {
 
         sealed class SoundSession {
             internal readonly string Root;
+            readonly string host;
             readonly SoundSignal signal;
             readonly SoundTail tail;
             readonly Thread worker;
             volatile bool cancel,failed,playing;
-            internal SoundSession(string root,SoundSignal signal) {
+            internal SoundSession(string root,SoundSignal signal,string hostPath="") {
                 Root=root;this.signal=signal;
+                host=hostPath;
                 tail=new SoundTail(Join(root,@"mods\ViceHook.log"));
                 worker=new Thread(Run){IsBackground=true,Name="Vishva engine sound"};
             }
@@ -138,9 +140,9 @@ namespace Workshop {
                     while(!cancel) {
                         long now=timer.ElapsedMilliseconds;
                         if(now>=nextCheck) {
-                            running=Active("vodka",Join(Root,"vodka.exe"));
+                            running=host!=""?HostDiscovery.Running(Root,host):Active("vodka",Join(Root,"vodka.exe"));
                             seen|=running;
-                            if(!running && (seen || (now>30000&&!Active("vodka-launcher",Join(Root,Launcher)))))break;
+                            if(!running && (seen || (now>30000&&!HostActive(host!=""?host:Join(Root,Launcher)))))break;
                             nextCheck=now+500;
                         }
                         if(!running){Thread.Sleep(100);continue;}
@@ -174,13 +176,13 @@ namespace Workshop {
             string root=d.pair.runner;
             var clips=GarageSound.Clips(root,home).ToDictionary(k=>k.Key,k=>new SoundClip(k.Value.Item1,k.Value.Item2));
             if(clips.Count>0)
-                Require(DynamicMenu(root) && Vice.Inventory(d,Vice.Target(home,d))=="installed",
+                Require(SessionMenuReady(home,d),
                     LocalText("使用自定义声浪前，请先安装或升级工坊菜单。",
                         "Install or update the F4 menu before using custom engine sounds."));
             string token=Guid.NewGuid().ToString("N");
             SoundFiles.Publish(root,token,clips.Keys);
             if(clips.Count==0)return;
-            var prepared=new SoundSession(root,new SoundSignal(token,clips));
+            var prepared=new SoundSession(root,new SoundSignal(token,clips),d.directVise?d.HostPath:"");
             start=()=>{sound=prepared;prepared.Start();};
         }
         static partial void SoundStatus(string root,ref string message) {

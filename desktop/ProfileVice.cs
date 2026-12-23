@@ -19,12 +19,13 @@ namespace Workshop {
             internal const string Receipt="B33E8874DA851F7F455A1A18BD380EB226E0B979D2BEFDD84EE410646AA804EA";
             const string HookHash="C9AE4E5CED8BFEDEE8FC0D67368F4AFB9C897617D7A53EB7AA0C94E45FBCF7EA";
             internal const string MenuHash="94AB3BA353E2220B4F4A3587C82AFCA2C37A869B2983DC8BF71F306BC33FD8A6";
+            internal const string ViseMenuHash="C4C90B64FF4AE8EC20396C7476678CD647B181FE3F8145CAAA5B0518EB4FFA78";
             // The two data-loading components of an existing workshop trial are allowed.
             static readonly string[] Baseline = {
                 "F2D7E5485376B89066727081E691B1AAD7849F755DA88A6BC7C6F0902AF715EB",
                 "AD3E7FB2C02D42BAD7E6E276DE21D1FD478D0C2A768B12511003EB8FCFFF02BA"
             };
-            internal const string Close="请先退出游戏并关闭 VODKA 启动器，再重新检测。";
+            internal const string Close="请先退出游戏和启动器，再重新检测。";
             [StructLayout(LayoutKind.Sequential)]
             struct FileInfoNative {
                 public uint Attr,CreatedLo,CreatedHi,ReadLo,ReadHi,WriteLo,WriteHi,Volume,SizeHi,SizeLo,Links,IdHi,IdLo;
@@ -138,7 +139,7 @@ namespace Workshop {
                     if(Originals.KnownDependency(root,path)||KnownBadgePlugin(root,path)||CombinedPlugin(root,path))continue;
                     long size=new FileInfo(path).Length;
                     if(Same.Equals(Path.GetFileName(path),"vise-menu.asi")&&size==5647872&&
-                        Digest(Read(path,6*1024*1024,true))=="C4C90B64FF4AE8EC20396C7476678CD647B181FE3F8145CAAA5B0518EB4FFA78")continue;
+                        Digest(Read(path,6*1024*1024,true))==ViseMenuHash)continue;
                     Require((size==361472 || size==568320) && Baseline.Contains(Digest(Read(path,1048576))),
                         "独立目录已有其他插件，不能同时恢复菜单。");
                 }
@@ -203,7 +204,7 @@ namespace Workshop {
                 } catch { }
                 return false;
             }
-            internal static void Publish(string dir,Dictionary<string,byte[]> files,Action verify) {
+            internal static void Publish(string dir,Dictionary<string,byte[]> files,Action verify,bool staging=false) {
                 var created=new Dictionary<string,byte[]>(Same);
                 try {
                     string token=Guid.NewGuid().ToString("N");
@@ -221,7 +222,8 @@ namespace Workshop {
                     verify();
                     foreach(string file in new[]{SettingsFile,Menu,Hook}) {
                         string path=Join(dir,file);
-                        Require(!TrialBusy() && Local(path)!="" && !File.Exists(path) && !Directory.Exists(path),
+                        bool busy=staging?HostDiscovery.Busy(Path.GetDirectoryName(dir)):TrialBusy();
+                        Require(!busy && Local(path)!="" && !File.Exists(path) && !Directory.Exists(path),
                             "试车目录已被占用，请先关闭游戏及启动器并检查目录。");
                         File.Move(pending[file],path);
                         created.Remove(pending[file]);created.Add(path,files[file]);
@@ -247,7 +249,7 @@ namespace Workshop {
                     return new {status="missing",message="仅在已保存的独立试车配置中恢复 75 号菜单。",canRestore=false};
                 string dir=Vice.Target(home,d);
                 string status=Vice.Inventory(d,dir);
-                if(status=="disabled")return new {status,message="此配置已停用原生模组或菜单，请在 VODKA 中检查开关。",canRestore=false};
+                if(status=="disabled")return new {status,message="原生模组或菜单已停用，请检查启动器设置。",canRestore=false};
                 if(status=="installed") {
                     if(!DynamicMenu(d.pair.runner))return new {status="legacy",message="升级后可查看新增载具，菜单默认跟随系统语言。",canRestore=false,canInstall=!TrialBusy()};
                     bool loaded=Vice.Loaded(dir);

@@ -1,4 +1,4 @@
-# PROJECT OASIS 0.16.13 for Windows x64
+# PROJECT OASIS 0.16.14 for Windows x64
 
 **Mod Your Way**
 
@@ -72,19 +72,33 @@ PROJECT OASIS and the bundled ViceMenu follow your **Windows display language**.
 
 ## Using VISE with your own host
 
-See [Use existing VISE](README.md#install-through-your-existing-vise-setup) for the normal install flow. OASIS writes mod files and keeps its vehicle records under the selected profile. Back up existing mods and close the game before using the garage. The host must load VISE and support startup registration. Quick setup lists the matching launchers and VISE folders. Select the paths you use and save. Open launcher starts the selected executable in its own folder. Press Play there. Keep using your original shortcut if it supplies custom arguments. This mode leaves launcher settings, saves, and shader caches alone. The workshop's custom audio session and launch-time observation need the managed profile.
+**Only VODKA has been tested on a real installation.** Detection checks for LARP and other launchers use simulated folders. Verify in the game that your host loads VISE and registers the vehicle at startup.
 
-Basic replacements use the configured stream folder below the selected host. Independent vehicles require VISE file overrides and streaming, with `plugins`, `mods/stream`, and either `mods` or `mods/rpf` for loose files. The workshop reads the local game catalogs to merge registration and handling. It stops on conflicts with unrelated mods. Disable independent cars before changing a legacy package that supplies a shared table, then rebuild the independent set.
+Close the game and back up saves and mods. In **Game setup → Quick setup**, review the detected launcher, VISE and game paths. If several configurations match, select one before saving. To set the paths manually, choose [Use existing VISE](README.md#install-through-your-existing-vise-setup). OASIS installs mods and records vehicles under the selected profile. You can leave the launcher field empty and start the game as usual.
+
+Quick setup checks several layouts. If your launcher manages multiple runners, choose the same runner in the launcher and in OASIS.
+
+- **LARP** — select `LARP Launcher.exe`, `LarpLauncher.exe` or `larp-launcher.exe` in the package folder or `bin`. The runtime `bin\larp.exe` is a separate program. Choose `bin` as the VISE folder if it contains `vise_core.dll` and `plugins\vise-vfs.asi`. Quick setup checks `game-dir.txt` for the game folder. If the path is missing or outdated, select the game folder manually.
+- **AmericasLauncher** — standard installations use `%LOCALAPPDATA%\AmericasLauncher\config.json`. A launcher with `portable.txt` uses its own `LauncherData\AmericasLauncher\config.json`. Quick setup checks the configured game path, available builds and releases, and external executables listed under `LinkedRunners`. Confirm the VISE path alongside your selected runner.
+
+Open your launcher from **My Garage**. OASIS starts the selected executable in its own folder, preserving launcher settings, saves and shader caches. Press **Play** in the launcher. You can check the current session’s VISE log in the garage. Keep using your original shortcut if it supplies custom arguments.
+
+Basic replacements use the configured VISE 0.9.0 stream folder. Independent vehicles and original textures also require the complete 1.0.2.1 game files. Independent vehicles need startup registration, file overrides and streaming, with `plugins`, `mods/stream`, and either `mods` or `mods/rpf` for loose files. The workshop reads the local game catalogs to merge registration and handling. It stops on conflicts with unrelated mods. Disable independent cars before changing a legacy package that supplies a shared table, then rebuild the independent set.
 
 Original textures require the supported VISE 0.9.0 core and `plugins/vise-textures.asi`. OASIS checks the vehicle texture index under the host or its sibling game directory. If needed, it can copy the verified index from your game to a separate host (about 197 MiB) and install the bundled texture provider. It leaves existing conflicting files untouched.
 
 With auto-sync enabled, saving and changing vehicles updates `%LOCALAPPDATA%\VehicleForge\addons.tsv` for this Windows account. If the host redirects LOCALAPPDATA, use **Change folder** to select its data root or its VehicleForge subfolder before saving. Existing files are backed up beside the index. The VISE menu accepts up to 256 entries. Unrelated entries remain in the list even if their vehicles belong to another host. Use **Check registration** in the active game. Disable unwanted vehicles and sync before changing profiles.
 
-## Optional VODKA test-drive profile
+## Optional separate garage
 
-1. In **Launch settings**, select your game folder for version **1.0.2.1**. For test drives, select your existing VODKA profile for that game. Quick setup checks the launcher, runtime and profile paths. A successful check confirms the folder layout. Verify the menu and vehicle in the game after setup. If OASIS cannot find the profile, select **Change** next to **VODKA launcher** and choose the existing launcher folder.
-2. For this option, use a separate garage profile with the portable launcher and VISE 0.9.0 enabled. If VISE or Direct3D 12 is missing, choose **Set up for test drives**. After you confirm, OASIS copies the required VODKA runtime files from your selected local folder into the new profile. The original folder stays unchanged. OASIS reuses the verified local Direct3D 12 runtime when available, fetches and verifies missing components and installs the bundled F4 menu and ViceHook. When the launcher has no saved settings, confirm the detected game folder and create a separate garage with a new game. To copy progress, first save your settings in the original launcher and run detection again.
-3. Choose a new save or import a snapshot of previous progress. You can reuse available caches independently. These choices also apply to **Create separate test profile**.
+Existing separate profiles remain usable. If you want a new copy, check the paths and features that your runner supports.
+
+1. Back up saves and close the game and launcher. In **Game setup → Quick setup**, review the source runner and game folder. Select the option to create a separate garage. OASIS can fill in missing game settings and add verified VISE 0.9.0 components in the copy, leaving the original folder unchanged.
+2. Choose whether to include Direct3D 12 and copy recognised saves and warm-up caches. The optional workshop F4 menu and ViceHook require a runner that loads native mods.
+3. When OASIS can verify that a portable launcher matches the runner, the launcher can accompany the copy. Otherwise, use your launcher’s settings to link the runner in the copy’s `bin` folder. Confirm which data and cache folders it actually uses before loading a save. Some launchers share those folders across profiles.
+4. In **My Garage**, enable a vehicle and open your linked launcher. Press **Play** there. If you installed the workshop menu, press **F4** or your configured key in the game and check **Add-on vehicles**.
+
+Custom audio and runtime observation require a separate copy with matching game resources, a working workshop menu and a linked launcher. Enable observation in **Launch options** to record seat, hinge and headlight positions locally. Start the launcher from OASIS and keep OASIS running during the test drive.
 
 ## Before sharing
 

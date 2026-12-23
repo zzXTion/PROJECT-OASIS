@@ -13,13 +13,30 @@ PROJECT OASIS.exe SHA-256
 2. 确认车头、座舱和驾驶侧，点「自动整理零件」。在车上点选部件进行调整。选「向上开」试开车门。在「座舱」选好座位，点顶部「俯视」右侧的「第一人称」，再点「在模型取点」设置位置。切换杰森和露西亚的参考坐高，检查头顶余量。
 3. 点「保存作品」保留源模型和设置。点「检查与生成」并在完成页生成三档模型，按提示检查。
 4. 选择「独立新增」或实验性「替换原车」。生成只做离线检查，加入车库或启用替换需要单独确认。在车库卡片上单独启停或删除独立车。替换沿用原车身份与操控。
-5. 已有 VISE 时，在 Windows 版「游戏环境」点「一键配置」。选择启动器后，工坊会核对启动器的配置、相邻的游戏目录、工坊保存的路径和本机常见安装位置。多套环境可按路径选择。未识别时，点「使用已有 VISE」，手动选择实际加载 VISE 的目录，里面应有 `vise_core.dll` 和 `plugins/vise-vfs.asi`。安装纯模型替换包可仅保存 VISE 目录。独立新增与原色贴图还需选择完整的 1.0.2.1 游戏目录。安装前退出游戏并备份存档。
+
+将车辆装入游戏
+
+我们只在 VODKA 上做过实机测试。LARP 等其他启动器仅用模拟目录检查识别逻辑。识别到文件后，仍需在游戏中确认 VISE 和车辆是否已加载。
+
+退出游戏并备份存档和模组。在「游戏环境」点「一键配置」，按需选择以下一种方式。
+
+使用已有 VISE
+
+如有多个匹配项，请先按路径选择平时一起使用的启动器、VISE 和游戏目录。未识别时，点「使用已有 VISE」，选择含 vise_core.dll 和 plugins\vise-vfs.asi 的目录。安装普通模型替换包只需启用 VISE 0.9.0 的流式加载，无需指定启动器。独立新增和原色贴图还需完整的 1.0.2.1 游戏目录。
+
+LARP 可识别主目录或 bin 下的 LARP Launcher.exe、LarpLauncher.exe 和 larp-launcher.exe。VISE 通常与 larp.exe 同在 bin 目录。工坊会读取 game-dir.txt 中的游戏路径。若路径缺失或已失效，请手动选择游戏目录。
+
+AmericasLauncher 可识别常规配置、便携配置和 LinkedRunners 中关联的运行程序。请在启动器和工坊中选择同一个运行程序。
 
 保留「自动同步 VISE 菜单」勾选并保存后，照常生成车辆，点「将成品加入车库」。如有 VISE Menu，工坊会在保存配置、入库、启停或删除后合并当前用户的 `%LOCALAPPDATA%\VehicleForge\addons.tsv`，备份已有文件并保留其他条目。冲突时保留车辆和原菜单，按提示处理后可在车库重试。如果宿主为游戏单独设置了 LOCALAPPDATA，请在「更改目录」中选择它使用的本地应用数据目录或其中的 VehicleForge 文件夹，核对显示路径后保存。
 
-在「我的车库」点「打开启动器」，然后在原启动器里点 Play。未识别时可手动选择启动器的 EXE，更新或移动后需重新确认。工坊不改启动器设置、存档或缓存。如果依赖快捷方式的参数，请继续用原快捷方式。在 VISE Menu 按 Insert 或你配置的按键，打开车辆生成器，在 Installed Add-ons 中先检查注册，再生成车辆。其他菜单可以按车型编号找车。替换车按原车名查找。独立车暂时避开改装店，已有闪退记录。
+在「我的车库」打开选定的启动器，再自行点击 Play。工坊会保留原启动器设置、存档和缓存。通过工坊打开启动器后，可在车库查看本次 VISE 日志。如果依赖快捷方式的参数，请继续用原快捷方式。在 VISE Menu 按 Insert 或你配置的按键，打开车辆生成器，在 Installed Add-ons 中先检查注册，再生成车辆。其他菜单可以按车型编号找车。替换车按原车名查找。独立车暂时避开改装店，已有闪退记录。
 
-6. 如果使用工坊托管的 VODKA 试车配置，先备份存档并关闭游戏和启动器。在首页「游戏环境」点「一键配置」，核对游戏 1.0.2.1 与本机已有的 VODKA 目录（包含 vodka-launcher.exe 和 vodka.exe），选择存档后点「开始配置」。启动器尚未保存设置时，确认游戏路径后可直接点「开始配置」，在独立副本中从新游戏开始。若要继承存档，请先用原启动器保存设置，再重新检测。工坊会复用已核验的 Direct3D 12，缺少的 VISE 组件只安装在独立车库。在「我的车库」启用车辆并启动试车，自行点击 Play。进入游戏按 F4（或自定义快捷键）打开「新增载具」。独立车有进入改装店闪退记录，试车先避开。详见 README.md。
+配置独立车库（可选）
+
+已有独立车库可以继续使用。若需新建，请关闭启动器并核对运行程序和游戏路径。工坊可在副本中补齐游戏设置及已核验的 VISE 0.9.0 组件。可选装 Direct3D 12，也可复制已识别的存档和预热缓存。运行程序支持原生模组时，还可选装 ViceHook 和工坊 F4 菜单。
+
+工坊能验证匹配关系时，可将便携启动器一并复制。其他情况请在启动器中关联副本 bin 目录下的运行程序，并核对它实际使用的数据和缓存目录。副本有匹配的游戏资源、工坊菜单且已关联启动器时，可使用自定义录音和运行时观察。从车库打开启动器，自行点击 Play，保持工坊运行。若已安装工坊菜单，进游戏按 F4 或自定义快捷键检查「新增载具」。详见 README.md。
 
 Getting started
 
@@ -29,5 +46,25 @@ Extract all files. Keep the DLLs next to PROJECT OASIS.exe. Requires .NET Framew
 2. Confirm the front, cabin and steering side. Group parts, then select components on the car. In Cabin, choose a seat. Select First person to the right of Top, then Pick surface to place the seat anchor. Compare the headroom estimates for Jason and Lucia.
 3. Save an .oasis project to retain the model and settings. Build and inspect the detail levels.
 4. Add a new car or create an experimental replacement using stock identity and handling. Manage individual vehicles from their garage cards. Building does not install the car.
-5. To use an existing VISE installation, close the game and back up your saves. Choose Quick setup, select your launcher and check the VISE and game paths. To select a folder manually, choose Use existing VISE and look for vise_core.dll and plugins/vise-vfs.asi. For add-ons or original textures, also select the matching 1.0.2.1 game folder. Save with Auto-sync VISE menu selected to merge enabled add-ons into the Windows index shown. If your host redirects LOCALAPPDATA, use Change folder to select its data root or VehicleForge subfolder. Add your car to My Garage, choose Open launcher and press Play there. If a custom shortcut supplies arguments, use that shortcut. Check registration in VISE Menu. See README.md for details.
-6. If you prefer a managed VODKA profile, back up your saves and close the game and launcher. Choose Quick setup on the home screen. Check the detected game path and select Start setup. If the launcher has no saved settings, the separate garage starts with a new game. To import existing saves, first save your settings in the original launcher and run detection again. Enable a vehicle in My Garage, open the launcher and press Play yourself. In game, press F4 (or your custom key) and choose Add-on vehicles. Avoid mod shops due to a known crash with independent cars. See README-en.md.
+
+Install a vehicle
+
+We have tested only VODKA on a real installation. Detection checks for LARP and other launchers use simulated folders. Verify in the game that VISE and your vehicles actually load.
+
+Close the game and back up saves and mods. Choose Game setup → Quick setup and use one of the following options.
+
+Use existing VISE
+
+If several configurations match, first choose the launcher, VISE and game paths you use together. For manual setup, choose Use existing VISE and select the folder containing vise_core.dll and plugins\vise-vfs.asi. Basic model replacements need VISE 0.9.0 with streaming enabled. A launcher is optional. Independent vehicles and original textures also require the complete 1.0.2.1 game folder.
+
+For LARP, Quick setup checks for LARP Launcher.exe, LarpLauncher.exe or larp-launcher.exe in the package folder or bin. VISE usually sits in bin beside larp.exe. Verify the game path from game-dir.txt or select it manually.
+
+For AmericasLauncher, Quick setup checks standard and portable configurations, including LinkedRunners. Select the same runner in the launcher and OASIS.
+
+Save with Auto-sync VISE menu selected to merge enabled add-ons into the Windows index shown. If your host redirects LOCALAPPDATA, use Change folder to select its data root or VehicleForge subfolder. Add your car to My Garage, open your selected launcher and press Play there. OASIS preserves your launcher settings, saves and caches. You can check the current session’s VISE log in the garage. If a custom shortcut supplies arguments, use that shortcut. Check registration in VISE Menu. Avoid mod shops due to a known crash with independent cars.
+
+Set up a separate garage (optional)
+
+You can keep using your existing garage. To prepare a new copy, close the launcher and check the runner and game paths. OASIS can add missing game settings and verified VISE 0.9.0 components to the copy. You can also add Direct3D 12 and copy recognised saves and warm-up caches. The optional workshop F4 menu and ViceHook require a runner that loads native mods.
+
+A portable launcher can accompany the copy if OASIS can verify the match. Otherwise, point the launcher to the runner in the copy’s bin folder. Check the data and cache paths it actually uses. Custom audio and runtime observation require matching game files, a working workshop menu and a linked launcher in the separate profile. Open the launcher from My Garage, press Play yourself and keep OASIS running. If you installed the workshop menu, press F4 or your configured key to check Add-on vehicles. See README-en.md.

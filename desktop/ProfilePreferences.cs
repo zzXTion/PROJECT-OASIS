@@ -15,7 +15,7 @@ namespace Workshop {
         static class Prefs {
             internal const string Ini=@"7952987A\settings.ini";
             const string Changed="启动器或游戏设置刚刚发生变化，请关闭游戏和启动器后重新检测。";
-            const string Busy="请关闭游戏与 VODKA 启动器，再重新检测设置。";
+            const string Busy="请先退出游戏和启动器，再重新检测。";
             static readonly Encoding Strict = new UTF8Encoding(false,true);
             static readonly string[] LaunchKeys=("allowTearing asyncCompute autoMinimize cardBudget console disableNativeMods dlssPreset dlssInt8 " +
                 "dsHaptics dsInput dsLightbar dsTriggerStrength dsTriggers dstorageCacheGb gameLanguage gpuCrashDiagnostics " +

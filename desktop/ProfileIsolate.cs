@@ -120,7 +120,7 @@ namespace Workshop {
                 if(source==null)source=new JsonMap{{"launch",new JsonMap()}};
             }
             var original = Child(source,"launch");
-            Require(original != null, "VODKA 便携版启动配置缺失。");
+            Require(original != null, "缺少便携版启动配置。");
             // Preserve ordinary launcher preferences, never external module paths or other profiles.
             var launch = Prefs.Launch(original);
             if(import || setupMenu)launch["disableNativeMods"]=false;
@@ -178,7 +178,7 @@ namespace Workshop {
 
         static Report Isolate(string home, Report d, bool inheritSave, bool inheritWarm, bool setupMenu=false) {
             Require(d != null && d.ready && d.portable && !d.isolated && d.data != "",
-                "请先选定已配置的 VODKA 便携版与 VISE 0.9.0。");
+                "请先选择已配置的便携环境和 VISE 0.9.0。");
             Require(!TrialBusy(), "请先退出游戏并关闭启动器，再创建独立试车环境。");
             string runners = Join(home,"drives");
             Folder(home,"drives");

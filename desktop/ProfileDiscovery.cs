@@ -118,29 +118,53 @@ namespace Workshop {
             else Draft = Options.Count == 0 ? Scan("","") : Options[0];
             if(quick){
                 foreach(var pair in new[]{saved,other})if(pair!=null){
+                    if(pair.direct && pair.hostPath!="")extra.Add(Path.GetDirectoryName(pair.hostPath));
                     if(pair.runner!=""){extra.Add(pair.runner);extra.Add(Path.GetDirectoryName(pair.runner));}
                     if(pair.game!="")extra.Add(Path.GetDirectoryName(pair.game));
                 }
                 foreach(var item in Options)if(item.compatible)games.Add(item.pair.game);
-                QuickOptions(home,HostDiscovery.Find(extra),games);
+                var copies=HostCopies(home).ToArray();
+                var detected=HostDiscovery.Find(extra).ToList();
+                foreach(var copy in copies)
+                    if(!detected.Any(c=>Same.Equals(c.Root,copy.Root)&&c.Host!="")){
+                        detected.RemoveAll(c=>Same.Equals(c.Root,copy.Root));
+                        detected.Add(copy);
+                    }
+                QuickOptions(home,detected,games);
             }
         }
-        static Report Choose(bool game,bool vise=false) {
+        static Report Choose(bool game,bool vise=false,bool importLegacy=false) {
             using (var picker = new FolderBrowserDialog()) {
                 picker.Description = game ? LocalText("选择含 levels.rpf 的 GTA6 游戏目录","Choose the GTA6 folder containing levels.rpf") :
                     vise ? LocalText("请选择含 vise_core.dll 的 VISE 根目录。","Choose the VISE folder containing vise_core.dll.") :
-                    LocalText("选择含 vodka-launcher.exe 的启动器目录","Choose the folder containing vodka-launcher.exe");
+                    LocalText("选择启动器或运行程序目录","Select the launcher or runner folder");
                 picker.ShowNewFolderButton = false;
                 picker.SelectedPath = game ? Draft.pair.game : Draft.pair.runner;
                 if (picker.ShowDialog() != DialogResult.OK) return null;
                 string path = Local(picker.SelectedPath);
                 Require(path != "" && Directory.Exists(path), "请选择本机磁盘上的普通文件夹。");
+                if(!game&&!vise&&!importLegacy&&!Has(path,"workshop-profile.json")){
+                    var matches=HostDiscovery.Under(path,true);
+                    if(matches.Length!=0)return SelectMatches(Site,matches);
+                    if(!Has(path,Launcher)){
+                        var bin=Join(path,"bin");
+                        if(HostDiscovery.RunnerFilesAt(bin,"").Length>0)path=bin;
+                        Require(HostDiscovery.RunnerFilesAt(path,"").Length>0,"请选择包含运行程序的 VISE 目录。");
+                        return SelectVise(Site,path);
+                    }
+                }
                 string required = game ? Master : vise ? "vise_core.dll" : Launcher;
-                if (!Has(path,required)) path = Join(path, game ? "Game" : "Runner");
+                if (!Has(path,required)) {
+                    if(vise){
+                        var found=HostDiscovery.Under(path);
+                        if(found.Length!=0)return SelectMatches(Site,found);
+                    }
+                    path = Join(path, game ? "Game" : "Runner");
+                }
                 Require(Has(path,required), "所选文件夹中没有 " + required + "。");
                 if(game)return WithGame(Draft,path,"manual");
-                if(vise && Draft.directVise && Same.Equals(Draft.pair.runner,path))return Rescan(Draft.pair);
-                var d=vise?ScanVise("",path):Scan(null,path);
+                if(vise)return SelectVise(Site,path);
+                var d=Scan(null,path);
                 string picked=Draft.gameSource=="manual"?Draft.pair.game:"";
                 return ResolveGame(d,Saved(Site),picked);
             }
@@ -151,7 +175,7 @@ namespace Workshop {
             else Require(d.hasGame && d.compatible, "请先选定 1.0.2.1 的完整游戏目录。");
             if (!d.directVise && d.pair.runner != "") {
                 Require(d.launcherCompatible,d.launcherIssue);
-                Require(d.matched,"启动器尚未正确指向该游戏，请在 VODKA 中保存路径后重新检测。");
+                Require(d.matched,"请在启动器中保存上方游戏目录，退出启动器后重新检测。");
             }
             var selection=Selection(home);
             string menuTarget=autoMenu&&d.directVise&&d.directMenu&&d.directIssue==""?ViseMenuPath(d.pair.menuRoot):"";
@@ -173,19 +197,22 @@ namespace Workshop {
         static object Describe(string home, Report d) {
             var prior=Saved(home);
             bool previous = d.pair.Equal(prior);
+            bool sameMenuHost=MenuHostMatches(prior,d.pair);
             bool menuKnown = d.directVise && prior!=null && prior.direct && Same.Equals(prior.runner,d.pair.runner)
-                && Same.Equals(prior.menuRoot,d.pair.menuRoot);
+                && (!sameMenuHost || Same.Equals(prior.menuRoot,d.pair.menuRoot));
             bool hostOpen=HostActive(d.HostPath);
             bool saved = previous && CurrentPaths(home,d) && (d.directVise?d.ready:d.pair.runner == "" || (d.launcherCompatible && d.matched));
             string warning = previous && !CurrentPaths(home,d)
                 ? (d.directVise?ReviewVise:"存档或缓存位置已改变。请先确认配置再保存。 ") + d.warning : d.warning;
             return new {
+                hostCopy=d.directVise&&OwnCopy(home,d.pair.runner),hostSession=saved&&HostSessionReady(home,d),
+                hostTools=d.directVise&&d.pair.runner!=""&&!d.locked,
                 saved, game = d.pair.game, runner = d.pair.runner, launcher = d.directVise?"":Join(d.pair.runner,Launcher),
                 d.gameSource,d.inferredGame,d.canBootstrap,hasD3D12=Has(d.pair.runner,@"D3D12\D3D12Core.dll"),
                 gameChoices=d.gameChoices.Select(x=>new{x.id,x.game}).ToArray(),
                 d.directVise, d.directIssue, d.directTextures, menuPath=d.directVise?ViseMenuPath(d.pair.menuRoot):"",
                 customMenu=d.directVise && d.pair.menuRoot!="",
-                menuKnown,autoMenu=menuKnown && MenuAuthorized(home,d.pair.runner),
+                menuKnown,autoMenu=menuKnown && sameMenuHost && MenuAuthorized(home,d.pair.runner),
                 d.quick,d.requiresSelection,hostPath=d.HostPath,hostName=d.HostName,hostOpen,d.evidence,lastUsed=Stamp(d.lastUsed),
                 menuIssue=saved && d.directVise ? PendingMenuIssue(home,d.pair.runner) : "",
                 d.data, d.cache, d.version, gameVersion = d.version, d.launcherVersion, d.viseVersion,
@@ -203,7 +230,7 @@ namespace Workshop {
                 id = d.id, label = d.Label,
                 choices = Options.Where(o => o.pair.runner != "" || o.pair.game != "")
                     .Select(o => new { o.id, label = o.Label, o.pair.game, o.pair.runner, saveTime = Stamp(o.save), o.isolated, o.locked, o.directVise,
-                        hostPath=o.HostPath,hostName=o.HostName,o.evidence,lastUsed=Stamp(o.lastUsed),o.ready }).ToArray()
+                        hostPath=o.HostPath,hostName=o.HostName,o.launcherVersion,o.evidence,lastUsed=Stamp(o.lastUsed),o.ready }).ToArray()
             };
         }
         public static object Handle(string action, string home, JsonMap args) {
@@ -214,7 +241,11 @@ namespace Workshop {
                     case "setupLink": return Setup.Open(Get(args,"key"));
                     case "setupDownload": return Setup.Download(home,Get(args,"key"));
                     case "launch": return Start(home,Get(args,"observe")!="off");
-                    case "openHost":return OpenHost(home,Get(args,"id"));
+                    case "openHost":return OpenHost(home,Get(args,"id"),null,Get(args,"observe")=="on");
+                    case "hostTrial":return HostTrial(home,Get(args,"id"));
+                    case "hostSource":return PickHostSource(home,args);
+                    case "hostCopy":return ApplyHostTrial(home,args);
+                    case "hostMerge":return MergeHostSettings(home,Get(args,"id"));
                     case "setupInstall":
                     case "originals": case "changeOriginals": case "mergePreferences": case "restoreVice":
                         if(Draft!=null && Draft.directVise) {
@@ -262,9 +293,28 @@ namespace Workshop {
                         break;
                     case "chooseHost":
                     case "clearHost":{
-                        Require(Draft!=null&&Draft.id==id&&Draft.directVise&&(action=="chooseHost"||!Draft.requiresSelection),ReviewVise);
+                        bool discover=action=="chooseHost"&&Get(args,"discover")=="yes";
+                        Require(Draft!=null&&Draft.id==id&&(discover||Draft.directVise)&&(action=="chooseHost"||!Draft.requiresSelection),ReviewVise);
                         string path=action=="chooseHost"?ChooseHost(Draft):"";
                         if(path==null)return null;
+                        if(path!=""){
+                            var matches=HostDiscovery.ForSelection(path,"",AppFolders());
+                            if(matches.Length>0){
+                                if(!discover && Get(args,"match")!="yes" && Draft.pair.runner!=""){
+                                    matches=matches.Where(c=>Same.Equals(c.Root,Draft.pair.runner)).ToArray();
+                                    Require(matches.Length>0,"这个启动器使用其他 VISE 目录，请重新运行一键配置。");
+                                }
+                                SelectMatches(home,matches);
+                                break;
+                            }
+                            if(discover){
+                                var pending=WithHost(ScanVise("",""),path,"");
+                                pending.quick=true;
+                                Options.Clear();
+                                Remember(pending);
+                                break;
+                            }
+                        }
                         var changed=WithHost(ScanVise(Draft.pair.game,Draft.pair.runner,Draft.pair.menuRoot),path,"");
                         CopyDiscovery(Draft,changed);
                         if(changed.pair.game=="" && path!="")
@@ -298,7 +348,7 @@ namespace Workshop {
                         string forTrial=Get(args,"forTrial");
                         if(forTrial!="")Require(action=="chooseRunner" && forTrial==Draft.id && Draft.isolated &&
                             Draft.pair.Equal(Saved(home)) && CurrentPaths(home,Draft),"试车配置已切换，请刷新车库后重新确认。");
-                        var chosen=Choose(action=="chooseGame",action=="chooseVise");
+                        var chosen=Choose(action=="chooseGame",action=="chooseVise",forTrial!="");
                         if(forTrial!="")return chosen==null?null:TrialOptions(home,Draft,chosen);
                         if(chosen!=null){
                             if(chosen.compatible && !KnownGames.Contains(chosen.pair.game,Same))
@@ -316,7 +366,7 @@ namespace Workshop {
                             Require(Draft.directLayout==selected.directLayout,ReviewVise);
                             PinHost(Draft,selected);
                             Confirm(home,selected,Get(args,"autoMenu")=="yes" ||
-                                (Get(args,"autoMenu")=="" && MenuAuthorized(home,selected.pair.runner)
+                                (Get(args,"autoMenu")=="" && MenuHostMatches(Saved(home),selected.pair) && MenuAuthorized(home,selected.pair.runner)
                                     && Same.Equals(Get(Selection(home),"menuRoot"),selected.pair.menuRoot)));
                         }else Confirm(home, Scan(Draft.pair.game,Get(args,"gameOnly")=="yes"?"":Draft.pair.runner));
                         break;

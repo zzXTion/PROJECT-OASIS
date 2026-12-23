@@ -183,6 +183,10 @@ namespace Workshop {
                 if(running)issues.Add("请先退出游戏。");
                 if(changed)issues.Add("流式安装目录变更，请先恢复原目录。");
                 if(!vfs.Ready)issues.Add(vfs.Message);
+                if(vfs.Direct && version.SoundHash!=null && !GarageSound.DirectReady(runner)){
+                    canStage=false;
+                    issues.Add(GarageSound.NeedsSession);
+                }
                 if(p.Addon){
                     try{GarageAddons.Check(next);}
                     catch(InvalidOperationException ex){canStage=false;issues.Add(ex.Message);}
@@ -268,6 +272,8 @@ namespace Workshop {
                         addons=car.Route=="addon";message="已卸载并从车库移除。";break;
                     default:throw new InvalidOperationException("不支持的车库操作。");
                 }
+                if(vfs.Direct && (action=="enable"||action=="rollback") && car.Enabled && car.Current.SoundHash!=null)
+                    Require(GarageSound.DirectReady(runner),GarageSound.NeedsSession);
                 car.Record(message);
             }
             store.Commit(next,addons,action=="install"&&addons&&next.Find(id).Enabled);

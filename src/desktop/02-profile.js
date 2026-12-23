@@ -11,6 +11,7 @@
  async function settings(action='detect',args={},linked=null){
    const p=linked?D.selected:await call('profile.'+action,args);
    if(!p)return;
+   if(p.requiresSelection)return D.reviewSetup(p);
    if(D.directVise(p))return D.viseSettings(p);
    const ok=p.hasGame&&D.launcherPaired(p);
    const launcherInfo=ok?p.launcherNote:p.launcherIssue;
@@ -24,7 +25,7 @@
      ${cards?`<label class="dw-label">选择启动配置<select id="dw-profile">${(p.choices||[]).some(c=>c.id===p.id)?'':'<option>手动选择</option>'}${cards}</select></label>`:''}
      ${line(p.hasGame,'GTA6'+(p.game&&D.gameSource(p)?' · '+D.gameSource(p):''),p.game,'chooseGame')}
      ${btn('chooseVise','使用已有 VISE','folder-open','wide emphasis')}
-     ${line(ok,'VODKA 启动器 '+(p.launcherVersion||''),p.runner,'chooseRunner')}
+     ${line(ok,D.launcherLabel(p),p.hostPath||p.runner,'chooseRunner')}
      ${launcherInfo&&!p.warning?.includes(launcherInfo)?'<p class="dw-warn">'+esc(launcherInfo)+'</p>':''}
      ${line(p.hasVise&&!p.streamIssue,'VISE 车辆加载组件',p.streamIssue||(p.hasVise?p.viseVersion:'请在启动器内检查 VISE 和流式加载组件'))}
      ${line(p.compatible,'游戏版本 '+(p.gameVersion||p.version||''),p.compatible?'版本与三份游戏资源匹配，制作时将自动读取':'需要 1.0.2.1 及对应的游戏文件')}
@@ -39,7 +40,7 @@
      <aside>
        <div class="dw-card" id="dw-trial">${trial.html}</div>
        <div class="dw-card"><h2>快速访问</h2>
-       <p>「GTA6 - 我的车库」会打开当前车库对应的 VODKA 启动器，请在里面手动点击「开始游戏」。原有快捷方式保留。${p.canOriginal?'另建的「GTA6 - 原有配置」会打开原启动器并保留原有 MOD。':''}</p>
+       <p>车库快捷方式会打开已选启动器，请在其中开始游戏。${p.canOriginal?'另建的「GTA6 - 原有配置」会打开原启动器并保留原有 MOD。':''}</p>
        ${btn('shortcut',p.shortcut?'更新车库快捷方式':'创建车库快捷方式','arrow-right','wide',!p.saved||!ok||p.locked)}
        ${p.locked?'<p>此配置有独立校验。请先创建工坊试车环境，再设置快捷方式。</p>':''}
        <p>双击 .viCAR 文件先查看车辆信息，确认后才安装。</p>

@@ -169,7 +169,7 @@ namespace Workshop {
                     if(text.IndexOf("standby (nothing hooked)",StringComparison.OrdinalIgnoreCase)>=0){
                         bool missing=text.StartsWith("game folder was not found",StringComparison.OrdinalIgnoreCase);
                         return new {status="车标贴图未加载",message=missing?
-                            "贴图插件找不到游戏目录。退出游戏和 VODKA 后，从新版车库重新打开启动器，工坊会自动检查并补齐车辆贴图库。":
+                            "贴图插件找不到游戏目录。退出游戏和启动器后，从车库重新打开启动器以检查车辆贴图库。":
                             "贴图插件处于待机状态，请检查 VISE 日志。",tone="red"};
                     }
                     if(text.StartsWith("game folder: ",StringComparison.Ordinal)){

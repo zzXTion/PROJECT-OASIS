@@ -171,9 +171,10 @@ namespace Workshop
                 exclusive=true;
                 if(RestartPending)return null;
                 Important=method=="profile.setupInstall"||method=="profile.setupDownload"||method.StartsWith("garage.")||method=="profile.isolate"||method=="profile.save"||method=="profile.restoreVice"
-                    ||method=="profile.changeOriginals"||method=="profile.mergePreferences"||method=="profile.launch"||method=="profile.openHost"||method=="profile.syncViseMenu";
+                    ||method=="profile.changeOriginals"||method=="profile.mergePreferences"||method=="profile.launch"||method=="profile.openHost"||method=="profile.syncViseMenu"
+                    ||method=="profile.hostCopy"||method=="profile.hostMerge";
                 object result;
-                if(method=="profile.chooseGame"||method=="profile.chooseRunner"||method=="profile.chooseVise"||method=="profile.chooseHost"||
+                if(method=="profile.chooseGame"||method=="profile.chooseRunner"||method=="profile.chooseVise"||method=="profile.chooseHost"||method=="profile.hostSource"||
                     method=="profile.chooseViseMenu"||method=="profile.resetViseMenu"||method=="profile.shortcuts"||method=="profile.associate")
                     result=Profile.Handle(method.Substring(8),home,args);
                 else result=await Task.Run(()=>Dispatch(method,args));
@@ -188,11 +189,11 @@ namespace Workshop
                     UiReady=Get(a,"ready")=="True";
                     return new {mode=initial,updates=CheckUpdate!=null&&InstallUpdate!=null};
                 case "app.dirty": Dirty=Get(a,"dirty")=="True";return true;
-                case "profile.setupLink":case "profile.setupDownload":case "profile.clearHost":
+                case "profile.setupLink":case "profile.setupDownload":case "profile.clearHost":case "profile.hostTrial":
                 case "profile.current":case "profile.detect":case "profile.status":case "profile.trial":case "profile.originals":
                     return Profile.Handle(method.Substring(8),home,a);
                 case "profile.setupInstall":case "profile.launch":case "profile.openHost":case "profile.restoreVice":case "profile.save":case "profile.isolate":
-                case "profile.changeOriginals":case "profile.mergePreferences":case "profile.syncViseMenu":
+                case "profile.changeOriginals":case "profile.mergePreferences":case "profile.syncViseMenu":case "profile.hostCopy":case "profile.hostMerge":
                     return Exclusive(()=>{
                         Func<object> run=()=>Profile.Handle(method.Substring(8),home,a);
                         if(method=="profile.changeOriginals"||method=="profile.launch"){

@@ -10,6 +10,8 @@ namespace Workshop {
         internal const string Entry="bindings/engine.wav";
         internal const int MaxBytes=44+24000*2*12;
         internal const string Error="声浪录音与车包不匹配，请重新导出。";
+        internal const string NeedsSession="自定义录音和运行观察需要已关联启动器并配有工坊 F4 菜单的独立车库。";
+        internal static Func<string,bool> DirectReady=root=>false;
         static void Need(bool ok){GarageNames.Require(ok,Error);}
         internal static int Volume(Dictionary<string,object> doc,string key){
             object v;

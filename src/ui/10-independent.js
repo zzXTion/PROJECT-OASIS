@@ -46,7 +46,7 @@
   };
   function independent(session){
     let {file,source,model,digest}=session;
-    const desktop=V.desktop?.available,installable=desktop&&typeof V.desktop.installIndependent==='function';
+    const D=V.desktop,desktop=D?.available,installable=desktop&&typeof D.installIndependent==='function';
     const title=file.name.replace(/\.glb$/i,''),seed=title.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
     const defaultId=('vi_'+(seed||digest.slice(0,10))).slice(0,40);
     const a=t('自动识别','Auto'),root=$('#start-main'),original=model;
@@ -166,7 +166,7 @@
             <button type="button" class="button light block" id="nv-review" hidden>${t('去分件检查绑定','Open Parts to check bindings')}</button>
             <button type="button" class="button light block" id="nv-install" hidden></button>
             ${btn('desktop:settings',t('检查 VISE 配置','Check VISE settings'),'settings-2','light block','id="nv-vise" hidden')}
-            ${btn('desktop:launcher',t('打开启动器','Open launcher'),'play','light block','id="nv-launch" hidden')}
+            ${btn('desktop:launcher',D.launcherAction(D.setup?.profile,'open'),'play','light block','id="nv-launch" hidden')}
           </div>`:''}
           ${desktop?btn('desktop:garage',t('打开我的车库','Open My Garage'),'car','light block','id="nv-garage"'):''}
           <button type="button" id="nv-export" class="button subtle" hidden>${t('导出独立车辆包','Export independent bundle')}</button>
@@ -890,17 +890,19 @@
         }
         const action=r.updated?t('已更新并启用','Updated and enabled'):t('已加入车库并启用','Added to garage and enabled');
         const profile=outcome.profile;
-        const next=!profile?.directVise?t('请在启动器点击 Play。进游戏按 F4 → 新增载具。','Click Play in the launcher. In game, press F4 → Add-on vehicles.'):
-          profile.menuIssue?V.i18n.text(profile.menuIssue)+'\n'+t('车辆已写入。请在「我的车库」重试同步菜单。','Vehicle installed. Retry menu sync in My Garage.'):
+        const next=profile?.directVise&&profile.menuIssue?V.i18n.text(profile.menuIssue)+'\n'+t('车辆已写入。请在「我的车库」重试同步菜单。','Vehicle installed. Retry menu sync in My Garage.'):
+          !profile?.directVise||profile.hostSession?t('请在启动器点击 Play。进游戏按 F4 → 新增载具。','Click Play in the launcher. In game, press F4 → Add-on vehicles.'):
           !profile.hasMenu?t('按原方式重启游戏，用兼容菜单按车型编号查找车辆。','Restart the game as usual. Look up the vehicle ID in a compatible menu.'):
           profile.autoMenu?t('已开启自动同步。重启游戏后按 F4 或 Insert 检查。','Auto-sync is on. Restart the game and press F4 or Insert to check.'):
           t('在「我的车库」同步 VISE 菜单。按原方式重启游戏后按 F4 或 Insert 检查。','Sync the VISE menu in My Garage. Restart the game as usual and check with F4 or Insert.');
         el('status').textContent=action+' · '+(r.displayName||r.id)+'\n'+(localNote?localNote+'\n':'')+next;
         el('delivery').classList.toggle('failed',!!profile?.menuIssue);
-        const launcher=el('launch');
+        const launcher=el('launch'),opened=profile?.directVise?profile.hostOpen:profile?.launcherOpen;
+        launcher.innerHTML=V.ui.icon('play')+esc(D.launcherAction(profile,opened?'opened':'open'));
+        launcher.disabled=!!opened;
         launcher.dataset.do=profile?.directVise?'desktop:openHost':'desktop:launcher';
         launcher.dataset.profile=profile?.id||'';
-        launcher.hidden=!!profile?.directVise&&!V.desktop.hostSupported?.(profile);
+        launcher.hidden=!!profile?.directVise&&!D.hostSupported?.(profile);
         el('vise').hidden=true;el('review').hidden=true;el('install').hidden=true;el('delivery').hidden=false;
       }catch(e){
         if(!closed&&target===result)offerInstall(V.i18n.text(e.message||String(e)));

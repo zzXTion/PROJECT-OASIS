@@ -66,6 +66,8 @@ namespace Workshop {
                 items.Add(new{key,label,status,detail,install=false,actionText="",link=false,download=false,cached=false});
             add("vise","VISE",d.streamIssue==""?"ready":"blocked",d.streamIssue!=""?d.streamIssue:
                 d.viseVersion==""?"未找到 VISE 版本清单。仅检查目录结构，请确认宿主已加载兼容的 VISE。":"VISE 流式目录已核对，加载结果需在游戏中确认。");
+            add("runner",d.HostName==""?"启动器":d.HostName,d.hostStamp!=""?"ready":"optional",
+                d.hostStamp!=""?d.HostPath:"未选择启动器，仍可安装车辆。");
             add("game","游戏资源",d.compatible?"ready":d.pair.game==""?"optional":"blocked",
                 d.compatible?"已匹配 1.0.2.1 和制作资源。":ViseGame);
             add("textures","vise-textures",d.directTextures?"ready":"optional",

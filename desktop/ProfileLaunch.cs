@@ -28,15 +28,19 @@ namespace Workshop {
             public Tail(string path, bool begin) {
                 file = path;
                 if (!begin || !IsFile(file)) return;
-                var info = new FileInfo(file);
-                initial = info.LastWriteTimeUtc;
-                created = info.CreationTimeUtc;
-                offset = info.Length;
+                try {
+                    var info = new FileInfo(file);
+                    initial = info.LastWriteTimeUtc;
+                    created = info.CreationTimeUtc;
+                    offset = info.Length;
+                } catch (IOException) { file=""; }
+                catch (UnauthorizedAccessException) { file=""; }
             }
             public string Read() {
                 try {
                     if (!IsFile(file)) return "";
                     using (var stream = new FileStream(file,FileMode.Open,FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) {
+                        if(!Vice.SingleFile(stream))return "";
                         if (stream.Length < offset || File.GetCreationTimeUtc(file) != created) offset = 0;
                         if (File.GetLastWriteTimeUtc(file) == initial && stream.Length <= offset) return "";
                         stream.Position = Math.Max(offset,stream.Length-4096);
@@ -50,16 +54,24 @@ namespace Workshop {
         }
         sealed class Watch {
             public string runner;
+            public Pair direct;
             public DateTime began, written;
             public bool seen;
             public string phase;
             public Tail game, vise;
             public Func<object> observation;
-            public Watch(string root, bool begin) {
+            public Watch(string root, bool begin, Pair host=null) {
                 runner = root;
+                direct=host;
                 began = begin ? DateTime.UtcNow : DateTime.MinValue;
-                game = new Tail(Join(root,@"logs\launcher.log"),begin);
-                vise = new Tail(Join(root,"vise.log"),begin);
+                // A third-party launcher may keep private settings in its logs.
+                // Read only the VISE tail after a user-initiated launch.
+                game = new Tail(host==null?Join(root,@"logs\launcher.log"):"",begin);
+                vise = new Tail(host==null||begin?Join(root,"vise.log"):"",begin);
+            }
+            public bool Matches(Pair pair) {
+                if(pair==null||!Same.Equals(runner,pair.runner))return false;
+                return pair.direct?direct!=null&&direct.Equal(pair)&&direct.hostHash==pair.hostHash:direct==null;
             }
         }
         static Watch Session;
@@ -90,7 +102,7 @@ namespace Workshop {
             Report d = Confirmed(home);
             Require(d==null || !d.directVise,ViseOnly);
             Require(d != null && d.launcherCompatible && d.hasGame && d.compatible && d.matched && CurrentPaths(home,d),
-                "请先保存与游戏目录匹配的 VODKA 配置，再打开启动器。");
+                "请先保存与游戏目录匹配的启动配置。");
             string root = d.pair.runner;
             Require(!TrialGameRunning(), "已检测到运行中的游戏。请先退出游戏再试。");
             bool already = Active("vodka-launcher", Join(root,Launcher));
@@ -103,7 +115,7 @@ namespace Workshop {
                 Action playback=null;
                 if(d.isolated)PrepareSound(home,d,ref playback);
                 if(d.isolated)PrepareObservation(home,d,observe,ref pending.observation);
-                using (var proc = Process.Start(info)) Require(proc != null,"未能打开 VODKA 启动器。");
+                using (var proc = Process.Start(info)) Require(proc != null,"未能打开启动器。");
                 if(playback!=null)playback();
             }
             Session = pending;
@@ -112,32 +124,27 @@ namespace Workshop {
         static object Status(string home) {
             Pair pair = Saved(home);
             string root = pair == null ? "" : pair.runner;
-            if(pair!=null && pair.direct) {
-                bool busy=TrialGameRunning()||HostDiscovery.Busy(root);
-                bool open=HostActive(pair.hostPath);
-                return new {running=busy,launcherOpen=open,started=false,phase=busy?"running":open?"waiting":"idle",
-                    message=busy?"请在游戏中检查车辆。":open?"启动器已打开。":"游戏尚未启动。",log="",viseLog="",logTime=""};
-            }
-            bool launched = Session != null && Same.Equals(Session.runner,root);
-            var watch = launched ? Session : new Watch(root,false);
-            bool running = root != "" && Active("vodka",Join(root,"vodka.exe"));
-            bool launcherOpen = root != "" && Active("vodka-launcher",Join(root,Launcher));
+            bool direct=pair!=null&&pair.direct;
+            bool launched = Session != null && Session.Matches(pair);
+            var watch = launched ? Session : new Watch(root,false,direct?pair:null);
+            bool running = direct?HostDiscovery.Running(root,pair.hostPath):root!=""&&Active("vodka",Join(root,"vodka.exe"));
+            bool launcherOpen = direct?HostActive(pair.hostPath):root!=""&&Active("vodka-launcher",Join(root,Launcher));
             watch.seen |= running;
             string phase, message;
             if (running) { phase = "running"; message = "已检测到此配置的游戏进程。请在游戏中检查车辆。"; }
             else if (!launched) { phase = "idle"; message = launcherOpen ? "启动器已打开。" : "游戏尚未启动。"; }
             else if (watch.seen) { phase = "ended"; message = "游戏进程已退出，请记录试车结果。"; }
-            else if (launcherOpen) { phase = "waiting"; message = "VODKA 启动器已打开。"; }
+            else if (launcherOpen) { phase = "waiting"; message = "启动器已打开。"; }
             else if ((DateTime.UtcNow-watch.began).TotalSeconds >= 30) {
                 phase = "timeout"; message = "启动器已关闭或未能打开。可以从车库重新打开。";
-            } else { phase = "waiting"; message = "正在等待 VODKA 启动器打开。"; }
+            } else { phase = "waiting"; message = "正在等待启动器打开。"; }
             if(launched&&(running||launcherOpen))SoundStatus(root,ref message);
             string log = watch.game.Read(), viseLog = watch.vise.Read();
             string logTime = Stamp(watch.game.last > watch.vise.last ? watch.game.last : watch.vise.last);
-            var trial = Has(root,"workshop-profile.json") ? Scan(pair.game,root) : null;
+            var trial = !direct && Has(root,"workshop-profile.json") ? Scan(pair.game,root) : null;
             var result = new { workshopVersion=launched?BuildVersion:null, running, launcherOpen, started = watch.seen, phase, message, log, viseLog, logTime,
                 observation=watch.observation==null?null:watch.observation(),
-                vice=trial==null?null:ViceState(home,trial), originals=Originals.Describe(home,trial) };
+                vice=trial==null?null:ViceState(home,trial), originals=direct?null:Originals.Describe(home,trial) };
             if (launched && (phase != watch.phase || (phase == "running" && (DateTime.UtcNow-watch.written).TotalSeconds > 20))) {
                 try {
                     Atomic(Join(home,"last-run.json"),Json.Serialize(new {

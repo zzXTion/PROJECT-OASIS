@@ -40,13 +40,24 @@ Extract the whole ZIP to a writable folder and run `PROJECT OASIS.exe`. Keep the
 
 The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the published checksums](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/SHA256SUMS.txt).
 
-### Before driving
+### Install vehicles with VISE
 
-Back up your saves. Open **Quick setup** to find your launcher, VISE and game files. If several installations match, choose the paths you normally use. You can also select a missing folder manually.
+The steps below describe the 0.16.14 source build. If you use 0.16.13, you can still select your VISE folder, launcher and game folder manually.
 
-With a compatible VISE 0.9.0 setup, you can install basic model replacements without selecting VODKA. Independent add-ons and original textures also require game files for build 1.0.2.1. To drive, open your selected launcher from OASIS and press **Play** there. The launcher keeps its existing settings.
+**VODKA is the only launcher we have tested on a real installation.** Our checks for LARP and other launchers cover detection in simulated folders. Finding the right files does not guarantee that vehicles will load in game.
 
-If you use VODKA, you can also set up a separate garage. OASIS does not distribute or install VODKA. See the [Windows guide](desktop/README-en.md) for details.
+1. Close the game and back up saves and mods. Open **Quick setup**. A single match fills in the paths automatically. If several configurations match, choose the launcher, VISE and game paths you use together. If detection misses your launcher, select its executable to search again or choose **Use existing VISE** and select the folder containing `vise_core.dll` and `plugins\vise-vfs.asi`.
+2. Save the setup and install your vehicle. Basic model replacements need VISE 0.9.0 with streaming enabled. Independent add-ons and original textures also need game files for build 1.0.2.1. Independent add-ons require file overrides and startup registration.
+3. In **My Garage**, open your selected launcher and press **Play** there. OASIS preserves the original launcher settings. If you skipped launcher selection, start the game as usual. When you open the launcher from OASIS, you can check the current session’s VISE log in the garage.
+
+Quick setup recognises several layouts, including these examples.
+
+- **LARP** — `LARP Launcher.exe`, `LarpLauncher.exe` or `larp-launcher.exe` in the package folder or `bin`. Check for VISE alongside `bin\larp.exe` and the game path in `game-dir.txt`.
+- **AmericasLauncher** — standard and portable configurations, including `LinkedRunners`. In the launcher, select the same runner you chose in OASIS.
+
+**Optional separate garage.** You can keep an existing garage or prepare a copy. OASIS can fill in missing game settings and add verified VISE 0.9.0 files to the copy. Direct3D 12, recognised saves and warm-up caches are optional. A matching portable launcher can accompany the copy. Otherwise, point your launcher to the runner in the copy’s `bin` folder and check its data and cache paths.
+
+The optional workshop F4 menu and ViceHook need a runner that loads native mods. Custom audio and runtime observation require a [separate garage](desktop/README-en.md#optional-separate-garage) with matching game files, a working workshop menu and a linked launcher.
 
 Avoid taking independent vehicles into mod shops. A crash has been observed there.
 
@@ -85,7 +96,7 @@ pwsh -NoProfile -File ./desktop/RestoreBuildDependencies.ps1 -Archive ./PROJECT-
 pwsh -NoProfile -File ./desktop/Build.ps1
 ```
 
-The restore script verifies the archive and component hashes and reads the embedded resources without running the executable. The build retrieves the pinned WebView2 SDK from NuGet on first use and writes an unsigned build to `dist/`. Game files, VODKA and private signing keys are excluded.
+The restore script verifies the archive and component hashes and reads the embedded resources without running the executable. The build retrieves the pinned WebView2 SDK from NuGet on first use and writes an unsigned build to `dist/`. Game files, launchers and private signing keys are excluded.
 
 ## License and credits
 

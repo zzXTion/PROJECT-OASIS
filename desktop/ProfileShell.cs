@@ -62,7 +62,7 @@ namespace Workshop {
             string message = "「GTA6 - 我的车库」已就绪。";
             string origin = OriginalRunner(home,d);
             if (origin != "") message += Shortcut(true,origin)
-                ? "「GTA6 - 原有配置」直接打开原 VODKA，不运行额外辅助程序。"
+                ? "「GTA6 - 原有配置」直接打开原启动器。"
                 : "无法创建「GTA6 - 原有配置」，桌面已有入口均已保留。";
             return new { message };
         }
@@ -91,7 +91,7 @@ namespace Workshop {
                 Prop(shortcut,"TargetPath",BindingFlags.SetProperty,target);
                 Prop(shortcut,"WorkingDirectory",BindingFlags.SetProperty,Path.GetDirectoryName(target));
                 Prop(shortcut,"Arguments",BindingFlags.SetProperty,args);
-                Prop(shortcut,"Description",BindingFlags.SetProperty,origin == "" ? LocalText("打开 PROJECT OASIS 已确认的 VODKA 配置","Open the VODKA profile saved in PROJECT OASIS") : LocalText("使用原 VODKA 配置，无额外辅助程序","Open the original VODKA profile without Workshop helpers"));
+                Prop(shortcut,"Description",BindingFlags.SetProperty,origin == "" ? LocalText("打开 PROJECT OASIS 已确认的启动配置","Open the launcher saved in PROJECT OASIS") : LocalText("使用原启动配置，无额外辅助程序","Open the original launcher without Workshop helpers"));
                 Prop(shortcut,"Save",BindingFlags.InvokeMethod);
                 File.Move(temp,link);
                 temp = null;

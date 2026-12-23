@@ -6,7 +6,7 @@
  const button=(id,text,glyph='',style='g-option')=>btn('walk:sound:'+id,text,glyph,style);
  const label=(p)=>p.sound?.kind==='custom'?esc(p.sound.name):
    p.sound?.kind==='stock'?esc(V.vehicles.get(p.sound.id)?.name||p.sound.id):'游戏默认声浪';
- const customInfo=()=>V.desktop?.setup?.profile?.directVise?'VISE 模式不支持自定义录音。请移除录音后重新导出车包。':
+ const customInfo=()=>V.desktop?.setup?.profile?.directVise&&!V.desktop.setup.profile.hostSession?'自定义录音需要已配置工坊菜单的独立车库和可用的启动器。':
    '录音会叠加在游戏原声上。用 Windows 版安装工坊 F4 菜单，从工坊启动并保持工坊运行。';
  const originalInfo='原车声浪请进游戏试听。没有发动机或独立音效的车型可能无声或沿用默认声浪。';
  // Type 0xDA entries in the 1.0.2.1 audio index use an indirect record.

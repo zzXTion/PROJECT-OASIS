@@ -14,23 +14,25 @@ PROJECT OASIS helps you make your own game mods. Start with vehicles. You can ed
 
 ## Install through your existing VISE setup
 
-1. Exit the game and back up saves. Under **Game setup**, choose **Quick setup**. If there are several matches, check the launcher, VISE folder and game path before selecting one. For a manual setup, choose **Use existing VISE** and pick the active folder containing `vise_core.dll` and `plugins/vise-vfs.asi`. A launcher is optional for installation.
+**We have tested only VODKA on a real installation.** For LARP and other launchers, detection checks use simulated folders. Finding files does not confirm that the game loads VISE or your vehicles.
+
+1. Close the game and back up saves and mods. Choose **Game setup → Quick setup**. If several configurations appear, select the launcher, VISE and game paths you use together. If detection misses yours, choose **Use existing VISE** and select the folder containing `vise_core.dll` and `plugins/vise-vfs.asi`. You can install vehicles without linking a launcher.
+   - **LARP** — Quick setup checks for `LARP Launcher.exe`, `LarpLauncher.exe` or `larp-launcher.exe` in the package folder or `bin`. VISE usually sits beside `bin\larp.exe`. Confirm the game path from `game-dir.txt` or select the game folder manually.
+   - **AmericasLauncher** — Quick setup checks standard and portable profiles, including `LinkedRunners`. Choose the same runner in the launcher and in OASIS.
 2. For basic replacement ZIPs, use **Import package**. For independent vehicles or original textures, also select your **1.0.2.1** game folder. Choose **Save and open garage**. Open your GLB or `.oasis`, build, and choose **Add this build to garage**. The offline ZIP alone does not contain the shared game tables.
 3. With VISE Menu installed, leave **Auto-sync VISE menu** selected to update the displayed Windows index on save and after vehicle changes. OASIS backs up an existing index before replacing it and preserves other entries. If a conflict blocks sync, resolve it and retry in **My Garage**. You can turn off automatic sync and sync manually.
-4. In **My Garage**, choose **Open launcher** and press Play in the launcher. If detection misses your launcher, select its executable and save. OASIS opens it in its own folder without adding arguments or changing saves, settings or caches. If you normally use a shortcut with custom arguments, keep using that shortcut.
+4. In **My Garage**, open the selected launcher and press **Play** there. OASIS starts it in its own folder and preserves your settings, saves and caches. You can check the VISE log for this session in the garage. If you need a shortcut with custom arguments or skipped launcher selection, start the game as usual.
 5. Find replacements by stock name. In VISE Menu, use Insert or your configured key, then **Vehicle Menu → Installed Add-ons → Check registration** before spawning. A different menu may use the model ID. Check visibility, driving and collision in the game. Avoid mod shops with independent vehicles due to a known crash.
 
 This mode targets [VISE 0.9.0 streaming](https://github.com/letilav0/VISE/blob/v0.9.0/docs/vfs-modding-guide.md). A missing bundle manifest leaves the version unverified. OASIS cannot tell from the files whether your host loads the plugins. If the host overrides `LOCALAPPDATA`, its [menu index](https://github.com/letilav0/VISE/blob/v0.9.0/docs/vehicle-addons.md) may differ from the path shown in setup. Choose **Change folder**, select the local application data folder used by that host or its VehicleForge subfolder, review the displayed path and save. See [the Windows guide](README-en.md) for layout and texture requirements.
 
-## Optional VODKA test-drive profile
+## Optional separate garage
 
-On a new PC, choose **Quick setup** under **Game setup**. Confirm the game folder and the folder containing both `vodka-launcher.exe` and `vodka.exe`. OASIS checks launcher settings, adjacent game folders, saved paths and common installation locations. If several game folders match, select yours. With a configured launcher you can choose whether to copy a save. With a new launcher, setup initializes the separate garage with a new game and leaves the original folder alone. To import prior progress, first save your settings in the original launcher and run detection again. Verified local Direct3D 12 files can be reused. **Start setup** prepares a separate garage and checks the bundled ViceHook and F4 menu. If a step fails, close the game and launcher, fix the highlighted item and check again.
+You can keep using your existing garage. To prepare a separate copy, close the game and launcher, then open **Quick setup**. OASIS can fill in missing game settings and add verified VISE 0.9.0 components to the copy. You can also add Direct3D 12, copy recognised saves and warm-up caches, and install ViceHook with the workshop F4 menu if your runner supports native mods.
 
-Back up your saves first. In **Launch settings**, choose your game folder for version 1.0.2.1 and an existing local VODKA profile for that game. If the profile does not match, choose **Save game folder only** to keep editing. OASIS does not download or install VODKA.
+OASIS can include a portable launcher when it can verify the match. Otherwise, point your launcher to the runner in the copy’s `bin` folder. Confirm the data and cache paths used by the launcher before playing.
 
-Quick setup checks the launcher and runtime versions when available, the game path and the profile format. If you update the original launcher, keep using your existing garage for its saves and cache. Confirm the menu and vehicle in the game after setup.
-
-Close the game and launcher before adding a vehicle. In **My Garage**, confirm your profile and enable the vehicle. Choose **Open launcher**, press **Play** yourself, load your save and press **F4** to find **Add-on vehicles**. Avoid mod shops with independent vehicles due to a known crash.
+For custom audio and runtime observation, the copy needs matching game files, a working workshop menu and a linked launcher. From **My Garage**, enable the vehicle and open that launcher. Press **Play** yourself and keep OASIS running. In the game, press **F4** or your configured key to find **Add-on vehicles**.
 
 ## Keep OASIS up to date
 

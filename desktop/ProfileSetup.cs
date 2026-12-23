@@ -42,7 +42,7 @@ namespace Workshop {
                 using(Process.Start(new ProcessStartInfo(url){UseShellExecute=true})){}
                 return new {message="已打开官方发布页。"};
             }
-            static bool Valid(string path,string hash){
+            internal static bool Valid(string path,string hash){
                 try{
                     if(!IsFile(path))return false;
                     using(var file=File.OpenRead(path))
@@ -111,11 +111,13 @@ namespace Workshop {
                 return ImportSource(d)&&(!d.ready||!d.portable||
                     !Has(d.pair.runner,@"plugins\vise-textures.asi")||!Has(d.pair.runner,@"D3D12\D3D12Core.dll"));
             }
+            internal const string D3DCoreHash="70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0";
+            internal const string D3DLicenseHash="C30B054818F141F016901BBB6260069BED3BDB0EE30BBAD52F389258EC1A50AF";
             internal static bool LocalD3D(string root) {
                 // Runtime-only distributions include the binary license but
                 // may omit the separate SDK source code notice.
-                return Valid(Join(root,@"D3D12\D3D12Core.dll"),"70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0") &&
-                    Valid(Join(root,@"D3D12\LICENSE.txt"),"C30B054818F141F016901BBB6260069BED3BDB0EE30BBAD52F389258EC1A50AF");
+                return Valid(Join(root,@"D3D12\D3D12Core.dll"),D3DCoreHash) &&
+                    Valid(Join(root,@"D3D12\LICENSE.txt"),D3DLicenseHash);
             }
             internal static object Describe(string home,Report d,bool saved,bool busy){
                 string root=d.pair.runner;
@@ -129,9 +131,9 @@ namespace Workshop {
                 };
                 bool game=d.compatible,exe=d.launcherCompatible;
                 add("game","游戏资源",game?"ready":d.hasGame?"blocked":"missing",game?"已匹配 1.0.2.1 和制作资源。":"选择已安装的 1.0.2.1 游戏目录，工坊不提供游戏本体。",false,"");
-                add("runner","VODKA",exe&&d.matched?"ready":d.hasLauncher?"blocked":"missing",
-                    !exe?(d.launcherIssue!=""?d.launcherIssue:GarageLauncher.Missing):d.matched?"已关联游戏目录。"+d.launcherNote:
-                    "请选择与游戏目录匹配的本机 VODKA 配置。",false,"");
+                add("runner",d.HostName==""?"启动器":d.HostName,exe&&d.matched?"ready":d.hasLauncher?"blocked":"missing",
+                    !exe?(d.launcherIssue!=""?d.launcherIssue:"选择常用的启动器程序，自动查找对应的 VISE 和游戏目录。"):d.matched?"已关联游戏目录。"+d.launcherNote:
+                    "请核对启动器设置，关闭启动器后重新检测。",false,"");
                 bool d3d=Has(root,@"D3D12\D3D12Core.dll");
                 add("d3d","Direct3D 12",d3d?"ready":"missing",d3d?"已检测到 Direct3D 12。":"独立试车需要 Microsoft Agility SDK 1.620.2。",false,"");
                 bool textures=Has(root,@"plugins\vise-textures.asi");
@@ -166,24 +168,26 @@ namespace Workshop {
                     }
                 }
             }
+            internal static Dictionary<string,byte[]> MenuFiles(){
+                return new Dictionary<string,byte[]>(Same){
+                    {Vice.SettingsFile,Utf8.GetBytes("[menu]\r\nlanguage=auto\r\ncheckUpdates=0\r\n\r\n[keys]\r\nopen=F4\r\n")},
+                    {Vice.Menu,Embedded("VI.Menu.asi",MenuHash)},{Vice.Hook,Embedded("VI.Hook.dll",HookHash)}
+                };
+            }
             internal static object Install(string home,Report expected=null){
                 Require(!TrialBusy(),Vice.Close);
                 var d=Confirmed(home);
                 if(expected!=null)Require(Unchanged(expected,d),"配置已更改，请重新检测。");
                 string dir=Vice.Target(home,d),path=Join(dir,Vice.Menu),inventory=Vice.Inventory(d,dir);
-                var menu=Embedded("VI.Menu.asi",MenuHash);
                 Action check=()=>{
                     Require(!TrialBusy(),Vice.Close);
                     var current=Confirmed(home);
                     Require(Unchanged(d,current)&&Same.Equals(dir,Vice.Target(home,current))&&Vice.Inventory(current,dir)==inventory,"配置已更改，请重新检测。");
                 };
                 if(inventory=="missing"){
-                    var files=new Dictionary<string,byte[]>(Same){
-                        {Vice.SettingsFile,Utf8.GetBytes("[menu]\r\nlanguage=auto\r\ncheckUpdates=0\r\n\r\n[keys]\r\nopen=F4\r\n")},
-                        {Vice.Menu,menu},{Vice.Hook,Embedded("VI.Hook.dll",HookHash)}
-                    };
-                    Vice.Publish(dir,files,check);
+                    Vice.Publish(dir,MenuFiles(),check);
                 }else{
+                    var menu=Embedded("VI.Menu.asi",MenuHash);
                     string previous=Valid(path,PreviousMenuHash)?PreviousMenuHash:Vice.MenuHash;
                     Require(inventory=="installed"&&Valid(path,previous),"只能升级已核验的原版工坊菜单。其他版本会保留。");
                     Folder(d.pair.runner,"WorkshopMenuBackup");

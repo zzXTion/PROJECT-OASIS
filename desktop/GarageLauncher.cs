@@ -10,8 +10,8 @@ namespace Workshop {
     // layout check, not proof that a particular build loaded a mod in game.
     internal sealed class GarageLauncher {
         internal const string Name="vodka-launcher.exe", Runtime="vodka.exe";
-        internal const string Missing="请选择同时包含 vodka-launcher.exe 和 vodka.exe 的本机目录。";
-        internal const string Settings="请在 VODKA 中保存游戏路径和启动设置，关闭启动器后重新检测。";
+        internal const string Missing="请选择包含启动器和运行程序的本机目录。";
+        internal const string Settings="请保存游戏路径和启动设置，关闭启动器后重新检测。";
         internal string Version="", RuntimeVersion="", Issue=Missing;
         internal bool Found;
         const uint Binary64=6;
@@ -54,10 +54,10 @@ namespace Workshop {
             if(!File.Exists(launcher) || !File.Exists(runner))return Missing;
             var info=FileVersionInfo.GetVersionInfo(launcher);
             if(!String.Equals(info.FileDescription,"VODKA",StringComparison.OrdinalIgnoreCase))
-                return "无法识别此目录中的 VODKA 启动器。";
+                return "无法识别此目录中的启动器。";
             Found=true;
             string release=Build(info.ProductVersion);
-            if(release=="" || release=="0.0.0")return "无法识别 VODKA 版本，请核对启动器文件。";
+            if(release=="" || release=="0.0.0")return "无法识别版本，请核对启动器文件。";
             Version=info.ProductVersion;
             uint type;
             if(!GetBinaryTypeW(runner,out type) || type!=Binary64)

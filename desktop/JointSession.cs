@@ -97,6 +97,10 @@ namespace Workshop {
                 home=folder;
                 GarageStream.IsDirect=r=>IsDirectRoot(home,r);
                 GarageStream.HostBusy=HostDiscovery.Busy;
+                GarageSound.DirectReady=root=>{
+                    var d=Confirmed(home);
+                    return d!=null&&Same.Equals(root,d.pair.runner)&&HostSessionReady(home,d);
+                };
                 GarageRegistration.DirectGame=DirectGame;
                 GarageStorage.CheckDirect=(root,registration,art)=>Independent.CheckDirectChange(home,root,registration,art);
                 GarageStorage.DirectIndex=(root,previous,current)=>SyncDirectMenus(home,root,previous,current);

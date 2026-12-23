@@ -3,7 +3,7 @@
  const V=globalThis.VW,D=V.desktop,{esc,$}=V.ui;
  if(!D.available)return;
  const {btn}=D;
- const localNote='独立车库会复制所选目录中的 VODKA 运行文件，原目录保持不变。';
+ const localNote='独立车库会复制所选环境的运行文件，原目录保持不变。';
  const packageNote=t=>t.needD3D===false?'将下载并核验 VISE 0.9.0，沿用本机的 Direct3D 12。':
    '将下载并核验 VISE 0.9.0 和 Direct3D 12，在新车库启用原生模组并安装 F4 菜单。';
  function picker(key,name,values,selected){
@@ -14,9 +14,9 @@
    if(p.hasLauncher&&p.hasGame&&p.compatible&&!D.launcherPaired(p)&&!D.canBootstrap(p))
      return {html:'<h2>核对启动器设置</h2><p>已找到游戏和启动器。</p><p>请核对启动器设置，关闭启动器后重新检测。</p>'};
    if(!D.launcherPaired(p)&&!D.canBootstrap(p))
-     return {html:'<h2>试车环境</h2><p>普通模型替换只需 VISE。独立新增和贴图需要完整的 1.0.2.1 游戏目录。</p><p>创建独立车库时，请选择与游戏匹配的 VODKA 目录。</p>'};
+     return {html:'<h2>试车环境</h2><p>普通模型替换只需 VISE。独立新增和贴图需要完整的 1.0.2.1 游戏目录。</p><p>创建独立车库前，请先选择启动器或 VISE 目录。</p>'};
    if(!p.canIsolate&&!(p.isolated&&p.ready&&!p.locked)){
-     return {html:'<h2>试车环境</h2><p>请先选择与游戏匹配的便携版 VODKA，确认 VISE 和游戏资源齐全。</p>'};
+     return {html:'<h2>试车环境</h2><p>请检查游戏和 VISE 目录。</p>'};
    }
    let t;
    try{t=linked||await D.call('profile.trial')}catch(e){return {html:'<h2>试车环境</h2><p class="dw-warn">'+esc(e.message)+'</p>'}}
@@ -51,7 +51,7 @@
      ${save}<p id="dw-save-note"></p>
      ${warm}<p id="dw-warm-note"></p>
      ${!existing?'<p>'+localNote+(t.packages?packageNote(t):'')+'</p>':''}
-     ${blocked?`<p class="dw-warn">请先退出${p.running?'游戏':''}${p.running&&p.launcherOpen?'和':''}${p.launcherOpen?'VODKA 启动器':''}，再点「重新检测」。</p>`:''}
+     ${blocked?`<p class="dw-warn">请先退出${p.running?'游戏':''}${p.running&&p.launcherOpen?'和':''}${p.launcherOpen?esc(D.launcherName(p)):''}，再点「重新检测」。</p>`:''}
      ${btn('isolate',t.link?'关联来源并应用选择':existing?(p.isolated?'应用试车设置':'使用已有试车配置'):t.packages?'一键准备试车环境':'创建独立试车配置','folder-plus','primary wide',blocked)}
      ${blocked?btn('detect','重新检测','scan-line','wide'):''}`};
  }

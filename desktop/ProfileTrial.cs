@@ -85,7 +85,7 @@ namespace Workshop {
             var d=Scan(selected.pair.game,selected.pair.runner);
             Require(!selected.requiresSelection && selected.initialConfig==d.initialConfig,"试车配置已变更，请重新检测。");
             var t=new Trial{id=selected.id,packages=Setup.CanPrepare(d)};
-            Require((d.ready && d.portable) || t.packages,"请选择路径匹配的便携版 VODKA 和 VISE。");
+            Require((d.ready && d.portable) || t.packages,"请选择同一环境的启动器和 VISE。");
             if(d.isolated) {
                 Require(!d.locked && Same.Equals(Path.GetDirectoryName(d.pair.runner),Join(home,"drives"))
                     && d.pair.runner.EndsWith(".vi",StringComparison.OrdinalIgnoreCase),"仅支持工坊创建的独立试车配置。");
@@ -97,7 +97,7 @@ namespace Workshop {
                     Require(linked!=null && Get(linked,"source")=="" && Get(linked,"importRunner")=="" &&
                         ImportSource(t.source) && Separate(d,t.source) && SameBuild(d,t.source) &&
                         d.pair.Equal(Saved(home)) && CurrentPaths(home,d),
-                        "请选择与车库版本相同、指向同一游戏目录的原 VODKA 配置。");
+                        "请选择版本和游戏目录都匹配的原启动配置。");
                     t.link=true;
                 }
             } else {
@@ -146,7 +146,7 @@ namespace Workshop {
                 && Same.Equals(before.data,after.data) && Same.Equals(before.cache,after.cache) && before.save==after.save;
         }
         static void ApplyTrial(string home,JsonMap args) {
-            Require(!TrialBusy(),"请退出游戏并关闭 VODKA 启动器，再重新检测。");
+            Require(!TrialBusy(),"请先退出游戏和启动器，再重新检测。");
             var old=Offered;
             Require(old!=null && Get(args,"token")==old.token && Draft.id==old.id,"试车配置已变更，请重新检测。");
             var t=DescribeTrial(home,Draft,old.link?old.source:null);

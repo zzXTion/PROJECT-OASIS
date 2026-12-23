@@ -1,0 +1,38 @@
+选择启动器和车辆安装位置	Choose a launcher and vehicle folder
+组件只能安装到工坊正在创建的独立副本。	Components can only be installed in a new workshop copy.
+独立副本组件校验失败。	Component verification failed in the separate garage.
+请选择本机运行目录。	Choose a local runner folder.
+独立副本中已有不匹配的组件或设置，未覆盖。	The copy contains conflicting components or settings. Existing files were kept.
+请先退出使用此副本的游戏。	Exit the game using this copy first.
+独立副本的 VISE 加载目录未通过检查。	VISE folder checks failed in the separate garage.
+独立副本的 ViceHook 和 F4 菜单未通过检查。	ViceHook and F4 menu checks failed in the separate garage.
+选择启动器或运行程序目录	Select the launcher or runner folder
+请选择包含启动器和运行程序的本机目录。	Choose a local folder containing your launcher and runner.
+请保存游戏路径和启动设置，关闭启动器后重新检测。	Save the game path and launch settings, then close the launcher and scan again.
+无法识别此目录中的启动器。	The launcher in this folder was not recognised.
+无法识别版本，请核对启动器文件。	Version unavailable. Check the launcher files.
+请选择与游戏目录匹配的启动配置。	Select a launch profile for this game folder.
+缺少便携版启动配置。	The portable launcher settings are missing.
+请先选择已配置的便携环境和 VISE 0.9.0。	Select a configured portable installation and VISE 0.9.0.
+请先保存与游戏目录匹配的启动配置。	Save a launch profile for the game folder first.
+「GTA6 - 原有配置」直接打开原启动器。	GTA6 - Original profile opens your original launcher.
+请选择同一环境的启动器和 VISE。	Select the launcher and VISE from the same installation.
+请选择版本和游戏目录都匹配的原启动配置。	Select the original launch profile with a matching version and game folder.
+原生模组或菜单已停用，请检查启动器设置。	Native mods or the menu are disabled. Check your launcher settings.
+贴图插件找不到游戏目录。退出游戏和启动器后，从车库重新打开启动器以检查车辆贴图库。	The texture plugin cannot find the game folder. Close the game and launcher, then reopen the launcher from the garage to check the texture library.
+车库快捷方式会打开已选启动器，请在其中开始游戏。	The garage shortcut opens your selected launcher. Press Play there.
+独立车库会复制所选环境的运行文件，原目录保持不变。	A separate garage copies the selected runtime files and leaves the original folder intact.
+创建独立车库前，请先选择启动器或 VISE 目录。	Select your launcher or VISE folder before creating a separate garage.
+自定义录音需要已配置工坊菜单的独立车库和可用的启动器。	Custom recordings require a separate garage with the workshop menu and a linked launcher.
+自定义录音和运行观察需要已关联启动器并配有工坊 F4 菜单的独立车库。	Recordings and monitoring require a separate garage with a linked launcher and the workshop F4 menu.
+正在等待启动器打开。	Waiting for the launcher.
+请先关闭使用这套环境的游戏和启动器。	Close the game and launcher using this installation first.
+运行程序、配置或存档已改变，请重新检查。	The runner, settings or saves changed. Check again.
+请选择包含运行程序的 VISE 目录。	Choose the VISE folder containing the runner.
+磁盘空间不足或运行文件已改变。	Not enough disk space or the runtime files changed.
+没有找到可补齐的游戏设置。	No game settings are available to copy.
+这个启动器使用其他 VISE 目录，请重新运行一键配置。	This launcher uses a different VISE folder. Run Quick setup again.
+启动器中的游戏路径无效或不一致，请手动选择游戏目录。	The game paths in the launcher are invalid or inconsistent. Select the game folder manually.
+此启动器未经实机测试，请在游戏内确认车辆能否加载。	This launcher has not been tested on a real installation. Check that vehicles load in game.
+选择常用的启动器程序，自动查找对应的 VISE 和游戏目录。	Select your usual launcher to find its VISE and game folders automatically.
+请在 AmericasLauncher 中选择上方 VISE 目录对应的运行程序。	In AmericasLauncher, choose the runner that uses the VISE folder shown above.

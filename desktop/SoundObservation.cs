@@ -232,7 +232,7 @@ namespace Workshop {
     }
     static partial void PrepareObservation(string home,Report d,bool enable,ref Func<object> read){
       string root=d.pair.runner;
-      if(!enable||!DynamicMenu(root)||Vice.Inventory(d,Vice.Target(home,d))!="installed"){
+      if(!enable||!SessionMenuReady(home,d)){
         Observer.Publish(root,null);
         if(enable)read=()=>new {noMenu=true};
         return;

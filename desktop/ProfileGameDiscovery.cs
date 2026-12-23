@@ -33,6 +33,10 @@ namespace Workshop {
             var paths=near.Concat(KnownGames).Distinct(Same).ToList();
             string game="",source="";
             if(picked!="" && ValidGame(picked)){game=picked;source="manual";}
+            else if(d.gameSource=="conflict"){
+                d.gameChoices=paths.Select(p=>new GameChoice{game=p}).ToArray();
+                return d;
+            }
             else if(near.Length==1){game=near[0];source="nearby";}
             else if(saved!=null && ValidGame(saved.game) && (near.Length==0 || near.Contains(saved.game,Same))){
                 game=saved.game;source="saved";
