@@ -8,12 +8,14 @@
 </p>
 <p align="center"><strong>Mod Your Way.</strong></p>
 <p align="center">
-  <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip"><strong>Download for Windows x64 ↓</strong></a>
-  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/">Explore OASIS</a>
-  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/vehicles/">Open the web editor</a>
+  <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip"><strong>Download&nbsp;for&nbsp;Windows&nbsp;x64&nbsp;↓</strong></a>
+  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/">Explore&nbsp;OASIS</a>
+  &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/vehicles/">Open&nbsp;the&nbsp;web&nbsp;editor</a>
   &nbsp; · &nbsp; <a href="https://zzxtion.github.io/PROJECT-OASIS/guide/"><strong>Guide</strong></a>
-  &nbsp; · &nbsp; <a href="https://fluxer.gg/tcIoCmYG">Fluxer community</a>
-  &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest">Release notes</a>
+  &nbsp; · &nbsp; <a href="https://github.com/zzXTion/PROJECT-OASIS/releases/latest">Release&nbsp;notes</a>
+</p>
+<p align="center">
+  <a href="https://fluxer.gg/tcIoCmYG">Fluxer community</a>
 </p>
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
