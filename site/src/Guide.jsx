@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react'
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {saveLanguage,resolveLanguage} from './language.js'
 import {github,fluxer} from './links.js'
@@ -9,7 +9,6 @@ import './guide.css'
 
 const shots=import.meta.glob('../guide/images/*/*.jpg',{eager:true,query:'?url',import:'default'})
 const zip=github+'/releases/latest/download/PROJECT-OASIS-Windows-x64.zip'
-const sample=github+'/releases/download/v0.16.16/Tushek-AEON-E-0.16.16.oasis'
 const num=n=>String(n+1).padStart(2,'0')
 const tabs=['zh','en']
 const langFromUrl=()=>new URL(location.href).searchParams.get('lang')
@@ -57,7 +56,9 @@ function Spawn({t}){
     {[
       [t('按 F4 没反应','F4 does nothing'),t('先确认装的是哪套菜单。退出游戏和启动器，在「我的车库」检查 ViceHook 和 F4 菜单状态及实际按键。使用 VISE Menu 时按 Insert 或自定义键。','Check which menu is installed. Close the game and launcher. In My Garage, check ViceHook, the F4 menu and its assigned key. VISE Menu uses Insert or your assigned key.')],
       [t('能看到车名，却刷不出来','The car is listed but won’t spawn'),t('完整重启游戏，让车辆在启动时注册。在「我的车库」打开「运行日志」，核对本次启动器路径和注册结果。替换车要按原车型名查找。','Restart the game fully so it can register the vehicle at startup. Check the current launcher path and registration in the garage log. For a replacement, search by the original car’s name.')],
-      [t('旧 AEON 仍然是点状车灯','My old AEON still has dotted lights'),t('先保存自己的改动。用新版「编辑样车」确认连续灯面，按原 ID 重新生成、加入车库并重启游戏。程序升级会保留已安装的成品。','Save your edits first. In the new version, open Edit sample, select Continuous, rebuild with the original ID, add the car to the garage and restart the game. App updates preserve installed builds.')]
+      [t('修改后，游戏里还是旧效果','My changes don’t appear in game'),t('先打开最近保存的作品，确认修改还在。退出游戏，在 Windows 版重新生成并加入车库。更新独立车型时沿用原 ID，替换车则核对目标原车。到「我的车库」检查新成品已启用，再从同一套启动配置重新进游戏。只保存作品或升级工具会保留车库里的旧成品。','Reopen your latest project and check that it contains your edits. Close the game, rebuild in the Windows app and add the new build to the garage. Use the original ID for an add-on or check the target for a replacement. Confirm the build is enabled in My Garage and relaunch with the same setup. Saving a project or updating the app leaves the installed build unchanged.')],
+      [t('刷出的是另一辆车','The wrong car appears'),t('回到「完成」核对车型 ID 和交付方式。两辆独立车共用 ID 时，后入库的成品会更新同一项。想保留两个版本，给其中一个换新 ID，再生成、入库并重启。替换车则从原车名进入。','Check the ID and delivery option in Finish. Two add-ons with the same ID update the same entry. To keep both versions, assign a different ID to one, rebuild, install and restart. For a replacement, spawn the original vehicle.')],
+      [t('换启动器后进度不对','My progress changed after switching launchers'),t('先退出游戏，备份现有存档。核对「我的车库」中的启动器和游戏目录。更换 VODKA 版本时，回「一键配置」查看可继承进度的来源与时间，确认是自己的存档再复制。复制完成后，两个车库会各自保存。','Exit the game and back up the current saves. Check the launcher and game directory in My Garage. When switching VODKA versions, open Quick setup and verify the source and timestamp before copying progress. Each garage keeps its own saves after that copy.')]
     ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
   </>
 }
@@ -67,26 +68,41 @@ function Guide(){
   const [active,setActive]=useState(0)
   const [image,show]=useState(null)
   const nav=useRef(null)
+  const readingPosition=useRef(null)
   const t=(zh,en)=>lang==='zh'?zh:en
   const editLink={href:'../vehicles/',target:'_blank',rel:'noopener',onClick:()=>{if(tabs.includes(langFromUrl()))saveLanguage(window,lang)}}
+  function switchText(value){
+    if(lang===value)return
+    // The two translations can have very different heights on a phone.
+    const anchor=[...document.querySelectorAll('article .kicker,article h2,article h3,.instructions li,figure,.route,details')]
+      .find(node=>node.getBoundingClientRect().bottom>140)
+    if(anchor&&document.querySelector('article').getBoundingClientRect().top<=140)
+      readingPosition.current={anchor,top:anchor.getBoundingClientRect().top}
+    setLang(value)
+  }
   function select(value){
     if(lang===value)return
     const uri=new URL(location.href)
     uri.searchParams.set('lang',value)
     history.replaceState(null,'',uri)
     saveLanguage(window,value)
-    setLang(value)
+    switchText(value)
   }
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     document.documentElement.lang=t('zh-CN','en')
     document.title=t('车辆图文教程','Vehicle guide')+' · PROJECT OASIS'
     document.querySelector('meta[name="description"]').content=t('从第一辆 GLB 到游戏内刷车，用 AEON E 逐步练习车辆工坊。','Learn how to import, tune, build and spawn a car with the AEON E sample in PROJECT OASIS.')
+    if(readingPosition.current){
+      const {anchor,top}=readingPosition.current
+      window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'})
+      readingPosition.current=null
+    }
   },[lang])
   useEffect(()=>{
     const sections=chapters.map(c=>document.getElementById(c.id))
     const track=()=>setActive(Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<Math.min(innerHeight*.42,200))))
     const onLanguage=()=>setLang(currentLang())
-    const open=()=>sections.find(s=>'#'+s.id===location.hash)?.scrollIntoView()
+    const open=()=>document.getElementById(location.hash.slice(1)==='fit'?'parts':location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
     open();track()
     window.addEventListener('scroll',track,{passive:true})
     window.addEventListener('resize',track)
@@ -95,6 +111,11 @@ function Guide(){
   },[])
   useEffect(()=>{
     const el=nav.current.querySelector('[aria-current]')
+    const stack=nav.current.parentElement
+    if(el&&stack.scrollHeight>stack.clientHeight){
+      const y=el.getBoundingClientRect().top-stack.getBoundingClientRect().top
+      if(y<0||y+el.offsetHeight>stack.clientHeight)stack.scrollTop+=y-stack.clientHeight/3
+    }
     if(el&&nav.current.scrollWidth>nav.current.clientWidth)
       nav.current.scrollLeft=el.offsetLeft-(nav.current.offsetWidth-el.offsetWidth)/2
   },[active,lang])
@@ -112,8 +133,8 @@ function Guide(){
         <div className="copy">
           <div className="eyebrow"><Book/> {t('车辆工坊  /  图文教程','Vehicle workshop  /  Field guide')}</div>
           <h1>{t('把你的车','Take your car')}<br/>{t('开进游戏','into the game')}<span>.</span></h1>
-          <p>{t('用 AEON E 跑一遍完整流程。从导入模型、调整车门和灯光，到在游戏里刷出第一辆车。','Follow the AEON E from a GLB file to your first drive. Fit the doors, tune the lights and spawn your car in game.')}</p>
-          <div className="actions"><a className="start" href="#import">{t('开始制作','Start the guide')} <ArrowRight/></a><a className="line" href={sample}>{t('下载样车工程','Get the sample')} ↓</a></div>
+          <p>{t('用内置的 AEON E 练手，或导入自己的模型。按工坊左栏顺序调好九项设置，再生成、入库，进游戏试车。','Start with the built-in AEON E or import your own model. Work through the nine editor tools, build the car and take it for a drive.')}</p>
+          <div className="actions"><a className="start" href="#import">{t('开始制作','Start the guide')} <ArrowRight/></a></div>
         </div>
         <div className="credit">2025 TUSHEK AEON E <span>/</span> DDIAZ DESIGN</div>
       </div></div>
@@ -129,16 +150,19 @@ function Guide(){
           </div>
         </div></aside>
         <article>
-          {chapters.map(({id,stage,heading,panels,note},i)=>
+          {chapters.map(({id,stage,short,heading,panels,note},i)=>
             <section id={id} key={id}>
-              <div className="kicker"><span>{num(i)} / 06</span> {t(...stages[stage])}</div>
+              <div className="kicker"><span>{num(i)} / {chapters.length}</span> {t(...short)} · {t(...stages[stage])}</div>
               <h2>{t(...heading)}</h2>
               {id==='import'&&<a {...editLink} className="inline">{t('打开网页版跟着做','Follow along in the web editor')} <ArrowUpRight/></a>}
               {id==='garage'&&<a href={zip} className="inline">{t('下载 Windows x64 完整包','Download for Windows x64')} ↓</a>}
-              {panels.map(([name,sub,body,caption])=>{
+              {id==='lights'&&<div className="subnav">{panels.map(({name,sub})=>
+                <a key={name} href={'#tool-'+name}>{t(...sub)}</a>)}</div>}
+              {panels.map(({name,sub,steps,caption})=>{
                 const url=shots['../guide/images/'+lang+'/'+name+'.jpg']
-                return <div key={name} className="panel">
-                  <h3>{t(...sub)}</h3><p>{t(...body)}</p>
+                return <div key={name} className="panel" id={'tool-'+name}>
+                  {panels.length>1&&<h3>{t(...sub)}</h3>}
+                  <ol className="instructions">{steps.map((pair,n)=><li key={n}>{t(...pair)}</li>)}</ol>
                   <figure>
                     <button onClick={()=>show({url,caption:t(...sub)})} aria-label={t('放大查看','Enlarge')+' · '+t(...sub)}>
                       <img loading={i?'lazy':'eager'} src={url} width={name==='garage'?1434:name==='add'?1800:stage==='web'?1440:1776}
