@@ -13,7 +13,7 @@ const CAR='e59aa857',SPEC='78814510',PRESET='fc1c7000',VARIANT='51019114',PART='
 const key=name=>parseInt(V.metaKey(name),16),hash=name=>BigInt('0x'+V.hashId(name));
 // Built-in vehicle effect sets. The last key is shared by Comet7, Emerus
 // and Thrax on this game build. Selection does not force a backfire event.
-const vfxSets=Object.freeze({standard:key('vfxvehicleinfo_car'),sports:key('vfxvehicleinfo_car_sports'),performance:0x4b107d74,
+const vfxSets=Object.freeze({...require('./stock-power.cjs').vfxSets,standard:key('vfxvehicleinfo_car'),sports:key('vfxvehicleinfo_car_sports'),performance:0x4b107d74,
   electric:0x7803df94}); // native electric passenger cars, 1.0.2.1
 function effectKey(choice='sports'){
   assert(typeof choice==='string'&&Object.hasOwn(vfxSets,choice),'invalid exhaust effect set');

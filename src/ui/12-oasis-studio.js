@@ -184,6 +184,21 @@
    const handling=el('brake').closest('details');handling.append(field('massKg'));
    power.append(el('motor-bar'),el('power-panel'),handling);
    controls=V.ui.oasisControls?.({el,power:ctx.power,change,locked,get});
+   const stock=V.ui.stockPower?.(ctx);
+   // A disabled fieldset keeps hidden manual inputs out of form validation
+   // without changing individual disabled states or losing manual values.
+   const manual=document.createElement('fieldset');
+   manual.hidden=manual.disabled=true;
+   function syncStock(){
+     if(!stock)return;
+     stock.sync();
+     if(ctx.getStock()){
+       if(!manual.parentNode){
+         el('motor-bar').before(manual);
+         manual.append(el('motor-bar'),el('fire'),el('quick-tune'),el('power-panel'),handling);
+       }
+     }else if(manual.parentNode)manual.replaceWith(...manual.children);
+   }
    const bench=V.ui.driveBench?.({...ctx,main});
    direct=V.ui.oasisDirect?.({...ctx,root:host,panels,source:ctx.sourceState,view});
    if(!direct){el('doors').open=true;panels.cabin.append(el('pick'),el('anchors'))}
@@ -272,7 +287,7 @@
      const built=result?.summary?.layers?.base;
      stats.textContent=built?t('已生成 '+built.physics.slots+' 个碰撞体、'+built.damageCells+' 个车损单元。实际变形与维修需要进游戏确认。',built.physics.slots+' colliders and '+built.damageCells+' damage cells built. Verify damage and repairs in game.'):t('生成后，这里会显示碰撞体和车损单元的数量。','Build to see collider and damage cell counts here.');
      checkpoint.textContent=g?t('已整理 '+g.groups.length+' 组零件。生成只做离线检查。',g.groups.length+' groups. Build checks run offline.'):t('生成时会先自动整理车门和方向盘，保留已设门轴和手动绑定。','Build will group the doors and steering wheel, keeping your hinges and manual assignments.');
-     size();controls?.sync();look.sync();if(current==='power')bench?.sync();
+     size();controls?.sync();syncStock();look.sync();if(current==='power')bench?.sync();
    }
    function go(key,option){
      if(locked()||disposed||!panels[key])return;

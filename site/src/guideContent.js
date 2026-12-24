@@ -96,13 +96,13 @@ export const chapters=[
     ],['图中选中的是左近光的第 43 个光源。光源位置决定灯面哪里发亮。要调整照在路面上的光束方向，请改「外偏角」和「俯仰角」。',
        'The example shows point 43 on the left low beam. Source positions control where the lens lights up. To aim the beam on the road, adjust Spread and Pitch.']),
     panel('exhaust',['排气','Exhaust'],[
-      ['切到「排气」。图中电动车用「关闭」。燃油车可先试「自动」，再按实际管口数选 1、2 或 4 个。',
-       'Open Exhaust. The electric sample uses Off. For a combustion engine, try Auto first, or set Outlet count to 1, 2 or 4 to match the actual pipes.'],
-      ['在「当前排气口」选择要调的管口，点「在车上点选」对准出口中心。对称双出时，摆好第一个再用「镜像添加」。',
-       'Choose a pipe under Selected outlet and use Pick on model to mark the centre of the pipe opening. For a symmetrical pair, position the first outlet before using Mirror.'],
-      ['切换侧面和车尾，调整喷射方向与俯仰，让箭头顺着管口指向车外。展开「精确输入」微调时，坐标单位是毫米。',
-       'Compare side and rear views. Adjust Exhaust aim and Exhaust pitch so the arrow points out of the pipe. Precise values use millimetres for position.']
-    ],['箭头不应穿过后杠或车牌。准备设置回火时，先确认这里有可用的排气口。','Keep the arrow clear of the bumper and plate. Check that an outlet exists before setting up backfire.']),
+      ['纯电车会隐藏「排气」。想跟着图练习，先保存 AEON E 的纯电版，到「性能 → 手动调教」选「燃油车」，再回「灯光、排气与车牌 → 排气」。',
+       'Electric mode hides Exhaust. To follow the example, save the electric AEON E, select Combustion in Power → Manual, then return to Lights, exhaust & plates → Exhaust.'],
+      ['先试「自动」，或按实际管口数选 1、2 或 4。图中用两个排气口示范定位。在「当前排气口」选中一个，点「在车上点选」对准出口中心。也可以从单个管口开始，用「镜像添加」生成对称的另一个。',
+       'Try Auto or select 1, 2 or 4 to match your pipes. This example uses two outlets. Pick a pipe under Selected outlet and use Pick on model to mark its centre. For a symmetrical pair, you can also start with one outlet and use Mirror.'],
+      ['切换侧面和车尾，调整「喷射方向」与「喷射俯仰」，让箭头指向车外并避开后杠和车牌。展开「精确输入」可按毫米微调位置。',
+       'Compare side and rear views. Adjust Exhaust aim and Exhaust pitch so each arrow points outwards and clears the bumper and plate. Open Precise values to adjust positions in millimetres.']
+    ],['从 1.0.2 起，工坊会按管口位置生成排气骨架。橙色标记是当前选中的管口。要设置回火，请至少保留一个排气口。','From 1.0.2, OASIS builds the exhaust rig from the outlet positions. The selected outlet is orange. Keep at least one outlet for backfire.']),
     panel('plates',['车牌','Plates'],[
       ['分别检查前牌和后牌。保留原模型的牌面选「沿用模型」，需要游戏生成的牌面选「游戏车牌」，无需车牌的一侧选「不安装」。',
        'Check Front and Rear separately. Choose Source plate to keep the model’s plate, Game plate to place a game-generated plate, or Off to leave that end clear.'],
@@ -124,19 +124,57 @@ export const chapters=[
        'Align the Steering pivot with the centre of the steering wheel. If the wheel stays still, check its binding in Parts. Check both rear seats on four-seat cars.']
     ],['角色切换用于比较坐高。进游戏上下车一次，确认头部、手臂和车顶的实际间距。','The character selector compares seated heights. In game, get in and out and check the actual clearance around the head and arms.'])
   ]),
-  chapter('power',['性能','Power'],['先试车，再调换挡节奏','Try a launch and tune the shifts'],[
-    panel('power',['选动力类型和声浪','Choose a powertrain and sound'],[
-      ['在「性能」选「燃油车」或「纯电车」。用 AEON E 试纯电模式时，选 Neon 或 Raiden 电机音色。纯电使用单挡，隐藏换挡、回火和涡轮设置。',
-       'In Power, choose Combustion or Electric. For an electric AEON E, pick the Neon or Raiden motor sound. Electric uses one forward gear and hides shift, backfire and turbo controls.'],
-      ['在左侧「模拟试车」按住油门，观察车速和转速，再松开油门并按住刹车。也可以用 W / S、↑ / ↓ 或手柄 RT / LT。每组前一个键加速，后一个键制动。',
-       'In Test drive on the left, hold the accelerator and watch speed and rpm. Release it and hold the brake. You can also accelerate with W, ↑ or RT and brake with S, ↓ or LT.'],
-      ['切到燃油车，打开「换挡调校」。工坊把全油门升挡比例写入独立新增车辆。曲线末点为 7500 rpm、升挡比例为 90% 时，估算升挡点为 6750 rpm。降挡目标转速仅用于模拟。',
-       'For a combustion car, open Shift tuning. The add-on uses your full-throttle upshift ratio. If the torque curve ends at 7,500 rpm, a 90% ratio gives an estimated upshift at 6,750 rpm. Downshift rpm affects only the simulation.'],
-      ['试着只改升挡比例，比较全油门起步时一挡升二挡的车速。变速箱最高速度和升降挡延迟也会写入游戏。沿用原 ID 重新生成并「独立新增」，在同一路段复测。替换会沿用目标车的操控。',
-       'Change only the ratio and compare your first shift on a full-throttle launch. Gearbox maximum speed and shift delays also carry over to the game. Rebuild with the same ID, choose Add new and repeat the run. Replace keeps the original handling.'],
-      ['Windows 版选好原车声浪后，点「试听原车」。工坊从本机 1.0.2.1 游戏读取支持的燃油引擎片段或 Neon、Raiden 的电机辅助录音。首次使用需同意从 PyPI 下载 imageio-ffmpeg 0.6.0（31.2 MB），仅供本机试听，缓存约占 88 MB。',
-       'On Windows, select a stock sound and choose Listen to car. OASIS reads supported engine clips and Neon and Raiden motor samples from your local 1.0.2.1 game. First use asks you to approve a 31.2 MB download of imageio-ffmpeg 0.6.0 from PyPI. It uses about 88 MB of cache for local playback only.']
-    ],['片段随转速变化。网页版或暂不支持的车型可导入匀速 WAV / MP3 录音，音高和音量随转速变化。录音不随作品导出。完整动态混音请进游戏听。','The clip follows rpm. On the web or for unsupported cars, import a steady WAV or MP3 recording. Pitch and volume track rpm. Exported projects exclude recordings. Listen in game for the full mix.'])
+  chapter('power',['性能','Power'],['手动调教，或套用原车参数','Tune by hand or use a stock setup'],[
+    panel('power',['试车与声浪','Test drive & audio'],[
+      ['打开「性能 → 手动调教」。先保留 AEON E 的「纯电车」设置，在「原生声浪」里选 Neon 或 Raiden。纯电车用单挡，回火、涡轮和换挡调校会隐藏。',
+       'Open Power → Manual. Keep the AEON E on Electric and choose Neon or Raiden under Engine audio. The EV uses one gear and hides exhaust flames, turbo and shift tuning.'],
+      ['在「模拟试车」按住油门，看车速和转速曲线怎么变。松开油门滑行，再踩刹车。用 W、↑ 或手柄 RT 加速，用 S、↓ 或 LT 制动。',
+       'In Test drive, hold Throttle and watch speed and RPM rise. Release it to coast, then brake. Accelerate with W, ↑ or RT on a controller. Brake with S, ↓ or LT.'],
+      ['Windows 版点「试听原车」，可从本机 1.0.2.1 游戏中读取支持的引擎或电机片段。首次使用会询问是否从 PyPI 下载 31.2 MB 的 imageio-ffmpeg 0.6.0，本地缓存约占 88 MB。',
+       'On Windows, Listen to car reads supported engine or motor clips from your local 1.0.2.1 game files. On first use, OASIS asks to download imageio-ffmpeg 0.6.0 from PyPI (31.2 MB). Its local cache uses about 88 MB.'],
+      ['网页版或暂不支持的车型可点「导入录音」，选择一段转速稳定的 WAV 或 MP3。试听时音高和音量随转速变化，录音不会随作品导出。',
+       'On the web or for an unsupported car, choose Load audio and pick a WAV or MP3 recorded at steady RPM. Pitch and volume follow the simulated RPM. The recording stays out of the exported project.']
+    ],['图中的 D 表示单挡电驱。试车台用于比较不同设置下的加速和换挡，实际驾驶感受和完整声浪请进游戏确认。','The D on the right shows the single-speed electric drive. Use the bench to compare launches and shifts. Check the handling and full audio mix in game.']),
+    panel('flame',['回火火焰','Exhaust flames'],[
+      ['从 1.0.2 起，新建独立燃油车默认使用「运动原色」火焰和「高性能」特效组。用样车练习时，先保存纯电版，再切到「手动调教 → 燃油车」。图中用的是「赛道」预设和 Thrax 声浪。',
+       'In 1.0.2 and later, new combustion add-ons start with Sport flames and the Performance VFX set. To try this on the sample, save the electric version first, then choose Manual → Combustion. The example uses the Track preset and Thrax audio.'],
+      ['到「灯光、排气与车牌 → 排气」确认至少有一个排气口，再回「性能」。没有排气口时，生成器会跳过「运动原色」。选择彩色火焰时，需要先补上排气口才能生成。',
+       'Check for at least one outlet in Lights, exhaust & plates → Exhaust, then return to Power. With no outlet, the builder skips Sport flames. If you choose a custom colour, you must add an outlet before building.'],
+      ['点「回火火焰」下方的当前组合，展开「动力、回火与传动细调」。想保留原生侧焰就选「运动原色」。想换颜色可选蓝、红或白。先只改颜色，保留「原生车辆特效组」方便比较。',
+       'Click the current combination under Exhaust flame to open Engine, exhaust and transmission. Choose Sport to keep the extra side flame, or try Blue, Red or White. Leave Vehicle VFX set unchanged so you can compare colours.']
+    ],['图中选了蓝色火焰，特效组仍为「高性能」。更换特效组也会影响车辆的其他特效。','Here the flame is Blue and the VFX set is still Performance. Changing the VFX set also affects other vehicle effects.']),
+    panel('recommend',['恢复推荐组合','Flame defaults'],[
+      ['打开旧作品时，工坊会保留原来的火焰和特效组。要改用新车的默认组合，在「性能 → 回火火焰」点「应用推荐」。声浪和动力调校保持原样。',
+       'Older projects keep their flame and VFX choices. To use the new defaults, choose Power → Exhaust flame → Use recommended. This keeps your engine audio and power settings.'],
+      ['看到「运动原色 · 高性能」和「已用推荐」后，保存作品。更新已安装的独立车时，退出游戏，沿用原车型 ID 重新生成并加入车库，再启动游戏试车。',
+       'Look for Sport · Performance and the Recommended label, then save the project. To update an installed add-on, close the game, rebuild with the same vehicle ID, add the build to your garage and restart the game.']
+    ],['图中仍是「蓝色 · 高性能」，右侧按钮可恢复推荐组合。游戏决定回火的触发时机，请进游戏确认火焰效果。','The button beside Blue · Performance restores the recommended pair. The game decides when flames appear. Check the result in game.']),
+    panel('shift',['换挡调校','Shift tuning'],[
+      ['在「手动调教」下选择多挡燃油车，打开「模拟试车 → 换挡调校」。图中全油门升挡设为 6750 rpm，扭矩曲线末点为 9000 rpm，工坊写入的升挡比例就是 75%。变速箱最高速度和升降挡延迟也会写入车辆。',
+       'In Manual, choose a combustion setup with multiple gears. Open Test drive → Shift tuning. OASIS saves the full-throttle upshift as a fraction of the final RPM on the torque curve. With a 9,000 rpm endpoint, 6,750 rpm gives 75%. Gearbox max speed and both shift delays also carry over to the car.'],
+      ['「试车台 · 模拟降挡 (rpm)」只随作品保存。填入 2100，升到二挡以上，松油或轻刹，观察何时降挡。生成车辆时会排除这项模拟设置。',
+       'Set Preview · Downshift RPM to 2,100. Reach second gear or higher and coast or brake gently to see when the bench shifts down. OASIS saves this setting in the project and leaves it out of the vehicle build.'],
+      ['从 1.0.2 起，「游戏 · 降挡候选值（实验）」提供低值 0.34、默认 0.53、高值 0.70，也可输入区间内的数值。候选值会写入车辆，试车台表现保持不变。每次只改这一项，重新生成并入库，在游戏里用同一路段比较。',
+       'Game · Downshift candidate (experimental) was added in 1.0.2. Pick Low 0.34, Stock 0.53 or High 0.70, or enter a value in that range. OASIS writes it to the car and leaves the bench unchanged. Vary only this value, rebuild and reinstall, then compare runs on the same road in game.'],
+      ['不指定候选值时，新车使用 0.53。沿用同一 ID 更新手动调教的燃油车时，工坊会保留旧值。要单独重置这一项，请明确点「默认 0.53」。',
+       'If you leave the candidate unset, a new car uses 0.53. Updating a manually tuned combustion car with the same ID keeps its stored value. Choose Stock 0.53 explicitly to reset just this field.']
+    ],['降挡候选值是实验性参数。图中的 0.70 会写入车辆，与试车台的 2100 rpm 互不联动。它如何影响游戏中的降挡、能否换算成转速，目前都没有定论。','The 2,100 rpm preview and the 0.70 candidate are independent. The candidate is experimental. Its effect on downshifts and any conversion to RPM remain unverified.']),
+    panel('stock',['套用原车','Use stock car'],[
+      ['从 1.0.3 起，打开「性能 → 套用原车」，就能从 170 款四轮陆地载具中选择。可按类别筛选，也可输入车型名或 ID。试着搜索 thrax，选择 Truffade Thrax。',
+       'In 1.0.3 or later, open Power → Use stock car to browse 170 four-wheel land vehicles. Filter by class or search by name or ID. Try typing thrax and select Truffade Thrax.'],
+      ['先看右侧的驱动方式、挡位和车重。预览时左侧试车台仍用当前设置。图中「变速箱最高速度原值」显示的是游戏参数 90.3，模拟车速请看左侧的 km/h 读数。',
+       'Check the drivetrain, gear count and mass on the right. The bench still uses your current setup. Gearbox max (raw) shows the game parameter 90.3. Read the simulated speed in km/h on the left.'],
+      ['「随原车声浪」默认勾选。动力类型兼容时，可以取消勾选，保留手动选择的声浪。类型不匹配时，工坊会自动勾选。确认后点「应用参数」。',
+       'Use stock sound is on by default. If the powertrains are compatible, clear it to keep your manual audio choice. Otherwise, OASIS keeps the box checked. Select Apply settings to activate the setup.']
+    ],['预览中的 Thrax 为四驱、7 挡、1960 kg。此时「手动调教」仍然高亮，点「应用参数」才会切换。','The Thrax preview shows AWD, seven gears and 1,960 kg. The highlighted Apply settings button means the change is still pending.']),
+    panel('applied',['确认与切换','Switch setups'],[
+      ['右侧出现「当前 · Truffade Thrax」后，再踩油门比较起步和换挡。独立车沿用原车的扭矩曲线、齿比、车重、悬挂和操控，保留自己的车型 ID、车身和轮位。',
+       'Once Active · Truffade Thrax appears, try another launch and compare shifts. The add-on inherits the stock torque curve, gearing, mass, suspension and handling. It keeps its own ID, body and wheel positions.'],
+      ['要换一辆原车，点「更换」，选车后再次「应用参数」。原车模式按所选车的特效组处理回火。要自己改火焰或换挡，切回「手动调教」即可恢复先前的手动设置。',
+       'To try another car, choose Change, pick a model and apply its settings. Stock mode uses that car’s effects for backfire. Switch to Manual to recover your previous tuning and edit flames or shifts again.'],
+      ['在原车模式下点「保存作品」，可一并保存原车选择和手动调校。要保留这套操控，生成后选「独立新增」。如果选「替换原车」，游戏仍使用替换目标的操控。',
+       'Choose Save project while the stock setup is active to keep both the stock selection and your manual tuning. Build and choose Add new to keep the selected handling. Replace keeps the handling of the vehicle you replace.']
+    ],['右侧显示当前原车，顶部仍是 AEON E。峰值功率、试车台车速和转速均为估算。含原车参数的车库请用 1.0.3 或更高版本管理。','The active setup is on the right and the project still says AEON E. Peak power, bench speed and RPM are estimates. Manage garages that use stock setups with 1.0.3 or later.'])
   ]),
   chapter('physics',['物理','Physics'],['对照车身检查碰撞和车损','Check collision and damage against the body'],[
     panel('physics',['碰撞精度和检查说明','Collision detail and checks'],[
@@ -184,7 +222,7 @@ export const chapters=[
        'For cars with custom textures, OASIS checks the original vehicle texture pool (about 186 MiB) or the extended one (about 197 MiB) automatically. If verification fails, check the ttdb_vehicles.ttpf path in the message and the game folder selected in My Garage. Keep your existing game files.'],
       ['点「将成品加入车库」。如果已选择自动入库，等待完成提示。先确认成品已加入，再关闭编辑器。',
        'Choose Add this build to garage. If automatic installation is selected, wait for confirmation. Check that the build was added before closing the editor.']
-    ],['升级工具会保留车库中的成品。要让已安装的独立车采用新版灯光，请先保存改动并退出游戏，沿用原 ID 重新生成、入库，再启动游戏。想保留两版对照时，给新车换一个 ID。','Updating the app keeps your installed cars. To apply the new lighting to an add-on, save your edits, close the game, rebuild with the same ID and add the car to the garage again. Restart the game. Use a different ID to keep both versions.']),
+    ],['升级工坊会保留已安装的成品。要更新灯光、回火或动力，先保存作品并退出游戏，沿用原 ID 重新生成、入库，再启动游戏。想保留两版对照时，给新车换一个 ID。','Updating OASIS keeps your installed cars. To update lights, flames or power, save your edits, close the game, rebuild with the same ID and add the car to the garage again. Restart the game. Use a different ID to keep both versions.']),
     panel('garage',['核对启用状态，再打开启动器','Confirm the car is enabled before launch'],[
       ['打开「我的车库」，对照刚才的名称、车型 ID 和「已启用」状态。如果同名车有好几辆，以 ID 为准。',
        'Open My Garage. Match the name and ID and look for Enabled. Use the ID to distinguish cars with the same display name.'],

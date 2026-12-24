@@ -6,6 +6,7 @@ const V=require('./workshop.cjs'),C=V.compiler;
 const plateEngine=require('./plates.cjs');
 const MAX=16,axes=[0,1,2],rear=[0,-1,0];
 const emitter=/^(?:mod_)?exhaust(?:_\d+)?$/;
+const branchNames=['exhaust_midsec_engineRev','exhaust_midsec_mesh','exhaust_pipe_break','exhaust_tip_lr','mod_attach_exhaust_lr'];
 const named=p=>/exhaust|tail[ _.-]?pipe|muffler|auspuff|排气|尾喉|尾管|消音器/i.test([p.name,p.material,p.member].join(' '));
 const vec=p=>Array.isArray(p)&&p.length===3&&Array.from(p).every(Number.isFinite);
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
@@ -329,12 +330,43 @@ function resolve(m,override,{src={},point,extraJoints={}}={}){
   return recheck({mode,items,...diagnostics,...(extra.length?{extra}:{}),
     ...(mode!=='legacy'&&items.length>10?{modifierSockets:true}:{})},m.parts,m.plates);
 }
-function append(bone,report){
+// The pivots follow the selected outlets and the vehicle envelope. Socket
+// poses remain in world space until the normal rig writer makes them local.
+function pivots(items,bounds){
+  const mid=axes.map(k=>(bounds[k]+bounds[k+3])/2);
+  const pipe=axes.map(k=>{
+    const reach=Math.min(.35,.07*(bounds[k+3]-bounds[k]));
+    const target=items.reduce((sum,p)=>sum+p.position[k]-reach*p.direction[k],0)/items.length;
+    return Math.max(bounds[k],Math.min(bounds[k+3],target));
+  });
+  return {mid,pipe};
+}
+function append(bone,report,bounds){
+  const [root,mesh,joint,tip,mount]=branchNames;
+  const chain=report.items.length&&report.mode!=='legacy'&&bounds;
+  if(chain){
+    const {mid,pipe}=report.rig=pivots(report.items,bounds);
+    bone(root,mid,'chassis');
+    bone(mesh,mid,root);
+    bone(joint,pipe,root);
+  }
   for(const {name,position,direction:[x,y,z]} of report.items){
     const angle=[Math.atan2(x,-y),Math.atan2(z,Math.hypot(x,y))].map(r=>r*180/Math.PI);
     const rotation=C.hinges.math.quat(C.mounts.orientation(angle,position));
-    bone(name,position,'chassis',{rotation});
+    bone(name,position,chain?joint:'chassis',{rotation});
   }
+  if(chain){
+    bone(tip,report.rig.pipe,joint);
+    bone(mount,report.rig.pipe,joint);
+  }
+}
+// Intermediate joints are owned by the generator. Do not allow arbitrary
+// bones, links or subtrees to attach to this branch via imported settings.
+function checkBindings(spec){
+  const reserved=name=>branchNames.some(b=>b.toLowerCase()===String(name).toLowerCase());
+  for(const [name,joint] of Object.entries(spec.extraJoints||{}))
+    assert(!reserved(name)&&!reserved(joint?.parent),'invalid exhaust hierarchy');
+  for(const link of Object.values(spec.bindings||{}))assert(!reserved(link),'invalid exhaust binding');
 }
 // Simplifying a panel may close a hole. Probe every emitted draw level
 // with its own decoded indices and the final socket and plate frames.
@@ -371,9 +403,21 @@ function verify(buffer,report,layout){
   assert(names.size===joints.length&&names.size===report.items.length+(report.extra?.length??0)&&names.size<=MAX&&
     joints.every(b=>names.has(b.name))&&(report.mode==='legacy'||report.items.every((p,i)=>p.name===expected(i))),
     '排气口数量或关节名称不一致。');
+  let parent=0;
+  if(report.rig){
+    const {mid,pipe}=report.rig,[root,mesh,joint,tip,mount]=branchNames;
+    const head=rig.bones.find(b=>b.name===root);
+    assert(head&&head.parent===0&&report.items.length&&!report.extra&&vec(mid)&&vec(pipe),'invalid exhaust hierarchy');
+    const branch=rig.bones.slice(head.index,head.end),jointIndex=head.index+2;
+    assert.deepEqual(branch.map(b=>b.name),[root,mesh,joint,...report.items.map(p=>p.name),tip,mount]);
+    assert.deepEqual(branch.map(b=>b.parent),[0,head.index,head.index,...Array(report.items.length+2).fill(jointIndex)]);
+    for(const b of [branch[0],branch[1],branch[2],branch.at(-2),branch.at(-1)])
+      assert(near(b.world.slice(12,15),b.index<jointIndex?mid:pipe,.00002),'invalid exhaust pivot');
+    parent=jointIndex;
+  }
   for(const {name,position,direction} of report.items){
     const b=joints.find(x=>x.name===name);
-    assert(b?.parent===0&&near(b.world.slice(12,15),position,.00002)&&near(C.mounts.direction(b.world),direction,.00002),
+    assert(b?.parent===parent&&near(b.world.slice(12,15),position,.00002)&&near(C.mounts.direction(b.world),direction,.00002),
       '排气口位置或方向回读不一致 '+name);
   }
   return {count:joints.length,blocked:report.items.filter(o=>o.blocked).length,
@@ -405,4 +449,4 @@ function reductionParts(parts,report){
     return mask?{...part,outletEdge:mask}:part;
   });
 }
-module.exports={MAX,detect,resolve,append,verify,recheck,blocked,blockedByPlate,reductionParts};
+module.exports={MAX,detect,resolve,append,verify,recheck,blocked,blockedByPlate,reductionParts,checkBindings};

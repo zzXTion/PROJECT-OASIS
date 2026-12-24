@@ -54,7 +54,11 @@
       '<div id="nv-quick-bias">'+range('frontShare',t('动力分配','Power split'),t('偏后','Rear'),t('偏前','Front'),1,99)+'</div>'+
       '<p id="nv-quick-note"></p>'+terms.map(([key,title,min,max])=>range(key,title,min,max,0,100,.1)).join('')+
       button('height-reset',t('恢复原车高','Reset ride height'));
-    el('power-panel').before(quick);
+    const fire=document.createElement('section');
+    fire.id='nv-fire';
+    fire.innerHTML='<div><strong>'+t('回火火焰','Exhaust flame')+'</strong>'+
+      button('fire-options',t('调整','Edit'))+'</div>'+button('fire-recommended',t('应用推荐','Use recommended'));
+    el('power-panel').before(fire,quick);
     el('power-panel').querySelector('summary').textContent=t('声浪、回火与动力细调','Audio, exhaust and powertrain');
     const expert=el('brake').closest('details');
     if(expert)expert.querySelector('summary').textContent=t('车重与操控细调','Weight and handling');
@@ -62,6 +66,17 @@
     const n=k=>el(k).valueAsNumber;
     function sync(){
       const ev=power.isEV();
+      fire.hidden=ev;
+      if(!ev){
+        const recommended=Object.entries(power.recommendedExhaust).every(([k,v])=>el(k).value===v);
+        const label=el('exhaustEffect').selectedOptions[0].text;
+        const group=el('exhaustVfx').selectedOptions[0].text.split(' · ')[0];
+        el('fire-options').textContent=label+' · '+group+' ›';
+        el('fire-options').title=t('打开回火与特效设置','Edit flame and vehicle effects');
+        el('fire-recommended').disabled=recommended;
+        el('fire-recommended').textContent=recommended?t('已用推荐','Recommended'):t('应用推荐','Use recommended');
+        el('fire-recommended').title=t('运动原色与高性能特效组，保留声浪和动力设置','Sport flame and Performance effects. Keeps engine audio and tuning.');
+      }
       el('power-panel').querySelector('summary').textContent=ev?t('电机与传动细调','Motor and final drive'):t('动力、回火与传动细调','Engine, exhaust and transmission');
       el('style-default').disabled=ev;
       el('fit-outlets').hidden=ev;
@@ -113,6 +128,12 @@
       }
       power.refresh();sync();change();
     }
+    el('fire-options').onclick=()=>{
+      if(locked()||power.isEV())return;
+      el('power-panel').open=true;
+      el('exhaustEffect').focus();
+    };
+    el('fire-recommended').onclick=()=>{if(!power.isEV())patch(power.recommendedExhaust)};
     for(const [key,[,kw,engineInertia,steeringLock,brake]] of Object.entries(presets)){
       el('style-'+key).onclick=()=>patch({engineInertia,steeringLock,brake,
         ...(kw===null?{powerMode:'auto'}:{powerMode:'manual',powerKw:kw})});

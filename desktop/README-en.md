@@ -1,10 +1,29 @@
-# PROJECT OASIS 1.0.1 for Windows x64
+# PROJECT OASIS 1.0.3 for Windows x64
 
-## Try a launch in Power
+## Choose handling for an independent car
+
+In **Power → Use stock car**, search 170 four-wheel land vehicles by name, ID or class. Preview a car, then choose **Apply settings** to inherit its base drivetrain, mass, suspension and handling. Your ID, model and wheel positions stay intact. Matching audio is on by default. Clear **Use stock sound** to keep a compatible sound from your manual setup.
+
+The game uses the original torque curve and gear ratios. The bench estimates speed, rpm and power. Choose **Manual** to restore your own settings. Projects retain both choices. Use 1.0.3 or later to manage garages containing stock setups. Replacements keep the target vehicle’s handling.
+
+## Try a launch in Manual mode
 
 1. Choose **Combustion** or **Electric**, then select a vehicle sound. Electric uses a single forward gear and offers Neon and Raiden motor sounds. Shift, backfire and turbo controls are hidden.
 2. In **Test drive**, hold the accelerator to watch speed and rpm rise. Release it and hold the brake. You can accelerate with **W**, **↑** or controller **RT** and brake with **S**, **↓** or **LT**.
-3. For a combustion car, open **Shift tuning**. An independent car uses the full-throttle upshift ratio, gearbox maximum speed and shift delays. If the torque curve ends at 7,500 rpm, a ratio of 90% gives an estimated upshift point of 6,750 rpm. Downshift rpm affects only the simulation.
+3. For a combustion car, open **Shift tuning**. An independent car uses the full-throttle upshift ratio, gearbox maximum speed and shift delays. If the torque curve ends at 7,500 rpm, a ratio of 90% gives an estimated upshift point of 6,750 rpm.
+
+**Shift tuning** has two independent downshift controls for combustion cars.
+
+- **Preview · Downshift RPM** affects only the simulation and stays in the project. Reach second gear or higher, then coast or brake gently to see when the simulation shifts down.
+- **Game · Downshift candidate (experimental)** writes a raw value to the car. Choose **Low 0.34**, **Stock 0.53** or **High 0.70**, or enter a value in this range. If unset, new cars use 0.53 and existing cars with the same ID keep their value. Select **Stock 0.53** to reset it. The candidate’s effect on downshifts and its conversion to rpm are unconfirmed. Rebuild, add the car to your garage and compare in game.
+
+## Set up exhaust flames in Manual mode
+
+For new combustion add-ons, **Power** defaults to **Sport** under **Exhaust flame** and **Performance** under **Vehicle VFX set**. **Sport** keeps the stock side flame. Click the current combination to choose blue, red or white instead. The VFX set also affects other vehicle effects. The game controls when backfire occurs and how the flames look.
+
+Check for at least one outlet under **Exhaust**. Without an outlet, OASIS displays a warning and skips **Sport** flames. Coloured flames require an outlet before the build can finish. Electric cars have backfire disabled.
+
+Existing projects keep their selections. To switch, go to **Power → Exhaust flame** and click **Use recommended**. This keeps the selected sound and tuning. Rebuild with the same ID and add the car to your garage.
 
 ## Listen to a stock engine
 

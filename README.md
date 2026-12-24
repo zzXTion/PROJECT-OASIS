@@ -20,7 +20,7 @@
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
 
-**New in [1.0.1](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.0.1)** · In **Power**, choose **Combustion** or **Electric** and select a vehicle sound. Try a launch in **Test drive** using the pedals, **W / S**, **↑ / ↓** or a controller’s **RT / LT**. Watch speed and rpm change as you tune the car. Electric uses one forward gear and offers Neon and Raiden motor sounds.
+**New in [1.0.3](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.0.3)** · Open **Power → Use stock car** to try the handling and drivetrain of 170 vehicles. Choose **Apply settings** to keep your add-on’s ID, body and wheel positions while adopting the stock setup. Switch to **Manual** to restore your tuning, choose exhaust flames or adjust shifts. The [illustrated guide](https://zzxtion.github.io/PROJECT-OASIS/guide/#power) walks through both modes in English and Chinese.
 
 [![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](site/guide/images/en/showroom.jpg)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
 
@@ -35,7 +35,7 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 ## Make your first mod
 
 1. **Import.** Choose **Edit sample** in the [web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) or drop in a four-wheel GLB with embedded textures.
-2. **Tune.** Check the wheels, doors and first-person view. For a combustion add-on, open **Shift tuning** to set the full-throttle upshift ratio, gearbox maximum speed and shift delays. Multiply the last rpm on the torque curve by the ratio to estimate the upshift rpm. Downshift rpm affects only the simulation.
+2. **Tune.** Check the wheels, doors and first-person view. In **Power**, try a launch using W / S, ↑ / ↓ or a controller’s RT / LT. For a manually tuned combustion car, check your exhaust outlets and open **Shift tuning**. **Preview · Downshift RPM** affects only the bench. The separate **Downshift candidate (experimental)** is saved to the vehicle. Its effect on in-game shifts remains unconfirmed.
 3. **Build.** In **Finish → Check & deliver**, choose a unique ID, run **Build & check** and review all three detail levels. Use **Save project** to keep the source and settings in an `.oasis` file.
 4. **Install.** Back up your saves and mods, close the game and run **Quick setup** in the Windows app. Reopen the project, build again and choose **Add new → Add this build to garage**.
 5. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Open **Add-on vehicles** in the workshop menu (F4) or **Vehicle Menu → Installed Add-ons** in VISE Menu (Insert). Select your car and confirm.
@@ -44,7 +44,7 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 
 Extract the whole ZIP to a writable folder and run `PROJECT OASIS.exe`. Keep the included DLLs beside the app. Windows requires .NET Framework 4.8 and [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-**Updating OASIS?** On 0.16.8 or later, open **Release notes → Check now**. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting. For earlier versions, download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) and extract it into a new folder.
+**Updating OASIS?** On 0.16.8 or later, open **Release notes → Check now**. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting. For earlier versions, download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) and extract it into a new folder. Use 1.0.3 or later to manage garages containing add-ons with stock handling.
 
 The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the published checksums](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/SHA256SUMS.txt).
 

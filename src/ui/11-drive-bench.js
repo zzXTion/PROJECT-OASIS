@@ -13,7 +13,7 @@
    return {gas:0,brake:0,ready:Array.from(pads||[]).some(p=>p?.connected!==false&&p?.mapping==='standard')};
  };
  V.driveModel.padInput=padInput;
- V.ui.driveBench=({main,el,locked,power})=>{
+ V.ui.driveBench=({main,el,locked,power,getStock=()=>null,activeSound=()=>el('audioName').value})=>{
    const root=document.createElement('section'),model=V.driveModel;
    root.className='od-desk';root.hidden=true;
    const button=(k,label)=>`<button type="button" data-d="${k}">${label}</button>`;
@@ -70,11 +70,21 @@
     <div class="od-shifts" hidden>
      <div class="od-tweaks">
       ${input('up',t('全油门升挡 · rpm','Full-throttle upshift · rpm'),t('写入转速比例，显示约值','Approximate RPM · ratio saved to game'),1,16000,25)}
-      ${input('down',t('降挡 · rpm','Downshift · rpm'),t('仅模拟，随作品保存','Simulation only · saved in project'),1,16000,25)}
+      ${input('gearboxMaxSpeed',t('变速箱最高速度','Gearbox max speed'),t('游戏原值，非 km/h','Native value, not km/h'),1,250,.01)}
       ${input('upShiftDelay',t('升挡延迟','Upshift delay'),t('游戏参数','Game setting'),0,5,.005)}
       ${input('downShiftDelay',t('降挡延迟','Downshift delay'),t('游戏参数','Game setting'),0,5,.005)}
-      ${input('gearboxMaxSpeed',t('变速箱最高速度','Gearbox max speed'),t('游戏原值，非 km/h','Native value, not km/h'),1,250,.01)}
+      <div class="od-down-info" id="od-down-info">
+        <strong>${t('模拟转速与候选值互不联动','Preview RPM and game value are independent')}</strong>
+        ${t('候选值对降挡的影响还未确认，暂时无法换算成转速。','How the game value affects downshifts is unknown. There is no verified RPM conversion.')}
+      </div>
+      ${input('down',t('试车台 · 模拟降挡 (rpm)','Preview · Downshift RPM'),t('减速时预演降挡早晚。只随作品保存，不写入车辆。','Try earlier or later downshifts as you slow down. Project only.'),1,16000,25)}
+      ${input('downShiftCandidate',t('游戏 · 降挡候选值（实验）','Game · Downshift candidate (experimental)'),'<span data-d="candidateNote"></span>',.34,.70,.01)}
       <div class="od-restore">${button('defaults',t('恢复换挡默认值','Reset shift settings'))}</div>
+      <div class="od-presets" role="group" aria-label="${t('降挡候选值预设','Downshift candidate presets')}">
+        ${button('candidateLow',t('低值','Low')+' 0.34')}
+        ${button('candidateStock',t('默认','Stock')+' 0.53')}
+        ${button('candidateHigh',t('高值','High')+' 0.70')}
+      </div>
      </div>
     </div>
     <footer data-d="note"></footer>
@@ -102,11 +112,11 @@
    }
    q('audio').onclick=()=>file.click();
    q('native').onclick=async()=>{
-     const id=el('audioName').value;
+     const id=activeSound();
      if(!id){el('audioName').focus();write('message',t('先在右侧选择原生声浪。','Select engine audio on the right first.'));return}
      if(waiting||!active)return;
      const token=++loadId,mode=kind;
-     const relevant=()=>!disposed&&active&&token===loadId&&id===el('audioName').value&&mode===kind;
+     const relevant=()=>!disposed&&active&&token===loadId&&id===activeSound()&&mode===kind;
      waiting=true;q('native').disabled=true;silence();
      write('message',t('正在读取本机音效…','Reading local vehicle audio…'));
      try{
@@ -173,36 +183,53 @@
    }
    q('reset').onclick=reset;
    function select(on){
-     shift=on&&!p.ev&&p.ratios.length>1;
-     q('shift').hidden=p.ev||p.ratios.length===1;
+     shift=on&&!getStock()&&!p.ev&&p.ratios.length>1;
+     q('shift').hidden=!!getStock()||p.ev||p.ratios.length===1;
      q('trace').setAttribute('aria-pressed',String(!shift));q('shift').setAttribute('aria-pressed',String(shift));
      find('.od-shifts').hidden=!shift;find('.od-trace').hidden=shift;
+     root.classList.toggle('od-tuning',shift);
+     if(!root.classList.contains('od-invalid'))write('note',shift?
+       t('试车台升到二挡以上后，松油或轻刹观察降挡。比较候选值时，请重新生成车辆并加入车库，在游戏里试驾。','To test preview RPM, reach second gear or higher and coast or brake gently. To compare game values, rebuild the car, add it to the garage and drive it in game.'):
+       t('试车数据为估算。导入匀速录音可随转速试听，录音不随作品导出。原车声浪请在游戏中确认。','Estimated values. Load a steady engine recording for local playback. Recordings stay out of exports. Check vehicle audio in game.'));
+     if(getStock()&&!root.classList.contains('od-invalid'))
+       write('note',getStock().id+t(' · 原厂参数模拟。转速、车速和换挡时机以游戏为准。',' · Stock estimates. Verify RPM, speed and shift timing in game.'));
      if(!shift)chart();
    }
    q('trace').onclick=()=>select(false);q('shift').onclick=()=>select(true);
-   const fields=['up','down','upShiftDelay','downShiftDelay','gearboxMaxSpeed'];
+   const fields=['up','down','upShiftDelay','downShiftDelay','gearboxMaxSpeed','downShiftCandidate'];
+   const presets={candidateLow:.34,candidateStock:.53,candidateHigh:.70};
    const number=k=>find('#od-'+k);
-   function updateFields(){
-     const values={up:Math.round(p.up),down:Math.round(p.down),upShiftDelay:p.upDelay,downShiftDelay:p.downDelay,gearboxMaxSpeed:p.maxSpeed};
+   function updateFields(candidate){
+     const downShiftCandidate=candidate??.53;
+     write('candidateNote',candidate===undefined?
+       t('选定后写入车辆。未调整时新车用 0.53，旧车沿用原值。','Choose a value to write. Otherwise new cars use 0.53 and existing cars keep their value.'):
+       t('生成时写入车辆，进游戏比较。不会改变试车台表现。','Written to the car on build. Test in game. No effect on the preview.'));
+     const values={up:Math.round(p.up),down:Math.round(p.down),upShiftDelay:p.upDelay,downShiftDelay:p.downDelay,gearboxMaxSpeed:p.maxSpeed,downShiftCandidate};
+     for(const [key,value] of Object.entries(presets))q(key).setAttribute('aria-pressed',String(candidate===value));
      for(const k of fields){
        const row=number(k);
        if(k==='up'||k==='down'){
          q(k).min=row.min=Math.ceil(p.limit*(k==='up'?.6:.05));q(k).max=row.max=Math.floor(p.limit*(k==='up'?1:.5));
        }
-       if(document.activeElement!==row)row.value=values[k];
+       if(document.activeElement!==row)row.value=k==='downShiftCandidate'&&Number(values[k].toFixed(2))===values[k]?values[k].toFixed(2):values[k];
        q(k).value=values[k];
      }
-     write('ref',p.ev?t('单挡电驱','Electric · 1 ratio'):p.ratios.length===1?t('单挡','Single gear'):
+     write('ref',p.ev?(p.ratios.length>1?t('电驱','Electric drive'):t('单挡电驱','Electric · 1 ratio')):p.ratios.length===1?t('单挡','Single gear'):
        t('升挡约 ','Upshift ≈ ')+values.up+' rpm');
    }
    function adjust(k,value){
-     if(locked()||p.ev||!Number.isFinite(value))return;
+     if(locked()||getStock()||p.ev||!Number.isFinite(value))return;
      if(k==='up')power.adjust({upShiftRatio:value/p.limit});
      else if(k==='down')power.adjust({shiftPreview:{down:value/p.limit}});
      else power.adjust({[k]:value});
      sync();
    }
    for(const k of fields){
+     if(k==='down'||k==='downShiftCandidate'){
+       const hint=number(k).parentElement.querySelector('small');
+       hint.id='od-help-'+k;
+       for(const control of [number(k),q(k)])control.setAttribute('aria-describedby','od-down-info '+hint.id);
+     }
      q(k).oninput=e=>adjust(k,e.target.valueAsNumber);
      number(k).onchange=e=>{
        const node=e.target;
@@ -211,24 +238,30 @@
      };
      number(k).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
    }
-   q('defaults').onclick=()=>{power.adjust({upShiftRatio:undefined,shiftPreview:undefined,upShiftDelay:undefined,downShiftDelay:undefined,gearboxMaxSpeed:undefined});sync()};
+   for(const [key,value] of Object.entries(presets))q(key).onclick=()=>adjust('downShiftCandidate',value);
+   q('defaults').onclick=()=>{if(getStock())return;power.adjust({upShiftRatio:undefined,shiftPreview:undefined,upShiftDelay:undefined,downShiftDelay:undefined,gearboxMaxSpeed:undefined,downShiftCandidate:.53});sync()};
+   let lastStock;
    function sync(){
      if(!active)return;
-     let next;
+     let next,settings;
+     const stockId=getStock()?.id;
      try{
+       settings=stockId?V.stockPower.preview(stockId):power.read();
        const values=['massKg','engineInertia','brake'].map(k=>{
+         if(stockId)return settings[k];
          if(!el(k).value||!el(k).validity.valid)throw Error(k);
          return el(k).valueAsNumber;
        });
-       next=model.settings(power.read(),...values);
+       next=model.settings(settings,...values);
      }catch{
        root.classList.add('od-invalid');silence();controlsClear();
        write('note',t('请先修正右侧的参数，再继续试车。','Correct the settings before continuing.'));return;
      }
      root.classList.remove('od-invalid');
-     const changed=!p||p.ev!==next.ev||p.limit!==next.limit||p.ratios.join()!==next.ratios.join();
-     if(!p||p.ev!==next.ev||selectedId!==el('audioName').value){
-       loadId++;silence();kind=next.ev?'ev':'ice';selectedId=el('audioName').value;
+     const changed=!p||lastStock!==stockId||p.ev!==next.ev||p.limit!==next.limit||p.ratios.join()!==next.ratios.join();
+     lastStock=stockId;
+     if(!p||p.ev!==next.ev||selectedId!==activeSound()){
+       loadId++;silence();kind=next.ev?'ev':'ice';selectedId=activeSound();
        if(recordings.get(kind)?.id&&recordings.get(kind).id!==selectedId)recordings.delete(kind);
        audioPanel();write('message','');
      }
@@ -241,9 +274,8 @@
        });
        q('ticks').innerHTML=ticks.join('');reset();
      }
-     write('glabel',p.ev?t('单速','Direct'):t('挡位','Gear'));
-     updateFields();select(shift);
-     write('note',t('试车数据为估算。导入匀速录音可随转速试听，录音不随作品导出。原车声浪请在游戏中确认。','Estimated values. Load a steady engine recording for local playback. Recordings stay out of exports. Check vehicle audio in game.'));
+     write('glabel',p.ev?(p.ratios.length>1?t('电驱','EV'):t('单速','Direct')):t('挡位','Gear'));
+     updateFields(settings.downShiftCandidate);select(shift);
    }
    function blocked(){return !active||locked()||document.hidden||!document.hasFocus()||!!document.querySelector('dialog[open]')||!!root.closest('[inert]')}
    function tick(now){

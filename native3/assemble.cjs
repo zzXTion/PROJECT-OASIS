@@ -45,7 +45,8 @@ async function tier(m,level,motionCache={}){
   const reserve=lamps.budget(m.lamps),limits=budgets[level].map((v,k)=>v-reserve[k]);
   const shape=P.writePhysics(a,physical),visible=lamps.visible(m.lamps,m.parts);
   const wheels=tireEngine.reductionParts(complete(visible).concat(m.covers||[]),m.wheels,m.tires);
-  const raw=outlets.reductionParts(wheels,m.outlets);
+  const pipes=level!=='base'&&m.pipeMeshes?wheels.flatMap(p=>m.pipeMeshes.get(p)||p):wheels;
+  const raw=outlets.reductionParts(pipes,m.outlets);
   let lod,sections,ratio=1;
   // Include the cover and the offset LED sheet in the same tier budgets
   // as the original textured housing. Retry from the original UVs.
@@ -79,7 +80,7 @@ async function tier(m,level,motionCache={}){
   verified.surfaces=D.checkSurfaces(layout,m.bones,level,draws.items,!!m.artRefs&&m.appearance?.requested!=='palette',[],m.paintFrame);
   const rimExposure=tireEngine.checkDraws(layout,m.bones,m.wheels,m.tires,m.rightMount,level);
   if(rimExposure)verified.rimExposure=rimExposure;
-  if(m.appearance?.paint)verified.paintTriangles=paint.checkDraws(layout,m.bones,level,{appearance:m.appearance,assignments:m.parts});
+  if(m.appearance?.paint)verified.paintTriangles=paint.checkDraws(layout,m.bones,level,{appearance:m.appearance,assignments:m.parts,outlets:m.outlets});
   if(m.appearance?.emblems)verified.emblems=require('./emblem-verify.cjs').verifyEmblems(layout,m.bones,m.appearance);
   if(m.appearance?.paint?.ids.length)verified.paintDamage=paint.damageReport(layout);
   verified.motion=D.checkMotion(layout,m.parts,motionCache);
@@ -97,6 +98,15 @@ async function tier(m,level,motionCache={}){
 }
 async function build(input,spec,update=()=>{}){
   await update('读取源模型与分件');
+  if(spec.stockHandlingId!==undefined){
+    const stock=require('./stock-power.cjs');
+    spec={...stock.settings(spec.stockHandlingId),...spec};
+  }
+  // Early projects stored hand-authored pivots. Refit all intermediate
+  // joints and mesh ownership from this build's actual outlet poses.
+  if(Object.hasOwn(spec,'exhaustRig')||Object.hasOwn(spec,'rigBindings')){
+    spec={...spec};delete spec.exhaustRig;delete spec.rigBindings;
+  }
   if(spec.engineType==='ev'){
     // Keep the ICE authoring state intact when switching modes. Disable auto
     // tailpipe detection and never emit flame sockets for this EV build.
@@ -106,6 +116,12 @@ async function build(input,spec,update=()=>{}){
   const audioName=spec.audioName??'';
   assert(audioName===''||audioName==='default_car'||V.stock.ids.includes(audioName),'请选择原车目录中的声浪。');
   const tune=recipe(spec),m=vehicle(input,spec);
+  // The stock Sport preset is the editor default. A car without sockets is
+  // still valid. Record what was actually emitted in the installable settings.
+  if(spec.exhaustEffect==='sport'&&!m.outlets?.items.length){
+    spec={...spec,exhaustEffect:'default'};
+    m.warnings.push('没有排气口，已跳过运动原色回火。请在排气设置中确认管口。');
+  }
   const exhaustEffect=spec.exhaustEffect??'default';
   assert(exhaustEffect==='default'||m.outlets?.items.length>0,'启用回火火焰前，请至少设置一个排气口。');
   m.bones=R.orientHinges(m.bones);m.massKg=tune.values.massKg;
@@ -117,6 +133,7 @@ async function build(input,spec,update=()=>{}){
   m.shells=shell.prepare(m);
   const tires=m.tires=tireEngine.prepare(m,spec);
   const appearance=m.appearance=await appearanceEngine.prepare(m,spec,files);
+  if(m.outlets?.rig)m.pipeMeshes=require('./pipe-mesh.cjs').prepare(m.parts,m.bones,m.outlets);
   m.covers=coverSections(m);
   for(const level of ['base','mid','hi']){
     await update('生成并回读 '+level+' 模型');

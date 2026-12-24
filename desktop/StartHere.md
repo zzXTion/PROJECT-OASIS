@@ -18,7 +18,11 @@ https://fluxer.gg/tcIoCmYG
 3. 点「保存作品」保留源模型和设置。点「检查与生成」并在完成页生成三档模型，按提示检查。
 4. 选择「独立新增」或实验性「替换原车」。生成只做离线检查，加入车库或启用替换需要单独确认。在车库卡片上单独启停或删除独立车。替换沿用原车身份与操控。
 
-在「性能」中选择动力类型和声浪。打开「模拟试车」，按住 W 加速、S 制动，也可用手柄 RT 和 LT。燃油车的全油门升挡比例会写入独立新增车辆，界面按曲线末点转速乘以该比例估算升挡转速。降挡目标转速仅供模拟。纯电车使用单挡。
+在「性能」中选择动力类型和声浪。打开「模拟试车」，按住 W 加速、S 制动，也可用手柄 RT 和 LT。燃油车的全油门升挡比例会写入独立新增车辆，界面按曲线末点转速乘以该比例估算升挡转速。纯电车使用单挡。
+
+燃油车「换挡调校」中的「模拟降挡」转速只影响试车台，与「降挡候选值（实验）」互不联动。选 0.34、0.53 或 0.70 后，工坊按原值写入车辆。未设置时新车用 0.53，同 ID 覆盖保留车库原值。候选值对降挡的影响和转速换算尚未确认，需重新生成并入库后试车。
+
+新建独立燃油车默认使用「运动原色」火焰和「高性能」整车特效组。火焰可改为蓝、红或白色，须有排气口才会写入。旧工程保留原选择。要改用新组合，在「性能 → 回火火焰」点「应用推荐」，沿用原 ID 重新生成并入库。纯电车关闭回火。实际效果由游戏决定。
 
 Windows 版选好原车声浪后点「试听原车」。首次下载解码工具需确认。支持的燃油引擎片段或 Neon、Raiden 的电机辅助录音会随转速变化。暂不支持的车型可导入匀速 WAV / MP3 录音。录音不随作品导出。完整声浪请进游戏听。
 
@@ -55,7 +59,11 @@ Extract all files. Keep the DLLs next to PROJECT OASIS.exe. Requires .NET Framew
 3. Save an .oasis project to retain the model and settings. Build and inspect the detail levels.
 4. Add a new car or create an experimental replacement using stock identity and handling. Manage individual vehicles from their garage cards. Building does not install the car.
 
-In Power, choose a powertrain and sound. In Test drive, hold W or RT to accelerate and S or LT to brake. Combustion add-ons use the full-throttle upshift ratio. The last rpm on the torque curve times this ratio gives the estimated upshift rpm. Downshift rpm affects only the simulation. Electric uses one forward gear.
+In Power, choose a powertrain and sound. In Test drive, hold W or RT to accelerate and S or LT to brake. Combustion add-ons use the full-throttle upshift ratio. The last rpm on the torque curve times this ratio gives the estimated upshift rpm. Electric uses one forward gear.
+
+For combustion cars, open Shift tuning. Downshift RPM affects only the preview and is independent of Downshift candidate (experimental). Choose 0.34, 0.53 or 0.70 to write that value to the car. If unset, new cars use 0.53 and existing cars with the same ID keep their value. The candidate’s effect on downshifts and its conversion to rpm are unconfirmed. Rebuild, install and test in game.
+
+New combustion add-ons default to Sport flames and the Performance VFX set. Flames require an outlet. You can also choose blue, red or white. Existing projects keep their choices. To switch, go to Power → Exhaust flame, click Use recommended, then rebuild with the same ID and add the car to your garage. Electric cars have backfire disabled. The game controls the actual effect.
 
 Select a stock sound and choose Listen to car. The first download requires your approval. Supported engine clips and Neon and Raiden motor samples follow simulated rpm. For unsupported vehicles, import a steady WAV or MP3 recording. It stays out of exported projects. Listen in game for the full mix.
 

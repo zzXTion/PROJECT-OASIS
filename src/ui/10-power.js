@@ -6,7 +6,10 @@
     gearRatios:[3.4,2.4,1.9,1.5,1.26,1.08,.94],reverseRatio:3.8,finalDrive:-1,driveBiasFront:.35});
   const electric=()=>({powerKw:340,maxRpm:14000,torqueCurve:[[0,0],[150,1],[4500,1],[8000,.56],[14000,.32]],
     gearRatios:[1],reverseRatio:1,finalDrive:-1,driveBiasFront:.5});
-  const tuning={gearboxMaxSpeed:[1,250],upShiftDelay:[0,5],downShiftDelay:[0,5],upShiftRatio:[.6,1]};
+  const tuning={gearboxMaxSpeed:[1,250],upShiftDelay:[0,5],downShiftDelay:[0,5],upShiftRatio:[.6,1],downShiftCandidate:[.34,.70]};
+  // A fresh combustion setup opts into the regular backfire particle group.
+  // Loading older projects still uses the original defaults for absent fields.
+  const recommendedExhaust=Object.freeze({exhaustVfx:'performance',exhaustEffect:'sport'});
   const driveNames=()=>({rwd:t('后轮驱动','Rear-wheel drive'),awd:t('四轮驱动','All-wheel drive'),fwd:t('前轮驱动','Front-wheel drive')});
   const flames=()=>({default:t('随原车特效','Use vehicle VFX'),sport:t('运动原色','Sport'),blue:t('蓝色','Blue'),red:t('红色','Red'),white:t('白色','White')});
   const sets=()=>({sports:t('跑车','Sports'),standard:t('标准','Standard'),performance:t('高性能 · Thrax / Emerus','Performance · Thrax / Emerus')});
@@ -22,7 +25,7 @@
     const throttle=t('涡轮增压','Turbo'),flame=t('回火火焰','Exhaust flame');
     root.innerHTML='<div id="nv-ice-options"><div class="nv-two">'+select('turbo',throttle,{0:t('无改装','Stock'),1:'I',2:'II',3:'III'})+
       select('exhaustEffect',flame,flames())+'</div>'+select('exhaustVfx',t('原生车辆特效组','Vehicle VFX set'),sets())+
-      '<p>'+t('火焰需要排气口。游戏决定回火时机，特效组也会影响其他车辆特效。','Flames require an outlet. The game controls when backfire occurs. VFX sets also affect other vehicle effects.')+'</p>'+
+      '<p>'+t('运动原色保留原生侧焰，彩色选项使用另一组火焰。回火需要排气口，触发时机由游戏决定。特效组也影响其他车辆特效。','Sport keeps the extra side flame. Custom colours use a different effect. An outlet is required and the game controls when flames appear. The VFX set also affects other vehicle effects.')+'</p>'+
       '</div>'+select('powerMode',t('动力参数','Powertrain settings'),{auto:t('沿用工坊默认值','Workshop defaults'),manual:t('独立调校','Custom tuning')})+
       '<fieldset id="nv-power-fields" hidden disabled><div class="nv-two">'+field('powerKw',500,10,3000,output())+field('maxRpm',7500,2000,16000,rpm)+'</div>'+
       '<div class="np-section"><strong>'+t('扭矩曲线','Torque curve')+'</strong><output id="nv-peak"></output></div>'+
@@ -165,14 +168,14 @@
       curve.splice(Number(e.target.dataset.index),1);drawCurve(curve);refresh();change();
     };
     root.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur()}};
-    restore({});
+    restore(recommendedExhaust);
     function switchType(next,audioName){
       profiles[type||'ice']={settings:read(),audioName};
       const cached=profiles[next];
-      restore(cached?.settings??(next==='ev'?{engineType:'ev',powertrain:electric()}:{engineType:'ice'}),true);
+      restore(cached?.settings??(next==='ev'?{engineType:'ev',powertrain:electric()}:{engineType:'ice',...recommendedExhaust}),true);
       return cached?.audioName??(isEV()?api.electricSounds[0]:'');
     }
-    return {check,restore,read,refresh,isEV,switchType,draft:()=>previous,
+    return {check,restore,read,refresh,isEV,switchType,recommendedExhaust,draft:()=>previous,
       adjust(opts){extras={...extras,...opts};for(const k of Object.keys(extras))if(extras[k]===undefined)delete extras[k];refresh();change()},
       buildSettings(){const s=read();delete s.shiftPreview;return s}};
   };

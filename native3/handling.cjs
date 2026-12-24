@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const V=require('./workshop.cjs'),defs=require('./profiles.json');
 const powertrain=require('./powertrain.cjs');
+const stockPower=require('./stock-power.cjs');
 const components=['65','111','93','20','96','63','112','86'];
 const fields={massKg:['65',8,100,25000,1500],brake:['86',180,.05,2,.4],steeringLock:['86',8,.1,1.2,.6],
   engineInertia:['93',24,.05,5,.25],suspensionRaise:['axles',156,-.2,.25,0]};
@@ -10,15 +11,17 @@ const fields={massKg:['65',8,100,25000,1500],brake:['86',180,.05,2,.4],steeringL
 // Gearbox field 0x138D6563 changes the upshift point under full throttle.
 // Store the normalized setting, never a literal tachometer reading.
 // https://github.com/0x000NULL/vicehook/blob/d36138a8c31ee5f8bd31d08be7590c94ad9d4d18/docs/compat/larp-20261220-w21-upshift.txt
-const transmission={gearboxMaxSpeed:[156,1,250],upShiftDelay:[132,0,5],downShiftDelay:[136,0,5],upShiftRatio:[92,.6,1]};
+// 0xCD3A36A5 is an experimental raw scalar. Its precise meaning is unknown.
+const transmission={gearboxMaxSpeed:[156,1,250],upShiftDelay:[132,0,5],downShiftDelay:[136,0,5],
+  upShiftRatio:[92,.6,1],downShiftCandidate:[84,.34,.70]};
 const electricFlag=181;
-// Earlier garage calibrations used another native gearbox scalar.
-// Keep its verified word with the recovered recipe only. It is not a
-// project option, and cannot be authored through settings or a work ZIP.
-const retainedGearbox=new WeakMap();
+// A legacy project may omit a calibration already stored in its garage
+// record. An explicit 0.53 resets it to the template value.
 function updateRecipe(existing,next){
-  const retained=retainedGearbox.get(existing);
-  if(retained&&retained.id===next.id&&next.engineType!=='ev')retainedGearbox.set(next,retained);
+  if(existing?.stockHandlingId!==undefined||next.stockHandlingId!==undefined)return next;
+  if(existing?.id===next.id&&next.engineType!=='ev'&&
+     existing.downShiftCandidate!==undefined&&next.downShiftCandidate===undefined)
+    return {...next,downShiftCandidate:existing.downShiftCandidate};
   return next;
 }
 const addr=(p,at)=>BigInt(at)*1048576n+BigInt(p);
@@ -28,6 +31,11 @@ function recipe(spec){
   const id=spec.id;assert(V.vise.validId(id)&&!V.vise.reservedId(id),'无效或已占用的车型 ID。');
   assert(meta(id)!==meta('car'),'车型 ID 与通用操控类冲突。');
   for(const k of ['donor','reference','template','stock'])assert(!Object.hasOwn(spec,k),'不接受参考车参数 '+k);
+  if(spec.stockHandlingId!==undefined){
+    for(const key of [...Object.keys(fields),...Object.keys(transmission),'powertrain'])
+      assert(key==='massKg'||spec[key]===undefined,'原车继承与手动参数不能混用。');
+    return {id,key:meta(id),...stockPower.inherit(spec)};
+  }
   const values={};
   for(const [key,[,,min,max,d]] of Object.entries(fields)){
     const x=spec[key]??d;
@@ -38,7 +46,7 @@ function recipe(spec){
   assert(spec.engineType===undefined||spec.engineType==='ice'||spec.engineType==='ev','动力类型无效。');
   if(spec.engineType==='ev'){
     assert(values.powertrain?.gearRatios.length===1,'电动车需要单挡动力设置。');
-    assert(spec.upShiftDelay===undefined&&spec.downShiftDelay===undefined&&spec.upShiftRatio===undefined,'电动车不支持换挡设置。');
+    assert(Object.keys(transmission).every(name=>name==='gearboxMaxSpeed'||spec[name]===undefined),'电动车不支持换挡设置。');
     values.engineType='ev';
   }
   for(const [name,[,min,max]] of Object.entries(transmission)){
@@ -49,8 +57,19 @@ function recipe(spec){
   }
   return {id,key:meta(id),parent:meta('car'),values};
 }
-// Global catalogue is used only at link time. Every authored record and all
-// nested pointer targets are fresh. Only the generic class "car" is inherited.
+// Each model owns its own 72-byte profile. A stock selection inherits its
+// original parent without overrides. Manual profiles own private components.
+function checkParent(stock,key){
+  const rows=view(stock.blocks[79]),parents=new Map(),seen=new Set();
+  for(let i=0;i<stock.count;i++){
+    const at=i*72,k=rows.getUint32(at+8,true);
+    parents.set(k,parents.has(k)?null:rows.getUint32(at+12,true));
+  }
+  while(key){
+    assert(!seen.has(key)&&parents.get(key)!=null,'原车操控继承链缺失、重复或循环。');
+    seen.add(key);key=parents.get(key);
+  }
+}
 function materialize(stock,specs){
   const n=specs.length;assert(n>0&&n<=256&&stock.count===1097);
   const blocks=stock.blocks.map(a=>Uint8Array.from(a)),starts=blocks.map(b=>b.length);
@@ -58,6 +77,10 @@ function materialize(stock,specs){
   const allocate=(pool,bytes)=>{const off=starts[pool];starts[pool]+=bytes;return {pool,off}};
   const records=specs.map(spec=>{
     const car=recipe(spec),slots={};
+    if(car.values.stockHandlingId){
+      checkParent(stock,car.parent);
+      return {...car,profile:allocate(79,72)};
+    }
     const lengths=powertrain.lengths(car.values.powertrain);
     for(const [name,d] of Object.entries(defs))slots[name]=allocate(d.pool,lengths[name]??d.bytes);
     return {...car,slots,profile:allocate(79,72),refs:allocate(7,64)};
@@ -75,8 +98,10 @@ function materialize(stock,specs){
     assert(r.key&&!oldKeys.has(r.key),'独立操控名称发生冲突。');oldKeys.add(r.key);
     const {slots,refs,profile:{off}}=r;
     profiles.setUint32(off+8,r.key,true);profiles.setUint32(off+12,r.parent,true);
+    link(index,dir+8*(i+stock.count),r.profile);
+    if(r.values.stockHandlingId)continue;
     for(const j of [16,20])profiles.setUint32(off+j,components.length,true);
-    link(profiles,off+24,refs);link(index,dir+8*(i+stock.count),r.profile);
+    link(profiles,off+24,refs);
     for(const [j,k] of components.entries())link(index,refs.off+8*j,slots[k]);
     for(const [k,src] of Object.entries(defs)){
       if(r.values.powertrain&&(k==='gears'||k==='curve'))continue;
@@ -88,11 +113,6 @@ function materialize(stock,specs){
     if(r.values.powertrain)powertrain.write(blocks,slots,r.values.powertrain);
     const box=view(blocks[111]),at=slots[111].off;
     if(r.values.engineType==='ev')box.setUint8(at+electricFlag,1);
-    const retained=retainedGearbox.get(specs[i]);
-    if(retained){
-      assert.equal(retained.id,r.id);assert(r.values.engineType!=='ev');
-      box.setUint32(at+84,retained.word,true);
-    }
     for(const [name,[offset]] of Object.entries(transmission)){
       if(r.values[name]!==undefined)box.setFloat32(at+offset,r.values[name],true);
     }
@@ -154,7 +174,11 @@ function verify(stock,parsed,specs){
   for(const [i,spec] of specs.entries()){
     const r=recipe(spec),p=read(7,dir+8*(stock.count+i),79,72);
     assert.equal(view(b[79]).getUint32(p+8,true),r.key);
-    assert.equal(view(b[79]).getUint32(p+12,true),meta('car'));
+    assert.equal(view(b[79]).getUint32(p+12,true),r.parent);
+    if(r.values.stockHandlingId){
+      assert(b[79].subarray(p+16,p+72).every(x=>x===0),'原车继承记录含有额外覆盖。');
+      continue;
+    }
     const refs=read(79,p+24,7,64);
     const offsets={},lengths=powertrain.lengths(r.values.powertrain);
     function walk(name,parent,at){
@@ -167,7 +191,6 @@ function verify(stock,parsed,specs){
     if(r.values.powertrain)powertrain.verify(b,offsets,r.values.powertrain);
     const box=view(b[111]),at=offsets[111];
     assert.equal(box.getUint8(at+electricFlag),Number(r.values.engineType==='ev'));
-    assert.equal(box.getUint32(at+84,true),retainedGearbox.get(spec)?.word??defs[111].words[84]);
     for(const [name,[offset]] of Object.entries(transmission)){
       if(r.values[name]!==undefined)assert.equal(box.getFloat32(at+offset,true),Math.fround(r.values[name]));
       else assert.equal(box.getUint32(at+offset,true),defs[111].words[offset]);
@@ -219,6 +242,13 @@ function readRecipes(stock,bytes,ids){
   assert.equal(parsed.count,stock.count+ids.length);
   const specs=ids.map(id=>{
     const at={},spec={id};
+    const parent=view(parsed.blocks[79]).getUint32(next[79]+12,true);
+    if(parent!==meta('car')){
+      const c=stockPower.byParent(parent);
+      assert(c,'原车操控来源不受支持。');
+      next[79]+=72;
+      return {id,...recipe({id,stockHandlingId:c.id}).values};
+    }
     const lengths=powertrain.readLengths(parsed.blocks,next);
     for(const [name,d] of Object.entries(defs)){
       at[name]=next[d.pool];next[d.pool]+=lengths[name]??d.bytes;
@@ -233,12 +263,6 @@ function readRecipes(stock,bytes,ids){
     if(p)spec.powertrain=p;
     const box=view(parsed.blocks[111]);
     if(box.getUint8(at[111]+electricFlag))spec.engineType='ev';
-    const word=box.getUint32(at[111]+84,true);
-    if(word!==defs[111].words[84]){
-      const value=box.getFloat32(at[111]+84,true);
-      assert(spec.engineType!=='ev'&&value>=Math.fround(.34)&&value<=Math.fround(.7),'unsupported gearbox calibration');
-      retainedGearbox.set(spec,{id,word});
-    }
     for(const [name,[offset]] of Object.entries(transmission)){
       if(box.getUint32(at[111]+offset,true)!==defs[111].words[offset])
         spec[name]=powertrain.recover(box.getFloat32(at[111]+offset,true));

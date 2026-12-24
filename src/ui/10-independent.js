@@ -535,6 +535,26 @@
     }
     catch(e){viewer?.dispose();viewer=null;el('viewname').textContent=t('无法显示 3D，仍可用列表编辑','3D unavailable. Use the list to edit.')}
     const power=V.ui.power?.(el('power'),()=>invalidate());
+    // Store the source separately. The manual inputs, including EV/ICE,
+    // audio and transmission settings, remain an independent project draft.
+    let stockSource=null;
+    function stockChoice(source,manualSound){
+      if(source===undefined)return null;
+      const c=V.stockPower.cars.find(c=>c.id===source?.id);
+      if(!c||typeof source.sound!=='boolean')throw Error(t('无法识别原车参数来源。','Unknown stock settings source.'));
+      if(!source.sound&&!canKeepSound(c,manualSound))
+        throw Error(t('动力类型不同，请勾选「随原车声浪」。','Choose Use stock sound to match the power source.'));
+      return {id:c.id,sound:source.sound};
+    }
+    function canKeepSound(c,audio=el('audioName').value){
+      return c.type==='ev'?V.native3engine.powertrain.electricSounds.includes(audio):
+        !V.stockPower.cars.some(x=>x.id===audio&&x.type==='ev');
+    }
+    function applyStock(id,options){
+      if(id===null){stockSource=null;return}
+      stockSource=stockChoice({id,sound:options.sound},el('audioName').value);
+    }
+    const activeSound=()=>stockSource?.sound?stockSource.id:el('audioName').value;
     function soundOptions(selected){
       const query=el('audioSearch').value.trim(),current=typeof selected==='string'?selected:el('audioName').value;
       const ev=power?.isEV?.(),motors=V.native3engine.powertrain.electricSounds??['neon','raiden'];
@@ -645,7 +665,9 @@
         fixtures.lampAreas=activeAreas(fixtures.lampAreas);
         if(!Object.keys(fixtures.lampAreas).length)delete fixtures.lampAreas;
       }
-      return {...params,...fixtures,...power?.buildSettings(),rightHandDrive:params.side==='right',bindings:{...activeMap(bindings)},hinges,steering:coordinates('steering'),
+      if(stockSource)for(const key of ['massKg','brake','steeringLock','engineInertia','suspensionRaise'])delete params[key];
+      const tune=stockSource?V.stockPower.settings(stockSource.id,activeSound()):power?.buildSettings();
+      return {...params,...fixtures,...tune,rightHandDrive:params.side==='right',bindings:{...activeMap(bindings)},hinges,steering:coordinates('steering'),
         seats:{dside:coordinates('driver'),pside:coordinates('passenger'),dside_r:coordinates('rearD'),pside_r:coordinates('rearP')}};
     }
     el('appearance').onchange=()=>{el('colour-note').hidden=el('appearance').value!=='source';refreshPaint()};
@@ -661,7 +683,8 @@
       return removed.size?{oasisLook:{...look,removed:[...removed]}}:look?{oasisLook:look}:{};
     }
     const setup=(draft=false)=>({...appearanceSettings(),format:'vishva-settings/1',source:digest,values:Object.fromEntries(ids.map(k=>[k,el(k).value])),bindings,splits,reverseFaces:[...reversed],paintParts:{...paintParts},
-      ...(draft?power?.draft():power?.read()),
+      ...(draft||stockSource?power?.draft():power?.read()),
+      ...(stockSource?{stockPowerSource:{...stockSource}}:{}),
       ...fittings?.read(),...(grouping?{grouping,beforeGrouping}:{}),
       ...(installable?{displayName:el('name').value.trim()}:{})});
     function checkAlignment(g,params){
@@ -681,9 +704,13 @@
         throw Error(t('主漆范围与模型不匹配。','Paint selection does not match this model.'));
     }
     function restoreModel(p){
+      // Early comparison projects stored this raw value under its byte offset.
+      if(p.downShiftCandidate===undefined&&p.candidate84!==undefined)
+        p={...p,downShiftCandidate:p.candidate84};
       if(!['auto','side','butterfly'].includes(p.values?.doorMode??'auto'))
         throw Error(t('请选择有效的车门开启方式。','Choose a valid front door style.'));
       if(!sounds.some(([id])=>id===(p.values?.audioName??'')))throw Error(t('请选择原车目录中的声浪。','Choose engine audio from the stock list.'));
+      const nextStock=stockChoice(p.stockPowerSource,p.values?.audioName??'');
       power?.check(p);studio?.look?.check(p.oasisLook);
       const keys=p.splits??[];
       let next;
@@ -702,6 +729,7 @@
       studio?.look?.restore(p.oasisLook);
       fittings?.restore(p);
       power?.restore(p);
+      stockSource=nextStock;
       newModel(next,keys,p.bindings,new Set(p.reverseFaces),p.paintParts,p.grouping,p.beforeGrouping,new Set(hidden));
       if(p.grouping&&p.values?.doorMode===undefined)
         toast(t('已保留旧分组。如需识别门顶组件，请撤销分组后重新归类。','Old groups retained. Undo and regroup to detect roof inserts.'));
@@ -979,9 +1007,13 @@
            ...(spec.powertrain?[[t('峰值功率','Peak power'),spec.powertrain.powerKw+' kW'],[t('最高转速','Maximum rpm'),spec.powertrain.maxRpm+' rpm'],
              [t('前进挡数','Forward gears'),spec.powertrain.gearRatios.length],[t('前轮占比','Front share'),Number((spec.powertrain.driveBiasFront*100).toFixed(3))+'%']]:[]),
            ...(power?[[t('原生声浪','Engine audio'),esc(s.audioName||t('未指定','Unspecified'))],
-             [t('动力类型','Power source'),power.isEV()?t('单挡纯电','Electric · single speed'):t('燃油车','Combustion')],
-             ...(!power.isEV()?[[t('涡轮增压','Turbo'),spec.turbo],
-             [t('回火火焰','Exhaust flame'),esc(el('exhaustEffect').selectedOptions[0].text)]]:[])]:[]),
+             ...(spec.stockHandlingId?[[t('原车操控与动力','Stock handling and power'),esc(spec.stockHandlingId)],
+               [t('车重','Mass'),s.handling.values.massKg+' kg'],
+               [t('前进挡数','Forward gears'),V.stockPower.car(spec.stockHandlingId).gears]]:[]),
+             [t('动力类型','Power source'),spec.engineType==='ev'?(spec.stockHandlingId?t('电驱','Electric drive'):t('单挡纯电','Electric · single speed')):t('燃油车','Combustion')],
+             ...(spec.engineType!=='ev'&&!spec.stockHandlingId?[[t('涡轮增压','Turbo'),spec.turbo],
+             [t('回火火焰','Exhaust flame'),s.outlets?.items.length?esc(el('exhaustEffect').selectedOptions[0].text):t('无排气口','No outlets')]]:[])]:[]),
+           ...(spec.downShiftCandidate!==undefined?[[t('降挡候选值（实验）','Downshift candidate (experimental)'),Number(spec.downShiftCandidate)]]:[]),
            wheelCheck,[t('自动修复分件','Auto-corrected parts'),s.repairedWheels.length],
            [t('补面轮位','Wheels with restored faces'),new Set(s.wheelCovers.map(p=>p.link)).size+' / 4'],[t('右轮补偿','Right wheel correction'),s.rightMount==='game'?t('已启用','On'):t('未启用','Off')],
            [t('主漆源色','Source paint'),esc(s.appearance?.primary||'—')],[t('底色贴图','Colour textures'),s.appearance?.images??'—']]
@@ -1024,7 +1056,8 @@
         const check=await V.native3engine.checkSharedHandling(f,[{id,...values}]);
         if(closed||target!==result)return;
         target.files['handling-readback.json']=new TextEncoder().encode(JSON.stringify(check,null,2));
-        el('checked').textContent=t('操控表内存回读通过','Handling readback passed')+' · '+check.stockCount+' → '+check.total+' · '+check.privateComponents+t(' 个独立组件',' private components');
+        el('checked').textContent=t('操控表内存回读通过','Handling readback passed')+' · '+check.stockCount+' → '+check.total+' · '+
+          (values.stockHandlingId?t('继承 ','Inherits ')+values.stockHandlingId:check.privateComponents+t(' 个独立组件',' private components'));
       }catch(e){if(target===result)el('checked').textContent=V.i18n.text(e.message)}
       finally{el('check').disabled=false;el('data').value=''}
     };
@@ -1065,6 +1098,7 @@
       delete session.garage;
     }
     studio=V.ui.oasisStudio?.({initialLook,original,el,host,viewer,groupLabels,doors,power,mark,anchors,coordinates,setup,applyRecipe,dirty,prepareMotion,
+      getStock:()=>stockSource,applyStock,activeSound,canKeepSound,
       file,source,title,selectPart,form,installable,lock,locked:()=>closed||working,release:highlightGroup,
       change:()=>invalidate(),changeRemoval,get:()=>({model:visible,allParts:model.parts,removed,grouping,groupOf,groupByKey,bindings,result,paintIds,paintPrimary,paintParts,showPaint}),
       paintEnabled,paintSelection,showPaintMatch,eligible:p=>paint.eligible(paintInput(p)),

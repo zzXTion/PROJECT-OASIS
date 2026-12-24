@@ -127,7 +127,7 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
   assert.equal(!!definitions.gamePlates,!!summary.definitions.gamePlates,'native plate selection mismatch');
   assert.equal(definitions.turbo??0,summary.definitions.turbo??0,'turbo selection mismatch');
   assert.equal(definitions.exhaustEffect??'default',summary.definitions.exhaustEffect??'default','exhaust flame mismatch');
-  require('./powertrain.cjs').validateEffects({engineType:handling.values.engineType,audioName:summary.audioName,
+  require('./powertrain.cjs').validateEffects({engineType:handling.values.engineType,stockHandlingId:handling.values.stockHandlingId,audioName:summary.audioName,
     exhaustVfx:definitions.exhaustVfx,turbo:definitions.turbo,exhaustEffect:definitions.exhaustEffect});
   if(handling.values.engineType==='ev')assert.equal(summary.outlets?.items.length,0,'unexpected electric exhaust sockets');
   if(definitions.exhaustEffect&&definitions.exhaustEffect!=='default')assert(summary.outlets?.items.length>0,'missing exhaust outlet');

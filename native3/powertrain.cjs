@@ -18,7 +18,9 @@ function validateEffects(spec){
     assert(spec.exhaustVfx!=='electric','仅电动车可使用电动特效。');
     return;
   }
-  assert(electricSounds.includes(spec.audioName),'请选择电动车声浪。');
+  assert(electricSounds.includes(spec.audioName)||
+    (spec.stockHandlingId!==undefined&&spec.audioName===spec.stockHandlingId&&
+      require('./stock-power.cjs').car(spec.stockHandlingId).type==='ev'),'请选择电动车声浪。');
   assert((spec.turbo??0)===0&&(spec.exhaustEffect??'default')==='default'&&spec.exhaustVfx==='electric',
     '电动车不支持涡轮或回火。');
 }

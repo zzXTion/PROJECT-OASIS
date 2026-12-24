@@ -282,7 +282,8 @@ function vehicle(input,spec,previewModel){
   if(!spec.grouping)require('./glass-panes.cjs').attachDoorExtras(parts,model,{...spec,front,cabin});
   const glazing=require('./glass-panes.cjs').classify(parts,dim,cabin,warnings);
   const damage=damageParts.split(glazing.parts,spec,dim,wheels);
-  const outlets=outletsEngine.resolve({parts,bounds:box},spec.outlets,{src,point,extraJoints:spec.extraJoints});
+  outletsEngine.checkBindings(spec);
+  const outlets=outletsEngine.resolve({parts,bounds:box},spec.engineType==='ev'?[]:spec.outlets,{src,point,extraJoints:spec.extraJoints});
   const plates=platesEngine.prepare(damage,box,spec.plates,warnings,outlets.items);
   if(plates.front.mode!=='source'||plates.rear.mode!=='source')outletsEngine.recheck(outlets,damage.parts,plates);
   // The editing view always works on the original, independent selections.
@@ -423,7 +424,7 @@ function vehicle(input,spec,previewModel){
     bone(name,mid(bounds(glazing.panes.get(name))));
     glassBones.push(byName.get(name));
   }
-  outletsEngine.append(bone,outlets);
+  outletsEngine.append(bone,outlets,box);
   for(const [name,h] of Object.entries(spec.extraJoints||{}))bone(name,h.position,h.parent||'chassis',h.axis?{axis:h.axis}:{});
   appendDamage('chassis');
   for(const p of damage.parts){

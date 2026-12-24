@@ -6,21 +6,41 @@
 
 PROJECT OASIS helps you make your own game mods. Start with vehicles. You can edit a model in your browser, then use the Windows app to manage your garage and test your creation in the game.
 
-## 在「性能」里模拟试车
+## 选择独立车辆的动力和操控
+
+打开「性能 → 套用原车」，按名称、车型 ID 或类别查找 170 款四轮陆地载具。预览时仍使用当前设置。点「应用参数」后，车辆继承所选原车的基础动力、变速箱、悬挂和操控，使用原车车重，同时保留自己的 ID、模型和轮位。默认联动声浪。动力类型匹配时，取消「随原车声浪」可以沿用手动选择的声音。
+
+试车台的转速、车速和峰值功率都是估算。原车模式保留游戏的原始曲线和齿比。切回「手动调教」会恢复先前的手动参数。两套选择都可随作品保存。含原车继承记录的车库请用 1.0.3 或更新版本管理。替换原车时仍沿用替换目标的操控。
+
+## 手动调教和模拟试车
 
 先选「燃油车」或「纯电车」，再选原车声浪。在左侧「模拟试车」按住油门看车速和转速，松开后按住刹车。键盘用 W 或 ↑ 加速、S 或 ↓ 制动，手柄用 RT 加速、LT 制动。
 
 Windows 版选好原车声浪后，点「试听原车」即可试听本机 1.0.2.1 支持的燃油引擎片段或 Neon、Raiden 的电机辅助录音。首次使用需确认从 PyPI 下载 imageio-ffmpeg 0.6.0（31.2 MB），缓存约占 88 MB。片段随模拟转速变化。完整的动态混音请进游戏听。网页端或暂不支持的车型可导入本机匀速录音（WAV / MP3）辅助试听。音高和音量随转速变化，录音不随作品导出。
 
-燃油车可在「换挡调校」调整全油门升挡点。工坊把升挡比例、变速箱最高速度和升降挡延迟写入独立新增车辆。升挡转速按扭矩曲线末点转速乘以升挡比例估算。降挡目标转速仅用于模拟。纯电车使用单挡，可选 Neon 或 Raiden 电机音色，隐藏换挡、回火和涡轮设置。
+燃油车可在「换挡调校」调整全油门升挡点。工坊把升挡比例、变速箱最高速度和升降挡延迟写入独立新增车辆。升挡转速按扭矩曲线末点转速乘以升挡比例估算。纯电车使用单挡，可选 Neon 或 Raiden 电机音色，隐藏换挡、回火和涡轮设置。
 
-## Test drive in Power
+燃油车「换挡调校」中的「模拟降挡」转速只影响试车台，与「降挡候选值（实验）」互不联动。选 0.34、0.53 或 0.70 后，工坊按原值写入车辆。未设置时新车用 0.53，同 ID 覆盖保留车库原值。候选值对降挡的影响和转速换算尚未确认，需重新生成并入库后试车。
+
+新建独立燃油车默认使用「运动原色」火焰和「高性能」整车特效组。火焰可改为蓝、红或白色，须有排气口才会写入。旧工程保留原选择。要改用新组合，在「性能 → 回火火焰」点「应用推荐」，沿用原 ID 重新生成并入库。纯电车关闭回火。实际效果由游戏决定。
+
+## Stock handling for independent cars
+
+In **Power → Use stock car**, search 170 four-wheel land vehicles by name, ID or class. Select **Apply settings** to inherit the original drivetrain, mass, suspension and handling. Your model, wheel positions and ID stay intact. Matching audio is on by default. Clear **Use stock sound** to keep a compatible manual sound. The bench estimates speed, rpm and power.
+
+Choose **Manual** to restore your own settings. Projects retain both choices. Use 1.0.3 or later to manage garages containing stock setups. Replacements keep the target vehicle’s handling.
+
+## Manual tuning and test drive
 
 Choose **Combustion** or **Electric** and select a sound. In **Test drive**, hold **W** to accelerate and **S** to brake.
 
 On Windows, choose **Listen to car** to preview a supported engine clip or a Neon or Raiden motor sample from your local 1.0.2.1 game files. The clip follows simulated rpm. Listen in game for the full dynamic mix. On the web or for unsupported vehicles, import a local WAV or MP3 recorded at steady rpm. Pitch and volume follow the simulation. Exported projects exclude the recording.
 
-For combustion add-ons, **Shift tuning** writes the full-throttle upshift ratio, gearbox maximum speed and shift delays to the car. Multiply the last rpm on the torque curve by that ratio to estimate the upshift rpm. Downshift rpm affects the simulation only. Electric uses one forward gear.
+For combustion add-ons, **Shift tuning** writes the full-throttle upshift ratio, gearbox maximum speed and shift delays to the car. Multiply the last rpm on the torque curve by that ratio to estimate the upshift rpm. Electric uses one forward gear.
+
+For combustion cars, open **Shift tuning**. **Downshift RPM** affects only the preview and is independent of **Downshift candidate (experimental)**. Choose 0.34, 0.53 or 0.70 to write that value to the car. If unset, new cars use 0.53 and existing cars with the same ID keep their value. The candidate’s effect on downshifts and its conversion to rpm are unconfirmed. Rebuild, install and test in game.
+
+New combustion add-ons default to **Sport** flames and the **Performance** VFX set. Flames require an outlet. You can also choose blue, red or white. Existing projects keep their choices. To switch, go to **Power → Exhaust flame**, click **Use recommended**, then rebuild with the same ID and add the car to your garage. Electric cars have backfire disabled. The game controls the actual effect.
 
 ## Make your first vehicle
 

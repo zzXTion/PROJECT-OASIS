@@ -156,7 +156,7 @@ function Guide(){
               <h2>{t(...heading)}</h2>
               {id==='import'&&<a {...editLink} className="inline">{t('打开网页版跟着做','Follow along in the web editor')} <ArrowUpRight/></a>}
               {id==='garage'&&<a href={zip} className="inline">{t('下载 Windows x64 完整包','Download for Windows x64')} ↓</a>}
-              {id==='lights'&&<div className="subnav">{panels.map(({name,sub})=>
+              {(id==='lights'||id==='power')&&<div className="subnav">{panels.map(({name,sub})=>
                 <a key={name} href={'#tool-'+name}>{t(...sub)}</a>)}</div>}
               {panels.map(({name,sub,steps,caption})=>{
                 const url=shots['../guide/images/'+lang+'/'+name+'.jpg']

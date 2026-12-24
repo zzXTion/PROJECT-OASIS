@@ -99,7 +99,7 @@ function limits(bone){
 }
 function flags(frame,limit){
   const {name,index,end}=frame;
-  const variable=name==='chassis'||door.test(name)||['spacer_sus','spacer_driveshaft'].includes(frame.suspensionRole)||
+  const variable=name==='chassis'||name==='exhaust_midsec_engineRev'||door.test(name)||['spacer_sus','spacer_driveshaft'].includes(frame.suspensionRole)||
     /^(wheel_[lr][fr](_drive)?|spacer_wheel_[lr][fr]|seat_base_[lr][fr]_mover|window_[lr][fr]_mover)$/.test(name);
   const special=!!limit||/_(lookat|target)$/.test(frame.suspensionRole)||
     /^(wheel_([lr][fr](_drive)?|turn_[lr][fr])|spacer_wheel_[lr][fr])$/.test(name);

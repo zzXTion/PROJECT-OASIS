@@ -70,7 +70,8 @@ function bundle(entry='./assemble.cjs'){
     "  factories[name](require,module,module.exports);cache[name]=module.exports;return module.exports;\n"+
     "}\n"+
     "globalThis.VW.native3engine=require("+JSON.stringify(entry)+");\n"+
-    (entry==='./assemble.cjs'?"globalThis.VW.native3engine.previewRegistration=require('./registration.cjs').previewRegistration;\n"+
+    (entry==='./assemble.cjs'?"globalThis.VW.stockPower=require('./stock-power.cjs');\n"+
+      "globalThis.VW.native3engine.previewRegistration=require('./registration.cjs').previewRegistration;\n"+
       "globalThis.VW.native3engine.garageTables=require('./garage-web.cjs').garageTables;\n"+
       "globalThis.VW.native3engine.garagePaint=require('./definitions.cjs').garagePaint;\n"+
       "globalThis.VW.native3engine.pngCrc=crc32;\n"+

@@ -318,7 +318,7 @@ namespace Workshop {
             }
             return present;
         }
-        static void CheckHandling(byte[] b,string[] ids,HashSet<uint> known){
+        static void CheckHandling(byte[] b,string[] ids,HashSet<uint> known,Dictionary<uint,uint> parents=null){
             const int stockRows=1097;
             var table=new Blocks(b);
             int root=table.At(0xc182020b,16),count=W(b,root+8);
@@ -327,16 +327,37 @@ namespace Workshop {
             int links=table.Resolve(root,7,count*8),start=table.At(0x90779a14,count*72);
             var expected=new HashSet<uint>(ids.Select(GarageNames.Meta));
             uint single=known==null?GarageNames.Meta(ids[0]):0;
+            uint manual=GarageNames.Meta("car");
+            var original=new Dictionary<uint,int>();
             // Read() only knows the incoming ID. The roster path also knows
             // every former ID and can account for the entire appended tail.
             if(known!=null)Check(count==stockRows+ids.Length);
             for(int i=0;i<count;i++){
                 int p=start+i*72;
                 uint key=U(b,p+8);
-                if(known==null && key!=single)continue;
-                if(i<stockRows && known!=null){Check(!known.Contains(key));continue;}
-                Check(i>=stockRows && expected.Remove(key) && table.Resolve(links+i*8,0x90779a14,72)==p &&
-                    U(b,p+12)==GarageNames.Meta("car"));
+                if(i<stockRows){
+                    Check(known==null?key!=single:!known.Contains(key));
+                    original[key]=original.ContainsKey(key)?-1:i;
+                    continue;
+                }
+                uint parent=U(b,p+12);
+                if(known!=null || key==single)Check(expected.Remove(key));
+                else if(parent==manual)continue;
+                Check(!original.ContainsKey(key) && table.Resolve(links+i*8,0x90779a14,72)==p);
+                if(parent!=manual){
+                    // An inherited profile is an empty child of exactly one
+                    // registered stock row. Never follow another added car.
+                    int index;
+                    Check(StockPowerRoots.Contains(parent) && original.TryGetValue(parent,out index) &&
+                        index>=0 && table.Resolve(links+index*8,0x90779a14,72)==start+72*index);
+                    for(int j=16;j<72;j+=8)Check(Q(b,p+j)==0);
+                }
+                if(parents!=null){
+                    // The active projection must retain each saved powertrain.
+                    uint saved;
+                    Check(!parents.TryGetValue(key,out saved) || saved==parent);
+                    parents[key]=parent;
+                }
             }
             Check(expected.Count==0);
         }
@@ -390,6 +411,7 @@ namespace Workshop {
             readonly Dictionary<string,string[]> names=new Dictionary<string,string[]>(StringComparer.Ordinal);
             readonly Dictionary<ulong,string> owners=new Dictionary<ulong,string>();
             readonly HashSet<uint> handling=new HashSet<uint>(),geometries=new HashSet<uint>();
+            readonly Dictionary<uint,uint> handlingParents=new Dictionary<uint,uint>();
             internal Roster(string incoming,string[] all,string[] active,string[] prior){
                 foreach(var list in new[]{all,active,prior})
                     Check(list!=null && list.Length<=32 && list.Distinct(StringComparer.Ordinal).Count()==list.Length);
@@ -415,7 +437,7 @@ namespace Workshop {
                 var present=StartupNames(files[prefix+Content]);
                 foreach(var pair in names)
                     foreach(var key in pair.Value)Check(present.Contains(key)==expected.Contains(pair.Key));
-                CheckHandling(files[prefix+Handling],ids,handling);
+                CheckHandling(files[prefix+Handling],ids,handling,handlingParents);
                 var excluded=new HashSet<ulong>(names.Keys.Except(ids).SelectMany(Models));
                 var found=new Dictionary<string,string>(StringComparer.Ordinal);
                 foreach(var name in Classes){

@@ -4,6 +4,10 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['1.0.3',t('套用原车参数或手动调教','Stock handling or manual tuning'),
+    t('在「性能 → 套用原车」按名称或 ID 搜索 170 款四轮陆地载具，预览后点「应用参数」。默认联动原车声浪。入库时继承原厂动力和操控，保留独立车型 ID、车身和轮位。切回「手动调教」即可恢复之前的手调。试车台只提供估算。使用原车模式的车库请用 1.0.3 或更新版本管理。','Under Power → Use stock car, search 170 four-wheel land vehicles by name or ID, preview a car and select Apply settings. Matching audio is on by default. Installed cars inherit stock power and handling while keeping their own ID, body and wheel locations. Switch to Manual to restore your previous tuning. Bench readings are estimates. Manage garages containing stock setups with 1.0.3 or later.')],
+   ['1.0.2',t('燃油车回火火焰与降挡调校','Exhaust flames and downshift tuning'),
+    t('新燃油车默认使用运动原色火焰和高性能特效。生成时会根据管口位置建立排气骨架。旧工程可在「性能 → 回火火焰」点「应用推荐」，再按原 ID 重新生成并入库。仍可自选颜色。没有排气口时会跳过推荐火焰，纯电车不启用回火。触发时机由游戏决定。降挡候选值会写入车辆，与实际转速的关系尚未确认。模拟降挡转速只影响试车台。','New combustion cars use Sport flames and Performance effects. OASIS builds the exhaust rig from outlet positions. For existing projects, choose Use recommended under Power → Exhaust flame, then rebuild and reinstall with the same ID. Custom colors remain available. Recommended flames require outlets and are disabled for EVs. The game decides when flames appear. The experimental downshift value is written to the car. Its link to actual RPM is unconfirmed. Simulated downshift RPM only affects the test bench.')],
    ['1.0.1',t('性能试车台与原车声浪','Test drive and vehicle audio'),
     t('在「性能」选择燃油或纯电，用屏幕踏板、键盘或手柄试车。Windows 版可从本机游戏读取部分引擎录音，首次使用需确认下载解码器。也可导入录音。燃油车可调整全油门升挡点和换挡延迟，降挡转速仅用于模拟。纯电车使用单挡和电机声浪。独立车辆入库时会绑定所选原车的整套音频配置。','Test combustion and single-speed electric setups with pedals, a keyboard or a controller. Preview supported engine recordings from local game files on Windows after approving a decoder download, or load your own clip. Tune full-throttle upshifts and shift delays. Downshift RPM is preview-only. Desktop installs link add-ons to the selected vehicle’s full audio profile.')],
    ['1.0.0',t('灯面覆盖和手动光源','Improved light coverage and editable sources'),

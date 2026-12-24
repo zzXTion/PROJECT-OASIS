@@ -139,6 +139,19 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
   }
   for(const [id,p] of parts)if(!ids.has(id)&&!p.pane&&!Object.hasOwn(a.tiles||{},id))fixed.add(p.link);
   const lined=new Set();
+  if(level!=='base'&&summary.outlets?.rigBindings){
+    const {rig,items,rigBindings}=summary.outlets;
+    assert(rig&&Array.isArray(rigBindings)&&rigBindings.length<=2*items.length,'invalid exhaust binding');
+    const seen=new Set();
+    for(const {part,socket,bone,faces} of rigBindings){
+      const p=parts.get(part),key=socket+'/'+bone;
+      assert(p?.link==='chassis'&&!p.pane&&!ids.has(part)&&Number.isInteger(faces)&&faces>0,'invalid exhaust surface');
+      assert(items.some(s=>s.name===socket)&&!seen.has(key),'invalid exhaust socket');
+      assert(['exhaust_tip_lr','exhaust_midsec_mesh'].includes(bone)&&bones.some(b=>b.name===bone),'invalid exhaust mesh');
+      seen.add(key);
+      (Object.hasOwn(a.tiles||{},part)?atlas:fixed).add(bone);
+    }
+  }
   for(const id of a.lining?.ids||[]){
     const p=parts.get(id);
     assert(p?.sourceLink==='chassis'&&damage.allowed(p.link)&&p.link!=='chassis'&&!p.pane,'invalid panel lining');
