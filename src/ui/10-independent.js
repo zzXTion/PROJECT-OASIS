@@ -131,12 +131,18 @@
           ${select(t('轮面检查','Wheel face check'),'wheelMode',[['',t('自动修复胎面和双面轮盖','Repair treads and double-sided wheel covers')],['inspect',t('只检查，不自动修复','Check only')]])}
           ${select(t('右轮挂载方向','Right wheel mounting'),'rightMount',[['game',t('补偿游戏右轮旋转','Compensate for game rotation')],['source',t('保留源模型方向','Keep source orientation')]])}
           </details>
-          <details id="nv-power-panel"><summary>${t('动力与传动','Powertrain')}</summary>
+          <div id="nv-motor-bar">
+            <div class="od-switch" role="group" aria-label="${t('动力类型','Power source')}">
+              <button type="button" id="nv-ice">${t('燃油车','Combustion')}</button>
+              <button type="button" id="nv-ev">${t('纯电车','Electric')}</button>
+            </div>
             <div class="nv-two">
               ${field(t('搜索声浪','Find audio'),'audioSearch','<input id="nv-audioSearch" type="search" autocomplete="off" placeholder="'+t('车型或 ID','Vehicle or ID')+'">')}
               ${select(t('原生声浪','Engine audio'),'audioName',sounds)}
             </div>
             <p id="nv-audio-note"></p>
+          </div>
+          <details id="nv-power-panel"><summary>${t('动力与传动','Powertrain')}</summary>
             <div id="nv-power"></div>
           </details>
           <details><summary>${t('操控参数','Handling')}</summary><div class="nv-two">
@@ -529,14 +535,28 @@
     }
     catch(e){viewer?.dispose();viewer=null;el('viewname').textContent=t('无法显示 3D，仍可用列表编辑','3D unavailable. Use the list to edit.')}
     const power=V.ui.power?.(el('power'),()=>invalidate());
-    function soundOptions(){
-      const query=el('audioSearch').value.trim(),current=el('audioName').value;
+    function soundOptions(selected){
+      const query=el('audioSearch').value.trim(),current=typeof selected==='string'?selected:el('audioName').value;
+      const ev=power?.isEV?.(),motors=V.native3engine.powertrain.electricSounds??['neon','raiden'];
       const matches=query?new Set(V.vehicles.search(query).map(row=>row.id)):null;
-      el('audioName').innerHTML=options(matches?sounds.filter(([k])=>!k||matches.has(k)||k===current||k==='default_car'):sounds);
+      const rows=sounds.filter(([k])=>(!ev||motors.includes(k))&&(!matches||!k||matches.has(k)||k===current||k==='default_car'));
+      el('audioName').innerHTML=options(rows);
+      for(const option of el('audioName').options)option.disabled=!ev&&motors.includes(option.value)&&option.value!==current;
       el('audioName').value=current;
-      el('audio-note').textContent=matches?matches.size+t(' 个匹配车型，选择后生效。',' matches. Select a vehicle to apply.') :
-        t('原车声浪请进游戏试听。没有发动机或独立音效的车型可能无声或沿用默认声浪。','Listen in game. Some vehicles share engine sounds or have no engine audio.');
+      el('audioSearch').parentElement.hidden=!!ev;
+      el('motor-bar').classList.toggle('is-ev',!!ev);
+      for(const k of ['ev','ice'])el(k).setAttribute('aria-pressed',String((k==='ev')===!!ev));
+      el('audio-note').textContent=matches?rows.filter(([id])=>matches.has(id)).length+t(' 个匹配车型，选择后生效。',' matches. Select a vehicle to apply.'):
+        ev?t('单挡电驱 · 在游戏中使用所选电机声浪。','Single-speed drive · The game uses the selected motor audio.'):
+        t('入库时关联原车音频。部分车型共用声浪或没有引擎声。','Links original vehicle audio on install. Some vehicles share audio or have no engine sound.');
     }
+    for(const key of ['ice','ev'])el(key).onclick=()=>{
+      if(closed||working||!power||power.isEV()===(key==='ev'))return;
+      try{
+        const sound=power.switchType(key,el('audioName').value);
+        el('audioSearch').value='';soundOptions(sound);invalidate();
+      }catch(e){toast(V.i18n.text(e.message),true)}
+    };
     el('audioSearch').oninput=soundOptions;
     el('audioSearch').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el('audioName').focus()}};
     soundOptions();
@@ -625,14 +645,14 @@
         fixtures.lampAreas=activeAreas(fixtures.lampAreas);
         if(!Object.keys(fixtures.lampAreas).length)delete fixtures.lampAreas;
       }
-      return {...params,...fixtures,...power?.read(),rightHandDrive:params.side==='right',bindings:{...activeMap(bindings)},hinges,steering:coordinates('steering'),
+      return {...params,...fixtures,...power?.buildSettings(),rightHandDrive:params.side==='right',bindings:{...activeMap(bindings)},hinges,steering:coordinates('steering'),
         seats:{dside:coordinates('driver'),pside:coordinates('passenger'),dside_r:coordinates('rearD'),pside_r:coordinates('rearP')}};
     }
     el('appearance').onchange=()=>{el('colour-note').hidden=el('appearance').value!=='source';refreshPaint()};
     el('tires').onchange=()=>{el('tyre-note').hidden=el('tires').value!=='native'};
     el('paintMode').onchange=refreshPaint;
     function restoreValues(values){
-      el('audioSearch').value='';soundOptions();
+      el('audioSearch').value='';soundOptions(values.audioName??'');
       for(const k of ids)el(k).value=values[k]??(k==='doorMode'?'auto':k==='appearance'?'neutral':k==='rightMount'?'game':['tires','paintMode'].includes(k)?'native':'');
       el('tires').onchange();el('appearance').onchange();
     }
@@ -958,8 +978,10 @@
              [t('游戏车牌','Game plates'),Object.values(s.plates).filter(p=>p.mode==='game').length]]:[]),
            ...(spec.powertrain?[[t('峰值功率','Peak power'),spec.powertrain.powerKw+' kW'],[t('最高转速','Maximum rpm'),spec.powertrain.maxRpm+' rpm'],
              [t('前进挡数','Forward gears'),spec.powertrain.gearRatios.length],[t('前轮占比','Front share'),Number((spec.powertrain.driveBiasFront*100).toFixed(3))+'%']]:[]),
-           ...(power?[[t('原生声浪','Engine audio'),esc(s.audioName||t('未指定','Unspecified'))],[t('涡轮增压','Turbo'),spec.turbo],
-             [t('回火火焰','Exhaust flame'),esc(el('exhaustEffect').selectedOptions[0].text)]]:[]),
+           ...(power?[[t('原生声浪','Engine audio'),esc(s.audioName||t('未指定','Unspecified'))],
+             [t('动力类型','Power source'),power.isEV()?t('单挡纯电','Electric · single speed'):t('燃油车','Combustion')],
+             ...(!power.isEV()?[[t('涡轮增压','Turbo'),spec.turbo],
+             [t('回火火焰','Exhaust flame'),esc(el('exhaustEffect').selectedOptions[0].text)]]:[])]:[]),
            wheelCheck,[t('自动修复分件','Auto-corrected parts'),s.repairedWheels.length],
            [t('补面轮位','Wheels with restored faces'),new Set(s.wheelCovers.map(p=>p.link)).size+' / 4'],[t('右轮补偿','Right wheel correction'),s.rightMount==='game'?t('已启用','On'):t('未启用','Off')],
            [t('主漆源色','Source paint'),esc(s.appearance?.primary||'—')],[t('底色贴图','Colour textures'),s.appearance?.images??'—']]

@@ -97,6 +97,12 @@ async function tier(m,level,motionCache={}){
 }
 async function build(input,spec,update=()=>{}){
   await update('读取源模型与分件');
+  if(spec.engineType==='ev'){
+    // Keep the ICE authoring state intact when switching modes. Disable auto
+    // tailpipe detection and never emit flame sockets for this EV build.
+    spec={...spec,outlets:[],exhaustVfx:spec.exhaustVfx??'electric'};
+  }
+  require('./powertrain.cjs').validateEffects(spec);
   const audioName=spec.audioName??'';
   assert(audioName===''||audioName==='default_car'||V.stock.ids.includes(audioName),'请选择原车目录中的声浪。');
   const tune=recipe(spec),m=vehicle(input,spec);

@@ -6,6 +6,22 @@
 
 PROJECT OASIS helps you make your own game mods. Start with vehicles. You can edit a model in your browser, then use the Windows app to manage your garage and test your creation in the game.
 
+## 在「性能」里模拟试车
+
+先选「燃油车」或「纯电车」，再选原车声浪。在左侧「模拟试车」按住油门看车速和转速，松开后按住刹车。键盘用 W 或 ↑ 加速、S 或 ↓ 制动，手柄用 RT 加速、LT 制动。
+
+Windows 版选好原车声浪后，点「试听原车」即可试听本机 1.0.2.1 支持的燃油引擎片段或 Neon、Raiden 的电机辅助录音。首次使用需确认从 PyPI 下载 imageio-ffmpeg 0.6.0（31.2 MB），缓存约占 88 MB。片段随模拟转速变化。完整的动态混音请进游戏听。网页端或暂不支持的车型可导入本机匀速录音（WAV / MP3）辅助试听。音高和音量随转速变化，录音不随作品导出。
+
+燃油车可在「换挡调校」调整全油门升挡点。工坊把升挡比例、变速箱最高速度和升降挡延迟写入独立新增车辆。升挡转速按扭矩曲线末点转速乘以升挡比例估算。降挡目标转速仅用于模拟。纯电车使用单挡，可选 Neon 或 Raiden 电机音色，隐藏换挡、回火和涡轮设置。
+
+## Test drive in Power
+
+Choose **Combustion** or **Electric** and select a sound. In **Test drive**, hold **W** to accelerate and **S** to brake.
+
+On Windows, choose **Listen to car** to preview a supported engine clip or a Neon or Raiden motor sample from your local 1.0.2.1 game files. The clip follows simulated rpm. Listen in game for the full dynamic mix. On the web or for unsupported vehicles, import a local WAV or MP3 recorded at steady rpm. Pitch and volume follow the simulation. Exported projects exclude the recording.
+
+For combustion add-ons, **Shift tuning** writes the full-throttle upshift ratio, gearbox maximum speed and shift delays to the car. Multiply the last rpm on the torque curve by that ratio to estimate the upshift rpm. Downshift rpm affects the simulation only. Electric uses one forward gear.
+
 ## Make your first vehicle
 
 1. Extract the entire Windows ZIP to a folder you can write to. Keep the DLLs together with `PROJECT OASIS.exe` and run it. The app requires .NET Framework 4.8 and Microsoft Edge WebView2.

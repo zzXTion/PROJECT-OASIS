@@ -124,17 +124,19 @@ export const chapters=[
        'Align the Steering pivot with the centre of the steering wheel. If the wheel stays still, check its binding in Parts. Check both rear seats on four-seat cars.']
     ],['角色切换用于比较坐高。进游戏上下车一次，确认头部、手臂和车顶的实际间距。','The character selector compares seated heights. In game, get in and out and check the actual clearance around the head and arms.'])
   ]),
-  chapter('power',['性能','Power'],['先记下原车手感，再动一个参数','Tune one driving change at a time'],[
-    panel('power',['动力分配与驾驶风格','Power split and driving style'],[
-      ['先保存原设置。图中样车为 300 kW、两挡四驱，动力前 35%、后 65%。在「驾驶风格」选择舒适、运动或赛道，预设会同时影响动力、油门响应、转向角和刹车。',
-       'Save the original settings. The sample uses 300 kW, two gears and AWD with a 35% front and 65% rear split. Comfort, Sport and Track change power, throttle response, steering lock and braking together.'],
-      ['在「驱动方式」选前驱、后驱或四驱。四驱才需要调「动力分配」。想比较前后分配，保留相同的功率和轮胎，在同一路段测试起步和出弯。',
-       'Choose FWD, RWD or AWD under Drivetrain. Power split applies to AWD. To compare different splits, keep power and tyres fixed and repeat the same launch and corner exit.'],
-      ['需要细调时，展开「声浪、回火与动力细调」，把「动力参数」切到「独立调校」。先核对挡数和齿比。扭矩曲线从 0 转、0% 开始，转速逐点递增，末点与最高转速一致。',
-       'For finer control, open Audio, exhaust and powertrain and set Powertrain settings to Custom tuning. Check the gear count and ratios. Start the torque curve at 0 rpm and 0%, increase rpm at each point and finish at the rev limit.'],
-      ['想换声音，先「搜索声浪」，再从「原生声浪」下拉框选中结果，进游戏试听。需要调整重量和操控时，另开「车重与操控细调」，每次只改一项。',
-       'Use Find audio to filter the list, then select a result under Engine audio. Listen in game. Open Weight and handling for mass and handling adjustments, changing one setting per test.']
-    ],['需要验证自定义动力时选「独立新增」。「替换原车」沿用目标车的操控。','Use Add new to test a custom powertrain. Replace keeps the target car’s existing handling.'])
+  chapter('power',['性能','Power'],['先试车，再调换挡节奏','Try a launch and tune the shifts'],[
+    panel('power',['选动力类型和声浪','Choose a powertrain and sound'],[
+      ['在「性能」选「燃油车」或「纯电车」。用 AEON E 试纯电模式时，选 Neon 或 Raiden 电机音色。纯电使用单挡，隐藏换挡、回火和涡轮设置。',
+       'In Power, choose Combustion or Electric. For an electric AEON E, pick the Neon or Raiden motor sound. Electric uses one forward gear and hides shift, backfire and turbo controls.'],
+      ['在左侧「模拟试车」按住油门，观察车速和转速，再松开油门并按住刹车。也可以用 W / S、↑ / ↓ 或手柄 RT / LT。每组前一个键加速，后一个键制动。',
+       'In Test drive on the left, hold the accelerator and watch speed and rpm. Release it and hold the brake. You can also accelerate with W, ↑ or RT and brake with S, ↓ or LT.'],
+      ['切到燃油车，打开「换挡调校」。工坊把全油门升挡比例写入独立新增车辆。曲线末点为 7500 rpm、升挡比例为 90% 时，估算升挡点为 6750 rpm。降挡目标转速仅用于模拟。',
+       'For a combustion car, open Shift tuning. The add-on uses your full-throttle upshift ratio. If the torque curve ends at 7,500 rpm, a 90% ratio gives an estimated upshift at 6,750 rpm. Downshift rpm affects only the simulation.'],
+      ['试着只改升挡比例，比较全油门起步时一挡升二挡的车速。变速箱最高速度和升降挡延迟也会写入游戏。沿用原 ID 重新生成并「独立新增」，在同一路段复测。替换会沿用目标车的操控。',
+       'Change only the ratio and compare your first shift on a full-throttle launch. Gearbox maximum speed and shift delays also carry over to the game. Rebuild with the same ID, choose Add new and repeat the run. Replace keeps the original handling.'],
+      ['Windows 版选好原车声浪后，点「试听原车」。工坊从本机 1.0.2.1 游戏读取支持的燃油引擎片段或 Neon、Raiden 的电机辅助录音。首次使用需同意从 PyPI 下载 imageio-ffmpeg 0.6.0（31.2 MB），仅供本机试听，缓存约占 88 MB。',
+       'On Windows, select a stock sound and choose Listen to car. OASIS reads supported engine clips and Neon and Raiden motor samples from your local 1.0.2.1 game. First use asks you to approve a 31.2 MB download of imageio-ffmpeg 0.6.0 from PyPI. It uses about 88 MB of cache for local playback only.']
+    ],['片段随转速变化。网页版或暂不支持的车型可导入匀速 WAV / MP3 录音，音高和音量随转速变化。录音不随作品导出。完整动态混音请进游戏听。','The clip follows rpm. On the web or for unsupported cars, import a steady WAV or MP3 recording. Pitch and volume track rpm. Exported projects exclude recordings. Listen in game for the full mix.'])
   ]),
   chapter('physics',['物理','Physics'],['对照车身检查碰撞和车损','Check collision and damage against the body'],[
     panel('physics',['碰撞精度和检查说明','Collision detail and checks'],[

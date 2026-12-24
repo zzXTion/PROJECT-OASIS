@@ -135,6 +135,12 @@ namespace Workshop
                 var method=Get(message,"method");
                 var args=(Dictionary<string,object>)message["args"];
                 if(RestartPending)return null;
+                if(method=="vehicle.preparePreviewDecoder"||method=="vehicle.previewAudio"){
+                    var preview=await Task.Run(()=>method=="vehicle.preparePreviewDecoder"?
+                        Profile.VehiclePreviewAudio.Prepare(home,GarageFile.Flag(args,"confirm")):
+                        Profile.VehiclePreviewAudio.Preview(home,Get(args,"id")));
+                    return json.Serialize(new{id,ok=true,value=preview});
+                }
                 if(method=="update.check"||method=="update.install"){
                     const string busy="Please wait for the current operation to finish.";
                     Require(CheckUpdate!=null&&InstallUpdate!=null&&updates.Wait(0),Profile.LocalText("请等待当前操作完成。",busy));

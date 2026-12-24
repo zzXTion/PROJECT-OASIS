@@ -1,4 +1,18 @@
-# PROJECT OASIS 1.0.0 for Windows x64
+# PROJECT OASIS 1.0.1 for Windows x64
+
+## Try a launch in Power
+
+1. Choose **Combustion** or **Electric**, then select a vehicle sound. Electric uses a single forward gear and offers Neon and Raiden motor sounds. Shift, backfire and turbo controls are hidden.
+2. In **Test drive**, hold the accelerator to watch speed and rpm rise. Release it and hold the brake. You can accelerate with **W**, **↑** or controller **RT** and brake with **S**, **↓** or **LT**.
+3. For a combustion car, open **Shift tuning**. An independent car uses the full-throttle upshift ratio, gearbox maximum speed and shift delays. If the torque curve ends at 7,500 rpm, a ratio of 90% gives an estimated upshift point of 6,750 rpm. Downshift rpm affects only the simulation.
+
+## Listen to a stock engine
+
+In the Windows app, select a stock vehicle sound and choose **Listen to car**. OASIS reads a supported engine clip or a Neon or Raiden motor sample from your local 1.0.2.1 game files. On first use, it asks permission to download imageio-ffmpeg 0.6.0 from PyPI (31.2 MB). This tool is for local playback only and uses about 88 MB of cache space.
+
+The clip follows simulated rpm. Listen in game for the full dynamic mix. On the web or for unsupported vehicles, import a local WAV or MP3 recorded at steady rpm. Pitch and volume follow the simulation. Exported projects exclude the recording.
+
+To apply the sound in game, close the game and launcher. Rebuild with the same vehicle ID and install via **Add new**. OASIS uses your local 1.0.2.1 game data to link the active add-on to its selected sound through VISE. It leaves the original archive intact. If another mod owns the audio override, resolve the conflict before trying again.
 
 **Edit light sources**
 

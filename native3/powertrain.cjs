@@ -9,6 +9,19 @@ const ratio=v=>between(v,.1,15);
 const fields=['powerKw','maxRpm','torqueCurve','gearRatios','reverseRatio','finalDrive','driveBiasFront'];
 const curveStride=20;
 const linear=1; // e9464157: INTERPOLATION_LINEAR, stock auto tangents = 0
+// Passenger-car audio roots with an electric motor, no combustion module,
+// and the native electric car effects. A legacy ICE job can still audition
+// any listed sound without implicitly changing its transmission.
+const electricSounds=Object.freeze(['neon','raiden']);
+function validateEffects(spec){
+  if(spec.engineType!=='ev'){
+    assert(spec.exhaustVfx!=='electric','仅电动车可使用电动特效。');
+    return;
+  }
+  assert(electricSounds.includes(spec.audioName),'请选择电动车声浪。');
+  assert((spec.turbo??0)===0&&(spec.exhaustEffect??'default')==='default'&&spec.exhaustVfx==='electric',
+    '电动车不支持涡轮或回火。');
+}
 const gearsError='前进挡数须为 1–10，前进挡和倒挡齿比须为 0.1–15。';
 const curveError='扭矩曲线需要 3–32 个点，首点为零，转速递增至最高转速，扭矩比例为 0–1 且不能全为零。';
 function validate(p){
@@ -138,4 +151,4 @@ function verify(b,off,p){
   const kw=powerFactor(points)*view(b[93]).getFloat32(off[93]+32,true);
   assert(Math.abs(kw-p.powerKw)<=p.powerKw*1e-6,'powertrain peak power mismatch');
 }
-module.exports={validate,lengths,readLengths,write,verify,read,multiplier};
+module.exports={validate,lengths,readLengths,write,verify,read,multiplier,recover,electricSounds,validateEffects};

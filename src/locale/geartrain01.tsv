@@ -1,0 +1,6 @@
+动力类型无效。	Select a valid powertrain type.
+电动车需要单挡动力设置。	Use one forward gear for an electric car.
+电动车不支持换挡设置。	Remove shift settings for an electric car.
+仅电动车可使用电动特效。	Electric effects require an electric powertrain.
+请选择电动车声浪。	Choose an electric motor sound.
+电动车不支持涡轮或回火。	Remove turbo and backfire settings for an electric car.

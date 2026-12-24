@@ -263,11 +263,17 @@ namespace Workshop {
             }
         }
 
-        internal static uint ObservationLayout(byte[] bytes,string id){
+        static int CarAddress(byte[] bytes,string id){
             var main=new Blocks(bytes,DictionaryRoot);
             int car=main.At(0xe59aa857,1152);
             Check(U(bytes,car+172)==GarageNames.Meta(id) && U(bytes,car+176)==GarageNames.Meta(id));
-            return U(bytes,car+256);
+            return car;
+        }
+        internal static uint ObservationLayout(byte[] bytes,string id){
+            return U(bytes,CarAddress(bytes,id)+256);
+        }
+        internal static uint AudioChoice(byte[] bytes,string id){
+            return U(bytes,CarAddress(bytes,id)+252);
         }
         static int Definitions(Dictionary<string,byte[]> files,string id,string[] aliases,string geometry,bool textures,
             out SharedBrake shared){

@@ -18,6 +18,10 @@ https://fluxer.gg/tcIoCmYG
 3. 点「保存作品」保留源模型和设置。点「检查与生成」并在完成页生成三档模型，按提示检查。
 4. 选择「独立新增」或实验性「替换原车」。生成只做离线检查，加入车库或启用替换需要单独确认。在车库卡片上单独启停或删除独立车。替换沿用原车身份与操控。
 
+在「性能」中选择动力类型和声浪。打开「模拟试车」，按住 W 加速、S 制动，也可用手柄 RT 和 LT。燃油车的全油门升挡比例会写入独立新增车辆，界面按曲线末点转速乘以该比例估算升挡转速。降挡目标转速仅供模拟。纯电车使用单挡。
+
+Windows 版选好原车声浪后点「试听原车」。首次下载解码工具需确认。支持的燃油引擎片段或 Neon、Raiden 的电机辅助录音会随转速变化。暂不支持的车型可导入匀速 WAV / MP3 录音。录音不随作品导出。完整声浪请进游戏听。
+
 将车辆装入游戏
 
 我们只在 VODKA 上做过实机测试。LARP 等其他启动器仅用模拟目录检查识别逻辑。识别到文件后，仍需在游戏中确认 VISE 和车辆是否已加载。
@@ -50,6 +54,10 @@ Extract all files. Keep the DLLs next to PROJECT OASIS.exe. Requires .NET Framew
 2. Confirm the front, cabin and steering side. Group parts, then select components on the car. In Cabin, choose a seat. Select First person to the right of Top, then Pick surface to place the seat anchor. Compare the headroom estimates for Jason and Lucia.
 3. Save an .oasis project to retain the model and settings. Build and inspect the detail levels.
 4. Add a new car or create an experimental replacement using stock identity and handling. Manage individual vehicles from their garage cards. Building does not install the car.
+
+In Power, choose a powertrain and sound. In Test drive, hold W or RT to accelerate and S or LT to brake. Combustion add-ons use the full-throttle upshift ratio. The last rpm on the torque curve times this ratio gives the estimated upshift rpm. Downshift rpm affects only the simulation. Electric uses one forward gear.
+
+Select a stock sound and choose Listen to car. The first download requires your approval. Supported engine clips and Neon and Raiden motor samples follow simulated rpm. For unsupported vehicles, import a steady WAV or MP3 recording. It stays out of exported projects. Listen in game for the full mix.
 
 Install a vehicle
 

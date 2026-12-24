@@ -61,6 +61,11 @@
     const manual=()=>el('powerMode').value==='manual';
     const n=k=>el(k).valueAsNumber;
     function sync(){
+      const ev=power.isEV();
+      el('power-panel').querySelector('summary').textContent=ev?t('电机与传动细调','Motor and final drive'):t('动力、回火与传动细调','Engine, exhaust and transmission');
+      el('style-default').disabled=ev;
+      el('fit-outlets').hidden=ev;
+      if(ev&&el('fit-outlets').getAttribute('aria-pressed')==='true')el('fit-lamps').click();
       let label=t('自定义','Custom');
       for(const [key,[name,kw,inertia,steering,brake]] of Object.entries(presets)){
         const active=(kw===null?!manual():manual()&&n('powerKw')===kw)&&
@@ -78,7 +83,7 @@
         reflect(el,'frontShare',split,t('前 ','Front ')+Number(split.toFixed(1))+'% · '+t('后 ','Rear ')+Number((100-split).toFixed(1))+'%');
       }
       el('quick-note').textContent=manual()?
-        t('动力曲线和逐挡齿比可在下方细调。','Fine-tune the torque curve and gears below.'):
+        (ev?t('单挡传动，扭矩曲线与减速比可在下方调整。','Adjust the torque curve and single reduction ratio below.'):t('动力曲线和逐挡齿比可在下方细调。','Fine-tune the torque curve and gears below.')):
         Number.isFinite(n('powerKw'))?
           t('选择驱动方式会启用独立调校，起始功率 ','Selecting a drive layout starts custom tuning at ')+Math.round(n('powerKw'))+' kW':
           t('请先拖动动力滑条。','Set power with the slider first.');
@@ -87,7 +92,7 @@
         const level=percent<39?left:percent>61?right:t('适中','Balanced');
         const display=key==='powerKw'?(manual()?Math.round(value)+' kW':auto):
           key==='suspensionRaise'?(value>0?'+':'')+Number((value*1000).toFixed(1))+' mm':
-          key==='steeringLock'?Math.round(value*180/Math.PI)+'°':level;
+          key==='steeringLock'?Math.round(value*180/Math.PI)+'°':key==='engineInertia'?level+' · '+Number(value.toFixed(4)):level;
         reflect(el,key,percent,display);
       }
       el('height-reset').disabled=n('suspensionRaise')===0;
@@ -304,6 +309,7 @@
       return {tab:plate?'plates':lamp?'lamps':'outlets',choice:{centre,id:part.id}};
     }
     function open(name='lamps',choice){
+      if(name==='outlets'&&f('outlets').hidden)name='lamps';
       if(locked()||!names.includes(name))return;
       if(tab()!==name)f(name).click();
       if(tab()!==name)return;

@@ -57,7 +57,7 @@ namespace Workshop {
                     foreach(var f in g.Files){
                         Entry original;
                         Require(stored.TryGetValue(f.Path,out original)&&original.Before==f.Before,Changed);
-                        bool table=f.Path==Menu||f.Path==Session||f.Path==Handling||f.Path.EndsWith(".zmt",StringComparison.Ordinal)&&!f.Path.StartsWith(Stream+"addon/",StringComparison.Ordinal);
+                        bool table=f.Path==Menu||f.Path==Session||f.Path==Handling||AudioPath(f.Path)||f.Path.EndsWith(".zmt",StringComparison.Ordinal)&&!f.Path.StartsWith(Stream+"addon/",StringComparison.Ordinal);
                         Require(f.Filtered==table&&(table||original.After==f.After),Changed);
                     }
                 }
@@ -85,6 +85,11 @@ namespace Workshop {
                 foreach(var f in files){
                     Require(f!=null&&f.Path!=null&&names.Add(f.Path),Changed);
                     if(ProviderFile(f,format))continue;
+                    if(AudioPath(f.Path)){
+                        Require(format>=2 && f.Path==AudioTarget(handling) && Digest(f.After) &&
+                            (f.Before==null||Digest(f.Before)),Changed);
+                        continue;
+                    }
                     Require(Digest(f.After)&&
                         ((f.Path==Menu||f.Path==Session||Shared(f.Path))?Digest(f.Before)&&f.Before!=f.After:f.Before==null),Changed);
                     if(required.Remove(f.Path))continue;

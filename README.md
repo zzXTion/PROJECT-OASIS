@@ -20,7 +20,7 @@
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
 
-**New in [1.0.0](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.0.0)** · Round and wide lenses get more even light coverage. In **Lights**, choose a function and select **Edit light sources** to add, remove, drag or mirror emitters. Use **Precise values** to move a point by millimetres, or **Restore layout** to return to the original selection.
+**New in [1.0.1](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.0.1)** · In **Power**, choose **Combustion** or **Electric** and select a vehicle sound. Try a launch in **Test drive** using the pedals, **W / S**, **↑ / ↓** or a controller’s **RT / LT**. Watch speed and rpm change as you tune the car. Electric uses one forward gear and offers Neon and Raiden motor sounds.
 
 [![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](site/guide/images/en/showroom.jpg)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
 
@@ -35,7 +35,7 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 ## Make your first mod
 
 1. **Import.** Choose **Edit sample** in the [web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) or drop in a four-wheel GLB with embedded textures.
-2. **Tune.** Check door hinges, wheel centres and the first-person view. In **Lights**, try **Continuous** for smooth light strips. Choose **Brighten full strip** to use the whole tail light when braking, or **Separate** for a dedicated brake light.
+2. **Tune.** Check the wheels, doors and first-person view. For a combustion add-on, open **Shift tuning** to set the full-throttle upshift ratio, gearbox maximum speed and shift delays. Multiply the last rpm on the torque curve by the ratio to estimate the upshift rpm. Downshift rpm affects only the simulation.
 3. **Build.** In **Finish → Check & deliver**, choose a unique ID, run **Build & check** and review all three detail levels. Use **Save project** to keep the source and settings in an `.oasis` file.
 4. **Install.** Back up your saves and mods, close the game and run **Quick setup** in the Windows app. Reopen the project, build again and choose **Add new → Add this build to garage**.
 5. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Open **Add-on vehicles** in the workshop menu (F4) or **Vehicle Menu → Installed Add-ons** in VISE Menu (Insert). Select your car and confirm.
@@ -54,7 +54,13 @@ When switching VODKA versions, **Quick setup** can copy a recent save from anoth
 
 The bundled AEON E uses continuous light strips and full-strip braking. To update an installed add-on, save your edits and close the game. Rebuild with the original ID, add the build to your garage and restart the game.
 
-OASIS recognises both the original 186 MiB and extended 197 MiB vehicle texture pools for game build 1.0.2.1. If a textured vehicle previously failed at **Add to garage**, try again with 1.0.0. Keep your existing game files.
+In the Windows app, select a stock vehicle sound and choose **Listen to car**. OASIS reads a supported engine clip or a Neon or Raiden motor sample from your local 1.0.2.1 game files. On first use, it asks permission to download imageio-ffmpeg 0.6.0 from PyPI (31.2 MB). This tool is for local playback only and uses about 88 MB of cache space.
+
+The clip follows simulated rpm. Listen in game for the full dynamic mix. On the web or for unsupported vehicles, import a local WAV or MP3 recorded at steady rpm. Pitch and volume follow the simulation. Exported projects exclude the recording.
+
+When you enable the add-on, OASIS builds an audio alias from your local 1.0.2.1 game files. It leaves the original archive intact and stops if another mod owns the audio override.
+
+OASIS recognises both the original 186 MiB and extended 197 MiB vehicle texture pools for game build 1.0.2.1. Keep your existing game files.
 
 **VODKA is the only launcher we have tested on a real installation.** Our checks for LARP and other launchers cover detection in simulated folders. Finding the right files does not guarantee that vehicles will load in game.
 

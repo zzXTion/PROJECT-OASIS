@@ -106,6 +106,7 @@ namespace Workshop {
             }
             static string Stage(InstallPlan p,Dictionary<string,byte[]> input,string dir){
                 var cars=CarsFor(p);
+                var audio=PrepareAudio(p,input,cars);
                 var writer=new Writer{Dir=dir};
                 if(p.Old!=null){
                     var old=Store(p.Root);
@@ -119,6 +120,7 @@ namespace Workshop {
                     if(name.StartsWith("badges/",StringComparison.Ordinal))writer.Put(Textures+name.Substring(7),pair.Value);
                 }
                 if(writer.Files.Any(f=>f.Path.StartsWith(Textures,StringComparison.Ordinal)))PrepareProvider(p,writer);
+                if(audio!=null)writer.Put(audio.Path,audio.All,audio.Original);
                 TablesFor(p,input,writer,cars);
                 var selected=cars.Where(c=>!c.Disabled).ToArray();
                 if(selected.Length==cars.Length)return writer.Finish(cars,null);
@@ -127,6 +129,7 @@ namespace Workshop {
                 foreach(var c in selected)subset.Files.AddRange(AssetsFor(dir,lookup,c));
                 if(subset.Files.Any(f=>f.Path.StartsWith(Textures,StringComparison.Ordinal)))
                     subset.Files.AddRange(writer.Files.Where(f=>f.Path==ParkedProvider||f.Path==CombinedProvider||f.Path==SingleProvider));
+                if(audio!=null&&audio.Active!=null)subset.Put(audio.Path,audio.Active,audio.Original);
                 TablesFor(p,input,subset,selected);
                 return writer.Finish(cars,subset.Files.ToArray());
             }

@@ -4,6 +4,8 @@
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  const history=[
+   ['1.0.1',t('性能试车台与原车声浪','Test drive and vehicle audio'),
+    t('在「性能」选择燃油或纯电，用屏幕踏板、键盘或手柄试车。Windows 版可从本机游戏读取部分引擎录音，首次使用需确认下载解码器。也可导入录音。燃油车可调整全油门升挡点和换挡延迟，降挡转速仅用于模拟。纯电车使用单挡和电机声浪。独立车辆入库时会绑定所选原车的整套音频配置。','Test combustion and single-speed electric setups with pedals, a keyboard or a controller. Preview supported engine recordings from local game files on Windows after approving a decoder download, or load your own clip. Tune full-throttle upshifts and shift delays. Downshift RPM is preview-only. Desktop installs link add-ons to the selected vehicle’s full audio profile.')],
    ['1.0.0',t('灯面覆盖和手动光源','Improved light coverage and editable sources'),
     t('圆灯和宽灯面的光源分布更均匀。在灯光面板选择灯组，点「编辑光源」即可增删、拖动、精确定位或镜像。可随时恢复原布局。已安装的车需按原 ID 重新生成并入库。兼容原版和扩展车辆贴图库。','Wide and round lenses now have more even coverage. In Lights, select a light function and choose Edit light sources to add, remove, move or mirror emitters. You can restore the original layout. Rebuild and reinstall existing cars under the same ID. Both original and extended vehicle texture pools are supported.')],
    ['0.16.18',t('兼容原版与扩展车辆贴图库','Support for original and extended vehicle textures'),

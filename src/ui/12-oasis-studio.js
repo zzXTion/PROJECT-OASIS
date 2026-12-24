@@ -182,8 +182,9 @@
    if(ctx.initialLook)try{look.restore(ctx.initialLook)}catch(e){toast(e.message,true)}
    panels.doors.append(el('doors'));panels.fittings.append(el('fittings'));
    const handling=el('brake').closest('details');handling.append(field('massKg'));
-   power.append(el('power-panel'),handling);
+   power.append(el('motor-bar'),el('power-panel'),handling);
    controls=V.ui.oasisControls?.({el,power:ctx.power,change,locked,get});
+   const bench=V.ui.driveBench?.({...ctx,main});
    direct=V.ui.oasisDirect?.({...ctx,root:host,panels,source:ctx.sourceState,view});
    if(!direct){el('doors').open=true;panels.cabin.append(el('pick'),el('anchors'))}
    physics.append(field('physicsProfile'));
@@ -271,13 +272,14 @@
      const built=result?.summary?.layers?.base;
      stats.textContent=built?t('已生成 '+built.physics.slots+' 个碰撞体、'+built.damageCells+' 个车损单元。实际变形与维修需要进游戏确认。',built.physics.slots+' colliders and '+built.damageCells+' damage cells built. Verify damage and repairs in game.'):t('生成后，这里会显示碰撞体和车损单元的数量。','Build to see collider and damage cell counts here.');
      checkpoint.textContent=g?t('已整理 '+g.groups.length+' 组零件。生成只做离线检查。',g.groups.length+' groups. Build checks run offline.'):t('生成时会先自动整理车门和方向盘，保留已设门轴和手动绑定。','Build will group the doors and steering wheel, keeping your hinges and manual assignments.');
-     size();controls?.sync();look.sync();
+     size();controls?.sync();look.sync();if(current==='power')bench?.sync();
    }
    function go(key,option){
      if(locked()||disposed||!panels[key])return;
      const keepCockpit=viewer?.inCabin&&['cabin','doors','fittings'].includes(key);
      direct?.leave();ctx.clear();
      current=key;host.dataset.active=key;
+     bench?.show(key==='power');
      for(const k of panelKeys){
        panels[k].hidden=k!==key;tabs[k].setAttribute('aria-pressed',String(k===key));
      }
@@ -414,6 +416,6 @@
    const observer=new MutationObserver(()=>{if(!progress.hidden&&el('report').childElementCount===0&&el('report').textContent)progress.textContent=el('report').textContent});
    observer.observe(el('report'),{childList:true});
    clearOutput();
-   return {go,view,cockpitChanged,look,picked,busy,record,ready,clearOutput,restored,dispose(){disposed=true;look.dispose();direct?.dispose();delivery?.dispose();observer.disconnect();document.removeEventListener('keydown',keys)}};
+   return {go,view,cockpitChanged,look,picked,busy,record,ready,clearOutput,restored,dispose(){disposed=true;bench?.dispose();look.dispose();direct?.dispose();delivery?.dispose();observer.disconnect();document.removeEventListener('keydown',keys)}};
  };
 })();

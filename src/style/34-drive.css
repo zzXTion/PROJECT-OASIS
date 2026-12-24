@@ -1,0 +1,86 @@
+/* Performance bench */
+.os-editor .od-switch,.od-desk,.os-editor #nv-motor-bar{--od-accent:#ff864e;--od-bright:#ffd697}
+.os-editor .od-electric,.os-editor .is-ev .od-switch{--od-accent:#5ee6ce;--od-bright:#c5ffe6}
+.os-editor #nv-motor-bar{margin-bottom:16px}
+.os-editor #nv-motor-bar .nv-two{grid-template-columns:minmax(0,1fr);gap:8px}
+.os-editor #nv-motor-bar:not(.is-ev) .nv-two{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+.os-editor #nv-audio-note{font-size:12px;color:var(--os-quiet);line-height:1.5;margin:8px 0}
+.os-editor .od-switch{display:flex;gap:4px;padding:4px;background:#100f0e;border:1px solid var(--os-line);border-radius:10px;margin:0 0 14px}
+.os-editor .od-switch button{flex:1;border:1px solid transparent;padding:9px 6px;color:var(--os-muted);font-size:14px;border-radius:6px;background:transparent}
+.os-editor .od-switch button[aria-pressed=true]{color:#17120e;background:var(--od-accent);font-weight:650}
+.os-editor .nv-main.od-testing>*:not(.od-desk,.os-progress){visibility:hidden;pointer-events:none}
+.os-editor .od-desk{position:absolute;inset:0;z-index:5;overflow:auto;scrollbar-width:thin;background:radial-gradient(ellipse at 50% 26%,#372920 0%,#1b1715 47%,#121110 86%);color:#fef5e9;container-type:inline-size;font-variant-numeric:tabular-nums}
+.os-editor .od-desk.od-electric{background:radial-gradient(ellipse at 50% 26%,#16342f,#141b19 47%,#101312 86%)}
+.od-desk[hidden],.od-desk [hidden],#nv-motor-bar [hidden],.os-editor #nv-fit-outlets[hidden]{display:none!important}
+.od-wrap{margin:auto;width:min(850px,92%);padding:clamp(17px,3vh,36px) 0 18px}
+.od-desk header,.od-desk .od-tools,.od-desk .od-selector,.od-desk .od-help,.od-desk .od-sound,.od-legend,.od-axis{display:flex;gap:10px;align-items:center}
+.od-desk header,.od-desk .od-help,.od-axis{justify-content:space-between}
+.od-desk .od-tag{letter-spacing:2px;font:600 11px/1.2 Consolas,monospace;color:var(--od-accent)}
+.od-desk header h2{margin:5px 0 0;font-size:clamp(18px,3cqw,25px);line-height:1.1;letter-spacing:.02em}
+.os-editor .od-desk button{cursor:pointer;min-height:35px;padding:7px 14px;background:#ffffff08;border:1px solid #ffffff2b;color:#eaded4;border-radius:8px;font-size:13px;display:flex;align-items:center;gap:8px;justify-content:center}
+.os-editor .od-desk button:hover{background:#ffffff18}
+.os-editor .od-desk button:focus-visible{outline:2px solid var(--od-accent);outline-offset:2px}
+.od-desk .od-sound{margin-top:10px;font-size:12px;justify-content:flex-end;flex-wrap:wrap}
+.od-desk .od-message:not(:empty){margin:10px 0 0;color:var(--od-bright);line-height:1.4;font-size:12px;overflow-wrap:anywhere}
+.od-desk .od-tools{justify-content:flex-end;flex-wrap:wrap}
+.os-editor .od-desk [data-d=native]{color:var(--od-bright);border-color:var(--od-accent)}
+.od-sound span{max-width:45%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.od-desk .od-sound button{font-size:12px;padding:3px 10px;min-height:25px}
+.od-desk .od-sound input{max-width:100px}
+.od-desk .od-cockpit{display:grid;grid-template-columns:1fr minmax(225px,min(48cqw,43vh,410px)) 1fr;align-items:center;text-align:center;margin:0 0 clamp(8px,1.3vh,18px)}
+.od-desk .od-cockpit output,.od-desk .od-cockpit small{display:block}
+.od-desk .od-cockpit output{font:530 clamp(34px,6.6cqw,66px)/1.05 'Bahnschrift','Segoe UI',sans-serif;letter-spacing:-.04em}
+.od-desk .od-cockpit small{font:500 13px/1.4 'Segoe UI',sans-serif;color:#c2b7aa;letter-spacing:.12em}
+.od-desk .od-g output{color:var(--od-accent)}
+.od-dial{position:relative;color:var(--od-accent)}
+.od-dial svg{display:block;width:100%}
+.od-dial div,.od-dial span{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%);color:#fff7ec}
+.od-desk .od-dial output{font-size:clamp(36px,min(7.3cqw,7.4vh),68px);line-height:1.1}
+.od-dial span{top:94%;color:var(--od-accent);font-size:13px;letter-spacing:.07em}
+.od-dial text{fill:#d7c8bc;text-anchor:middle;font:12px 'Segoe UI',sans-serif}
+.od-dial g path{stroke:#c4b9aa;stroke-width:1.2}
+.od-desk .od-controls{max-width:690px;margin:auto}
+.od-desk .od-pedals{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.os-editor .od-desk .od-pedals button{position:relative;overflow:hidden;touch-action:none;user-select:none;min-height:clamp(52px,7.6vh,75px);border-radius:11px;justify-content:flex-start;padding:8px clamp(12px,2.4cqw,21px);color:var(--od-bright);border-color:color-mix(in srgb,var(--od-accent) 53%,transparent);background:color-mix(in srgb,var(--od-accent) 13%,#191716)}
+.od-desk .od-pedals [data-d=brake]{--od-accent:#e8d3c1;--od-bright:#ffefe3}
+.od-pedals button:before{content:"";position:absolute;inset:0 auto 0 0;background:var(--od-accent);width:var(--pedal,0%);opacity:.28;pointer-events:none}
+.od-pedals button:after{content:"";position:absolute;inset:auto auto 0 0;background:var(--od-accent);width:var(--pedal,0%);height:4px}
+.od-pedals b{font-size:clamp(15px,2.4cqw,20px);font-weight:600}
+.od-pedals button span,.od-pedals kbd{font:12px 'Segoe UI',sans-serif;opacity:.85;white-space:nowrap}
+.od-pedals output{margin-left:auto;font:600 16px Consolas,monospace}
+.od-help,.od-axis,.od-legend{font-size:12px;color:#c6bbaf}
+.od-help{margin:9px 0 17px;flex-wrap:wrap}
+.od-desk .od-selector{border-top:1px solid #ffffff1c;padding-top:14px}
+.od-desk .od-selector button[aria-pressed=true]{color:var(--od-accent);border-color:var(--od-accent);background:#ffffff07}
+.od-desk .od-selector span,.od-legend span:last-child{font-size:12px;margin-left:auto;color:#dbd0c6}
+.od-desk .od-trace{margin-top:14px;padding:12px 18px 10px;border-radius:10px;background:#0002;border:1px solid #ffffff10;color:var(--od-accent)}
+.od-trace svg{display:block;width:100%;height:clamp(70px,12vh,144px);margin:5px 0}
+.od-legend span:first-child{color:var(--od-accent)}
+.od-legend span:nth-child(2){color:#81c7ff}
+.od-legend span:not(:last-child):before{content:"";width:15px;height:2px;display:inline-block;vertical-align:middle;margin-right:6px;background:currentColor}
+.od-desk footer{padding-top:13px;font-size:12px;line-height:1.5;color:#afa397}
+.od-desk.od-invalid footer{color:var(--os-negative)}
+.od-desk .od-tweaks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:14px}
+.od-adjust{display:grid;grid-template-columns:1fr 86px;align-items:center;gap:0 6px}
+.od-adjust label{font-size:13px;color:var(--os-cream)}
+.od-adjust small,.od-adjust input[type=range]{grid-column:1/-1}
+.od-adjust small{color:#beafa1;font-size:11px;line-height:1.2}
+.od-desk .od-adjust input[type=number]{background:#0003;border:1px solid var(--os-edge);padding:4px;color:var(--od-bright);text-align:right;width:100%;border-radius:5px;height:29px;font-size:14px}
+.od-desk .od-adjust input[type=range]{width:100%;margin:2px 0;accent-color:var(--od-accent);cursor:pointer}
+.od-restore{display:flex;align-items:center;justify-content:flex-end}
+@container (max-width:580px){
+ .od-desk .od-cockpit{grid-template-columns:1fr 49cqw 1fr}
+ .od-pedals button span{font-size:11px}
+ .od-desk .od-pedals button{gap:4px;padding-inline:8px}
+ .od-desk .od-tools{gap:4px}
+ .od-desk header button,.od-desk .od-selector button{font-size:12px;padding:6px 9px}
+ .od-desk .od-tweaks{gap:10px;grid-template-columns:1fr}
+ .od-desk .od-selector{flex-wrap:wrap}
+ .od-desk .od-selector span{font-size:11px}
+}
+@container (max-width:435px){
+ .od-desk .od-pedals button span,.od-tag{display:none}
+ .od-desk .od-cockpit output{font-size:29px}
+ .od-desk .od-dial output{font-size:26px}
+ .od-desk .od-dial span{font-size:11px}
+}

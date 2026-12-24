@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict');
 const T=require('./registration-tables.cjs');
 const {previewRegistration,catalog,existingAliases,validateAliases}=require('./registration.cjs');
-const {readRecipes,linkCatalogue,readSharedHandling}=require('./handling.cjs');
+const {readRecipes,linkCatalogue,readSharedHandling,updateRecipe}=require('./handling.cjs');
 const {readStock}=require('./handling-source.cjs');
 const {componentFile,components,readClassRows}=require('./registration-components.cjs');
 const {plan}=require('./fleet.cjs');
@@ -96,7 +96,7 @@ async function garageTables({game,result,displayName,previous=[],action=null,id=
     assert.equal(retained.size,ids.length);
   }catch{throw Error('独立车辆组的类别表与登记不一致。')}
   if(summary){
-    recipes.set(id,{...summary.handling.values,id});
+    recipes.set(id,updateRecipe(recipes.get(id),{...summary.handling.values,id}));
     retained.set(id,{summary});
   }
   // Even a last-car delete must first prove the prior handling and class
