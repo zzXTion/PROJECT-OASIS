@@ -171,9 +171,9 @@ function validate(summary,files,rgba){
   const a=summary.appearance,plan=a?.cabinNative;
   const settings=files['settings.json']&&JSON.parse(new TextDecoder().decode(files['settings.json']));
   if(!plan){
-    assert(!settings?.cabinProbe&&!(['1.2.4','1.2.5','1.1.0'].includes(summary.tool)&&a?.cabinParts?.length),'missing cabin conversion');return;
+    assert(!settings?.cabinProbe&&!(['1.2.4','1.2.5','1.1.0','1.1.1'].includes(summary.tool)&&a?.cabinParts?.length),'missing cabin conversion');return;
   }
-  assert(['1.2.4','1.2.5','1.1.0'].includes(summary.tool)&&settings,'incompatible cabin conversion');
+  assert(['1.2.4','1.2.5','1.1.0','1.1.1'].includes(summary.tool)&&settings,'incompatible cabin conversion');
   require('./interior-choices.cjs').validate(a,settings,rgba);
   require('./interior-plan.cjs').validate(summary);
   const expected=create(a,settings.cabinProbe);

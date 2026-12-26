@@ -16,9 +16,9 @@ https://fluxer.gg/tcIoCmYG
 图文指南（中英文） https://zzxtion.github.io/PROJECT-OASIS/guide/
 Windows 版更新前先保存作品。回首页选择「查看公告 → 检查更新」。发现新版后点「一键更新」，程序会在验证更新后重启。
 
-在 1.1.0 首页选「查看公告 → 补齐缺失文件」，可从 EXE 离线恢复同目录下缺少的文件，范围包括 3 个 DLL、说明文档和许可声明，共 11 个。已有文件不会被覆盖。缺少 WebView2 DLL 时，启动工坊就会提示补齐。若 EXE 缺失或任一文件损坏，请将完整 ZIP 解压到新文件夹。游戏资源和 WebView2 运行时需另行安装。
+在 1.1.1 首页选「查看公告 → 补齐缺失文件」，可从 EXE 离线恢复同目录下缺少的文件，范围包括 3 个 DLL、说明文档和许可声明，共 11 个。已有文件不会被覆盖。缺少 WebView2 DLL 时，启动工坊就会提示补齐。若 EXE 缺失或任一文件损坏，请将完整 ZIP 解压到新文件夹。游戏资源和 WebView2 运行时需另行安装。
 
-1. 点「编辑样车」试用 AEON E，或导入带贴图的四轮车 GLB。新车可自定义车型 ID 和 F4 菜单名称，点「开始调整」。用相同 ID 入库会更新旧车。
+1. 点「编辑样车」试用 AEON E，或导入四轮车 GLB。若贴图单独存放，点「导入车辆 → 选择文件夹」，选择包含模型和贴图的文件夹。新车可自定义车型 ID 和 F4 菜单名称，点「开始调整」。用相同 ID 入库会更新旧车。
 2. 确认车头、整车尺寸、座舱和驾驶侧，点「确认并查看分件」。逐扇试开车门。内衬没跟着动时，点「开门选内衬和饰条」。若选中整片车身，请先在「分件」检查能否拆开。连在一起的表面可能需要在建模软件里分件后重新导入。
 3. 用「全车试灯」逐组开灯，检查方向和位置。在「座舱」用第一人称确认视野。需要为内饰选材时，先在「外观」选「原色图集」。
 4. 点「检查与生成」，检查模型、内饰和交付选项。若修改了内饰，请应用后重新生成并保存作品。检查三档模型后选择「独立新增」或实验性「替换原车」。加入车库或启用替换仍需单独确认。
@@ -62,9 +62,9 @@ Extract all files. Keep the DLLs next to PROJECT OASIS.exe. Requires .NET Framew
 Illustrated guide in English and Chinese   https://zzxtion.github.io/PROJECT-OASIS/guide/
 Save your project before updating Windows builds. On Home, choose Release notes → Check now. If a release is available, select Update now. OASIS verifies the update and restarts.
 
-In 1.1.0, choose Home → Release notes → Restore missing files. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
+In 1.1.1, choose Home → Release notes → Restore missing files. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
 
-1. Choose Edit sample to try the AEON E or import a four-wheel GLB with textures. For a new add-on, choose an ID and optional F4 name, then select Start editing. The same ID updates the existing car in the garage.
+1. Choose Edit sample to try the AEON E or import a four-wheel GLB. For separate textures, use Import vehicle → Choose folder and include both the model and its images. For a new add-on, choose an ID and optional F4 name, then select Start editing. The same ID updates the existing car in the garage.
 2. Check the front, dimensions, cabin and driving side. Choose Confirm & inspect parts and try each door. If a liner stays behind, use Pick liner or trim with door open. If the highlight includes bodywork, check the mesh in Parts first. Joined surfaces may need to be split in a modelling tool and imported again.
 3. Use Test lights to check each switch. Check the view from the driver’s seat in First person. For editable cabin finishes, choose Paint → Source atlas.
 4. Choose Build & check to inspect the model and finishes. Apply any finish changes, rebuild and save an .oasis project. Review the three detail levels and choose Add new or the experimental Replace option. Installation is a separate step.

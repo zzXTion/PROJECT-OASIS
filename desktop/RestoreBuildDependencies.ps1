@@ -3,7 +3,7 @@ param([Parameter(Mandatory)][string]$Archive)
 
 $ErrorActionPreference = 'Stop'
 $legacyHash = '0182186D8A4BB32F61E99C2F864D1FB70A4653BDC68B4DDEA25B2464C4F64A51'
-$releaseHashes = @('80DD6F3E931D6A8B34A837678A3F87378CA70C1358F33B60F350E73AE603C5B4')
+$releaseHashes = @('43EC2C536A80036D5475521498641EF806B31BDE9B703772254144E06EBE0A93', '80DD6F3E931D6A8B34A837678A3F87378CA70C1358F33B60F350E73AE603C5B4')
 $plugins = @{
     'VI.Hook.dll'     = @('ViceHook.dll',          'C9AE4E5CED8BFEDEE8FC0D67368F4AFB9C897617D7A53EB7AA0C94E45FBCF7EA')
     'VI.Badges.asi'   = @('workshop-badges.asi',   'FA9093D721291FA73FC0A3A545FBAC57920AAEF91B0DE99B286295B5E1015F7D')
@@ -19,7 +19,7 @@ try {
     if ($digest -in $releaseHashes) {
         $plugins['VI.Menu.asi'] = @('ViceMenu.asi', 'E73C19CC96D9116A2673D99301C86DEE5EB795F7B268CA1FCBF5A2DC3306350F')
     } elseif ($digest -ne $legacyHash) {
-        throw 'Expected the original 1.1.0 or legacy 0.16.8 Windows ZIP. SHA-256 mismatch.'
+        throw 'Expected the original 1.1.1, 1.1.0 or legacy 0.16.8 Windows ZIP. SHA-256 mismatch.'
     }
     $file.Position = 0
     $zip = [IO.Compression.ZipArchive]::new($file, [IO.Compression.ZipArchiveMode]::Read)

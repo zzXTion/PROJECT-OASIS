@@ -15,7 +15,7 @@ const groups=Object.freeze([
 })));
 function available(summary){
   const a=summary?.appearance,n=a?.cabinNative;
-  return !!(['1.2.4','1.2.5','1.1.0'].includes(summary?.tool)&&a?.mode==='source'&&n?.version===1&&n.group==='auto'&&
+  return !!(['1.2.4','1.2.5','1.1.0','1.1.1'].includes(summary?.tool)&&a?.mode==='source'&&n?.version===1&&n.group==='auto'&&
     n.profiles?.length&&a.cabinFidelity?.parts?.some(p=>p.layers?.hi?.faces>0));
 }
 function plan(run,codes){

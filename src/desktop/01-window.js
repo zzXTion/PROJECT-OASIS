@@ -74,8 +74,8 @@
    catch(e){fail(e)}
    finally{if(owns)b.hidden=true;lock=false}
  }
- async function openVehicle(file){
-   if(file&&await V.app.openVehicle(file))close();
+ async function openVehicle(file,selection){
+   if(file&&await V.app.openVehicle(file,selection))close();
  }
  const actions={close,async chooseGlb(){
    if(D.nativeGlb)return openVehicle(await D.chooseGlb());
@@ -104,7 +104,13 @@
      const files=e.dataTransfer.files,f=files.length===1&&files[0];
      if(f&&/\.glb$/i.test(f.name))return work(()=>openVehicle(f),t('正在打开 GLB 模型…','Opening a GLB model…'));
      if(f&&/\.(vicar|zip)$/i.test(f.name))return D.import(f);
-     fail(Error(t('请拖入单个 GLB 模型或 .viCAR、.zip 车辆包。','Drop one GLB model or one .viCAR or .zip vehicle package.')));
+     const drop=V.discovery?.snapshot(e.dataTransfer);
+     if(drop&&(drop.directory||drop.files.filter(item=>V.discovery.glb(item.name)).length===1&&
+       drop.files.every(item=>/\.(glb|png|jpe?g|webp)$/i.test(item.name)))){
+       return work(async()=>V.ui.chooseVehicle(drop.directory?await V.discovery.walk(drop.entries):drop.files,
+         'addon',(file,route,again,selection)=>openVehicle(file,selection)),t('正在查找模型和贴图…','Looking for models and textures…'));
+     }
+     fail(Error(t('请拖入 GLB 和贴图、车辆文件夹，或一个 .viCAR、.zip 车辆包。','Drop a GLB with its textures, a vehicle folder or one .viCAR or .zip package.')));
    },true);
    work(async()=>{
      const {mode,updates,nativeGlb,elevated}=await D.call('app.start',{ready:!!$('#os-bulletin')});

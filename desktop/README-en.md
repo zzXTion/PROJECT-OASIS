@@ -1,25 +1,33 @@
-# PROJECT OASIS 1.1.0 for Windows x64
+# PROJECT OASIS 1.1.1 for Windows x64
 
 [Illustrated guide](https://zzxtion.github.io/PROJECT-OASIS/guide/) · [Web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) · [Windows download](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) · [Release notes](https://github.com/zzXTion/PROJECT-OASIS/releases/latest) · [中文](README.md)
 
 ## Getting started on Windows
 
-Extract the entire ZIP to a writable folder and keep all files beside `PROJECT OASIS.exe`. You need .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The executable is unsigned. Compare the ZIP with [SHA256SUMS.txt](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/SHA256SUMS.txt). The executable hash is in `00-START-HERE.txt`.
+Extract the entire ZIP to a writable folder and keep all files beside `PROJECT OASIS.exe`. You need .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The executable is unsigned. Compare the ZIP with [SHA256SUMS.txt](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.1/SHA256SUMS.txt). The executable hash is in `00-START-HERE.txt`.
 
-**Updating from 1.0.3?** Save your work and return to Home. Choose **Release notes → Check now → Update now**. OASIS checks the signed manifest and package checksum, then restarts. For a manual install, extract the new ZIP to a separate folder. The browser editor supports offline creation and export. Garage installation requires the Windows app.
+**Updating from 1.0.3 or 1.1.0?** Save your work, close the game and launcher, then return to Home. Choose **Release notes → Check now → Update now**. OASIS checks the signed manifest and package checksum, then restarts. For a manual install, extract the new ZIP to a separate folder. The browser editor supports offline creation and export. Garage installation requires the Windows app.
 
-**Missing app files?** In 1.1.0, choose **Home → Release notes → Restore missing files**. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
+**Missing app files?** Choose **Home → Release notes → Restore missing files**. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
 
 Updating the app leaves garage vehicles unchanged. Make a copy of an older project before regrouping parts. The project can retain manual assignments. Import the original GLB for a fresh automatic pass. To update an installed car, close the game and launcher, rebuild and add it to the garage under the original ID. Keep using 1.1.0 or later to manage garages with the new daytime running lights.
 
 ## Make your first car
 
-1. Try the Tushek AEON E on the home screen. Drag to turn it, open its doors, change the paint or choose **Edit sample**. To work on your own vehicle, import a four-wheel GLB with embedded textures.
+1. Try the Tushek AEON E on the home screen. Drag to turn it, open its doors, change the paint or choose **Edit sample**. To work on your own vehicle, import a four-wheel GLB. For separate textures, use **Import vehicle → Choose folder** and select the folder containing the GLB and its images.
 2. For a new add-on, keep the suggested vehicle ID or enter a custom ID. The F4 menu name is optional. A new ID keeps both garage entries. Choose **Start editing**.
 3. Check the front, dimensions, cabin and driving side. Choose **Confirm & inspect parts**. Check all four wheels, then open the doors individually. Use **First person** in **Cabin** to check headroom and the view from the driver’s seat. Compare the estimates for Jason and Lucia, then check posture in game.
 4. Choose **Build & check → Start build**. Review the model and any suggested cabin finishes before delivery. Inspect the three detail levels and save your editable project as an `.oasis` file.
 5. Choose **Add new** for an independent car. The experimental **Replace** option keeps the stock target’s identity, handling and light controls. Installation needs a separate confirmation.
 6. Back up saves and mods, close the game and launcher, then check the selected profile before adding a build to the garage. For an add-on, check **Enabled** in **My Garage**. Launch the game, open **Add-on vehicles** in F4 or **Installed Add-ons** in VISE Menu and check the car. For a replacement, spawn the original vehicle. Avoid mod shops with independent add-ons due to a known crash.
+
+## Import a GLB with separate textures
+
+In 1.1.1, choose or drop the car’s folder with its original subfolders intact. OASIS embeds the local PNG, JPEG and WebP files referenced by the GLB into a copy of the model (210 MiB combined limit). Your originals stay untouched. Once you save an `.oasis` project, you can reopen it without the texture folder.
+
+- **Selected just the GLB?** Click **Choose folder** in the **Textures needed** window to continue.
+- **Missing or multiple matches?** Check the listed filenames and restore the original paths. Select only this car’s folder to avoid matching images from other cars.
+- **Unsupported format?** Convert the image to a supported format and update its reference in the model. Changing the file extension alone won’t convert the image.
 
 ## Check doors, glass and GLB splitting
 

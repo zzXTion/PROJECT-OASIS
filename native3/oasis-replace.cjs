@@ -64,7 +64,7 @@ async function checkSource(files,s){
   const raw=Object.fromEntries(definitions.map(k=>[k,Buffer.from(files[def(k)])]));
   const defs=inspectDefinitions({main:raw.vehicleinfo,hull:raw.hullinfo,stream:raw.vehicleinfostr},id,
     {lamps:s.lamps,plates:s.plates,bones:s.bones,cabinNative:s.appearance?.cabinNative,
-      sourceCabin:['1.2.4','1.2.5','1.1.0'].includes(s.tool),requireLights:!!s.definitions.lighting});
+      sourceCabin:['1.2.4','1.2.5','1.1.0','1.1.1'].includes(s.tool),requireLights:!!s.definitions.lighting});
   const binding=inspectBinding(raw.handlinginfo,id);
   assert(defs.owner===defs.chassisOwner&&defs.owner===binding.owner&&defs.handlingKey===binding.handlingKey&&
     binding.key===s.handling.key&&s.handling.id===id,t('底盘或动力数据属于其他车辆。','Chassis or handling data belongs to another vehicle.'));
@@ -75,7 +75,7 @@ async function checkSource(files,s){
   assert.equal(!!defs.nativeTires,s.tires?.mode==='native',t('轮胎来源与成品不一致。','Tyre source mismatch.'));
   assert(Number.isFinite(s.wheelbase)&&s.wheelbase>0,t('请重新检查轮位。','Check the wheel positions.'));
   await appearance.validate(s,files);
-  if(['1.1.0','1.2.5'].includes(s.tool))require('./cabin-fidelity.cjs').validate(s,files);
+  if(['1.1.0','1.1.1','1.2.5'].includes(s.tool))require('./cabin-fidelity.cjs').validate(s,files);
   require('./atlas-shader.cjs').validateFinishes(s.appearance,defs);
   return defs;
 }
@@ -154,7 +154,7 @@ function verifyTier(data,s,level,cache,refs){
     const bindings=C.badgeMaterials.surfaces(buf,layout,keys(refs.next),s.appearance?.cabinNative);
     require('./cabin-native.cjs').verify(layout,s.appearance,level,bindings);
     require('./interior-render.cjs').verify(layout,s.appearance,level,bindings,refs.next);
-    if(['1.1.0','1.2.5'].includes(s.tool))require('./cabin-fidelity.cjs').readback(s.appearance,layout,level,null,bindings);
+    if(['1.1.0','1.1.1','1.2.5'].includes(s.tool))require('./cabin-fidelity.cjs').readback(s.appearance,layout,level,null,bindings);
   }
   if(s.lamps)assert.deepEqual(require('./lamps.cjs').verify(layout,bones,s.lamps,level,s.appearance),record.lights);
   if(s.plates)require('./plates.cjs').verify(buf,s.plates,s.definitions);

@@ -229,7 +229,7 @@ function readback(a,layout,level,items,surfaces){
 }
 function validate(summary,files){
   const a=summary.appearance,f=a?.cabinFidelity;
-  if(!f&&!['1.2.3','1.2.4','1.2.5','1.1.0'].includes(summary.tool))return;
+  if(!f&&!['1.2.3','1.2.4','1.2.5','1.1.0','1.1.1'].includes(summary.tool))return;
   if(!a?.cabinParts?.length){assert(!f,'unexpected cabin measurements');return}
   assert(f?.schema===1&&f.runtimeVerified===false&&f.method==='triangle-area-3'&&Array.isArray(f.parts),'invalid cabin measurements');
   assert.deepEqual(f.parts.map(r=>r.id).sort(),a.cabinParts.map(p=>p.id).sort(),'cabin report coverage');

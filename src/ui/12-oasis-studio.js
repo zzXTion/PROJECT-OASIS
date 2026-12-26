@@ -825,7 +825,7 @@
        add(list,'li','',esc([parts.get(id)||id,slots[slot]+' #'+imageIndex,reasons[reason]||reason].join(' · ')));
      }
      if(a.issueCount>a.issues.length)hint(textureNotes,t('另有未列出的问题','Additional issues')+' × '+(a.issueCount-a.issues.length));
-     hint(textureNotes,t('检查 GLB 是否内嵌了对应贴图，并确认分件使用的 UV 通道。','Check that the images are embedded in the GLB and the parts use the correct UV channels.'));
+     hint(textureNotes,t('贴图单独存放时，请从包含 GLB 和贴图的文件夹导入。再确认分件使用的 UV 通道。','For external images, import the folder containing both the GLB and its textures. Check the UV channels used by each part.'));
    }
    function ready(result,warnings){
      step(2);

@@ -37,7 +37,6 @@
        if(module!=='vehicles')throw Error(t('请选择车辆作品','Choose a vehicle project'));
        onReady?.();return V.app.importSource(f,'addon',undefined,p,{id,displayName:name});
      });
-     V.model.parse(await file.arrayBuffer());
      onReady?.();return V.app.importSource(file,'addon',undefined,undefined,{id,displayName:name});
    });
  }

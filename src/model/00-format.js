@@ -44,11 +44,12 @@
     }
     return {doc, binary, file};
   }
-  function write(doc, blocks) {
+  function write(doc, blocks, maxBytes = 0xffffffff) {
     const size = blocks.reduce((n, b) => n + align(b.byteLength), 0);
     const json = new TextEncoder().encode(JSON.stringify(doc));
     const end = 20 + align(json.length);
     check(end + 8 + size <= 0xffffffff, "模型超过 GLB 文件长度上限。");
+    check(end + 8 + size <= maxBytes, "模型上限 210 MiB。");
     const out = new Uint8Array(end + 8 + size);
     const header = new DataView(out.buffer);
     for (const [i, value] of [MAGIC, 2, out.length, end - 20, JSON_TYPE].entries()) header.setUint32(i * 4, value, true);

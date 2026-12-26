@@ -1603,7 +1603,7 @@
 支持 GLB 车辆模型，文件只在本机读取。	Supports GLB models. Files stay on your device.
 如果车模是压缩包，先解压。点「选择车辆文件夹」选解压后的文件夹，或者直接把文件夹拖到首页。可以包含多辆车，也可以包含子文件夹。	Extract zipped models first. Click Choose folder and select the extracted folder, or drag it to the home screen. You can include multiple cars and subfolders.
 选择文件夹后，工坊会列出找到的车辆。若只有一个 GLB 模型，将自动打开。	Select a folder to list its vehicles. A single GLB model opens automatically.
-模型文件（.glb）可以直接拖入。请使用带内嵌贴图的静态 GLB。只有图片、网页、OBJ 或 FBX 时，需要先准备好 GLB 文件。	Drop a .glb file directly into PROJECT OASIS. Use a static GLB with embedded textures. If you only have images, a web page, OBJ or FBX files, prepare a GLB first.
+模型文件（.glb）可以直接拖入。贴图单独存放时，请一起拖入 GLB 和贴图所在的文件夹。支持 PNG、JPEG 和 WebP。只有图片、网页、OBJ 或 FBX 时，需要先准备好 GLB 文件。	Drop a .glb file directly into PROJECT OASIS. For external textures, drop the folder containing the GLB and its PNG, JPEG or WebP images. If you only have images, a web page, OBJ or FBX files, prepare a GLB first.
 之前保存的工程（.viwork）点「打开工程」继续编辑。	Click Open project to continue editing a saved .viwork project.
 下载的车辆包（.viCAR）请点「导入车辆包」。	For .viCAR files, click Import vehicle package.
 还没有草稿，选车后会自动保存制作进度。	No drafts yet. Your progress saves automatically once you choose a car.

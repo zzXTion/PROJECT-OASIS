@@ -20,7 +20,7 @@
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
 
-**New in [1.1.0](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.1.0)** · Pick trim with a door open, test each light, and choose cabin finishes by region. The [illustrated guide](https://zzxtion.github.io/PROJECT-OASIS/guide/) follows the Tushek AEON E in English and Chinese. You can also [download its editable project](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/Tushek-AEON-E-1.1.0.oasis).
+**New in [1.1.1](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.1.1)** · You can now import a GLB with separate PNG, JPEG or WebP textures. Choose the whole folder or use the [texture prompt](https://zzxtion.github.io/PROJECT-OASIS/guide/?lang=en#tool-external) to supply missing files. The [illustrated guide](https://zzxtion.github.io/PROJECT-OASIS/guide/) follows the Tushek AEON E in English and Chinese. You can also [download its editable project](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.1/Tushek-AEON-E-1.1.1.oasis).
 
 [![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](site/guide/images/en/showroom.jpg)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
 
@@ -34,7 +34,7 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 
 ## Make your first mod
 
-1. **Import.** Choose **Edit sample** or drop in a four-wheel GLB with embedded textures. For a new add-on, keep the suggested vehicle ID or choose your own. The F4 menu name is optional. The same ID updates an existing garage entry.
+1. **Import.** Choose **Edit sample** or drop in a four-wheel GLB. For external PNG, JPEG or WebP textures, choose or drop the folder containing both the GLB and its textures. Keep the original subfolders. OASIS embeds the referenced images into the project copy (210 MiB combined limit) and leaves your files unchanged. For a new add-on, keep the suggested vehicle ID or choose your own. The F4 menu name is optional. The same ID updates an existing garage entry.
 2. **Inspect.** Check the front, dimensions, cabin and driving side. Choose **Confirm & inspect parts**, then open each door to check the trim. In **Wheels**, adjust the front and rear gaps. Use **First person** to check the seat.
 3. **Try it.** In **Lights**, use **Test lights** to check each switch and **Lens colour** to tint the front and rear covers separately. Under **Power**, try a stock setup or your own tuning. For a launch, use W / S, ↑ / ↓ or a controller’s RT / LT.
 4. **Build.** Choose **Build & check**. For an add-on using **Paint → Source atlas**, review suggested cabin finishes when prompted. To change a region, open **Adjust cabin finishes**, apply edits and rebuild. Inspect the three detail levels. **Save project** keeps the model and settings together in an editable `.oasis` file.
@@ -43,6 +43,7 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 
 ### Where a GLB can need manual work
 
+- **Separate textures.** If the **Textures needed** window opens, click **Choose folder** and select the folder containing the GLB and its images. For missing or duplicate names, check the listed files and their paths. Try a folder containing just this car. For unsupported formats, convert the image and update its reference in the model.
 - **Doors and glass.** A seam painted onto the body may look like a separate panel. If a liner stays behind, use **Pick liner or trim with door open**. Assign it only if the highlight covers the right area. In **Parts**, choose **Can I split this selection? → Check selected mesh**. Loose pieces can be separated. If the faces are still joined, split them in your modelling tool and reimport.
 - **Lighting.** A rear strip can end up in the glass group. One surface may carry several light functions. Compare each switch against **All off**, then correct missing or misplaced areas. Light markers show positions. Confirm brightness, road illumination and switching in game.
 - **Interior.** Shared textures and missing material maps can give the wrong finish. Review high-contrast details, dark trim, stitching and displays. Screen artwork stays static. A successful build checks the model data. Test the doors, seats, wheel clearance and damage in game.
@@ -53,7 +54,7 @@ Extract the whole ZIP to a writable folder and run `PROJECT OASIS.exe`. Keep the
 
 **Updating OASIS?** On 0.16.8 or later, open **Release notes → Check now**. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting. For earlier versions, download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) and extract it into a new folder. Keep using 1.1.0 or later for garages with the new daytime running lights. Back up older projects before regrouping them. Reimport the original GLB for a fresh pass without saved assignments.
 
-**Missing app files?** In 1.1.0, choose **Home → Release notes → Restore missing files**. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
+**Missing app files?** In 1.1.0 or later, choose **Home → Release notes → Restore missing files**. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
 
 The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the published checksums](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/SHA256SUMS.txt).
 
@@ -118,7 +119,7 @@ The output is in `site/dist/client/`. [docs](docs/) contains the deployed GitHub
 
 ### Windows app
 
-Use Windows x64, .NET Framework 4.8 and PowerShell 7.2 or newer. Download the [v1.1.0 Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/PROJECT-OASIS-Windows-x64.zip) to the repository root. The [desktop host](desktop/) uses three precompiled components for ViceHook, the menu and badges.
+Use Windows x64, .NET Framework 4.8 and PowerShell 7.2 or newer. Download the [v1.1.1 Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.1/PROJECT-OASIS-Windows-x64.zip) to the repository root. The [desktop host](desktop/) uses three precompiled components for ViceHook, the menu and badges.
 
 ```powershell
 pwsh -NoProfile -File ./desktop/RestoreBuildDependencies.ps1 -Archive ./PROJECT-OASIS-Windows-x64.zip

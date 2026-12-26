@@ -5,22 +5,16 @@
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
  // Keep the installed release readable offline and after an update check.
  // The shorter feed summary belongs only to the available update.
- const title=t('车身分件、全车试灯与内饰选材','Parts, lighting and cabin finishes');
+ const title=t('导入带外部贴图的 GLB','Import GLBs with separate textures');
  const sections=[
-   [t('给车起名','Name your vehicle'),
-    t('导入新车后，沿用默认车型 ID 或自定义 ID，还可以填写 F4 菜单名称。用同一 ID 入库会更新原车，想保留两个版本请换一个 ID。','When importing an add-on, keep the suggested ID or enter your own. You can also set an F4 menu name. The same ID updates the existing garage entry. Use a new ID to keep both cars.')],
-   [t('开门检查分件','Check the parts with the door open'),
-    t('工坊会结合接缝和车窗整理门板、内衬和玻璃，并检查前后盖、灯组和轮组。四门车可分别试开两扇后门。内衬留在原地时，选「开门选内衬和饰条」，确认高亮范围后再让它随门移动。门边有缺口时可逐处预览补边。','OASIS uses seams and windows to group doors, liners and glass. It also checks lids, lamps and wheels. Test each rear door separately. If trim stays behind, choose Pick liner or trim with door open and check the highlight before assigning it. Preview optional fills along open edges.')],
-   [t('GLB 拆分的局限','When a GLB will not split cleanly'),
-    t('画在贴图上的门缝、共用网格和连在一起的灯面可能导致错分或漏分。若点一下就选中半个车身，请在「分件」检查选中的网格。可拆开互不相连的部分。若仍连成一体，需要在建模软件中分件后重新导入。','Painted seams, joined panels and shared lamp surfaces can lead to missing or incorrect assignments. If a click highlights too much, check the selected mesh in Parts. Separate loose pieces there. If the surfaces are still joined, split them in a modelling tool and import the GLB again.')],
-   [t('试灯和灯罩改色','Test lights and tint lenses'),
-    t('独立新增车辆可参考 147 款原车的灯组。打开「全车试灯」对比日行灯、远近光、转向、倒车和刹车。漏选或选错时可手动圈选灯面。前后灯罩可分别调色和透明度，发光颜色保持不变。实际亮度和照射距离请进游戏确认。','Add-ons can match lights against 147 stock vehicles. Use Test lights to check daytime lights, low and high beams, indicators, reverse and braking. Draw over a missed or incorrect area. Tint front and rear lenses separately without changing the light colour. Check brightness and beam range in game.')],
-   [t('车轮和排气','Wheels and exhaust'),
-    t('前后轮拱间隙可按毫米调整。自动轮胎模式会尽量保留轮辐间的开孔和可见刹车。自动排气沿管壁寻找出口，请从车尾和侧面核对位置与朝向。','Adjust front and rear wheel gaps in millimetres. Auto tyre selection helps keep brakes visible through open spokes. Exhaust detection follows the pipe walls. Check outlet depth and direction from both the rear and side.')],
-   [t('内饰选材与交付','Cabin finishes and delivery'),
-    t('独立新增时选择「外观 → 原色图集」。工坊按区域匹配原车材质，尽量保留缝线、车标和屏幕图案。生成时可以接受推荐，或展开「逐项调整内饰」，选择原贴图、原车配色或纯色。修改后请应用、重新生成并保存作品。','For add-ons, choose Paint → Source atlas. OASIS matches stock finishes by region and preserves stitching, badges and displays where possible. During Build & check, keep the recommendations or open Adjust cabin finishes to select a source texture, stock colour or solid colour. Apply edits, rebuild and save your project.')],
-   [t('更新已有车辆','Update existing cars'),
-    t('升级 F4 菜单时会保留已启用的独立车。软件更新不会重做车库中的车辆。先另存旧作品，检查已有的手动设置，再退出游戏和启动器，按原 ID 重新生成并入库。Windows 版可在公告底部点「补齐缺失文件」，离线补齐程序自带的 DLL、说明和许可文件，不覆盖已有文件。','F4 menu upgrades keep enabled add-ons. Updating the app leaves existing builds in place. Save a copy of your project, review manual assignments, close the game and launcher, then rebuild and install using the original ID. On Windows, use Restore missing files below to restore bundled DLLs, guides and licences offline without overwriting existing files.')]
+   [t('模型和贴图分开存放？','Textures in a separate folder?'),
+    t('点「导入车辆 → 选择文件夹」，选择同时包含 GLB 和贴图的目录，或直接拖入整个文件夹。保留原来的子目录结构。已内嵌贴图的 GLB 仍可直接打开。','Choose Import vehicle → Choose folder, or drop the folder that contains the GLB and its textures. Keep the original subfolders. You can still open a GLB with embedded textures directly.')],
+   [t('已经选了单个 GLB？','Already picked the GLB?'),
+    t('如果模型还需要图片，工坊会列出文件名。在提示里点「选择文件夹」即可继续。若有同名图片，请只选这辆车的目录，或恢复原来的文件路径。','OASIS lists any images the model still needs. Choose the folder from that prompt to continue. If several images share a name, select just this car’s folder or restore the original paths.')],
+   [t('保存后只需带走作品','Save one portable project'),
+    t('匹配到的 PNG、JPEG 和 WebP 会嵌入作品副本，原文件保持不变。保存后可单独打开 .oasis。模型和贴图合计上限为 210 MiB。','OASIS embeds the matching PNG, JPEG and WebP files in a copy, leaving the originals untouched. After saving, you can reopen the .oasis file on its own. The combined GLB limit is 210 MiB.')],
+   [t('哪些情况需要处理？','When a texture still needs attention'),
+    t('工坊只读取你选择的本地文件。缺失的图片需要补回。DDS、TGA 等格式请先转换并更新模型中的引用。没有图片引用的模型需要先在建模工具中指定贴图。','OASIS only reads files you select locally. Restore missing images. For DDS or TGA, convert the image and update its reference in the model. If the model has no image references, assign its textures in a modelling tool first.')]
  ];
  let host=false,checking=false,installing=false,repairing=false,status='',failure='',offer=null,percent=0;
  const busy=()=>checking||installing||repairing;

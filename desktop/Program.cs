@@ -9,7 +9,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle(Workshop.Profile.AppTitle)]
 [assembly: AssemblyCompany("zzXTion")]
 [assembly: AssemblyDescription("PROJECT OASIS · by zzXTion")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 [assembly: AssemblyProduct(Workshop.Profile.AppTitle)]
 namespace Workshop
 {

@@ -29,6 +29,7 @@ tests/*
 *.test.*
 !tests/MenuUpgrade115.cs
 !tests/generic-doors.cjs
+!tests/external-textures.test.cjs
 !tests/generic-door-edges.cjs
 !tests/demo-surface.cjs
 !tests/demo-vehicle.cjs

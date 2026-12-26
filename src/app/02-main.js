@@ -42,24 +42,47 @@
    else if(route==='addon'||p.id)ctx.startGuide();
    else toast('已载入 '+p.name+' · '+model.parts.length+' 个分件 · '+model.textureCount+' 张纹理');
  }
+ // Embedded models take the existing single-read path. For external textures,
+ // retry from the original bytes until the selection is complete or cancelled.
+ async function readVehicle(file,selection){
+   if(file.size>210*V.io.MiB)throw Error('模型上限 210 MiB。');
+   const source=await file.arrayBuffer(),importer=V.api.get('importer','glb');
+   try{return {file,source,model:importer.read(source)}}
+   catch(e){if(e.code!=='GLB_IMAGE_REFERENCE')throw e}
+   for(;;){
+     const result=await V.texturePack.embed(source,selection);
+     if(!result.issues){
+       const model=importer.read(result.source);
+       // The desktop garage keeps the File while .oasis saves the ArrayBuffer.
+       // Both must contain exactly the bytes used for the project digest.
+       const packed=new File([result.source],file.name,{type:'model/gltf-binary',lastModified:file.lastModified});
+       return {file:packed,source:result.source,model,embedded:result.count};
+     }
+     selection=await V.ui.textureIssues(file,result.issues);
+     if(!selection)return;
+   }
+ }
  async function importSource(file,route,again,project,garage){
    if(ctx&&!project&&!garage)return ctx.importFile(file,true);
-   return openModel(file,route,again,project,garage);
+   return openModel(file,{route,again,project,garage});
  }
- async function openModel(file,route,again,project,garage){
+ async function openModel(file,{route,again,project,garage,selection}){
    if(!allowed())return;
-   if(file.size>210*V.io.MiB)throw Error('模型上限 210 MiB。');
-   const source=await file.arrayBuffer(),model=V.api.get('importer','glb').read(source);
-   const data={file,source,model,digest:await V.io.digest(source),again,project,garage};
+   const loaded=await readVehicle(file,selection);
+   if(!loaded)return;
+   const data={...loaded,digest:await V.io.digest(loaded.source),again,project,garage};
    clear();pending=data;
    if(!route||route==='addon'){
      if(!$('#start-main'))$('#app').innerHTML='<div class="workshop-start os-app"><main id="start-main"></main></div>';
-     dispose=V.ui.independent(pending);return true
+     dispose=V.ui.independent(pending);
+     if(loaded.embedded)V.ui.textureNotice(loaded.embedded);
+     return true
    }
    return confirmRoute(route,false);
  }
  function discover(files){
-   return V.ui.chooseVehicle(files,ctx?.store.data.route,importSource);
+   return V.ui.chooseVehicle(files,ctx?.store.data.route,(file,route,again,selection)=>
+     ctx?ctx.importFile(file,true,selection):openModel(file,{route,again,selection}));
  }
  async function run(action,el){
    const [op,key]=action.split(':');
@@ -109,7 +132,7 @@
    return ctx?.handle(action,el);
  }
  V.app={home,open,allowed,current:()=>ctx,editing:()=>!!ctx||!!$('#nv-form'),importSource,openPackage,
-   openVehicle:file=>openModel(file,'addon')};
+   readVehicle,openVehicle:(file,selection)=>openModel(file,{route:'addon',selection})};
  document.addEventListener('click',e=>{
    const el=e.target.closest('[data-do]');if(!el||el.disabled)return;
    run(el.dataset.do,el).catch(x=>toast(x.message,true));

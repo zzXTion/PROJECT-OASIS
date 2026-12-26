@@ -13,11 +13,19 @@ export const chapters=[
        'For a first run, change only the paint. Keep the other settings as they are so you can recognise this build when you spawn it.']
     ],['用内置样车可以跳过下方的文件导入，直接从「整车」开始。','Using the sample? Skip file import and go straight to Vehicle.']),
     panel('import',['导入自己的 GLB','Import your GLB'],[
-      ['保留一份原始模型。准备带内嵌贴图的四轮车 .glb，尽量把门板、侧窗、车轮和方向盘做成可分别选择的网格。',
-       'Keep a copy of the source. Prepare a four-wheel .glb with embedded textures. Separate meshes for door panels, side windows, wheels and the steering wheel make it easier to bind moving parts.'],
-      ['选「导入车辆」→「选择模型文件」，也可以把 .glb 拖进窗口。模型放在目录里时，用「选择文件夹」查找。已有 .oasis 工程用「打开作品」。',
-       'Choose Import vehicle → Choose model file, or drop the .glb into the window. Use Choose folder to find a model in a directory. For a saved .oasis file, use Open project.']
+      ['保留一份原始模型。准备四轮车 .glb，尽量把门板、侧窗、车轮和方向盘做成可分别选择的网格。',
+       'Keep a copy of the source. Prepare a four-wheel .glb. Separate meshes for door panels, side windows, wheels and the steering wheel make it easier to bind moving parts.'],
+      ['点「导入车辆 → 选择模型文件」或拖入 .glb。模型和贴图分开放时，点「选择文件夹」或直接拖入整个文件夹。保留原有子目录。已有 .oasis 工程用「打开作品」。',
+       'Use Import vehicle → Choose model file or drop in the .glb. If textures are separate, click Choose folder or drop in the whole folder. Keep its subfolders intact. For an existing .oasis file, use Open project.']
     ],['.glb 是原模型，.oasis 保存模型和编辑设置。继续上次的工作时，打开后者。','A .glb is a model. An .oasis file includes the model and edits. Reopen it to pick up where you left off.']),
+    panel('external',['提示缺贴图怎么办？','What if textures are missing?'],[
+      ['从 1.1.1 起，单独打开 GLB 时如果看到「需要模型的贴图」，点「选择文件夹」。例如 aeon_ext.glb 旁边有一个 textures 文件夹，就选同时包含这两项的上一级文件夹。',
+       'In 1.1.1, if you see Textures needed after opening just the GLB, click Choose folder. If aeon_ext.glb sits next to a textures folder, choose the parent folder that contains both.'],
+      ['仍有「未找到」？检查列表里的文件名和原路径。提示有多个同名文件时，只选择这一辆车的文件夹。若格式不支持，请转换为 PNG、JPEG 或 WebP，同时更新模型中的引用。',
+       'Still seeing Missing? Check the listed filenames and their original paths. For Multiple matches, select only this car’s folder. For unsupported formats, convert the images to PNG, JPEG or WebP and update their references in the model.'],
+      ['匹配成功会继续导入。工坊把引用的图片嵌入模型副本，合计上限 210 MiB，原文件保持不变。保存为 .oasis 后，再打开作品无需重选贴图。',
+       'Import resumes once OASIS finds the images. It embeds them in a copy of the model (210 MiB combined limit), leaving the originals untouched. Save an .oasis project to reopen it without the texture folder.']
+    ],['这个示例暂时缺少三张图。点「选择文件夹」可以继续导入同一辆车。','This example needs three images. Click Choose folder to continue importing the same car.']),
     panel('naming',['给车起名，避免覆盖上一辆车','Name your car and keep both versions'],[
       ['Windows 版首次导入 GLB 会问「给这辆车起名」。只做一辆可以沿用默认 ID。想同时保留原版和蓝色版，选「自定义 ID」，例如 aeon_blue_01。可用 1 至 48 个小写英文字母、数字或下划线。',
        'A fresh GLB import on Windows opens Name your vehicle. Use the default ID for one car. To keep the original and a blue edition, choose Custom ID and enter aeon_blue_01. Use 1–48 lowercase letters, digits or underscores.'],
@@ -255,19 +263,19 @@ export const chapters=[
   ]),
   chapter('update',['更新与修复','Update & repair'],['升级 Windows 版或补齐缺失文件','Update Windows builds or restore missing files'],[
     panel('update',['更新 Windows 版','Update the Windows app'],[
-      ['先保存作品，退出游戏和启动器。在 1.0.3 的 Windows 版首页点「查看公告」→「检查更新」。看到 1.1.0 后，点右下角「一键更新」，等待校验、安装和自动重启。',
-       'Save your project and close the game and launcher. On the Windows 1.0.3 home screen, choose Release notes → Check now. When 1.1.0 appears, choose Update now at the bottom right. Wait for verification, installation and restart.'],
-      ['重启后再次打开「查看公告」，确认右上角「当前版本」为 1.1.0。首页也会显示可下载的版本。如果旧版打不开或下载失败，请将 GitHub 上的完整 ZIP 解压到新的可写文件夹。',
-       'After restart, reopen Release notes. Check that Installed at the top right reads 1.1.0. Home may show an available update before installation. If the old app will not open or the download fails, extract the complete GitHub ZIP into a new writable folder.'],
+      ['先保存作品，退出游戏和启动器。在 Windows 版 1.0.3 或 1.1.0 首页点「查看公告 → 检查更新」。看到 1.1.1 后，点右下角「一键更新」，等待校验、安装和自动重启。',
+       'Save your project and close the game and launcher. On the Windows home screen in 1.0.3 or 1.1.0, choose Release notes → Check now. When 1.1.1 appears, choose Update now at the bottom right. Wait for verification, installation and restart.'],
+      ['重启后再次打开「查看公告」，确认右上角「当前版本」为 1.1.1。首页也会显示可下载的版本。如果旧版打不开或下载失败，请将 GitHub 上的完整 ZIP 解压到新的可写文件夹。',
+       'After restart, reopen Release notes. Check that Installed at the top right reads 1.1.1. Home may show an available update before installation. If the old app will not open or the download fails, extract the complete GitHub ZIP into a new writable folder.'],
       ['软件更新后，车库里的成品仍是原版本。要把新效果应用到已安装的车，打开原作品，检查设置，沿用原车型 ID 重新生成并入库，再完整重启游戏。',
        'Existing garage builds stay as installed. To update a car, open its project, review the settings and rebuild with the same vehicle ID. Add the new build to your garage and restart the game.']
-    ],['这是升级前的 1.0.3 窗口。橙色区域显示待安装的 1.1.0。升级会补齐随包文件，已安装的车和试车缓存无需重新复制。','This is the 1.0.3 window before updating. The orange panel offers 1.1.0. The update restores bundled files. You can keep your installed cars and existing shader cache.']),
+    ],['图中演示的是从 1.0.3 升到 1.1.0。升级到 1.1.1 的步骤相同，车库和试车缓存可以沿用。','This example shows the earlier 1.0.3 to 1.1.0 update. Follow the same steps for 1.1.1. You can keep your installed cars and shader cache.']),
     panel('repair',['补齐缺失文件','Restore missing files'],[
-      ['在 1.1.0 首页点「查看公告 → 补齐缺失文件」。工坊可从 EXE 离线恢复同目录下缺少的文件，范围包括 3 个 DLL、说明文档和许可声明，共 11 个。已有文件不会被覆盖。',
-       'In 1.1.0, choose Home → Release notes → Restore missing files. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched.'],
-      ['如果 1.1.0 缺少随包的 WebView2 DLL，启动时确认补齐即可。若主程序丢失或文件已损坏，请将完整 ZIP 解压到新目录。此功能不安装游戏资源或系统的 WebView2 Runtime。',
-       'If a bundled WebView2 DLL is missing in 1.1.0, accept the prompt at startup. If the EXE is missing or a file is damaged, extract the full ZIP to a new folder. The repair does not install game files or the system WebView2 Runtime.']
-    ],['在 1.1.0 的「更新公告」底部找「补齐缺失文件」。此操作可离线完成，无需重建车库。','Look for Restore missing files at the bottom of Release notes in 1.1.0. The repair works offline and keeps your garage intact.'])
+      ['在 1.1.0 及后续版本的首页点「查看公告 → 补齐缺失文件」。工坊可从 EXE 离线恢复同目录下缺少的文件，范围包括 3 个 DLL、说明文档和许可声明，共 11 个。已有文件不会被覆盖。',
+       'In 1.1.0 or later, choose Home → Release notes → Restore missing files. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched.'],
+      ['如果缺少随包的 WebView2 DLL，启动时确认补齐即可。若主程序丢失或文件已损坏，请将完整 ZIP 解压到新目录。此功能不安装游戏资源或系统的 WebView2 Runtime。',
+       'If a bundled WebView2 DLL is missing, accept the prompt at startup. If the EXE is missing or a file is damaged, extract the full ZIP to a new folder. The repair does not install game files or the system WebView2 Runtime.']
+    ],['图中是 1.1.0 的「更新公告」。1.1.1 也可以在这里离线补齐缺失文件，无需重建车库。','Release notes in 1.1.0, shown here, and 1.1.1 both offer Restore missing files. It works offline and keeps your garage intact.'])
   ],{stage:'windows'}),
   chapter('garage',['安装到车库','Install'],['把成品装进实际使用的车库','Install in the garage you launch from'],[
     panel('setup',['一键配置，核对目录和存档','Match the launcher, game and saves'],[

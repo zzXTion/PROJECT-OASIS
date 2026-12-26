@@ -9,10 +9,15 @@
   ]);
   const imageType = /^image\/(png|jpeg|webp)$/i;
   const dataImage = /^data:(image\/(?:png|jpeg|webp));base64,/i;
+  const embeddedImageURI = uri => typeof uri === "string" && dataImage.test(uri);
   function validateImages(doc) {
     for (const image of doc.images || []) {
       if (image.uri != null) {
-        check(typeof image.uri === "string" && dataImage.test(image.uri), "检测到外部贴图或无效图片，请把 PNG、JPEG 或 WebP 贴图嵌入 GLB。");
+        // Only interactive imports can ask for companion files. Archives and
+        // native builds still require a self-contained model.
+        if (!embeddedImageURI(image.uri)) throw Object.assign(
+          new Error("检测到外部贴图或无效图片，请把 PNG、JPEG 或 WebP 贴图嵌入 GLB。"),
+          {code:"GLB_IMAGE_REFERENCE"});
       } else {
         item(doc.bufferViews, image.bufferView, "内嵌图片");
       }
@@ -106,5 +111,5 @@
     Object.defineProperty(model, "_source", {value: source});
     return model;
   }
-  Object.assign(api, {parse, image});
+  Object.assign(api, {parse, image, embeddedImageURI});
 })();

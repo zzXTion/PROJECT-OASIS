@@ -104,9 +104,9 @@
      },'record');
      draw();toast('已替换所选分件的底色图。');return true;
    };
-   c.loadGLB=async (buffer,name,folder=false)=>{
+   c.loadGLB=async (buffer,name,folder=false,parsed)=>{
      if(c.model&&!confirm('替换当前源模型会清空分件编辑及撤销历史。继续吗？'))return;
-     const model=V.api.get('importer','glb').read(buffer);
+     const model=parsed||V.api.get('importer','glb').read(buffer);
      const p=structuredClone(c.store.data);
      V.discovery.identify(p,name);
      p.sourceName=name;p.sourceKey=await V.io.digest(buffer);p.edits={};p.trials={};p.version++;
@@ -191,9 +191,11 @@
      if(files.every(f=>/\.log$|\.jsonl$|\.txt$/i.test(f.name)))return c.importLog(files);
      return c.updateFiles(files);
    };
-   c.importFile=async (f,folder=false)=>{
-     if(f.size>210*V.io.MiB||f.size+c.files.reduce((n,f)=>n+f.size,0)>395*V.io.MiB)throw Error('模型上限 210 MiB，工程上限 395 MiB。');
-     return c.loadGLB(await f.arrayBuffer(),f.name,folder);
+   c.importFile=async (f,folder=false,selection)=>{
+     const loaded=await V.app.readVehicle(f,selection);
+     if(!loaded)return;
+     if(loaded.source.byteLength+c.files.reduce((n,f)=>n+f.size,0)>395*V.io.MiB)throw Error('模型上限 210 MiB，工程上限 395 MiB。');
+     return c.loadGLB(loaded.source,f.name,folder,loaded.model);
    };
    c.importLog=async files=>{
      if(files.reduce((n,f)=>n+f.size,0)>32*V.io.MiB)throw Error('请截取同一局的日志，合计不超过 32 MiB。');

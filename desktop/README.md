@@ -1,24 +1,32 @@
-# PROJECT OASIS 1.1.0 · Windows x64
+# PROJECT OASIS 1.1.1 · Windows x64
 
 [中英图文指南](https://zzxtion.github.io/PROJECT-OASIS/guide/) · [网页版工坊](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) · [Windows 下载](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) · [更新公告](https://github.com/zzXTion/PROJECT-OASIS/releases/latest) · [English](README-en.md)
 
 ## 安装和升级
 
-完整解压到可写入的文件夹，保留所有附带文件，运行 `PROJECT OASIS.exe`。需要 .NET Framework 4.8 和 [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。Windows 程序未签名。可以在发布页下载 [SHA256SUMS.txt](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/SHA256SUMS.txt) 核对压缩包，并在 `00-START-HERE.txt` 查看程序校验值。
+完整解压到可写入的文件夹，保留所有附带文件，运行 `PROJECT OASIS.exe`。需要 .NET Framework 4.8 和 [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。Windows 程序未签名。可以在发布页下载 [SHA256SUMS.txt](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.1/SHA256SUMS.txt) 核对压缩包，并在 `00-START-HERE.txt` 查看程序校验值。
 
-使用 1.0.3 的玩家，先保存作品并回到首页，选择「查看公告 → 检查更新 → 一键更新」。软件会验证更新清单的签名和安装包的校验值，再重启工坊。手动更新请将整个新包解压到新文件夹。网页版没有桌面安装功能。
+从 1.0.3 或 1.1.0 升级时，先保存作品，退出游戏和启动器，再回到工坊首页，选择「查看公告 → 检查更新 → 一键更新」。软件会验证更新清单的签名和安装包的校验值，再重启工坊。手动更新请将整个新包解压到新文件夹。网页版没有桌面安装功能。
 
-在 1.1.0 首页选「查看公告 → 补齐缺失文件」，可从 EXE 离线恢复同目录下缺少的文件，范围包括 3 个 DLL、说明文档和许可声明，共 11 个。已有文件不会被覆盖。缺少 WebView2 DLL 时，启动工坊就会提示补齐。若 EXE 缺失或任一文件损坏，请将完整 ZIP 解压到新文件夹。游戏资源和 WebView2 运行时需另行安装。
+在工坊首页选「查看公告 → 补齐缺失文件」，可从 EXE 离线恢复同目录下缺少的文件，范围包括 3 个 DLL、说明文档和许可声明，共 11 个。已有文件不会被覆盖。缺少 WebView2 DLL 时，启动工坊就会提示补齐。若 EXE 缺失或任一文件损坏，请将完整 ZIP 解压到新文件夹。游戏资源和 WebView2 运行时需另行安装。
 
 升级工坊不会重做车库里的车。旧作品可能保留原分组和手动设置。先另存一份，再按需恢复自动，或重新导入原始 GLB 使用新版分组。退出游戏和启动器，按原 ID 重新生成并入库即可更新那辆车。使用新版日行灯的车库请用 1.1.0 或更新版本管理。
 
 ## 从 AEON E 开始制作
 
-1. 首页点「编辑样车」，或导入一辆内嵌贴图的四轮车 GLB。新车可以沿用默认 ID 或自定义 ID。可选填 F4 菜单名称。想保留旧车和新车，请使用两个不同的 ID。
+1. 首页点「编辑样车」，或导入四轮车 GLB。贴图单独存放时，点「导入车辆 → 选择文件夹」，选择同时包含模型和贴图的文件夹。新车可以沿用默认 ID 或自定义 ID。可选填 F4 菜单名称。想保留旧车和新车，请使用两个不同的 ID。
 2. 在「整车」确认车头、长宽高、座舱和驾驶侧。尺寸明显不对时展开「调整比例与车型」，再点「确认并查看分件」。
 3. 在「分件」核对高亮区域，试开车门，调整轮位和车漆。在「座舱」用「第一人称」检查头顶余量和视野。人物坐高是预览估值，进游戏后请核对手脚、方向盘和上下车动作。
 4. 点「检查与生成 → 开始生成」。核对模型、内饰和三档成品。点「保存作品」把原模型和设置保存在 `.oasis` 里，方便再次修改。
 5. 「独立新增」会创建独立车辆。「替换原车」为实验功能，沿用目标车辆的身份、操控和灯光控制。生成完成后还需确认入库或启用替换。
+
+## 模型和贴图分开放，怎么导入？
+
+从 1.1.1 起，可直接选择或拖入整辆车的文件夹。保留原来的子文件夹结构。工坊会把 GLB 引用的本地 PNG、JPEG、WebP 贴图嵌入模型副本，合计上限为 210 MiB。原文件保持不变。保存为 `.oasis` 后，重开作品无需再找贴图。
+
+- **只选了 GLB**　看到「需要模型的贴图」时，点「选择文件夹」继续。
+- **未找到或有多个同名文件**　按提示检查文件名和路径。只选这辆车的文件夹，避免混入其他车的贴图。
+- **格式不支持**　请在导出工具中将贴图转换成上述格式，同时更新模型里的引用。只改文件扩展名无效。
 
 ## 点一下却选中了一大片
 

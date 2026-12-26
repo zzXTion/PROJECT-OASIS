@@ -133,7 +133,7 @@ function Guide(){
       <div className="hero"><div className="wrap cover">
         <div className="coverPhoto"><img src={hero} fetchPriority="high" alt={t('橙色落日下的白色 AEON E','White AEON E on the sunset turntable')}/></div>
         <div className="copy">
-          <div className="eyebrow"><Book/> {t('车辆工坊  /  图文教程','Vehicle workshop  /  Field guide')} · 1.1.0</div>
+          <div className="eyebrow"><Book/> {t('车辆工坊  /  图文教程','Vehicle workshop  /  Field guide')} · 1.1.1</div>
           <h1>{t('把你的车','Take your car')}<br/>{t('开进游戏','into the game')}<span>.</span></h1>
           <p>{t('第一次用？用内置的 AEON E 试换车漆，保留其他默认设置，生成后在 Windows 版入库。导入自己的车时，再按需检查分件、灯光和内饰。','New here? Repaint the built-in AEON E, keep the other defaults and build it. Install it on Windows. When you import your own car, check how the parts move, which lights come on and how the cabin looks.')}</p>
           <div className="actions">
@@ -161,7 +161,7 @@ function Guide(){
               <h2>{t(...heading)}</h2>
               {id==='import'&&<>
                 <a {...editLink} className="inline">{t('打开网页版跟着做','Follow along in the web editor')} <ArrowUpRight/></a>
-                <p className="note">{t('第一次做车？先试','New here? Try ')}<a href="#paint">{t('换车漆','a new paint colour')}</a>{t('，再去',' and then ')}<a href="#build">{t('检查与交付','build your car')}</a>{t('。已在使用 1.0.3？先看','. Using 1.0.3? Start with ')}<a href="#update">{t('一键更新','the update steps')}</a>{t('。','.')}</p>
+                <p className="note">{t('第一次做车？先试','New here? Try ')}<a href="#paint">{t('换车漆','a new paint colour')}</a>{t('，再去',' and then ')}<a href="#build">{t('检查与交付','build your car')}</a>{t('。正在使用旧版？先看','. On an older version? See ')}<a href="#update">{t('一键更新','the update steps')}</a>{t('。','.')}</p>
               </>}
               {id==='update'&&<a href={zip} className="inline">{t('下载 GitHub 完整包，手动更新','Get the full Windows ZIP from GitHub')} ↓</a>}
               {id==='garage'&&<a href={zip} className="inline">{t('下载 Windows x64 完整包','Download for Windows x64')} ↓</a>}

@@ -219,6 +219,13 @@
   background:var(--os-panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 80px #0806049c
 }
 dialog::backdrop,#busy{background:#0a0705a3;backdrop-filter:blur(5px)}
+#dialog .os-texture-issues{overflow-wrap:anywhere}
+#dialog .os-texture-issues p{margin:0;line-height:1.55}
+#dialog .os-texture-issues ul{max-height:28vh;overflow:auto;margin:3px 0;padding:10px 14px;background:var(--os-field);border-radius:7px;list-style:none;font-size:13px;color:var(--os-muted)}
+#dialog .os-texture-issues li+li{margin-top:6px}
+#dialog .os-texture-issues bdi{color:var(--os-sand)}
+#dialog .os-texture-issues [data-do=folder]{border-color:var(--os-orange);color:var(--os-sand)}
+#dialog .os-texture-issues [data-do=close]{padding:9px 16px;justify-content:center}
 #dialog header,#dialog:has(.os-import) header,#dialog:has(.os-picker) header{
   background:var(--os-bar);border-color:var(--line)
 }

@@ -44,7 +44,7 @@ export const messages = {
     joinText:'来 PROJECT OASIS 社区晒晒你的 MOD，聊聊制作时遇到的问题，或告诉我们你想要的新功能。',
     openFluxer:'加入 Fluxer 社区', copyCommunity:'复制邀请链接', copied:'已复制', manualCopy:'请选中并复制',
     quick:'直达车辆工坊', go:'前往车辆工坊', workshop:'车辆工坊',
-    summary:'导入模型，调整细节，制作车辆 MOD。', detail:'导入自己的模型，调整车轮、座椅和材质，制作车辆 MOD。',
+    summary:'导入模型，调整细节，制作车辆 MOD。', detail:'拖入 GLB，调整车轮、座椅和材质。贴图单独存放时，直接拖入整辆车的文件夹。',
     windows:'车辆编辑需要 Windows 电脑', windowsDetail:'请在 Windows 电脑上打开车辆网页版。',
     copyLink:'复制工坊链接', editor:'进入车辆网页版',
     error:'暂时无法启动 3D 大厅', help:'请开启浏览器图形加速，或直接访问车辆工坊。'
@@ -66,7 +66,7 @@ export const messages = {
     joinText:'Join the PROJECT OASIS community to show off your mods, ask for help or suggest a feature.',
     openFluxer:'Join on Fluxer', copyCommunity:'Copy invite link', copied:'Copied', manualCopy:'Select and copy',
     quick:'Vehicle Workshop', go:'Visit workshop', workshop:'Vehicle Workshop',
-    summary:'Turn your model into a vehicle mod.', detail:'Import your model and adjust the wheels, seats and materials to make a vehicle mod.',
+    summary:'Turn your model into a vehicle mod.', detail:'Drop in a GLB to adjust the wheels, seats and materials. If the textures are separate, drop the whole car folder.',
     windows:'Vehicle editing requires a Windows PC', windowsDetail:'Open the web editor on a Windows PC to edit vehicles.',
     copyLink:'Copy workshop link', editor:'Open web editor',
     error:'The 3D hub couldn’t start', help:'Enable graphics acceleration in your browser or go directly to the Vehicle Workshop.'

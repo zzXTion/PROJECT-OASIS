@@ -102,7 +102,7 @@ function keys(a,level){
 function validate(summary){
   const a=summary.appearance;
   require('./interior-pane.cjs').validate(a);
-  if(!['1.1.0','1.2.5'].includes(summary.tool)||a?.cabinNative?.group!=='auto'){
+  if(!['1.1.0','1.1.1','1.2.5'].includes(summary.tool)||a?.cabinNative?.group!=='auto'){
     assert(!a?.interior,'Unexpected native interior');return;
   }
   assert([1,2,3].includes(a.interior?.version)&&a.interior.runtimeVerified===false&&Array.isArray(a.interiorFeatures));

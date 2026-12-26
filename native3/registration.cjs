@@ -133,7 +133,7 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
     assert(item&&data instanceof Uint8Array&&item.bytes===data.length&&item.sha256===await V.io.digest(data),'Resource mismatch: '+name);
   }
   const definitions=inspectDefinitions({main:raw.vehicleinfo,hull:raw.hullinfo,stream:raw.vehicleinfostr},id,
-    {lamps:summary.lamps,plates:summary.plates,bones,cabinNative:summary.appearance?.cabinNative,sourceCabin:['1.2.3','1.2.4','1.2.5','1.1.0'].includes(summary.tool)||!!summary.appearance?.cabinFidelity,requireLights:!!summary.definitions?.lighting});
+    {lamps:summary.lamps,plates:summary.plates,bones,cabinNative:summary.appearance?.cabinNative,sourceCabin:['1.2.3','1.2.4','1.2.5','1.1.0','1.1.1'].includes(summary.tool)||!!summary.appearance?.cabinFidelity,requireLights:!!summary.definitions?.lighting});
   if(summary.lightOutput!==undefined)assert.deepEqual(summary.lightOutput,
     require('./lamp-output.cjs').report(summary.lamps,definitions.lighting),'effective lighting readback mismatch');
   assert.equal(!!definitions.gamePlates,!!summary.definitions.gamePlates,'native plate selection mismatch');

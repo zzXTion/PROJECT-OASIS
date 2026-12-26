@@ -51,6 +51,9 @@
       if(++count>50000||depth>32)throw Error('目录过大或层级过深，请直接选择单辆车的文件夹。');
       if(entry.isFile){
         if(glb(entry.name))files.push({file:await new Promise((ok,fail)=>entry.file(ok,fail)),path:dir+entry.name});
+        // Keep a lazy handle. A collection can contain thousands of unrelated images.
+        else if(/\.(png|jpe?g|webp)$/i.test(entry.name))files.push({path:dir+entry.name,
+          file:{name:entry.name,getFile:()=>new Promise((ok,fail)=>entry.file(ok,fail))}});
         return;
       }
       if(!entry.isDirectory||['__MACOSX','.git','node_modules'].includes(entry.name))return;
