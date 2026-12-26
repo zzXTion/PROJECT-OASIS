@@ -8,6 +8,7 @@ const optical=/glass|lens|(?:^|[ _-])gls(?:[ _-]|$)|透镜|灯罩|灯玻璃/i;
 const source=/emiss|lights?[_ -]?(?:source|mask)|lmask|emitter|led\b|发光|灯芯/i;
 const fixture=/lamp|headlight|taillight|foglight|sidemarker|indicator|车灯|透镜|灯罩|灯芯|前灯|大灯|尾灯/i;
 const windowName=/window|windshield|windsheild|windscreen|sunroof|玻璃窗|车窗|天窗|挡风/i;
+const rearGlassName=/(?:^|[^a-z0-9])rear[ ._-]*glass(?:$|[^a-z0-9])/i;
 const forbidden=/interior|dashboard|mirror|instrument|gauge|decal|sticker|badge|emblem|grille|platelight|仪表|后视镜|贴花|车标|牌照灯/i;
 const protectedNode=/^(?:wheel_|steering|mirror_|window_|windscreen|plate_|seat_)/;
 const key=(b,k)=>(b[k]+b[k+3])/2;
@@ -179,7 +180,10 @@ function prepare(parts,bounds,input,isLens,editor){
       if(manual)row('exclude','protected');
       out.push(p);continue;
     }
-    const window=windowName.test(name);
+    // Rear-window geometry can overlap tail emitters in projection. Use the
+    // existing window-island checks for this naming variant in automatic fits.
+    const window=windowName.test(name)||
+      (!manual&&p.role==='玻璃'&&rearGlassName.test(name)&&!fixture.test(name));
     if(manual&&!window){
       whole(manual,'manual');continue;
     }
