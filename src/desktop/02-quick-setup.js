@@ -22,9 +22,13 @@
  const path=s=>s?'<span translate="no">'+esc(s)+'</span>':'';
  const t=(zh,en)=>V.i18n.locale==='en'?en:zh;
  let copyOffer=null;
+ const olderMenu=p=>p?.hostCopy&&p.saved&&p.hostSession&&p.hostMenuUpgrade;
  function trialTools(p){
    if(!p.hostTools)return !p.runner?btn('chooseRunner','选择启动器或运行程序目录','folder-open','wide soft'):'';
-   return (p.hostCopy&&p.saved?btn('hostMerge',t('补齐副本的游戏设置','Fill missing game settings'),'settings-2','wide soft'):'')+
+   return (olderMenu(p)?'<p>'+t('此副本仍用旧版 F4 菜单。新版只显示清单内的新增车辆，保留自定义名称。升级前请关闭游戏和启动器。','This copy has an older F4 menu. The update lists only registered add-ons and preserves custom names. Close the game and launcher before updating.')+'</p>'+
+     btn('hostMenuUpgrade',t('升级此副本的 F4 菜单','Update F4 menu in this copy'),'refresh-cw','wide soft',busy(p)):'')+
+     (p.hostMenuBackup?'<p>'+t('F4 菜单已升级。旧版备份位于 ','F4 menu updated. Previous version saved at ')+path(p.hostMenuBackup)+'</p>':'')+
+     (p.hostCopy&&p.saved?btn('hostMerge',t('补齐副本的游戏设置','Fill missing game settings'),'settings-2','wide soft'):'')+
      btn('hostTrial',p.hostCopy?t('创建另一套独立车库','Create another garage'):t('创建独立车库','Create separate garage'),'folder-plus','wide soft',busy(p))+
      (busy(p)?'<p>'+t('创建副本前请先关闭游戏和启动器。','Close the game and launcher before creating a copy.')+'</p>':'');
  }
@@ -81,6 +85,15 @@
    if(!p?.hostCopy||!p.saved||!confirm(t('仅补齐副本缺少的游戏设置，保留已有值。继续吗？','Fill in missing game settings in the copy and keep existing values?')))return;
    const result=await call('profile.hostMerge',{id:p.id});
    V.ui.toast(result.changed?t('已补齐副本设置','Missing settings copied'):t('没有缺少的设置','No missing settings'));
+ };
+ actions.hostMenuUpgrade=async()=>{
+   const p=D.selected;
+   if(D.page!=='quick'||!olderMenu(p)||busy(p)||!p.id)return;
+   if(!confirm(t('仅升级下方独立副本的 F4 菜单？工坊将备份旧版，并保留菜单设置、车辆、存档和录音。','Update only the F4 menu in this copy? The old menu will be backed up. Settings, vehicles, saves and recordings will stay in place.')+'\n\n'+p.runner))return;
+   const result=await call('profile.hostMenuUpgrade',{id:p.id,confirm:'yes'});
+   if(D.selected!==p||D.page!=='quick')return;
+   const auto=$('#dw-vise-auto')?.checked??p.autoMenu;
+   D.viseSettings({...p,hostMenuUpgrade:false,hostMenuBackup:result.backup},auto,!!$('.qs-vise-menu [role="status"]'),opening);
  };
  function line(ok,label,detail,control=''){
    return `<div class="dw-row"><span class="dw-check ${ok?'yes':''}">${icon(ok?'circle-check':'info',18)}</span>

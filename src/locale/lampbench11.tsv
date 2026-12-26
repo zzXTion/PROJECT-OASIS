@@ -1,0 +1,71 @@
+全车试灯	Test lights
+模拟预览	Simulation
+白天	Day
+夜间	Night
+返回编辑	Back to editor
+试灯视图，方向键旋转，加减键缩放	Lighting view. Use the arrow keys to orbit and plus or minus to zoom.
+斜前	Front ¾
+正面	Front
+车尾	Rear
+放大视图	Zoom in
+缩小视图	Zoom out
+重置视角	Reset view
+拖动旋转 · 滚轮缩放 · Shift 拖动平移	Drag to orbit · Scroll to zoom · Shift + drag to pan
+前灯投影墙	Headlight wall
+从车头量起。十字标出左右光轴落点，数值为离地高度。光斑仅示意方向。	Distance from the front bumper. Crosses mark beam centres at the heights shown above ground. Light patches only illustrate direction.
+灯光组合	Light controls
+全部熄灭	All off
+近光灯	Low beam
+远光灯	High beam
+双闪	Hazards
+保持常亮	Hold indicators steady
+检查图层	Inspection layers
+显示灯点	Show light points
+隐藏车身	Hide body
+透明灯罩	Lens covers
+投射位置与方向	Projector origins and aim
+远景投射光轴	Distant light axes
+当前方案没有可验证的远景光轴。	No verified distant light axes in this setup.
+橙色箭头显示全部远景光轴，短线标出上方。近光墙上的橙圈为远景落点。	Orange arrows show all distant light axes. Short lines mark up. Orange rings mark distant low beams on the wall.
+按当前独立新增方案演示。实际亮度、照射范围和开关联动请进游戏确认。替换车沿用原车灯点和开关。	This simulates the add-on setup. Check brightness, beam reach and combined signals in game. Replacements retain stock light points and switches.
+试灯画面无法显示，请关闭其他预览后重试。	Cannot render the lighting test. Close other previews and try again.
+已选灯组	Active groups
+灯点数	Light points
+低于地面	Below ground
+前灯已熄灭	Headlights off
+当前方案没有此灯组，请返回编辑灯位。	This group has no light points. Return to the editor to place them.
+当前方案没有转向灯。	No indicators in this setup.
+当前方案没有前灯投射器。	No headlight projectors in this setup.
+当前方案没有可用灯点。	No available light points.
+当前方案没有透明灯罩。	No lens covers in this setup.
+未设置独立日行灯	No separate daytime lights
+共用未生效，请检查两侧灯位、停用状态和自定义关节。	Beam sharing unavailable. Check both headlights, disabled controls and custom joints.
+远近光共用灯面	Low and high beams share the lens
+刹车时整条尾灯增亮	Braking brightens the full strip
+侧转向随前转向闪烁	Side indicators follow the front pair
+灯腔路径与深度	Tube paths and depth
+灯带接缝顶点已超出范围，请重新选择	Choose a seam vertex on the current path
+灯带路径方向或双环选择无效	Invalid direction or double-loop selection
+灯带分段数量已变化，请重新选择路径	The number of strips changed. Select the paths again
+无效的灯腔生成模式	Invalid light tube mode
+无效的灯带路径设置	Invalid light strip path settings
+无效的日行灯带模式	Invalid DRL strip mode
+日行灯采样密度应为 10 至 100 的整数	Enter a whole number from 10 to 100 for DRL point density
+当前灯面无法应用已选路径，请重置灯带路径	The selected path does not fit the current surface. Reset paths for
+路径已失效，当前预览使用自动路径。生成前请重新选择或重置。	Preview uses automatic paths for incompatible settings. Edit or reset these paths before building.
+共用灯面转向时模拟同侧日行灯退让	Simulates the shared daytime light switching off while indicating
+模拟同侧日行灯参与转向闪烁	Simulates daytime lights flashing with the indicators
+整条增亮未生效，尾灯和刹车灯分开控制	Full-strip braking unavailable. Tail and brake lights are separate
+没有可预览的发光面。请返回编辑并指定实际灯位。	No emitters to preview. Return to the editor and place lights on the model.
+灯罩已关闭	Lens covers disabled
+原有灯罩	Original covers
+未识别的前灯只显示预估投射位置	Unidentified headlights show estimated origins only
+当前仅预览几何布局，完成分件后请重新检查	Geometry preview only. Check again once parts are assigned
+辅助补面	Assisted
+检查灯面遮挡	Check light visibility
+正在检查灯面…	Inspecting light surfaces…
+罩面覆盖	Cover
+实体遮挡	Blocked
+点灯名试亮。按正前或正后投影估算，覆盖与遮挡可重叠，不代表亮度。横向灯面可能无法测量。	Select a light to test it. Front or rear projection estimates can overlap and do not measure brightness. Side-facing surfaces may be unmeasurable.
+部分灯组达到采样上限。	Some lights reached the sample limit.
+无法估算遮挡，请切换车身与灯罩图层检查。	Could not estimate visibility. Toggle the body and cover layers to inspect the lights.

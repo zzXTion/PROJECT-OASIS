@@ -1,27 +1,19 @@
-// Only filenames identify candidates. Never open unrelated files or run a viewer.
+// Filenames supply display names, default IDs and material variant grouping.
+// Target selection and vehicle fit are independent of the filename.
 (() => {
   'use strict';
   const V=globalThis.VW;
-  const presets=[
-    {match:/^(?:mclaren )?senna(?: 2018)?$/i,title:'McLaren Senna',id:'senna',slot:'emerus',stock:'Progen Emerus'},
-    {match:/^(?:bugatti )?divo(?: 2019)?$/i,title:'Bugatti Divo',id:'divo',slot:'thrax',stock:'Truffade Thrax'},
-    {match:/^(?:ferrari )?roma(?: 2021)?$/i,title:'Ferrari Roma',id:'roma',donor:'carbonizzare'}
-  ];
   function describe(filename){
     const base=filename.replace(/\.glb$/i,'').trim();
     const material=/[ _-]materials?$/i.test(base);
     const stem=base.replace(/[ _-]materials?$/i,'').replace(/[ _-]+/g,' ').trim();
-    const preset=presets.find(s=>s.match.test(stem));
     const slug=stem.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,48);
-    return {name:(stem||base||'未命名车辆').slice(0,120),slug:preset?.id||slug,material,preset};
+    return {name:(stem||base||'未命名车辆').slice(0,120),slug,material};
   }
   function identify(p,name){
     const info=describe(name), prior=describe(p.sourceName);
     if(!p.name||p.name==='未命名车辆'||p.name===prior.name)p.name=info.name;
-    if(p.route==='addon'){
-      if(!p.id)p.id=info.slug;
-      if(!p.donor)p.donor=info.preset?.donor||'';
-    }
+    if(p.route==='addon'&&!p.id)p.id=info.slug;
     return info;
   }
   const glb=name=>/\.glb$/i.test(name)&&!name.startsWith('._');

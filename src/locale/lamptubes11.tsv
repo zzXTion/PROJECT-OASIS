@@ -1,0 +1,174 @@
+日行灯带的表面坐标或绑定无效	Invalid DRL strip coordinates or binding
+灯光设置与模型或允许范围不符	Light settings do not fit the model or exceed the permitted range
+自动分离	Automatic separation
+优先分离	Prefer separate lights
+沿用原方案	Keep original
+优先立体灯腔	Prefer light tubes
+优先灯带材质	Prefer strip material
+沿用原布局	Keep original layout
+立体灯腔	Light tube
+独立灯带	Separate strip
+常规灯面	Standard surface
+手动灯点	Manual points
+点阵	Points
+原布局	Original layout
+边界	Boundary
+中线	Centreline
+深	Depth
+灯位	Light positions
+实际材质	Applied material
+各侧前灯的灯点数	Headlight points per side
+每侧灯点	Points per side
+手动灯位	Manual positions
+灯组停用	Disabled light group
+独立关节	Independent joint
+单点控制	Single point
+未识别灯面	No surface detected
+保留原灯面	Keep original surface
+达到生成上限	Generation limit reached
+原方案	Original setup
+原车日行灯	Original DRL
+检查失效路径	Review path
+日行灯与主灯	DRL and headlights
+日行灯分离	Daytime light separation
+每侧主灯灯芯数上限	Maximum cores per side
+日行灯带	DRL strips
+灯面材质	Surface material
+日行灯点密度	DRL density
+日行灯点密度百分比	DRL density percentage
+转向与倒车灯	Indicators and reverse lights
+自动生成立体灯腔	Build light tubes automatically
+未分离的连续主灯采样	Unsplit headlight sampling
+采样保留完整灯面	Sampling preserves the whole surface
+分离后的主灯按灯芯数生成	Separated headlights use the core count
+灯腔路径与接缝	Tube paths and seams
+独立路径	Individual path
+橙色圆点为接缝	The orange dot marks the seam
+箭头为采样方向	The arrow shows sampling direction
+双环采样	Double-loop sampling
+内环	Inner loop
+外环	Outer loop
+接缝顶点	Seam vertex
+采样方向	Sampling direction
+正向	Forward
+反向	Reverse
+橙点标出接缝	The orange dot marks the seam
+箭头指向下一灯点	The arrow points to the next light
+顶点从	Vertex numbers start at
+开始编号	in the path
+重置本组全部路径	Reset all paths in this group
+光轴角度	Beam aim
+左右联动	Linked
+左右独立	Independent
+的路径与当前灯面不符	paths do not fit the current surface
+预览改用自动路径	The preview uses automatic paths
+生成前请重新选择或重置	Adjust or reset before building
+当前灯面未生成灯腔	No tube on this surface
+保留已保存的路径	Saved paths are retained
+原路径失效	The original path no longer fits
+请重置本组后重新设置	Reset this group before editing
+接缝顶点范围为	Seam vertex range
+优先灯带	Prefer strips
+点阵灯保留原有灯点	Point lights keep their original positions
+切换至连续灯面后可调整日行灯带	Use continuous surfaces to edit DRL strips
+旧作品沿用原材质和灯点	Older projects keep existing materials and points
+切换到自动可启用灯带并调节密度	Select Automatic to enable strips and adjust density
+预览暂不可用	Preview unavailable
+请用全车试灯检查	Check with Test lights
+适合的灯面会生成灯底和侧壁	Suitable surfaces gain a floor and side walls
+沿边界或双环中线等距采样	Points are spaced evenly along the boundary or double-loop centreline
+密度只影响自动和圈选日行灯	Density affects only automatic and selected DRL surfaces
+无法成腔时优先使用独立灯带材质	Prefer strip material if a tube cannot be built
+无法成腔时保留连续灯面	Keep a continuous surface if a tube cannot be built
+切回连续灯面可调整分离方式	Return to continuous surfaces to adjust separation
+沿用原有布局	Keep original layout
+旧作品默认关闭分离	Separation defaults to off for older projects
+可随时切回自动	Select Automatic at any time
+前灯预览暂不可用	Headlight preview unavailable
+请用全车试灯检查设置	Check these settings with Test lights
+仅分离自动识别的连续主灯	Only automatically detected continuous headlights are separated
+灯面较小时灯芯数可能减少	Smaller surfaces may have fewer cores
+保留独立日行灯	Keep separate daytime lights
+手动灯位和投射位置	Manual positions and projector origins
+灯腔	Light tubes
+补罩	Generated covers
+点阵灯不生成灯腔	Point lights do not generate tubes
+日行灯由上方灯带材质单独控制	Use the strip material above to control DRLs separately
+当前没有适合成腔的其他灯带	No other strips can form tubes
+请在全车试灯中查看生成结果	Use Test lights to view the result
+跟随灯面中心	Automatic surface centre
+远近光共用此投射位置	Both beams use this origin
+已保存的独立远光位置在分开后恢复	Separating the beams restores the saved high beam origin
+只移动本侧远光投射器	Move only this high beam projector
+灯面保持原位	The light surface stays in place
+只移动本侧近光投射器	Move only this low beam projector
+下方角度只调当前一侧	These angles affect only this side
+恢复联动会将本侧角度应用到两侧	Link to apply these angles to both sides
+两侧共用俯仰和外偏角	Both sides share pitch and outward yaw
+可改为左右独立校准	Select Independent to calibrate each side
+日行灯点密度应为	DRL density must be
+远近光共用未生效	Beam sharing unavailable
+整条增亮未生效	Full-strip braking unavailable
+部分灯位停用或已有独立关节	Some lights are disabled or have independent joints
+生成时保留分开控制	Export keeps separate controls
+当前方案没有可验证的远景光轴	No verified distant light axes in this setup
+橙色箭头显示全部远景光轴	Orange arrows show all distant light axes
+短线标出上方	Short lines mark up
+近光墙上的橙圈为远景落点	Orange rings mark distant low beams on the wall
+前灯方案	Headlight setup
+日行灯材质	DRL material
+路径已失效	Path no longer valid
+当前预览使用自动路径	The preview uses automatic paths
+尾灯和刹车灯分开控制	Tail and brake lights are separate
+闭合路径	Closed paths
+灯腔侧壁	Tube walls
+新增罩面	Generated cover faces
+实际制动灯	Applied brake mode
+左右投射角	Left and right aim
+几何示意	Geometry preview
+只看寻址壁	Isolate addressed walls
+寻址壁	Addressed walls
+正交投影	Orthographic view
+寻址壁 · 正交投影	Addressed walls · Orthographic view
+青色标出已开启灯管的寻址壁	Cyan marks the addressed walls of active tubes
+保守估计遮挡时	For a conservative occlusion estimate
+其他灯面按不透明处理	Other light surfaces are treated as opaque
+隐藏车身可移除遮挡	Hide the body to remove their obstruction
+青色标出已开启灯管的寻址壁。保守估计遮挡时，其他灯面按不透明处理。隐藏车身可移除遮挡。	Cyan marks addressed walls on active tubes. For a conservative estimate, other light surfaces count as opaque. Hide the body to remove this mask.
+灯底和侧壁仅示意几何范围	The floor and walls illustrate geometry only
+亮度与灯态以游戏为准	Check brightness and light states in game
+灯底和侧壁仅示意几何范围，亮度与灯态以游戏为准	The floor and walls illustrate geometry only. Check brightness and light states in game
+自发光灯底	Emissive floor
+常亮	Always on
+自发光灯底 · 常亮	Emissive floor · always on
+常亮灯底	Always-on floors
+未生成常亮灯底	No emissive floor was built
+没有可用灯腔时	Without a suitable tube
+沿用原有灯面和开关	Keep existing surfaces and switches
+仅近中距灯底常亮	The floor stays lit at close and medium range only
+熄灯或转向时可能仍亮	It may stay lit with lights off or indicators on
+远近光投射独立控制	Low and high beam projection remains independent
+未成腔的一侧沿用原方案	A side without a tube keeps its existing setup
+关闭受控灯	Switch off controls
+转向时同侧日行灯的受控部分退让	The controlled part of the daytime light yields to its indicator
+中性白	Neutral white
+冷白	Cool white
+暖白	Warm white
+亮度	Intensity
+灯底光色	Floor tint
+灯底亮度	Floor intensity
+灯底亮度应为	Floor intensity must be
+预览无法模拟游戏中的曝光和泛光	The preview cannot simulate in-game exposure or bloom
+受控灯底	Switched floor
+受控灯面	Switched surface
+转向优先	Indicators first
+受控灯面 · 转向优先	Switched surface · indicators first
+灯面随日行和夜间信号切换	Daytime and night signals control the surface
+共用灯面转向时	On shared surfaces, when indicating
+同侧日行灯退让	The DRL on that side yields to the indicator
+主灯独立控制	Headlights remain independent
+各模式能否完全熄灭需进游戏确认	Check in game whether each mode turns the lights fully off
+前转向与日行灯共用灯带	Front indicators share the DRL strips
+试灯时	In preview
+同侧灯带整条闪烁琥珀光	The entire strip on the signalling side flashes amber
+间歇熄灭	Off between flashes

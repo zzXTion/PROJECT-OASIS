@@ -1,0 +1,48 @@
+正在打开	Opening
+请拖入单个	Drop a single
+管理员模式下请点	In administrator mode, select
+正在打开本机	Opening local
+新增车辆主漆质感	Add-on paint finish
+车标辅助贴图	Emblem detail maps
+已缩小贴图	Resized textures
+按模型材质	From model
+颜色	Colour
+浓色	Deep tint
+灯玻璃	Lamp glass
+贴花	Decal
+灯壳	Lamp housing
+灯芯	Lamp emitter
+材质和分件视角	Materials and Parts views
+替换车辆时按目标后轴方向调整车轮	Replacement wheels follow the target rear axle orientation
+新增车辆按材质区分主漆和内饰	Add-ons use separate paint and cabin finishes
+检查结果会列出缺图分件	Build results identify parts with missing textures
+可在外观中分别调整前后灯罩的颜色和不透明度	Adjust front and rear lens colour and opacity separately under Paint
+分件视角继承整车车头方向	Parts views follow the front set in Vehicle
+旧车请从工程重新生成	Rebuild existing cars from their projects
+请检查贴图	Check textures
+使用底色的分件	Parts using fallback colour
+缺失细节的车标	Emblems missing detail
+主色	Base colour
+遮罩	Mask
+不一致	mismatch
+图案不可用	Artwork unavailable
+找不到图片	Image missing
+图片数量超限	Too many images
+单边超过	Side exceeds
+像素	pixels
+文件大小超限	File size limit
+总像素超限	Total pixel limit
+格式不支持	Unsupported format
+缺少解码器	Codec unavailable
+解码失败	Decode failed
+另有未列出的问题	Additional issues
+是否内嵌了对应贴图	contains embedded textures
+并确认分件使用的	and check the part's
+请选择本机上的	Select a local
+模型读取中断	Model transfer interrupted
+无法读取该模型	Cannot read the model
+请选择当前账户有权读取的本机副本	Choose a local copy that your account can read
+普通漆	Solid
+缎面漆	Satin
+哑光漆	Matte
+金属漆	Metallic

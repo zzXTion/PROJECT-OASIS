@@ -7,6 +7,7 @@ const {components,componentFile,geometryName}=require('./registration-components
 const {geometry}=require('./definitions-geometry.cjs');
 const tireEngine=require('./tires.cjs'),paint=require('./paint.cjs');
 const lampEngine=require('./lamps.cjs');
+const lampFinishes=require('./lamp-finishes.cjs');
 const {inspectDefinitions}=require('./definitions.cjs'),{inspectBinding}=require('./definitions-handling.cjs');
 const {linkCatalogue,readSharedHandling}=require('./handling.cjs'),{readStock}=require('./handling-source.cjs');
 const {auditLayout,auditLayoutFile}=require('./rig-layout.cjs');
@@ -107,7 +108,16 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
   if((summary.lamps||summary.plates)&&files['settings.json']){
     const settings=JSON.parse(new TextDecoder().decode(read('settings.json')));
     if(summary.lamps){
-      lampEngine.verifySettings(summary.lamps,settings);
+      // Older fitted archives must replay their original optical choices.
+      // Opening a GLB project for a new build still uses current defaults.
+      const oldLayers=summary.tool==='1.2.1'&&summary.lamps.match;
+      if(oldLayers){
+        require('./lamp-match.cjs').validate(settings.lampMatch,lampEngine.inputTypes);
+        assert(settings.lampMatch?.diodes===undefined&&settings.lampMatch?.transfer===undefined,
+          'unexpected lighting modes on legacy archive');
+      }
+      lampEngine.verifySettings(summary.lamps,oldLayers?{...settings,
+        lampMatch:{...settings.lampMatch,diodes:'off',transfer:'off'}}:settings);
       require('./lamp-style.cjs').verifyOutput(summary.lamps,settings);
     }
     if(summary.plates)require('./plates.cjs').verifySettings(summary.plates,settings);
@@ -123,7 +133,9 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
     assert(item&&data instanceof Uint8Array&&item.bytes===data.length&&item.sha256===await V.io.digest(data),'Resource mismatch: '+name);
   }
   const definitions=inspectDefinitions({main:raw.vehicleinfo,hull:raw.hullinfo,stream:raw.vehicleinfostr},id,
-    {lamps:summary.lamps,plates:summary.plates,requireLights:!!summary.definitions?.lighting});
+    {lamps:summary.lamps,plates:summary.plates,bones,cabinNative:summary.appearance?.cabinNative,sourceCabin:['1.2.3','1.2.4','1.2.5','1.1.0'].includes(summary.tool)||!!summary.appearance?.cabinFidelity,requireLights:!!summary.definitions?.lighting});
+  if(summary.lightOutput!==undefined)assert.deepEqual(summary.lightOutput,
+    require('./lamp-output.cjs').report(summary.lamps,definitions.lighting),'effective lighting readback mismatch');
   assert.equal(!!definitions.gamePlates,!!summary.definitions.gamePlates,'native plate selection mismatch');
   assert.equal(definitions.turbo??0,summary.definitions.turbo??0,'turbo selection mismatch');
   assert.equal(definitions.exhaustEffect??'default',summary.definitions.exhaustEffect??'default','exhaust flame mismatch');
@@ -146,6 +158,8 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
     }
   }
   await appearance.validate(summary,files);
+  require('./cabin-fidelity.cjs').validate(summary,files);
+  require('./atlas-shader.cjs').validateFinishes(summary.appearance,definitions);
   const binding=inspectBinding(raw.handlinginfo,id);
   assert.equal(binding.handlingKey,definitions.handlingKey);assert.equal(binding.key,handling.key);
   assert.equal(handling.id,id);assert.equal(definitions.owner,binding.owner);
@@ -161,7 +175,8 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
     rows.push(name+'\t'+key);output['addon/'+name]=bytes;
   }
   let signature;
-  const surfaces={},motion={},motionCache={},primaryHulls={},glass={},windowAccess={};
+  const surfaces={},motion={},motionCache={},primaryHulls={},glass={},windowAccess={},finishUsage=new Map();
+  assert.deepEqual(definitions.lampFinishSlots,summary.definitions.lampFinishSlots,'lamp finish report mismatch');
   const glassBones=summary.glassBones??[];
   assert(Array.isArray(glassBones)&&new Set(glassBones).size===glassBones.length);
   // Only old, tagged bundles contain the pre-0.11.7 sphere convention.
@@ -177,7 +192,7 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
     assert.equal(p.conflicts,0);assert.equal(p.levels,level==='mid'?2:1);
     assert(p.skeletonKey);if(signature)assert.equal(p.skeletonKey,signature);signature=p.skeletonKey;
     const buf=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
-    const rig=require('./rig.cjs').verifyRig(buf,{bones});
+    const rig=require('./rig.cjs').verifyRig(buf,{bones,lamps:summary.lamps});
     if(summary.plates)require('./plates.cjs').verify(buf,summary.plates,definitions);
     const layout=V.native.fragment.layout(buf);
     if(summary.outlets){
@@ -185,19 +200,36 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
       const checked=require('./outlets.cjs').verify(buf,summary.outlets,paths?layout:undefined);
       if(paths)assert.deepEqual(checked.paths,paths,'exhaust path report mismatch');
     }
-    if(summary.lamps)assert.deepEqual(lampEngine.verify(layout,bones,summary.lamps),
+    if(summary.lamps)assert.deepEqual(lampEngine.verify(layout,bones,summary.lamps,level,summary.appearance),
       summary.layers[level].lights,'lamp surface report mismatch');
-    surfaces[level]=require('./drawing.cjs').checkSurfaces(layout,bones,level,undefined,art&&summary.appearance.requested!=='palette',glassBones);
+    // Earlier projects have no surface extension in either tier. Once
+    // present, require both tiers and validate against their own GPU draws.
+    if(summary.lamps){
+      if(definitions.lampFinishSlots)lampFinishes.scan(finishUsage,layout,bones);
+      const required=!!(summary.layers.hi.lampSurfaces||summary.layers.mid.lampSurfaces);
+      assert.deepEqual(require('./lamp-surface-table.cjs').verify(layout,bones,level,required),
+        summary.layers[level].lampSurfaces,'lamp surface table report mismatch');
+    }
+    surfaces[level]=require('./drawing.cjs').checkSurfaces(layout,bones,level,undefined,art&&!summary.appearance.requested,glassBones,undefined,summary.lamps,summary.appearance);
     const exposure=tireEngine.checkDraws(layout,bones,wheels,summary.tires,summary.rightMount,level);
     if(summary.layers[level].rimExposure)assert.deepEqual(exposure,summary.layers[level].rimExposure,'wheel exposure mismatch');
     if(summary.appearance?.paint)assert.deepEqual(paint.checkDraws(layout,bones,level,summary),
       summary.layers[level].paintTriangles,'paint triangle report mismatch');
-    if(summary.appearance?.emblems)assert.deepEqual(require('./emblem-verify.cjs').verifyEmblems(layout,bones,summary.appearance),
+    if(summary.appearance?.emblems)assert.deepEqual(require('./emblem-verify.cjs').verifyEmblems(layout,bones,summary.appearance,summary.lamps,level),
       summary.layers[level].emblems,'emblem report mismatch');
     // Older reports have no motion fields. Recover the evidence from the
     // actual models, including the base cage referenced by the other tiers.
     motion[level]=require('./drawing.cjs').checkMotion(layout,summary.assignments,motionCache);
-    if(art)V.compiler.badgeMaterials.surfaces(buf,layout,summary.appearance.keys);
+    if(summary.appearance?.doorEdges||summary.layers[level].doorEdges)
+      assert.deepEqual(require('./door-edges.cjs').verify(layout,bones,level,summary.appearance,motion[level],summary.lamps),
+        summary.layers[level].doorEdges,'车门补边回读记录不一致。');
+    require('./lamp-damage.cjs').verify(layout,bones,motionCache.groups,summary.lamps);
+    if(art){
+      const bindings=V.compiler.badgeMaterials.surfaces(buf,layout,summary.appearance.keys,summary.appearance.cabinNative);
+      require('./cabin-native.cjs').verify(layout,summary.appearance,level,bindings);
+      require('./interior-render.cjs').verify(layout,summary.appearance,level,bindings,V.compiler.badgeTextures.keys(id,summary.appearance.revision));
+      require('./cabin-fidelity.cjs').readback(summary.appearance,layout,level,null,bindings);
+    }
     // Geometry coverage was measured during assembly. Re-check the physical
     // tree, mass, wheel count and crash links without loading the source mesh.
     const physics=require('./physics.cjs').verifyPhysics(buf,{
@@ -234,6 +266,8 @@ async function previewRegistration({game,files,summary,lamps,displayName=summary
     assert.deepEqual(physics.primaryHull,primaryHulls.base,'inconsistent primary collision hull across tiers');
     assert.equal(physics.tires,4);add(name,bytes);
   }
+  if(definitions.lampFinishSlots)assert.deepEqual(lampFinishes.selected(finishUsage),definitions.lampFinishSlots,
+    'lamp finish selection disagrees with rendered model');
   const cabin=web?await auditLayoutFile(game.packs,definitions.layoutKey,bones):auditLayout(game,definitions.layoutKey,bones);
   assert(cabin.globalTablesChecked&&cabin.bindingsOk,'unresolved seat or door');
   const component=components(await T.componentSource(game,componentFile(summary)),summary,lamps);

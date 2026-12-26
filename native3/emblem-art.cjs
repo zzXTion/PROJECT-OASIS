@@ -59,11 +59,11 @@ function normalMap(src,width,height,scale){
   }
   return {width,height,rgba};
 }
-function artwork(part,images){
+function artworkPlan(part,images){
   const {base,normal,mr}=part.textures||{};
   const index=base?.imageIndex??part.imageIndex;
   const uv=part.uv??base?.uv??normal?.uv??mr?.uv,range=extent(uv);
-  if(!range||base?.uv&&!sameUV(base.uv,uv))return null;
+  if(!range||base?.uv&&!sameUV(base.uv,uv)||index!=null&&!part.uv&&!base?.uv)return null;
   const image=index==null?null:images.get(index);
   // A missing base could carry a cutout. Do not turn it into a solid decal.
   if(index!=null&&!valid(image))return null;
@@ -76,11 +76,20 @@ function artwork(part,images){
     return valid(src)?src:null;
   }
   const n=compatible(normal),m=compatible(mr);
+  if(!image&&!n&&!m)return null;
+  // Compare only maps that can actually be used together. A shared sheet
+  // may have several owners, each with a different set of UV vertices.
+  const key=JSON.stringify([index,n&&normal.imageIndex,n&&normal.scale,m&&mr.imageIndex,
+    part.roughness,part.color,part.alphaMode,part.alpha,part.alphaCutoff,wrapS,wrapT]);
+  return {key,image,n,m,uv,wrapS,wrapT};
+}
+function artwork(part,images,maxEdge=1024,plan=artworkPlan(part,images)){
+  if(!plan)return null;
+  const {image,n,m,uv,wrapS,wrapT}=plan;
   // Keep the higher resolution detail if the base is just a small swatch.
   const sources=[image,m,n].filter(Boolean);
-  if(!sources.length)return null;
   const w=Math.max(...sources.map(x=>x.width)),h=Math.max(...sources.map(x=>x.height));
-  const scale=Math.min(1,1024/Math.max(w,h));
+  const scale=Math.min(1,maxEdge/Math.max(w,h));
   const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
   const opaque=(part.alphaMode??'OPAQUE')==='OPAQUE',alpha=clamp(part.alpha??1,0,1);
   const threshold=part.alphaMode==='MASK'?clamp(part.alphaCutoff??.5,0,1):.5;
@@ -118,7 +127,20 @@ function artwork(part,images){
     const mix=reverse?1-t:t;
     for(let j=0;j<3;j++)rgba[i+j]=Math.round((1-mix)*rgba[i+j]*tint[j]/255+mix*ink);
   }
-  return {color:{width,height,rgba},normal:normalMap(n,width,height,normal?.scale??1),
+  // The game reads the atlas as opaque after masking the geometry. Extend
+  // one texel of edge colour for linear filtering, keeping coverage intact.
+  if(!opaque&&count<width*height){
+    const step=width*4;
+    for(let i=0;i<rgba.length;i+=4){
+      if(rgba[i+3]>=255*threshold)continue;
+      const x=i%step;
+      const next=x&&rgba[i-1]>=255*threshold?i-4:x+4<step&&rgba[i+7]>=255*threshold?i+4:
+        i>=step&&rgba[i-step+3]>=255*threshold?i-step:
+        i+step<rgba.length&&rgba[i+step+3]>=255*threshold?i+step:-1;
+      if(next>=0)rgba.copyWithin(i,next,next+3);
+    }
+  }
+  return {color:{width,height,rgba},normal:normalMap(n,width,height,part.textures?.normal?.scale??1),
     relief,threshold,uv,wrapS,wrapT};
 }
-module.exports={artwork};
+module.exports={artwork,artworkPlan};

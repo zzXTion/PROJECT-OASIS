@@ -174,13 +174,13 @@ function writeDamage(a,plan,grid,tags){
     const anchor=sample?parent:null;
     const compactGroup=suspension===1?groups[0]:g;
     const p=bones+48*o.bone;
-    const primary=o.glass?none:g?.twin??g?.group??none;
+    const primary=o.glass||o.sharedTube?none:g?.twin??g?.group??none;
     // Native plate and lamp sockets outside a cage fall back to a rigid
     // parent link. Lid attachments keep bit 1 for hinge motion.
     const plateOwner=o.plateRole==='glass'?owners[o.parent].parent:o.parent;
     const plateFlags=o.plateRole?((o.plate||!anchor?512:0)|(anchor?1:0)|
       (/^(?:boot|bonnet)$/.test(owners[plateOwner].name)?2:0)):undefined;
-    const flags=plateFlags??suspension??attachment(o)?.anchor??(o.glass&&o.rigid?514:o.droop?1031:o.frontPanel?1027:!o.bone?0:anchor?1:512);
+    const flags=o.tubeFlags??plateFlags??suspension??attachment(o)?.anchor??(o.glass&&o.rigid?514:o.droop?1031:o.frontPanel?1027:!o.bone?0:anchor?1:512);
     words(p,[flags,o.parent&none,anchor?.group??none,primary,
       ...(sample??[none,0,0,0])]);
     floats(p+16,o.position);floats(p+32,o.q??Q);
@@ -261,4 +261,4 @@ function writeDamage(a,plan,grid,tags){
   check.equal(j,count);check.equal(sample,sampleCount);
   writeTail(a,root,grid,plan,{solver:true});
 }
-module.exports={grids,damageUV,damageTags,writeDamage};
+module.exports={grids,damageUV,damageTags,writeDamage,encode};

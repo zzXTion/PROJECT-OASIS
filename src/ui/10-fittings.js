@@ -7,6 +7,7 @@
   const labels=()=>({
     headlight_l:t('左近光','Left low beam'),headlight_r:t('右近光','Right low beam'),
     headlight_hi_l:t('左远光','Left high beam'),headlight_hi_r:t('右远光','Right high beam'),
+    drlight_lf:t('左日行灯','Left daytime light'),drlight_rf:t('右日行灯','Right daytime light'),
     taillight_l:t('左尾灯','Left tail light'),taillight_r:t('右尾灯','Right tail light'),
     brakelight_l:t('左刹车灯','Left brake light'),brakelight_r:t('右刹车灯','Right brake light'),
     reversinglight_l:t('左倒车灯','Left reverse light'),reversinglight_r:t('右倒车灯','Right reverse light'),
@@ -20,9 +21,38 @@
   const copy=value=>JSON.parse(JSON.stringify(value));
   const pos=p=>p.position??p;
   const lampStyles=['surface','dots'];
-  const rearLampModes=['combined','separate'];
+  const rearLampModes=['auto','combined','separate'];
+  function lightFinding(plan,name,manual,fallback,lights=labels()){
+    const item=classify(plan,name,manual,fallback,lights);
+    if(!V.ui.adaptiveLights.barNote(plan,name))return item;
+    return {...item,review:true,msg:item.msg+t(' · 另有独立灯条',' · Check separate light bar')};
+  }
+  function classify(plan,name,manual,fallback,lights){
+    const state=V.ui.adaptiveLights.lightState(plan,name,manual,fallback);
+    const {disabled,authored,shared,r,count,fit,cluster,grouped,missing}=state;
+    if(disabled)return {msg:t('已停用','Disabled')};
+    if(shared)return {review:cluster,msg:t('共用','Uses ')+lights[shared]+(cluster?t(' · 用途待核对',' · Check function'):'')};
+    if(authored)return {msg:t('手动设置','Manual')};
+    if(grouped)return {review:true,unresolved:true,grouped:true,msg:t('已识别灯组 · 待分配','Assembly found · assign function')};
+    if(cluster&&plan.style==='dots'&&!missing)return {review:true,msg:t('点阵灯 · 用途待核对','Dot matrix · Check function')};
+    if(r?.pointOnly||cluster&&!fit&&!missing)return {review:true,msg:t('仅有灯点 · 请圈选发光面','Point only · draw a surface')};
+    if(cluster&&fit)return {review:true,msg:V.ui.adaptiveLights.fittedLabel(fit)+t(' · 用途待核对',' · Check function')};
+    const why={
+      dedicated:t('专用灯面','Dedicated lamp'),assembly:t('灯组轮廓','Lamp assembly'),
+      optics:t('反光碗与灯罩对齐','Reflector and lens aligned'),lens:t('对称红色透镜与背衬','Paired red lenses and backing'),
+      guide:t('共用发光带','Shared light strip'),core:t('指定灯芯','Marked emitter'),
+      surface:t('发光面与位置','Surface and position'),blocked:t('候选被遮挡','Obstructed'),
+      flank:t('仅有侧向候选','Side-facing only'),conflict:t('其他灯种','Different function'),
+      weak:t('证据不足','Insufficient evidence'),missing:t('未找到可靠灯位','No reliable position')
+    };
+    const note=name.startsWith('drlight_')?(count?t('独立日行灯面','Daylight surface'):t('无独立灯面','No separate surface')):
+      why[r?.reason]??(count?t('灯面定位','Surface match'):why.missing);
+    const review=missing||!!r?.review||r?.confidence==='medium';
+    return {review,unresolved:missing,msg:(missing?t('待定位','Unplaced'):review?t('建议核对','Check'):t('高置信','High'))+' · '+note};
+  }
   function checkSettings(data,max){
-    const {outlets,lamps,plates,beamAim,lampAreas,lampSources}=data;
+    V.ui.adaptiveLights.validate(data);
+    const {outlets,lamps,plates,lampAreas,lampSources}=data;
     if(data.lampStyle!==undefined&&!lampStyles.includes(data.lampStyle))
       throw Error(t('灯光样式无效。','Invalid light style.'));
     if(data.rearLampMode!==undefined&&!rearLampModes.includes(data.rearLampMode))
@@ -30,9 +60,6 @@
     if(lampAreas!==undefined&&(!record(lampAreas)||Object.keys(lampAreas).some(k=>
       !Object.hasOwn(labels(),k)||Object.hasOwn(lamps??{},k))))
       throw Error(t('灯光选区无效，请在当前模型上重新圈选。','Invalid light area. Redraw it on the current model.'));
-    if(beamAim!==undefined&&(!record(beamAim)||!Object.keys(beamAim).every(k=>k==='pitch'||k==='yaw')||
-      !Object.values(beamAim).every(x=>Number.isFinite(x)&&Math.abs(x)<=20)))
-      throw Error(t('前灯出光点或角度无效。','Invalid headlight position or angle.'));
     if(outlets!==undefined&&(!Array.isArray(outlets)||outlets.length>max||
       !outlets.every(p=>record(p)&&vector(p.position)&&
         (p.direction===undefined||vector(p.direction)&&Math.hypot(...p.direction)>1e-6))))
@@ -79,9 +106,11 @@
       styleButton('surface',t('连续灯面','Continuous'))+styleButton('dots',t('点阵灯','Dot matrix'))+'</div>'+
       '<div id="nv-fit-rearLampMode" class="oa-fit-choices" role="group" aria-labelledby="nv-fit-rearLabel" aria-describedby="nv-fit-rearHint">'+
       '<div class="oa-fit-heading" id="nv-fit-rearLabel">'+t('尾灯和刹车灯','Tail and brake lights')+'</div>'+
-      btn('rear-combined',t('整条增亮','Brighten full strip'))+btn('rear-separate',t('分开点亮','Separate'))+
+      btn('rear-auto',t('自动','Auto'))+btn('rear-combined',t('整条增亮','Brighten full strip'))+btn('rear-separate',t('分开点亮','Separate'))+
       '<p id="nv-fit-rearHint"></p></div>'+
       div('lampFunction',select('lamp',t('灯光功能','Light function'),lights))+
+      '<details id="nv-fit-review"><summary id="nv-fit-reviewTitle"></summary><div id="nv-fit-reviewList"></div></details>'+
+      '<p id="nv-fit-finding" role="status"></p>'+
       div('areaTools',btn('area',t('圈选填充','Draw area')),number('spacing',t('灯点间距 (mm)','Spacing (mm)'),8,80))+
       div('drawing',btn('undoArea',t('撤销一点','Undo point')),btn('applyArea',t('填充','Fill')),btn('cancelArea',t('取消','Cancel')))+
       '<p id="nv-fit-guide">'+t('先转到灯面并放大，再拖框或点选轮廓。按回车填充，Esc 取消。','Zoom into the lens first. Drag a box or trace its edges. Enter fills and Esc cancels.')+'</p>'+
@@ -100,28 +129,163 @@
         div('mount',number('turn',t('偏转 (°)','Yaw (°)'),-75,75,'any'),number('tilt',t('倾斜 (°)','Tilt (°)'),-75,75,'any'),
           select('parent',t('跟随对象','Attach to'))))+
       '<p id="nv-fit-note"></p></section>';
-    let tab='',manual={},auto,coords,selected=0,picking=false,cacheKey,cacheModel;
+    // Only new imports start here. restore() keeps saved choices and legacy defaults.
+    let tab='',manual={rearLampMode:'auto',lampSampling:'auto',lampSeparation:'auto',drlSurface:'switched',drlDensity:100,lampCovers:{mode:'assist'},lampTubes:'auto'},auto,coords,selected=0,picking=false,cacheKey,cacheModel;
     let placement,blocked=[],checkTimer,fitError='',fills={},drawing,starterOutlets,previewCache,visibleSurface;
     const pipe=()=>tab==='outlets',plate=()=>tab==='plates',light=()=>tab==='lamps';
     const key=()=>$(plate()?'side':'lamp').value;
     const exact=()=>light()&&Object.hasOwn(manual.lampSources??{},key());
     const fill=()=>light()&&!exact()?fills[key()]:null;
     const history=new Map();
-    let editingAxis=null;
+    let editingAxis=null,brushNext=false,headCache;
+    const frontNames=['l','r'].flatMap(V.ui.adaptiveLights.groups);
+    const tools=V.ui.adaptiveLights.install({
+      root,ctx,$,key,btn,select,lights,copy,heads:()=>headCache?.plan,
+      ready:()=>active()&&light()&&!drawing&&!ctx.locked(),
+      state:()=>({manual,coords,auto,model:cacheModel,fill:fill(),exact:exact()}),
+      refresh:render,drawBrush(){brushNext=true;$('area').click();brushNext=false},
+      append:patch=>setArea([...(manual.lampAreas?.[key()]?.patches??[]),patch]),
+      replace(next,rerun){
+        const old=manual;
+        try{
+          checkSettings(next,max);
+          if(next.lampAreas!==old.lampAreas)fills=compileAreas(next,cacheModel,coords);
+          manual=next;previewCache=null;
+          if(rerun){cacheKey=null;load()}
+          render();ctx.change();
+        }catch(e){manual=old;cacheKey=null;load();throw e}
+      },
+      highlight(id,coverOnly=false){
+        const p=cacheModel.parts.find(p=>p.id===id);
+        if(!p)return;
+        const rows=coverOnly?auto.covers.filter(x=>x.sourceId===id):[];
+        const data=rows.length?rows:[p],n=data.reduce((n,p)=>n+p.indices.length,0);
+        const v=new Float32Array(n*3);
+        let at=0;
+        for(const part of data)for(const j of part.indices){
+          v.set(part.positions.subarray(j*3,j*3+3),at);at+=3;
+        }
+        visibleSurface=null;
+        ctx.viewer()?.surface?.fill(v,rows.length?coords.local:x=>x);
+        ctx.label(p.name+' · '+p.id);
+      }
+    });
     const lampStyle=()=>manual.lampStyle??'surface';
-    const rearLampMode=()=>manual.rearLampMode??'combined';
+    const rearLampMode=()=>manual.rearLampMode??'auto';
+    // Reuse the resolved front geometry across function/point switches and
+    // beam angle changes. Only an explicit edit writes into the recipe.
+    function refreshHeads(){
+      if(!light()){
+        headCache=undefined;return;
+      }
+      // Other lamps also count against the shared geometry limits.
+      const inputs=[auto,manual.lampStyle,manual.lampSeparation,manual.headlampCores,manual.headlampMode,manual.lampSampling,
+        manual.lampCovers,manual.beamCenters,manual.turnCoverage,manual.rearLampMode,manual.drlSurface,manual.drlDensity,
+        manual.drlIntensity,manual.drlTint,manual.lampTubes,manual.lampPaths,manual.lampMatch,manual.beamAim];
+      for(const name in lights)inputs.push(manual.lamps?.[name],manual.lampAreas?.[name],manual.lampSources?.[name]);
+      if(headCache&&inputs.every((v,i)=>v===headCache.inputs[i]))return;
+      headCache={inputs,geometry:new Map()};
+      try{
+        const recipe={...manual};
+        if(recipe.lampAreas)recipe.lampAreas=ctx.activeAreas(recipe.lampAreas);
+        if(recipe.lampCovers?.parts)recipe.lampCovers={...recipe.lampCovers,parts:ctx.activeMap(recipe.lampCovers.parts)};
+        const edits=ctx.edits?.();
+        try{headCache.plan=auto.previewHeads(recipe,edits)}
+        catch(error){
+          if(!Object.keys(recipe.lampPaths??{}).length)throw error;
+          // A new selection can remove an island or shorten its boundary.
+          // Recover only the preview. Keep the author's recipe unchanged so
+          // export still requires an explicit correction of invalid paths.
+          const fallback={...recipe,lampPaths:{}},invalidPaths=[];
+          let plan=auto.previewHeads(fallback,edits);
+          for(const [name,paths] of Object.entries(recipe.lampPaths)){
+            fallback.lampPaths[name]=paths;
+            try{plan=auto.previewHeads(fallback,edits)}
+            catch{invalidPaths.push(name);delete fallback.lampPaths[name]}
+          }
+          headCache.plan={...plan,invalidPaths};
+        }
+      }catch{
+        // A partially configured car may not yet build. Keep the original
+        // editor handles available and show the failure in the front panel.
+      }
+    }
+    function resolvedHead(){
+      const plan=headCache?.plan,name=key(),day=name.startsWith('drlight_');
+      if(!light()||lampStyle()==='dots'||!plan||dirty()&&!(day&&fill()))return;
+      const {target,fit:fitted}=V.ui.adaptiveLights.lightState(plan.lamps,name,manual);
+      const matched=V.ui.lampMatch?.applied(plan.lamps.match?.groups?.[name]);
+      if(!matched&&!fitted&&!frontNames.includes(name))return;
+      if(!matched&&!fitted&&manual.lampSeparation==='off'&&(!day||manual.drlSurface==='legacy'))return;
+      if(headCache.geometry.has(name))return headCache.geometry.get(name);
+      const {lamps,emitters}=plan,side=name.split('_').at(-1)[0];
+      const shared=!!lamps.sharedHigh&&name.startsWith('headlight_hi_');
+      const points=lamps.points[target],mode=lamps.separation?.[side]?.mode;
+      if(!points?.length||lamps.sources?.[target]==='estimated')return;
+      const parts=emitters.filter(p=>p.name===target);
+      if(!parts.length)return;
+      const positions=flattenParts(parts);
+      const separated=mode==='split'||mode==='source';
+      const resolved={positions,emitters:points,points:[],shared,mode,separated,fitted:lamps.opticalFaces?.[target],
+        handles:day||separated||!auto.lamps.points[name]?.length?points:auto.lamps.points[name],
+        strip:!!lamps.strips?.[target]&&!day&&!separated};
+      headCache.geometry.set(name,resolved);
+      return resolved;
+    }
+    function flattenParts(parts){
+      // The viewer accepts unindexed triangle positions; export emitters
+      // may have multiple sections and share vertices within each section.
+      const positions=new Float32Array(parts.reduce((n,p)=>n+(p.indices?.length*3||p.positions.length),0));
+      let offset=0;
+      for(const part of parts){
+        if(!part.indices?.length){positions.set(part.positions,offset);offset+=part.positions.length;continue}
+        for(const i of part.indices){
+          for(let k=0;k<3;k++)positions[offset++]=part.positions[3*i+k];
+        }
+      }
+      return positions;
+    }
+    function resolvedTube(){
+      const name=key(),lamps=headCache?.plan?.lamps,area=lamps?.fills?.[name];
+      if(!area?.tube||frontNames.includes(name)||exact()||manual.lamps?.[name])return;
+      // The combined rear pass contains both functions. Keep individually
+      // authored areas separate when converting either one to manual pins.
+      if(lamps.sharedBrake&&name.startsWith('taillight_')&&
+        (fill()||manual.lampAreas?.['brakelight_'+name.at(-1)]))return;
+      if(!headCache.geometry.has(name)){
+        headCache.geometry.set(name,{positions:flattenParts([area,area.tube.walls]),
+          points:[],emitters:lamps.points[name],strip:!!lamps.strips?.[name]});
+      }
+      return headCache.geometry.get(name);
+    }
     // Reuse the engine's fitted coverage for both the status and the model.
     // Aiming the beam updates rays, not the underlying light geometry.
     function lampPreview(){
-      if(!light()||!entries().length||!dirty()&&auto.lamps.sources[key()]==='estimated')return;
+      if(!light())return;
+      const resolved=resolvedHead()??resolvedTube();
+      if(resolved)return resolved;
+      if(!entries().length||!dirty()&&auto.lamps.sources[key()]==='estimated')return;
       if(exact()){
-        const points=entries();
-        if(previewCache?.exact!==points)previewCache={exact:points,result:{points,emitters:points}};
+        // Show only the selected disc's plane. Keep every point available
+        // for picking, including dense strips with thousands of sources.
+        const points=entries(),style=lampStyle();
+        if(previewCache?.exact!==points||previewCache.selected!==selected||previewCache.style!==style){
+          const positions=auto.lampSourcePreview(key(),points[selected],style);
+          previewCache={exact:points,selected,style,result:{positions,points,emitters:points}};
+        }
         return previewCache.result;
       }
       const name=key(),points=manual.lamps?.[name],area=fill(),style=lampStyle();
       if(previewCache?.name!==name||previewCache.points!==points||previewCache.area!==area||previewCache.style!==style){
-        const result=auto.lampPreview(name,manual.lamps,area,style);
+        const low='headlight_'+name.at(-1);
+        const simulateShared=!headCache?.plan?.lamps.headlampFallback&&manual.headlampMode==='shared'&&name.startsWith('headlight_hi_')&&
+          ['l','r'].every(s=>['headlight_','headlight_hi_'].every(k=>(manual.lampSources?.[k+s]??manual.lamps?.[k+s])?.length!==0));
+        let result;
+        if(simulateShared){
+          const points=manual.lampSources?.[low];
+          result=points?.length?{shared:true,points,emitters:points}:
+            {...auto.lampPreview(low,manual.lamps,fills[low],style,manual),shared:true};
+        }else result=auto.lampPreview(name,manual.lamps,area,style,manual);
         previewCache={name,points,area,style,result};
       }
       return previewCache.result;
@@ -160,12 +324,12 @@
     }
     const entries=()=>{
       if(pipe())return manual.outlets??auto.outlets.items;
-      if(light())return manual.lampSources?.[key()]??fill()?.points??manual.lamps?.[key()]??auto.lamps.points[key()]??[];
+      if(light())return manual.lampSources?.[key()]??fill()?.points??manual.lamps?.[key()]??resolvedHead()?.handles??auto.lamps.points[key()]??[];
       const side=key(),base=placement?.slots[side]??auto.plates[side],setting=manual.plates?.[side]??{};
       return [{...base,...setting,parent:setting.parent??'auto'}];
     };
     const dirty=()=>pipe()?!!manual.outlets:exact()||!!fill()||Object.hasOwn(manual[tab]??{},key());
-    const front=()=>plate()?key()==='front':light()&&/^(?:headlight|indicator_[lr]f)/.test(key());
+    const front=()=>plate()?key()==='front':light()&&/^(?:headlight|drlight|indicator_[lr]f)/.test(key());
     const headlight=()=>light()&&key().startsWith('headlight');
     const oasis=()=>root.classList.contains('oa-fittings');
     const quickRefresh=()=>{if(oasis())root.dispatchEvent(new Event('nv-fit-refresh'))};
@@ -175,7 +339,9 @@
     const angles=d=>[Math.atan2(d[0],-d[1]),Math.atan2(d[2],Math.hypot(d[0],d[1]))].map(x=>x*180/Math.PI);
     const round=v=>String(+(v.toFixed(2)));
     function load(){
-      const {model,settings}=ctx.source(),id=JSON.stringify(settings);
+      const {model,settings}=ctx.source();
+      if(manual.lampCovers)settings.lampCovers={...manual.lampCovers,parts:ctx.activeMap(manual.lampCovers.parts??{})};
+      const id=JSON.stringify(settings);
       if(cacheModel!==model||cacheKey!==id||!auto){
         const next=engine.inspectFixtures(model,settings);
         coords=engine.coordinates(model.bounds,settings.front,settings.scale);
@@ -208,11 +374,11 @@
     }
     function clear(){
       clearTimeout(checkTimer);
-      stopDraw();
+      stopDraw();tools.hide();
       if(!tab)return;
       if(light())ctx.viewer()?.surface?.fill(null);
       visibleSurface=undefined;
-      previewCache=null;delete root.dataset.lampMode;delete root.dataset.lampStyle;
+      previewCache=null;headCache=undefined;delete root.dataset.lampMode;delete root.dataset.lampStyle;
       picking=false;tab='';$('body').hidden=true;
       for(const input of root.querySelectorAll('input'))input.disabled=true;
       for(const k in captions)$(k).setAttribute('aria-pressed','false');
@@ -232,14 +398,16 @@
       if(pipe()){
         if(value===undefined)delete manual.outlets;
         else manual.outlets=value.map(p=>({position:p.position,direction:p.direction??[0,-1,0]}));
-      }else if(exact()){
+      }else if(exact()||value!==undefined&&light()&&resolvedHead()?.separated){
         // Point edits are immutable. Keep a short undo list for each light.
+        // Editing one generated core must not turn it into a fresh strip
+        // anchor. Leave the other automatic functions out of the project.
         const list=history.get(key())??[],previous=entries();
         if(!editingAxis||list.at(-1)?.axis!==editingAxis)
           list.push({points:previous,index:Math.max(0,Math.min(selected,previous.length-1)),axis:editingAxis});
         if(list.length>24)list.shift();
         history.set(key(),list);
-        manual.lampSources[key()]=value;
+        (manual.lampSources??={})[key()]=value;
       }else{
         const group=manual[tab]??={};
         if(value===undefined)delete group[key()];else group[key()]=value;
@@ -280,7 +448,7 @@
         return;
       }
       const items=entries().map(([x,y,z])=>[-x,y,z]);
-      const group=exact()?'lampSources':'lamps';
+      const group=exact()||resolvedHead()?.separated?'lampSources':'lamps';
       const next={...manual,[group]:{...manual[group],[other]:items}};
       try{
         checkSettings(next,max);
@@ -303,7 +471,7 @@
       $('pick').disabled=$('focus').disabled=!viewer;
       ctx.label((picking?t('点击模型表面 · ','Pick surface · '):'')+title);
       if(!viewer)return;
-      let nativePlate;
+      let nativePlate,lockedProjector=false;
       const coverage=lampPreview();
       if(show){
         if(plate())nativePlate={world:engine.plateFrame(key(),current),space:engine.plateSize,local:coords.local};
@@ -318,14 +486,20 @@
           }
         }
         if(headlight()){
-          const mid=[0,1,2].map(k=>list.reduce((s,v)=>s+v[k],0)/list.length);
-          const d=engine.beamDirection(manual.beamAim,key().slice(-1));
+          const plan=headCache?.plan?.lamps,ui=V.ui.adaptiveLights,slot=ui.beamKey(key(),plan?.sharedHigh);
+          const target='headlight_'+slot,source=manual.lampSources?.[target];
+          const resolved=ui.projector(plan,key());
+          const beam=source?.length?source:coverage?.emitters?.length?coverage.emitters:list;
+          const mid=manual.beamCenters?.[slot]??(!source?.length?resolved?.origin:undefined)??
+            [0,1,2].map(k=>beam.reduce((s,v)=>s+v[k],0)/beam.length);
+          lockedProjector=!!manual.beamCenters?.[slot]||target!==key();
+          const d=engine.beamDirection(manual.beamAim??plan?.beamAim,key().at(-1));
           paths.push([coords.local(mid),coords.local(mid.map((v,j)=>v+.85*d[j]))]);
         }
       }
       function mountPosition(hit){
         const p=coords.convert(hit);
-        if(exact()){
+        if(exact()||resolvedHead()?.separated){
           // Lift picked sources just above the visible surface. Typed values
           // and restored/mirrored coordinates are always used verbatim.
           const view=viewer.surface?.direction?.();
@@ -362,7 +536,7 @@
             const world=engine.plateFrame(key(),{...current,position:mountPosition(hit)});
             viewer.previewPlate?.({...nativePlate,world});return;
           }
-          if(!paths.length||ctx.locked())return;
+          if(!paths.length||lockedProjector||ctx.locked())return;
           const [start,end]=paths[0];
           const ratio=light()?1/list.length:1;
           const shift=hit.map((v,k)=>(v-directPin.point[k])*ratio);
@@ -387,12 +561,63 @@
         });
         if(index>=0){selected=index;render()}
       }
-      viewer.assist({front:ctx.front(),markers,nativePlate,exhaustPaths:paths,closeMarkers:pipe(),
+      viewer.assist({front:ctx.front(),markers,nativePlate,exhaustPaths:paths,closeMarkers:pipe(),skipFaces:light()&&picking?tools.skipFaces():undefined,
         directPin,pickPoint:picking?(_,hit)=>{if(picking)place(hit)}:exact()?selectSource:undefined});
       showSurface(coverage);
     }
+    function frontTurnNote(){
+      const lamps=headCache?.plan?.lamps;
+      if(!lamps||lampStyle()!=='surface'||manual.drlSurface!=='switched'||!/^(drlight|indicator)_[lr]f$/.test(key()))return '';
+      if(lamps.daytimeIndicators)return t('前转向与日行灯共用灯带。转向时同侧整条灯带闪烁琥珀光，间歇熄灭，主灯保持原灯态。',
+        'The front indicator shares the DRL strip. The whole strip flashes amber and goes dark between flashes. The headlight stays in its current state.');
+      const suffix=key().slice(-2);
+      return lamps.points['indicator_'+suffix]?.length&&lamps.points['drlight_'+suffix]?.length?
+        t('前转向灯保留独立灯位。灯面重叠时，同侧日行灯可能暂时熄灭。',
+          'The front indicator keeps its own light source. Where the surfaces overlap, the DRL on that side may switch off temporarily.'):'';
+    }
+    function reviewFindings(p){
+      const panel=$('review'),line=$('finding');
+      panel.hidden=!light();line.hidden=plate();
+      if(plate())return;
+      if(pipe()){
+        const reasons={'bore-pair':t('成对管壁与出口','Paired pipe walls and lips'),bore:t('连续管壁与出口','Pipe walls and lip'),
+          rings:t('管口环形轮廓','Outlet rings'),named:t('排气部件与管口','Exhaust part and lip')};
+        line.textContent=dirty()?'':p?[(p.confidence==='high'?t('高置信','High'):t('建议核对','Check')),reasons[p.reason],
+          p.boreDepthMm?t('管深 ','Depth ')+p.boreDepthMm+' mm':''].filter(Boolean).join(' · '):t('未确认管口','No confirmed outlet');
+        line.hidden=!line.textContent;
+        line.classList.toggle('caution',p?.confidence!=='high');
+        if(!p&&!dirty())$('info').textContent=t('待定位','Unplaced');
+        return;
+      }
+      const plan=headCache?.plan?.lamps??auto.lamps;
+      const list=Object.keys(lights).map(k=>[k,lightFinding(plan,k,manual,auto.lamps,lights)]),current=list.find(([k])=>k===key())?.[1];
+      const pending=list.filter(([,f])=>f.review).length;
+      $('reviewTitle').textContent=t('逐个检查车灯','Check individual lights')+' · '+(pending?t('建议试亮 '+pending+' 项','Test '+pending+' suggested lights'):t('已定位或已设置','Located or configured'));
+      $('reviewList').innerHTML=list.map(([k,f])=>'<button type="button" data-fit-light="'+esc(k)+'" aria-pressed="'+(k===key())+'"><span>'+esc(lights[k])+'</span><small class="'+(f.review?'caution':'')+'">'+esc(f.msg)+'</small></button>').join('');
+      line.classList.toggle('caution',!!current?.review);
+      line.textContent=current?.msg??'';
+      const fit=resolvedHead()?.fitted;
+      if(fit){
+        const cm=(fit.projectedMm2/100).toFixed(1);
+        const hint=V.ui.adaptiveLights.clusterNote(plan,key());
+        if(!hint)line.textContent+=' · '+fit.cells+t(' 处灯面',' lit area'+(fit.cells===1?'':'s'));
+        line.textContent+=' · '+t('正投影 ','Projected ')+cm+' cm²'+(hint?' · '+hint:'');
+      }
+      if(current?.unresolved){
+        root.dataset.lampMode='unplaced';
+        $('info').textContent=current.grouped?t('灯组待分配','Unassigned assembly'):t('未自动布点','No automatic point');
+        line.textContent+=t('。可圈选灯面或添加灯点。','. Draw an area or add a point.');
+      }else if(!entries().length&&current)$('info').textContent=current.msg;
+    }
+    $('reviewList').onclick=e=>{
+      const k=e.target.closest('button[data-fit-light]')?.dataset.fitLight;
+      if(!k||!light()||!active()||ctx.locked()||drawing)return;
+      $('review').open=false;
+      $('lamp').value=k;$('lamp').dispatchEvent(new Event('change',{bubbles:true}));
+      $('lamp').focus();
+    };
     function status(){
-      const list=entries(),p=list[selected],origin=auto.lamps.sources?.[key()];
+      const list=entries(),p=list[selected],origin=resolvedHead()?headCache.plan.lamps.sources?.[key()]:auto.lamps.sources?.[key()];
       $('auto').disabled=!dirty();
       $('auto').textContent=plate()?t('恢复模型','Reset plate'):t('恢复自动','Reset to auto');
       const amount=(n,zh,en)=>n+t(zh,' '+en+(n===1?'':'s'));
@@ -414,9 +639,28 @@
           round(fill().areaMm2/100)+' cm²'+(lampStyle()==='dots'?' · '+amount(lampPreview()?.points?.length??0,' 个灯点','point'):'');
         else if(strip())$('info').textContent=(dirty()?t('手动定位','Manual position'):t('自动识别','Detected'))+
           ' · '+amount(list.length,' 个控制点','control point');
+        const head=resolvedHead();
+        if(head&&!fill()){
+          const day=key().startsWith('drlight_');
+          const source=head.shared?t('共用近光灯面','Shared low beam'):head.mode==='split'?t('已分离','Split'):
+            head.mode==='source'&&day?t('原车日行灯','Source DRL'):t('自动识别','Detected');
+          $('info').textContent=source+' · '+(head.fitted?amount(head.emitters.length,' 个控制地址','control address'):amount(head.emitters.length,' 个灯点','point'));
+        }
+        if(key().startsWith('drlight_')&&headCache?.plan&&!exact()){
+          const {material,n}=V.ui.adaptiveLights.drlResult(headCache.plan.lamps,key().at(-2));
+          if(n)$('info').textContent=(fill()?$('info').textContent+' · ':'')+material+' · '+amount(n,' 个灯点','point');
+        }
       }else delete root.dataset.lampMode;
+      reviewFindings(p);
+      const fittedCluster=light()&&resolvedHead()?.fitted&&V.ui.adaptiveLights.lightState(headCache.plan.lamps,key(),manual).cluster;
       const lightNote=light()&&list.length?[
-        rearLampMode()==='combined'&&/^(?:tail|brake)light_[lr]$/.test(key())?
+        frontTurnNote(),
+        manual.headlampMode==='shared'&&headCache?.plan?.lamps.headlampFallback&&headlight()?
+          t('远近光共用未生效。请检查两侧灯位、停用状态和自定义关节。','Beam sharing unavailable. Check both headlights, disabled controls and custom joints.'):
+        manual.headlampMode==='shared'&&key().startsWith('headlight_hi_')?
+          t('选择共用时，生成会使用近光灯面。切回独立灯面即可使用已保存的远光设置。','Shared mode uses the low beam surface. Choose separate surfaces to use the saved high beam settings.'):
+        lampPreview()?.shared&&!fittedCluster?t('远光和近光共用灯面，由游戏切换亮度。单独圈选远光可分开控制。','High and low beams share a lens. Select a separate high-beam area for independent control.'):'',
+        rearLampMode()!=='separate'&&headCache?.plan?.lamps.sharedBrake&&!fittedCluster&&/^(?:tail|brake)light_[lr]$/.test(key())?
           t('预览只显示正在编辑的灯组，生成时合用同侧灯位。','The preview shows the group you are editing. The build combines both groups on this side.'):'',
         !dirty()&&origin==='estimated'?t('未找到灯面，请点选实际灯位生成发光点。','No lens found. Pick a position to create a light point.'):'',
         headlight()&&list.length?(precise?t('近远光共用角度。正值向外、向上。','Both beams share angles. Positive points outward and up.'):
@@ -444,6 +688,8 @@
     function render(){
       editingAxis=null;
       stopDraw();picking=false;
+      refreshHeads();
+      if(light())tools.show();else tools.hide();
       if(!light())checkPaths();
       const list=entries(),n=list.length;
       selected=Math.max(0,Math.min(selected,n-1));
@@ -455,7 +701,13 @@
         root.dataset.lampStyle=lampStyle();
         for(const style of lampStyles)$('style-'+style).setAttribute('aria-pressed',String(lampStyle()===style));
         for(const mode of rearLampModes)$('rear-'+mode).setAttribute('aria-pressed',String(rearLampMode()===mode));
-        $('rearHint').textContent=rearLampMode()==='combined'?
+        $('rearHint').textContent=rearLampMode()==='auto'?
+          (!headCache?.plan?t('按原车匹配结果选择制动方式。','Brake mode follows the stock match.'):
+           headCache.plan.lamps.sharedBrake?t('当前整条增亮。未匹配时优先沿用整条增亮。','The full strip brightens. This is the default without a match.'):
+           t('当前分开点亮。手动灯位和停用设置优先。','Separate lights are active. Manual and disabled settings take priority.')):
+          rearLampMode()==='combined'&&headCache?.plan&&!headCache.plan.lamps.sharedBrake?
+          t('未能共用尾灯，请核对两侧灯位和自定义关节。','Sharing unavailable. Check both rear light positions and custom joints.'):
+          rearLampMode()==='combined'?
           t('开灯后同侧两区一起亮，刹车时整条增亮。转向灯和倒车灯独立，已停用的灯保持关闭。',
             'Both areas on each side light up together and brighten under braking. Indicators and reverse lights stay independent. Disabled lights stay off.'):
           t('尾灯和刹车灯按各自的选区点亮。切换模式会保留两组灯位。',
@@ -481,7 +733,8 @@
       $('placement').hidden=!current||plate()&&current.mode!=='game';
       $('actions').hidden=plate()||!!fill();$('add').disabled=full();
       $('beam').hidden=!headlight();
-      $('beamPitch').value=manual.beamAim?.pitch??0;$('beamYaw').value=manual.beamAim?.yaw??0;
+      const aim=V.ui.adaptiveLights.aimFor(manual.beamAim??headCache?.plan?.lamps.beamAim,key().at(-1));
+      $('beamPitch').value=round(aim.pitch);$('beamYaw').value=round(aim.yaw);
       $('mirror').disabled=!n||pipe()&&n>=max;$('remove').disabled=!n;
       $('focus').textContent=front()?t('查看车头','Front view'):t('查看车尾','Rear view');
       if(plate()){
@@ -535,7 +788,7 @@
     for(const k of ['lamp','side'])$(k).onchange=()=>{selected=0;render()};
     for(const k of ['index','point'])$(k).onchange=()=>{selected=Number($(k).value);render()};
     $('focus').onclick=()=>ctx.viewer()?.view(front()?'front':'back');
-    $('pick').onclick=()=>{picking=!picking;preview()};
+    $('pick').onclick=()=>{tools.reset();picking=!picking;preview()};
     $('auto').onclick=()=>{
       if(light()){clearSources(key());forgetArea(key())}
       save(undefined);selected=0;render();
@@ -570,9 +823,11 @@
         const viewer=ctx.viewer(),surface=viewer.surface;
         // Keep previous hand-drawn patches visible while extending them.
         // Hide draggable pins and automatic coverage before projecting.
-        viewer.assist({front:ctx.front()});
+        const skipFaces=tools.skipFaces();
+        viewer.assist({front:ctx.front(),skipFaces});
         if(!fill())showSurface();
-        drawing=V.ui.drawLampArea({surface,canvas:ctx.canvas,cancel:render,
+        tools.hide();
+        drawing=V.ui.drawLampArea({surface,canvas:ctx.canvas,cancel:render,brush:brushNext,skipFaces,
           toolbar(n){$('applyArea').disabled=n<3;$('undoArea').disabled=!n},
           commit(out,view){
             if(!active()||ctx.locked())return;
@@ -582,7 +837,7 @@
         for(const k of ['lampStyle','rearLampMode','areaTools','sourceTools','actions','lampRows','placement','areaHistory','status'])$(k).hidden=true;
         $('drawing').hidden=false;
         quickRefresh();
-        ctx.label(lights[key()]+' · '+$('guide').textContent);
+        ctx.label(lights[key()]+' · '+(brushNext?t('拖动涂选，松开完成，Esc 取消。','Brush over the surface. Release to finish. Esc cancels.'):$('guide').textContent));
       }catch(e){render();toast(e.message,true)}
     };
     $('cancelArea').onclick=render;
@@ -627,8 +882,9 @@
       const input=$(k);
       if(Object.hasOwn(fields,k)){
         // Typing one coordinate is a single edit, including partial numbers.
-        input.addEventListener('focus',()=>{if(exact())editingAxis={}});
+        input.addEventListener('focus',()=>{if(exact()||resolvedHead()?.separated)editingAxis={}});
         input.addEventListener('blur',()=>{editingAxis=null});
+        input.addEventListener('change',()=>{if(active()&&light()&&frontNames.includes(key()))render()});
       }
       input.oninput=()=>{
         const n=input.valueAsNumber;
@@ -639,7 +895,9 @@
         }else if(k.startsWith('beam')){
           const yaw=$('beamYaw').valueAsNumber,pitch=$('beamPitch').valueAsNumber;
           if(![yaw,pitch].every(x=>Number.isFinite(x)&&Math.abs(x)<=20))return;
-          if(yaw||pitch)manual.beamAim={pitch,yaw};else delete manual.beamAim;
+          const aim=manual.beamAim??headCache?.plan?.lamps.beamAim;
+          if(V.ui.adaptiveLights.independent(aim))manual.beamAim={...aim,[key().at(-1)]:{pitch,yaw}};
+          else manual.beamAim={pitch,yaw};
           ctx.change();
         }else if(pipe()){
           const pair=[$('yaw').valueAsNumber,$('pitch').valueAsNumber];
@@ -650,7 +908,7 @@
         status();preview();quickRefresh();
         if(!light())refreshPaths();
       };
-      input.onchange=()=>{if(!Number.isFinite(input.valueAsNumber)||!input.validity.valid)render()};
+      input.onchange=()=>{if(k.startsWith('beam')||!Number.isFinite(input.valueAsNumber)||!input.validity.valid)render()};
     }
     root.addEventListener('nv-fit-precision',()=>{if(active())status()});
     root.addEventListener('nv-fit-nearest',e=>{
@@ -679,13 +937,17 @@
     return {close,clear,active,
       read(){
         if(drawing)throw Error(t('请先完成或取消灯面圈选。','Finish or cancel the light selection first.'));
-        checkSettings(manual,max);return copy({lampStyle:'surface',rearLampMode:'combined',...manual});
+        checkSettings(manual,max);return copy({lampStyle:'surface',rearLampMode:'auto',...manual});
       },
       check(data,model){
-        checkSettings(data,max);
+        checkSettings(data,max);V.ui.adaptiveLights.validate(data,model);
         if(data.lampAreas)compileAreas(data,model,engine.coordinates(model.bounds,data.values.front,Number(data.values.scale)),false);
       },
       modelChanged(model){
+        if(manual.lampCovers?.parts){
+          const known=new Set(model.parts.map(p=>p.id));
+          for(const id in manual.lampCovers.parts)if(!known.has(id))delete manual.lampCovers.parts[id];
+        }
         if(!manual.lampAreas)return;
         const ids=new Map(model.parts.map(p=>[p.id,p.indices.length/3]));
         for(const [name,area] of Object.entries(manual.lampAreas)){
@@ -694,11 +956,24 @@
         }
       },
       restore(data){
-        clear();auto=null;placement=null;cacheModel=null;manual={};
+        clear();auto=null;placement=null;cacheModel=null;manual={rearLampMode:'auto',lampSeparation:'off',drlSurface:'legacy',drlDensity:100};
         history.clear();
         fills={};
-        for(const k of [...Object.keys(captions),'beamAim','lampAreas','lampSources','lampStyle','rearLampMode'])if(data[k]!==undefined)manual[k]=copy(data[k]);
+        for(const k of [...Object.keys(captions),...V.ui.adaptiveLights.keys,'beamAim','lampAreas','lampSources','lampStyle','rearLampMode'])if(data[k]!==undefined)manual[k]=copy(data[k]);
+        if(manual.drlSurface==='led')Object.assign(manual,V.ui.adaptiveLights.ledValues(manual));
+        else{delete manual.drlIntensity;delete manual.drlTint}
       }};
   }
+  fittings.lightFinding=lightFinding;
+  fittings.pointOnly=lamps=>Object.entries(labels()).filter(([k])=>lamps?.recognition?.[k]?.pointOnly&&
+    !V.ui.adaptiveLights.lightState(lamps,k).shared).map(([,label])=>label);
+  fittings.unplaced=(lamps,grouped)=>{
+    if(!lamps?.recognition)return [];
+    return Object.entries(labels()).filter(([k])=>{
+      if(!lamps.recognition[k]?.missing||lamps.points[k]?.length)return false;
+      const state=V.ui.adaptiveLights.lightState(lamps,k);
+      return !state.shared&&(grouped===undefined||state.grouped===grouped);
+    }).map(([,v])=>v);
+  };
   V.ui.fittings=fittings;
 })();

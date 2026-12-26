@@ -3,7 +3,16 @@
 (() => {
   "use strict";
   const C=(globalThis.VW ||= {}).compiler ||= {};
-  function cluster(section,cell,emblemEdge) {
+  // Compare each surviving face with its own source winding. The authored
+  // normals may be smoothed or intentionally reversed, so use cross products.
+  function flipped(src,a,b,c,dst,i,j,k){
+    const x=src[b]-src[a],y=src[b+1]-src[a+1],z=src[b+2]-src[a+2];
+    const u=src[c]-src[a],v=src[c+1]-src[a+1],w=src[c+2]-src[a+2];
+    const X=dst[j]-dst[i],Y=dst[j+1]-dst[i+1],Z=dst[j+2]-dst[i+2];
+    const U=dst[k]-dst[i],V=dst[k+1]-dst[i+1],W=dst[k+2]-dst[i+2];
+    return (y*w-z*v)*(Y*W-Z*V)+(z*u-x*w)*(Z*U-X*W)+(x*v-y*u)*(X*V-Y*U)<0;
+  }
+  function cluster(section,cell,emblemEdge,trial) {
     const {positions:p,normals:n,indices:src}=section;
     const remap=new Uint32Array(p.length/3),keys=new Map();
     const counts=new Uint32Array(remap.length);
@@ -13,7 +22,9 @@
     const rim=section.rimPlane,edge=section.lampEdge,outlet=section.outletEdge;
     const fine=(edge||outlet)&&new Map(),fineCell=Math.max(.00025,cell/8);
     const relief=emblemEdge&&new Map(),reliefCell=emblemEdge&&Math.max(.00025,cell/emblemEdge.scale);
-    let next=0;
+    const wheel=section.tyreProfile;
+    const sectors=trial&&Math.max(12,Math.round(2*Math.PI*wheel.radius/cell));
+    let next=0,flips=0;
     for(let i=0;i<p.length;i+=3){
       // A boundary at the outer tyre plane keeps opposite sides of the
       // lip in different cells. The radial grid follows each wheel centre.
@@ -21,7 +32,13 @@
       // their supporting surfaces from covering the visible detail.
       const local=edge?.[i/3]||outlet?.[i/3],back=emblemEdge?.mask[i/3];
       const step=back?reliefCell:local?fineCell:cell,grid=back?relief:local?fine:keys;
-      const key=rim?
+      // Retry folded tyre shoulders in cylindrical cells. The angular
+      // seam wraps, and the grid is independent of the axle's position.
+      const key=trial?
+        Math.round((p[i]-wheel.center[0])/cell)*4294967296+
+        Math.round(Math.hypot(p[i+1]-wheel.center[1],p[i+2]-wheel.center[2])/cell)*65536+
+        Math.round((.5+Math.atan2(p[i+2]-wheel.center[2],p[i+1]-wheel.center[1])/(2*Math.PI))*sectors)%sectors:
+        rim?
         Math.floor((p[i]-rim.face)*rim.side/cell)*4294967296+Math.round((p[i+1]-rim.y)/cell)*65536+Math.round((p[i+2]-rim.z)/cell):
         Math.round(p[i]/step)*4294967296+Math.round(p[i+1]/step)*65536+Math.round(p[i+2]/step);
       let idx=grid.get(key);
@@ -38,6 +55,11 @@
     const seams=uv||section.lampUV;
     const used=new Uint32Array(seams?remap.length:next);
     const outUV=uv&&new Float32Array(uv.length);
+    // Cluster the original mesh across material boundaries, then copy the
+    // selector of each surviving triangle. Splitting first would independently
+    // snap adjacent surfaces and open cracks on coarse levels.
+    const tags=section.cabinFaceSelectors;
+    const outTags=tags&&new Uint8Array(tags.length);
     const lampUV=section.lampUV&&new Float32Array(section.lampUV.length);
     let triangleEnd=0, output=0;
     const outP=new Float32Array(3*used.length),outN=new Float32Array(3*used.length);
@@ -59,10 +81,19 @@
     for(let i=0;i<src.length;i+=3){
       const a=remap[src[i]],b=remap[src[i+1]],c=remap[src[i+2]];
       if(a===b||b===c||a===c)continue;
+      if(tags)outTags[triangleEnd/3]=tags[i/3];
       emit(a,src[i]);emit(b,src[i+1]);emit(c,src[i+2]);
+      if(wheel&&flipped(p,3*src[i],3*src[i+1],3*src[i+2],outP,
+          3*faces[triangleEnd-3],3*faces[triangleEnd-2],3*faces[triangleEnd-1]))flips++;
     }
     if(!triangleEnd)return null;
+    if(trial)trial.flips=flips;
+    else if(flips){
+      const score={flips:Infinity},retry=cluster(section,cell,emblemEdge,score);
+      if(retry&&score.flips*triangleEnd<flips*retry.indices.length)return retry;
+    }
     return {...section,positions:outP.slice(0,output*3),normals:outN.slice(0,output*3),
+      ...(tags?{cabinFaceSelectors:outTags.slice(0,triangleEnd/3)}:{}),
       ...(uv?{badgeUV:outUV.slice(0,2*output)}:{}),...(lampUV?{lampUV:lampUV.slice(0,2*output)}:{}),indices:faces.slice(0,triangleEnd)};
   }
   const metrics=sections=>({sections,triangles:sections.reduce((t,p)=>t+p.indices.length/3,0),
@@ -80,9 +111,21 @@
     // line at normal LOD spacing. Try progressively finer cells before hiding.
     const preserve=emblem||manual||section.cabinFinish||original==="车灯"||original==="车牌"||/seat|座椅|steering[ _-]?wheel|方向盘/i.test(section.name);
     if(!preserve&&(original==="内饰"||original==="底盘"))return null;
-    return cluster(section,Math.max(.00025,step*.33),emblemEdge) ||
-      cluster(section,Math.max(.00025,step*.09),emblemEdge) ||
-      (preserve||section.indices.length<=240?section:null);
+    const reduced=cluster(section,Math.max(.00025,step*.33),emblemEdge) ||
+      cluster(section,Math.max(.00025,step*.09),emblemEdge);
+    if(reduced)return reduced;
+    // A small instrument or a cutout legend can collapse on every coarse
+    // grid. Restoring the entire high-detail sheet each time makes the
+    // total face count grow as the requested detail decreases.
+    if(section.cabinFinish&&section.indices.length>240){
+      let fine=step*.09;
+      for(let i=0;i<8&&fine>.00025;i++){
+        fine=Math.max(.00025,fine/3);
+        const visible=cluster(section,fine,emblemEdge);
+        if(visible)return visible;
+      }
+    }
+    return preserve||section.indices.length<=240?section:null;
   }
   // A narrow LED strip can collapse to one triangle yet still pass the
   // non-empty check. Keep small emitter meshes intact before the controls

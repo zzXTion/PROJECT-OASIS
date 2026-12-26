@@ -3,50 +3,27 @@
  'use strict';
  const V=globalThis.VW,{$,icon,esc,modal}=V.ui;
  const en=V.i18n.locale==='en',t=(zh,english)=>en?english:zh;
- const history=[
-   ['1.0.3',t('套用原车参数或手动调教','Stock handling or manual tuning'),
-    t('在「性能 → 套用原车」按名称或 ID 搜索 170 款四轮陆地载具，预览后点「应用参数」。默认联动原车声浪。入库时继承原厂动力和操控，保留独立车型 ID、车身和轮位。切回「手动调教」即可恢复之前的手调。试车台只提供估算。使用原车模式的车库请用 1.0.3 或更新版本管理。','Under Power → Use stock car, search 170 four-wheel land vehicles by name or ID, preview a car and select Apply settings. Matching audio is on by default. Installed cars inherit stock power and handling while keeping their own ID, body and wheel locations. Switch to Manual to restore your previous tuning. Bench readings are estimates. Manage garages containing stock setups with 1.0.3 or later.')],
-   ['1.0.2',t('燃油车回火火焰与降挡调校','Exhaust flames and downshift tuning'),
-    t('新燃油车默认使用运动原色火焰和高性能特效。生成时会根据管口位置建立排气骨架。旧工程可在「性能 → 回火火焰」点「应用推荐」，再按原 ID 重新生成并入库。仍可自选颜色。没有排气口时会跳过推荐火焰，纯电车不启用回火。触发时机由游戏决定。降挡候选值会写入车辆，与实际转速的关系尚未确认。模拟降挡转速只影响试车台。','New combustion cars use Sport flames and Performance effects. OASIS builds the exhaust rig from outlet positions. For existing projects, choose Use recommended under Power → Exhaust flame, then rebuild and reinstall with the same ID. Custom colors remain available. Recommended flames require outlets and are disabled for EVs. The game decides when flames appear. The experimental downshift value is written to the car. Its link to actual RPM is unconfirmed. Simulated downshift RPM only affects the test bench.')],
-   ['1.0.1',t('性能试车台与原车声浪','Test drive and vehicle audio'),
-    t('在「性能」选择燃油或纯电，用屏幕踏板、键盘或手柄试车。Windows 版可从本机游戏读取部分引擎录音，首次使用需确认下载解码器。也可导入录音。燃油车可调整全油门升挡点和换挡延迟，降挡转速仅用于模拟。纯电车使用单挡和电机声浪。独立车辆入库时会绑定所选原车的整套音频配置。','Test combustion and single-speed electric setups with pedals, a keyboard or a controller. Preview supported engine recordings from local game files on Windows after approving a decoder download, or load your own clip. Tune full-throttle upshifts and shift delays. Downshift RPM is preview-only. Desktop installs link add-ons to the selected vehicle’s full audio profile.')],
-   ['1.0.0',t('灯面覆盖和手动光源','Improved light coverage and editable sources'),
-    t('圆灯和宽灯面的光源分布更均匀。在灯光面板选择灯组，点「编辑光源」即可增删、拖动、精确定位或镜像。可随时恢复原布局。已安装的车需按原 ID 重新生成并入库。兼容原版和扩展车辆贴图库。','Wide and round lenses now have more even coverage. In Lights, select a light function and choose Edit light sources to add, remove, move or mirror emitters. You can restore the original layout. Rebuild and reinstall existing cars under the same ID. Both original and extended vehicle texture pools are supported.')],
-   ['0.16.18',t('兼容原版与扩展车辆贴图库','Support for original and extended vehicle textures'),
-    t('修复使用原版 1.0.2.1 时，带贴图的车辆生成成功却无法加入车库的问题。工坊会自动识别约 186 MiB 的原版库和约 197 MiB 的扩展库，无需手动替换游戏文件。','Fixed a garage error that prevented vehicles with custom textures from being added on a clean 1.0.2.1 installation. OASIS now recognizes both the original 186 MiB pool and the extended 197 MiB pool automatically. You can keep your existing game files.')],
-   ['0.16.17',t('整条尾灯随刹车增亮','Full-width brake lighting'),
-    t('连续灯带的发光点更密。默认合并同侧尾灯与刹车灯选区，开灯时整条亮起，刹车时整条增亮。可在灯光面板切回「分开点亮」。已安装的车需重新生成并入库。','Continuous strips use more closely spaced lights. By default the tail and brake areas on each side light up together and brighten under braking. Choose separate control in Lights to keep them independent. Rebuild and reinstall existing cars to apply the change.')],
-   ['0.16.16',t('更换 VODKA 时继承存档','Carry saves over to a new VODKA launcher'),
-    t('一键配置会显示同一游戏目录下其他车库的最新剧情进度。核对版本和时间后选择复制，两个车库之后各自保存。已有进度默认保留。','Quick setup shows the latest story save in other garages for the same game folder. Check the version and time before copying. Each garage saves separately. Existing progress is kept by default.')],
-   ['0.16.15',t('加入 Fluxer 社区','Join the Fluxer community'),
-    t('从首页或 Windows 版的「社区车辆」打开邀请链接，联系开发者、提问或分享作品。','Open the Fluxer invite from Home or Community on Windows to ask questions, contact the developer or share your work.')],
-   ['0.16.14',t('自动匹配启动器与 VISE','Match launchers to VISE'),
-    t('一键配置会读取 VODKA、LARP 和 AmericasLauncher 的路径设置，找到多套配置时由你选择。仅 VODKA 经过实机测试。','Quick setup reads VODKA, LARP and AmericasLauncher paths. Choose the installation you use if several match. Only VODKA has been tested on a real installation.')],
-   ['0.16.13',t('自动匹配游戏目录','Automatic game folder matching'),
-    t('选择启动器后自动查找完整的游戏目录。多个目录可供选择。首次配置可在独立车库中完成。','Select a launcher to find matching game folders. Choose one if several match. First-time setup can run in a separate garage.')],
-   ['0.16.12',t('自动识别启动器和 VISE','Launcher and VISE detection'),
-    t('一键配置会查找本机的启动器和 VISE。找到多个配置时，请选择常用的那一套。安装车辆后可直接打开已选启动器，沿用原有设置。','Quick setup finds local launchers and VISE installations. If several match, choose the one you use. After installing a vehicle, open the selected launcher with your existing settings.')],
-   ['0.16.11',t('直接使用已有 VISE','Use an existing VISE installation'),
-    t('Windows 版可直接选择 VISE 目录安装普通替换车。选择匹配的游戏目录后可安装独立新增车并自动同步 VISE 菜单。请按原方式启动游戏并检查注册。','On Windows, select a VISE folder for basic replacements. Add the matching game folder to install independent vehicles and auto-sync the VISE menu. Start the game as usual and check registration.')],
-   ['0.16.10',t('启动器兼容性','Launcher compatibility'),
-    t('一键配置会核对启动器、运行程序和游戏路径。若配置不匹配，可仅保存游戏目录，继续制作车辆。','Quick setup checks your launcher, runtime and game paths. If they do not match, you can save just the game folder and keep editing.')],
-   ['0.16.9',t('一键配置','Quick setup'),
-    t('Windows 版首页新增一键配置。确认游戏和已有启动器目录后，自动准备独立车库并检查 F4 菜单。','Use Quick setup on the Windows home screen to check your game and existing launcher, prepare a separate garage and configure the F4 menu.')],
-   ['0.16.8',t('试车依赖','Test drive requirements'),
-    t('这一旧版改用已有的本地启动器。当前版本请用「一键配置」选择实际使用的启动器和 VISE。','This earlier release switched to a locally installed launcher. In the current version, use Quick setup to choose your launcher and VISE installation.')],
-   ['0.16.7',t('第一人称取点','First-person placement'),
-    t('顶部视角栏新增「第一人称」。在「座舱」选择座位或方向盘，点「在模型取点」，就能在车内拖动环视、单击取点。坐高预览改为「杰森」和「露西亚」。','Choose First person next to Top. In Cabin, select a seat or the steering wheel and choose Pick surface. Drag to look around and click to place the anchor. The two seated height previews are now labeled Jason and Lucia.')],
-   ['0.16.6',t('更新与公告','Updates and release notes'),
-    t('首页可直接查看中英文公告。Windows 版会检查正式版，发现新版本后可一键更新并重启。已有作品和车库无需重新配置。','Read release notes on the home screen. On Windows, check for stable releases and update in one click. Your projects and garage settings carry over.')],
-   ['0.16.5',t('车辆生成引擎','Vehicle generation'),
-    t('操作指南和「检查与交付」加入引擎标识。已有车包仍可使用。','The guide and Check & deliver now show the engine branding. Existing vehicle packages remain compatible.')],
-   ['0.16.4',t('连续灯面与点阵灯','Light strips and individual LEDs'),
-    t('在灯光面板切换灯效，圈选后可调灯珠间距。旧车要应用新灯效，请重新生成并入库。','Switch lighting styles and adjust LED spacing. Rebuild and add an existing car to the garage again to apply the new lights.')],
-   ['0.16.3',t('本机车辆预览','Local vehicle previews'),
-    t('从本机游戏生成最多 327 张原车预览，优先加载当前可见的车辆。','Generate up to 327 previews from local game files. Cars in view load first.')]
+ // Keep the installed release readable offline and after an update check.
+ // The shorter feed summary belongs only to the available update.
+ const title=t('车身分件、全车试灯与内饰选材','Parts, lighting and cabin finishes');
+ const sections=[
+   [t('给车起名','Name your vehicle'),
+    t('导入新车后，沿用默认车型 ID 或自定义 ID，还可以填写 F4 菜单名称。用同一 ID 入库会更新原车，想保留两个版本请换一个 ID。','When importing an add-on, keep the suggested ID or enter your own. You can also set an F4 menu name. The same ID updates the existing garage entry. Use a new ID to keep both cars.')],
+   [t('开门检查分件','Check the parts with the door open'),
+    t('工坊会结合接缝和车窗整理门板、内衬和玻璃，并检查前后盖、灯组和轮组。四门车可分别试开两扇后门。内衬留在原地时，选「开门选内衬和饰条」，确认高亮范围后再让它随门移动。门边有缺口时可逐处预览补边。','OASIS uses seams and windows to group doors, liners and glass. It also checks lids, lamps and wheels. Test each rear door separately. If trim stays behind, choose Pick liner or trim with door open and check the highlight before assigning it. Preview optional fills along open edges.')],
+   [t('GLB 拆分的局限','When a GLB will not split cleanly'),
+    t('画在贴图上的门缝、共用网格和连在一起的灯面可能导致错分或漏分。若点一下就选中半个车身，请在「分件」检查选中的网格。可拆开互不相连的部分。若仍连成一体，需要在建模软件中分件后重新导入。','Painted seams, joined panels and shared lamp surfaces can lead to missing or incorrect assignments. If a click highlights too much, check the selected mesh in Parts. Separate loose pieces there. If the surfaces are still joined, split them in a modelling tool and import the GLB again.')],
+   [t('试灯和灯罩改色','Test lights and tint lenses'),
+    t('独立新增车辆可参考 147 款原车的灯组。打开「全车试灯」对比日行灯、远近光、转向、倒车和刹车。漏选或选错时可手动圈选灯面。前后灯罩可分别调色和透明度，发光颜色保持不变。实际亮度和照射距离请进游戏确认。','Add-ons can match lights against 147 stock vehicles. Use Test lights to check daytime lights, low and high beams, indicators, reverse and braking. Draw over a missed or incorrect area. Tint front and rear lenses separately without changing the light colour. Check brightness and beam range in game.')],
+   [t('车轮和排气','Wheels and exhaust'),
+    t('前后轮拱间隙可按毫米调整。自动轮胎模式会尽量保留轮辐间的开孔和可见刹车。自动排气沿管壁寻找出口，请从车尾和侧面核对位置与朝向。','Adjust front and rear wheel gaps in millimetres. Auto tyre selection helps keep brakes visible through open spokes. Exhaust detection follows the pipe walls. Check outlet depth and direction from both the rear and side.')],
+   [t('内饰选材与交付','Cabin finishes and delivery'),
+    t('独立新增时选择「外观 → 原色图集」。工坊按区域匹配原车材质，尽量保留缝线、车标和屏幕图案。生成时可以接受推荐，或展开「逐项调整内饰」，选择原贴图、原车配色或纯色。修改后请应用、重新生成并保存作品。','For add-ons, choose Paint → Source atlas. OASIS matches stock finishes by region and preserves stitching, badges and displays where possible. During Build & check, keep the recommendations or open Adjust cabin finishes to select a source texture, stock colour or solid colour. Apply edits, rebuild and save your project.')],
+   [t('更新已有车辆','Update existing cars'),
+    t('升级 F4 菜单时会保留已启用的独立车。软件更新不会重做车库中的车辆。先另存旧作品，检查已有的手动设置，再退出游戏和启动器，按原 ID 重新生成并入库。','F4 menu upgrades keep enabled add-ons. Updating the app leaves existing builds in place. Save a copy of your project, review manual assignments, close the game and launcher, then rebuild and install using the original ID.')]
  ];
  let host=false,checking=false,installing=false,status='',failure='',offer=null,percent=0;
- let read=false,auto=true,currentNotes='';
+ let read=false,auto=true;
  try{read=localStorage.getItem('oasis.news.read')===V.version;auto=localStorage.getItem('oasis.news.auto')!=='off'}catch{}
  function mount(root){
    root.innerHTML=`<div class="on-version"><b>NEW</b><span></span></div>
@@ -94,7 +71,6 @@
      box.querySelector('p').textContent=en?offer.notesEn:offer.notes;
    }
    const current=panel.querySelector('.on-current');
-   if(currentNotes)current.querySelector('p').textContent=currentNotes;
    if(!current.dataset.initialized){
      current.open=!offer;
      current.dataset.initialized='yes';
@@ -111,13 +87,15 @@
  function show(){
    read=true;
    try{localStorage.setItem('oasis.news.read',V.version)}catch{}
-   const log=history.map(([ver,title,notes],i)=>`<details class="${i?'':'on-current'}">
-     <summary><span>${ver}</span>${esc(title)}</summary><p>${esc(notes)}</p></details>`).join('');
+   const log=sections.map(([heading,body])=>
+     `<p><strong>${esc(heading)}</strong><br>${esc(body)}</p>`).join('');
    modal(t('更新公告','Release notes'),`<div class="os-updates" translate="no">
      ${V.ui.oasisEngineBrand()}
      <div class="on-heading"><h3>${t('更新公告','Release notes')}</h3><span>${t('当前版本','Installed')}　${V.version}</span></div>
      <div class="on-offer" hidden><div><strong></strong><time></time></div><p></p></div>
-     <div class="on-log">${log}</div>
+     <div class="on-log"><details class="on-current">
+       <summary><span>${esc(V.version)}</span>${esc(title)}</summary>${log}
+     </details></div>
      <footer>${V.desktop.available?`<progress max="100" value="0" hidden></progress>
        <div role="status" aria-live="polite"></div>
        <div class="on-actions"><label><input type="checkbox" ${auto?'checked':''}> ${t('每天自动检查','Check daily')}</label>
@@ -143,7 +121,6 @@
      const r=await V.desktop.call('update.check',{manual});
      status=r.state;
      offer=status==='available'?r:null;
-     if(status==='current'&&r.version===V.version)currentNotes=en?r.notesEn:r.notes;
    }catch{status='unavailable';offer=null}
    finally{checking=false;refresh()}
  }

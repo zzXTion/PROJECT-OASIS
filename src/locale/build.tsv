@@ -2054,7 +2054,6 @@ VISE 标准启动清单只接受同车的规定资源。自定义扩展包请用
 次明确记录直接入座。请另测步行上下车和驾驶	confirmed direct entries. Test entering on foot, exiting and driving separately
 次菜单维修，车辆归属和零件显示情况需人工确认	menu repairs. Verify the vehicle and part visibility manually
 检查各档材质和贴图目录，再单独生成该车	Check materials and texture directories in every LOD, then spawn this vehicle on its own
-Roma 独立贴图	Roma custom textures
 /2 张有完整读取记录	/2 textures fully read
 /3 档有依赖展开记录。缓存可能减少读取。请目测图案、颜色和位置	/3 LODs with expanded dependencies. Caching may reduce reads. Check artwork, color and position visually
 车辆定义缺少 PRD0 标记	Missing PRD0 vehicle data marker

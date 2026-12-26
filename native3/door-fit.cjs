@@ -4,14 +4,15 @@
 const assert=require('node:assert/strict');
 const {limits}=require('./rig.cjs');
 const sides=[['leftDoor',-1],['rightDoor',1]];
-const name=(side,drive)=>'door_'+(side===drive?'dside':'pside')+'_f';
+const rearSides=[['leftRear',-1,'r'],['rightRear',1,'r']];
+const name=(side,drive,row='f')=>'door_'+(side===drive?'dside':'pside')+'_'+row;
 const min=(list,k)=>list.reduce((m,p)=>Math.min(m,p[k]),Infinity);
 const max=(list,k)=>list.reduce((m,p)=>Math.max(m,p[k]),-Infinity);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const mirror=([x,y,z],s)=>[x*s,y,z];
 const mm=x=>Math.round(x*1000);
-function points(parts,side,drive){
-  const link=name(side,drive),window=side<0?'window_lf':'window_rf',q=[];
+function points(parts,side,drive,row='f'){
+  const link=name(side,drive,row),window='window_'+(side<0?'l':'r')+row,q=[];
   let skin=false;
   const sheets=[];
   for(const p of parts){
@@ -105,16 +106,46 @@ function fitAxis(cloud,roof,width,box,side,link){
     if(swing.liftMm>0&&swing.outwardMm>0&&(swing.roofLiftMm??0)>=0&&(swing.roofClearanceMm??0)>=0)return line;
   }
 }
+function custom({a,b}){
+  assert([a,b].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)),'铰链轴长度异常');
+  const type=Math.hypot(a[0]-b[0],a[1]-b[1])>Math.abs(a[2]-b[2])*.35?'butterfly':'side';
+  return {type,source:'manual',a:a.slice(),b:b.slice()};
+}
+// The four-seat rig includes rear hinges even on a body with no rear
+// openings. Require actual side-facing panel area on the door itself.
+// A window mover, handle or a detached liner alone cannot make a door.
+function rearFit({parts,box,dim,driveSign},side,pos,pins,estimated){
+  const joint=name(side,driveSign,'r'),cloud=points(parts,side,driveSign,'r');
+  if(!cloud)return;
+  let area=0;
+  for(const p of cloud.sheets){
+    if(p.link!==joint||p.role==='玻璃'||p.role==='内饰')continue;
+    const {positions:v,indices:t}=p;
+    for(let j=0;j<t.length;j+=3){
+      const a=3*t[j],b=3*t[j+1],c=3*t[j+2];
+      area+=.5*Math.abs((v[b+1]-v[a+1])*(v[c+2]-v[a+2])-(v[c+1]-v[a+1])*(v[b+2]-v[a+2]));
+    }
+  }
+  if(area<.003*dim[1]*dim[2]||cloud.length<.06*dim[1]||cloud.height<.07*dim[2])return;
+  if(pins)return {...custom(pins),joint};
+  const rise=Math.min(.4,Math.max(.04,box[5]-pos[2]));
+  return {joint,type:'side',source:estimated?'fallback':'auto',a:pos.slice(),b:[pos[0],pos[1],pos[2]+rise]};
+}
+// Rear doors stay side-hinged by default, even in old projects with a
+// butterfly preset for the front. Only an explicit per-door edit uses this.
+function rearLift(m,side){
+  const cloud=points(m.parts,side,m.driveSign,'r');
+  if(!cloud)return;
+  const roof=roofPanel(cloud,...m.dimensions,m.bounds[2]);
+  return fitAxis(cloud,roof,m.dimensions[0],m.bounds,side,name(side,m.driveSign,'r'));
+}
 function fitDoors({parts,box,dim,driveSign=-1,manual={},mode='auto'}){
   assert(['auto','side','butterfly'].includes(mode),'请选择有效的车门开启方式。');
   const result={};
   for(const [key,side] of sides){
     const override=manual[key];
     if(override){
-      const {a,b}=override;
-      assert([a,b].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)),'铰链轴长度异常');
-      const type=Math.hypot(a[0]-b[0],a[1]-b[1])>Math.abs(a[2]-b[2])*.35?'butterfly':'side';
-      result[key]={type,source:'manual',a:a.slice(),b:b.slice()};
+      result[key]=custom(override);
       continue;
     }
     const cloud=points(parts,side,driveSign);
@@ -135,10 +166,10 @@ function fitDoors({parts,box,dim,driveSign=-1,manual={},mode='auto'}){
 // not the distance to arbitrary collision shapes in a running game.
 function verifySwing({doorFit,parts,driveSign=-1},motion){
   const result={};
-  for(const [key,side] of sides){
-    const row=motion[name(side,driveSign)];
+  for(const [key,side,end] of [...sides,...rearSides]){
+    const row=motion[name(side,driveSign,end)];
     if(!row?.follows||!doorFit?.[key])continue;
-    const cloud=points(parts,side,driveSign);
+    const cloud=points(parts,side,driveSign,end);
     if(!cloud)continue;
     result[key]=measure(cloud,side,row,doorFit[key].type==='butterfly');
   }
@@ -172,4 +203,4 @@ function measure(cloud,side,row,butterfly){
   }
   return measured;
 }
-module.exports={fitDoors,verifySwing};
+module.exports={fitDoors,rearFit,rearLift,verifySwing};

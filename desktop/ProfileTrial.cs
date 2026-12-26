@@ -16,13 +16,6 @@ namespace Workshop {
             return GarageStream.IsDirect(root) ? GarageStream.Running(checkHost?root:"") : TrialBusy();
         }
 
-        // The Roma 75 launcher uses this single graphics option. A custom identity
-        // alone is insufficient to assume the same option for other launchers.
-        static bool RomaBindings(Report source,string identity) {
-            return source!=null && source.launcherVersion=="0.7.7" && Has(source.pair.runner,"native75.json")
-                && identity=="f4dd597908ba5cd0526b9bb7a14ed066";
-        }
-
         // The launcher's paths may only point at the original workshop subdirectories
         // or a new workshop slot in the very same runner. No shared / external paths.
         static bool SlotPath(string runner,string path,string kind) {
@@ -176,7 +169,6 @@ namespace Workshop {
                 trialWarm=t.target!=null && HasWarm(t.target),
                 previousSave=t.previousData!="", previousTime=Stamp(LatestSave(t.previousData)),
                 previousWarm=t.previousCache!="",
-                romaBindings=RomaBindings(t.source,sourceIdentity),
                 mismatch=sourceIdentity!="" && activeIdentity!="" && !Same.Equals(sourceIdentity,activeIdentity)
             };
         }
@@ -268,10 +260,10 @@ namespace Workshop {
             if(warm!="keep") {
                 cache=warm=="previous"?t.previousCache:NewSlot(d,"cache");
                 if(warm=="inherit")CopyWarm(t.source,cache);
-                string bindings=warm=="previous"?Get(meta,"previousBindings"):
-                    warm=="inherit" && RomaBindings(t.source,WarmIdentity(t.source))?"roma75":"default";
-                meta["previousBindings"]=Get(meta,"bindingsMode");
-                meta["bindingsMode"]=bindings;
+                // A cache slot carries no launcher overrides. Preserve unrelated
+                // profile fields, including when switching back to an old cache.
+                meta.Remove("previousBindings");
+                meta.Remove("bindingsMode");
                 if(warm=="fresh")launch["prepareMode"]="full";
                 meta["previous_cache"]=Path.GetFileName(d.cache);
                 meta["warm"]=warm;

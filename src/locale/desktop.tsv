@@ -23,7 +23,6 @@ VODKA 启动器	VODKA launcher
 本次不更换缓存。	Keep the current cache.
 保留试车环境。原配置暂无可复用缓存。	Keep the test environment. The original profile has no reusable cache.
 复制着色器和管线缓存，可能需要数 GB 空间和几分钟。	Copying shader and pipeline caches may take several minutes and require several GB of disk space.
-从车库启动时沿用 75 号的着色器绑定设置。	Launching from My Garage uses the shader bindings from profile 75.
 两套环境上次的着色器标识不同，仍可能重新预热。	The profiles last used different shader IDs. Another warm-up may be needed.
 不兼容或缺失的部分仍需预热。	Missing or incompatible shaders still need to warm up.
 下次从空缓存开始预热，首次进入游戏可能较慢。	The next launch starts with an empty cache and may take longer.
@@ -44,15 +43,11 @@ VODKA 启动器	VODKA launcher
 不改动原存档，之后试车进度独立保存。	Your original save will remain unchanged. Test drives will use a separate save.
 正在复制并核对预热缓存，可能需要几分钟…	Copying and verifying the shader cache. This may take a few minutes…
 正在核对试车环境和存档…	Checking test environment and saves…
-本次已挂载 Divo 三档模型	All three Divo detail levels mounted this session
-本次游戏已确认 Roma 为可用车型	The game confirmed Roma is available this session
 下次从车库打开启动器时，工坊会自动准备贴图目录。	The next time you open the launcher from My Garage, PROJECT OASIS will prepare the texture directory.
 下次从工坊打开启动器时，会备份旧脚本并启用原生交互。	The next time you open the launcher from PROJECT OASIS, it will back up the old script and enable native interactions.
-下次启用 Roma 时会自动更新后备箱脚本。	The trunk script will update automatically the next time you enable Roma.
 启用后由游戏处理后备箱和物品交互。	Once enabled, the game handles trunk and item interactions.
 由游戏处理开关和取物。尚未读取到新版脚本的启动记录。	The game handles trunk access and item retrieval. No launch log for the new script yet.
 开合记录已暂停，游戏仍自行处理交互。	Trunk logging is paused. The game still handles interactions.
-最近一次试车采样　Roma ·	Latest test drive · Roma ·
 已启用原生交互。坐稳后下车，走到车尾开关后盖，可在这里查看记录。	Native interactions enabled. Sit in the car, get out, then open and close the trunk. Check the log here.
 已启用，待测试	Enabled, awaiting test
 显示最近一次试车日志。退出游戏后保留上次结果。	Shows the latest test drive log. The results remain available after you exit the game.
@@ -60,11 +55,8 @@ VODKA 启动器	VODKA launcher
 请先退出游戏和 VODKA 启动器，再刷新车库，即可更改车辆。	Close the game and the VODKA launcher, then refresh My Garage to change vehicles.
 无法读取原配置车辆。	Could not read vehicles from the original profile.
 请刷新车库，检查当前车辆状态。	Refresh My Garage to check vehicle status.
-Divo 只涉及三档模型文件。	Divo only uses model files for three detail levels.
-Roma 包含本机 75 号原配置中已校验的插件和脚本。	Roma includes verified plugins and scripts from local profile 75.
 它们将安装到独立车库并随游戏加载，请仅在信任来源时继续。	These will be installed in the separate garage and loaded with the game. Continue only if you trust the source.
 停用只影响独立车库中的副本。	Disabling only affects the copy in the separate garage.
-后备箱使用工坊内置的 RomaFinish 75.1，由游戏处理开合和取物。	The trunk uses the bundled RomaFinish 75.1. The game handles trunk access and item retrieval.
 工坊安装的其他车辆会保留，不会更改存档或原始配置。	Other PROJECT OASIS vehicles, saves and the original profile will remain unchanged.
 恢复上次中断前的原配置车辆状态？	Restore the original profile’s vehicles to their state before the interruption?
 · 受保护	· Protected

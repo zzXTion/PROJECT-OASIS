@@ -148,7 +148,7 @@ namespace Workshop {
             var meta=new JsonMap {
                 {"version",1},{"source",import?"":d.pair.runner},{"originalData",d.data},{"originalCache",d.cache},
                 {"snapshot",progress!=null ? Stamp(progress.save) : ""},{"warm",inheritWarm ? "inherit" : "fresh"},
-                {"bindingsMode",inheritWarm && RomaBindings(d,WarmIdentity(d)) ? "roma75" : "default"},{"created",Stamp(DateTime.Now)}
+                {"created",Stamp(DateTime.Now)}
             };
             if(d.canBootstrap){
                 meta["initialRunner"]=d.pair.runner;

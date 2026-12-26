@@ -167,7 +167,7 @@ namespace Workshop {
             }
             foreach(var group in cars.GroupBy(c=>GarageComponents.Catalog(c.Current.Donor))){
                 Write(Path.Combine(output,group.Key),GarageComponents.Build(game,group.Key,
-                    group.Select(c=>c.Id).ToArray(),group.Select(c=>c.Current.Donor??"phoenix").ToArray(),null,
+                    group.Select(c=>c.Id).ToArray(),group.Select(c=>c.Current.Donor??"phoenix").ToArray(),
                     group.Select(c=>c.Current.CheckedLights()).ToArray()));
             }
             string index=String.Join("\n",names)+"\n";

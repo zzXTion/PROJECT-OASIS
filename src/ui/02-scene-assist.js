@@ -319,7 +319,7 @@
      const p=m.userData.part,mat=m.material,marked=highlight.has(p.id);
      const isolate=options?.isolate&&highlight.size>0;
      m.visible=m.visible&&(!visibleIds||visibleIds.has(p.id))&&(!isolate||marked);
-     const glass=options?.throughGlass&&m.userData.role==='玻璃';
+     const glass=options?.throughGlass&&m.userData.role==='玻璃'||options?.skipFaces?.get(p.id)===true;
      const faded=glass||!!options?.dim&&highlight.size>0&&!marked;
      // The native badge route cuts geometry at the prepared image threshold,
      // including for a source GLB that originally used smooth blending.

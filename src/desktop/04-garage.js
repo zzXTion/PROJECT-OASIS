@@ -141,12 +141,11 @@
    const open=!direct&&cfg.launcherOpen&&!r.running,busy=!!(r.running||open||direct&&(cfg.running||cfg.setup?.busy));
    if(independent&&busy)independent={...independent,canChange:false};
    const same=open&&(await call('profile.status')).launcherOpen;
-   const originals=direct?null:await D.originals.forGarage(cfg,r.running);
-   const originalCars=originals?.items||[],cars=independent?.cars||[];
-   const sample=warning?{}:D.garageSample?.view(cfg,[...cars,...list,...originalCars],r,roster)||{};
+   const cars=independent?.cars||[];
+   const sample=warning?{}:D.garageSample?.view(cfg,[...cars,...list],r,roster)||{};
    const active=cars.filter(c=>enabledCar(c,independent)).length;
-   const total=list.length+cars.length+originalCars.length+(sample.html?1:0);
-   const enabled=n+active+originalCars.filter(c=>c.active).length;
+   const total=list.length+cars.length+(sample.html?1:0);
+   const enabled=n+active;
    const counts=V.i18n?.locale==='en'?enabled+' of '+total+(total===1?' vehicle':' vehicles')+' enabled':
      '共 '+total+' 辆，已启用 '+enabled+' 辆';
    const canObserve=direct?cfg.hostSession:cfg.isolated;
@@ -157,7 +156,7 @@
       ${direct&&cfg.menuIssue?'<p role="alert" class="dw-warn">'+esc(cfg.menuIssue)+'</p>':''}
       ${direct&&cfg.directIssue?'<p class="dw-warn">'+esc(cfg.directIssue)+'</p>':''}
       ${direct&&!cfg.hasMenu&&!cfg.hostSession&&D.viseAddons(cfg)?'<p class="dw-warn">没有检测到 VISE 菜单。新增车辆可按车型编号在兼容菜单中查找。</p>':''}
-      ${busy||originals?.blocked&&!originals.warning&&!originals.recover?
+      ${busy?
         direct?'<p class="dw-warn dw-busy-warning">请先退出游戏，再刷新车库。</p>':
           '<p class="dw-warn dw-busy-warning">请先退出游戏和启动器，再刷新车库即可更改车辆。</p>':''}
       ${open&&!same?'<p class="dw-warn">另一套启动器正在运行。请先退出它，刷新车库后再打开当前配置，以免使用错误的存档。</p>':''}
@@ -167,9 +166,7 @@
       ${!direct&&!cfg.hasMenu&&(active||list.some(c=>c.route==='addon'&&c.enabled))?'<p class="dw-warn">请退出游戏和启动器，在首页安装或升级 F4 工坊菜单。再从车库启动，按 F4 打开「新增载具」。</p>':''}
       ${!r.viseReady?`<div class="dw-warn dw-between"><span>${esc(r.viseMessage)}</span>${btn('settings',cfg.locked?'选择独立试车配置':'检查设置','settings-2')}</div>`:''}
       ${warning?`<p class="dw-warn">${esc(warning)}</p>`:''}
-      ${originals?.warning||originals?.recover?`<div class="dw-warn dw-between"><span>${esc(originals.warning||'')}</span>
-        ${originals.recover&&!busy?btn('recoverOriginal','恢复上次状态','undo-2','emphasis'):''}</div>`:''}
-      ${total?`<div class="dw-grid">${cars.map(c=>independentCard(c,independent)).join('')}${list.map(c=>card(c,busy,r.upgradeRegistration)).join('')}${originals?.cards||''}${sample.html||''}</div>`:`
+      ${total?`<div class="dw-grid">${cars.map(c=>independentCard(c,independent)).join('')}${list.map(c=>card(c,busy,r.upgradeRegistration)).join('')}${sample.html||''}</div>`:`
        <div class="dw-card dw-center">${icon('car',48)}<h2>还没有安装工坊车辆</h2>
        <p>选择模型制作一辆车，或导入别人分享的车辆包。这里只管理工坊安装的车辆。</p>
        ${btn('close',V.app.editing()?'继续制作':'选择汽车','arrow-left')}${btn('browse','导入车辆包','package','primary')}</div>`}
@@ -177,13 +174,13 @@
       <div class="dw-dock">
         ${direct?viseDock(cfg,busy||!r.viseReady):`<div><strong>${r.running?'游戏运行中':open?esc(D.launcherAction(cfg,'opened')):'请在启动器内手动开始游戏'}</strong>
         <p translate="no">${esc(cfg.runner)}</p></div>`}
-        ${list.length?btn('restore',independent?'停用兼容车包':originals?'停用工坊车辆':'停用全部车辆','undo-2','soft',busy||!n):''}
+        ${list.length?btn('restore',independent?'停用兼容车包':'停用全部车辆','undo-2','soft',busy||!n):''}
         ${!direct&&cfg.isolated?btn('settings','预热与存档','settings-2','soft'):''}
         ${!direct||cfg.hostPath?btn('runstatus','运行日志','file-text','soft'):''}
         ${!direct&&!open?btn('launcher',D.launcherAction(cfg,'open'),'arrow-right','primary',r.running||cfg.locked||list.some(x=>x.status==='changed')):''}
       </div>`,`<div class="dw-garage-actions">${sample.restore||''}${btn('garage','刷新车库','refresh-cw','soft')}${btn('browse','导入车辆包','plus','primary')}</div>`);
    sample.mount?.();
-   if(total)D.cards?.mount(independent,originalCars,cfg.id,list);
+   if(total)D.cards?.mount(independent,[],cfg.id,list);
    const toggle=$('#dw-observe');
    if(toggle)toggle.onchange=()=>{observe=toggle.checked};
  }
@@ -215,7 +212,6 @@
      <p>${waiting?'请切换到启动器窗口，手动点击「开始游戏」。':r.phase==='idle'?'请从「我的车库」打开启动器。':'游戏进程状态和游戏内车辆效果需要分别确认。'}</p>
      ${D.vicePanel(r.vice)}
      ${D.observation?.(r.observation)||''}
-     ${D.originals.status(r.originals)}
      ${r.logTime?`<p>日志更新于 ${esc(r.logTime)}</p>`:''}
      ${r.viseLog?'<h3>VISE</h3><pre translate="no">'+esc(r.viseLog)+'</pre>':''}
      ${r.log?'<h3>'+esc(D.launcherName(profile))+'</h3><pre translate="no">'+esc(r.log)+'</pre>':''}

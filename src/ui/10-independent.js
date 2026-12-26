@@ -3,31 +3,47 @@
   'use strict';
   const V=globalThis.VW,{$,btn,esc,tool,download,toast}=V.ui;
   const t=(zh,en)=>V.i18n?.locale==='en'?en:zh;
-  const tyreNote=()=>t('轮胎由游戏装配，离线预览生成的模型时只显示轮毂。','The game fits the tyres. Offline previews of the built model show only the rims.');
+  const tyreNote=(auto=false)=>auto?
+    t('轮辐间有明显开孔或能看见刹车时，四轮保留模型原胎，避免游戏胎壁挡住刹车。其余轮组尝试使用游戏轮胎。','If the spokes reveal the brakes or leave broad openings, all four wheels keep their original tyres. Other wheels try game tyres.'):
+    t('游戏胎壁可能挡住轮辐后的刹车，离线成品只显示轮毂和制动件。','Game sidewalls may hide the brakes. The offline build shows just the rims and brakes.');
   const options=rows=>rows.map(([v,title])=>'<option value="'+esc(v)+'">'+esc(title)+'</option>').join('');
   const field=(label,id,control)=>'<label for="nv-'+id+'">'+esc(label)+control+'</label>';
   const select=(label,id,rows)=>field(label,id,'<select id="nv-'+id+'">'+options(rows)+'</select>');
   const number=(label,id,min,max,step,value)=>field(label,id,'<input id="nv-'+id+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" required>');
-  // Grouping partitions whole triangles in source order. Keep clipped
-  // light selections attached to those same triangles in both directions.
+  // Keep lamp selections on the same source triangles in both directions.
+  // A liner seam replaces one source triangle with fragments in two groups.
   V.ui.remapGroupedLamps=(areas,cuts,undo=false)=>{
     const rows=Object.values(areas).flatMap(area=>area.patches);
-    const used=new Set(rows.flatMap(p=>p.parts.map(r=>r.id))),lookup=new Map();
-    for(const {id,n,spans} of cuts){
+    const used=new Set(rows.flatMap(p=>p.parts.map(r=>r.id))),lookup=new Map(),stitched=new Set();
+    const conflict=()=>{
+      throw Object.assign(new Error(t('灯面选区包含前后门接缝处的切割面。请先在车灯设置中重选该灯面，再分组或撤销分组。',
+        'The light selection includes a triangle split at the door seam. Redraw the light area before grouping or undoing grouping.')),
+        {linerLampConflict:true});
+    };
+    for(const {id,n,spans,liners=[]} of cuts){
       const names=[id,...spans.map((_,i)=>id+'g'+(i+1))];
       if(!names.some(name=>used.has(name)))continue;
       const labels=new Uint8Array(n),indices=new Uint32Array(n),counts=names.map(()=>0);
       spans.forEach((runs,i)=>{
         for(let k=0;k<runs.length;k+=2)labels.fill(i+1,runs[k],runs[k]+runs[k+1]);
       });
-      for(let i=0;i<n;i++)indices[i]=counts[labels[i]]++;
+      const seams=new Map(liners.map(row=>[row[0],row]));
+      for(let i=0;i<n;i++){
+        const row=seams.size&&seams.get(i);
+        if(!row){indices[i]=counts[labels[i]]++;continue}
+        const [front,rear]=V.model.cuts.linerTriangles(row);
+        counts[row[1]]+=front.length/6;
+        counts[row[2]]+=rear.length/6;
+      }
       if(undo){
+        // Zero is reserved for generated fragments with new barycentric bases.
+        if(seams.size)stitched.add(id);
         const order=counts.map(size=>new Uint32Array(size));
-        for(let i=0;i<n;i++)order[labels[i]][indices[i]]=i;
-        names.forEach((name,j)=>lookup.set(name,i=>[id,n,order[j][i]]));
-      }else lookup.set(id,i=>[names[labels[i]],counts[labels[i]],indices[i]]);
+        for(let i=0;i<n;i++)if(!seams.size||!seams.has(i))order[labels[i]][indices[i]]=i+1;
+        names.forEach((name,j)=>lookup.set(name,i=>order[j][i]?[id,n,order[j][i]-1]:conflict()));
+      }else lookup.set(id,i=>seams.has(i)?conflict():[names[labels[i]],counts[labels[i]],indices[i]]);
     }
-    for(const patch of rows){
+    const updates=rows.map(patch=>{
       const parts=new Map();
       for(const row of patch.parts){
         const map=lookup.get(row.id);
@@ -41,8 +57,14 @@
         for(const i of row.faces)add(i);
         for(const [i,edge] of row.edges)add(i,edge);
       }
-      patch.parts=[...parts.values()];
-    }
+      // The restored children can interleave in source order.
+      if(undo)for(const p of parts.values())if(stitched.has(p.id)){
+        p.faces.sort((a,b)=>a-b);
+        p.edges.sort((a,b)=>a[0]-b[0]);
+      }
+      return [...parts.values()];
+    });
+    rows.forEach((patch,i)=>{patch.parts=updates[i]});
   };
   function independent(session){
     let {file,source,model,digest}=session;
@@ -95,8 +117,8 @@
           </div>
           ${select(t('碰撞精度','Collision detail'),'physicsProfile',[['standard',t('标准','Standard')],['contour',t('精细轮廓','Contour')]])}
           ${select(t('外观来源','Appearance'),'appearance',[['source',t('原色图集','Source atlas')],['palette',t('近似车漆色','Closest paint colour')],['neutral',t('中性材质','Neutral materials')]])}
-          ${select(t('轮胎来源','Tyres'),'tires',[['native',t('游戏轮胎 + 模型轮毂','Game tyres + model rims')],['source',t('模型整轮','Complete model wheels')]])}
-          <p id="nv-tyre-note">${tyreNote()}</p>
+          ${select(t('轮胎来源','Tyres'),'tires',[['native',t('自动 · 保护轮辐开孔','Auto · protect spoke openings')],['game',t('游戏轮胎 + 模型轮毂','Game tyres + model rims')],['source',t('模型整轮','Complete model wheels')]])}
+          <p id="nv-tyre-note">${tyreNote(true)}</p>
           ${select(t('车漆处理','Paint finish'),'paintMode',[['native',t('游戏主漆 + 保留其他原色','Game paint + source details')],['source',t('全部保留原色图集','Use the source atlas throughout')]])}
           <p id="nv-colour-note">${t('原色图集需要独立贴图组件，玻璃和车灯单独处理。','Source atlases require the texture component. Glass and lights are handled separately.')}</p>
           <div id="nv-paint-scope" class="nv-settings">
@@ -154,9 +176,11 @@
           <details id="nv-doors"><summary>${t('车门开合、座椅与铰链','Door motion, seats and hinges')}</summary>
           <div class="nv-two">
             ${select(t('前门开合方式','Front door style'),'doorMode',[['auto',a],['side',t('普通侧开','Side hinged')],['butterfly',t('蝶翼上掀','Butterfly')]])}
-            ${select(t('预览车门','Preview door'),'doorSide',[['leftDoor',t('左前门','Front left')],['rightDoor',t('右前门','Front right')]])}
+            ${select(t('预览车门','Preview door'),'doorSide',[['leftDoor',t('左前门','Front left')],['rightDoor',t('右前门','Front right')],
+              ['leftRear',t('左后门','Rear left')],['rightRear',t('右后门','Rear right')]])}
           </div>
           <div id="nv-door-tools"></div>
+          <div id="nv-door-edges" hidden></div>
           <p>${t('单位为米，原点在车身包围盒中心，X 向右、Y 向前、Z 向上。每行填三个坐标，用逗号分隔。留空时按几何估算。','Metres from the bounding-box centre. X right, Y forward, Z up. Use three comma-separated numbers or leave empty for an estimate.')}</p>
           <p>${t('座位留空时，按坐垫和靠背自动定位。手动坐标优先。','Leave seats blank to fit the cushion and backrest. Manual coordinates take priority.')}</p>
           <select aria-label="Anchor" id="nv-pick"></select>
@@ -184,7 +208,7 @@
         </form>
       </section></div></div>`;
     let studio;
-    const srcEdits=()=>el('view').value==='source'?studio?.look?.edits()||Object.fromEntries([...removed].map(id=>[id,{hidden:true}])):{};
+    const srcEdits=(preview=true)=>el('view').value==='source'?studio?.look?.edits(preview)||Object.fromEntries([...removed].map(id=>[id,{hidden:true}])):{};
     const host=root.querySelector('.nv');
     const el=id=>host.querySelector('#nv-'+id),form=el('form'),part=el('part'),binding=el('binding'),report=el('report');
     let viewer,result,fittings,doors,bindings={},splits=[],closed=false,working=false,reversed=new Set();
@@ -192,6 +216,8 @@
     const paint=V.native3engine.paint,paintPart=el('paint-part'),paintHighlight=el('paint-highlight');
     let paintParts={},paintIds=[],paintPrimary=null,showPaint=false;
     el('paintMode').value='native';el('tires').value='native';
+    if(model.bounds&&!session.independentDraft&&!session.project&&!session.garage)
+      el('scale').value=V.model.vehicleSize.unit(model.bounds)??1;
     let grouping=null,beforeGrouping=null,groupOf=new Map(),groupByKey=new Map(),filterKey='';
     // Keep the complete partition and its assignments in the recipe. Only the
     // working view and build settings omit removed IDs. Bounds stay in the
@@ -200,8 +226,15 @@
     const kept=id=>!removed.has(id);
     const activeMap=map=>removed.size?Object.fromEntries(Object.entries(map).filter(([id])=>kept(id))):map;
     const activeGroup=g=>g&&removed.size?{...g,ids:g.ids.filter(kept)}:g;
+    const edgeControl=V.ui.doorEdgeControl?.({el,groupLabels,viewer:()=>viewer,locked:()=>working||closed,
+      pause:()=>doors?.pause?.(),change:()=>invalidate()});
+    function scanDoorEdges(saved){
+      // Restore can precede the form fields. The saved grouping owns the axes.
+      edgeControl?.scan(visible,grouping&&{front:grouping.front,rightHandDrive:grouping.rightHandDrive,
+        cabin:grouping.cabin,bindings:activeMap(bindings),grouping},saved);
+    }
     const sourceState=()=>({model:visible,settings:{...groupingParams(),scale:Number(el('scale').value),grouping,
-      reverseFaces:[...reversed].filter(kept),bindings:activeMap(bindings),doorMode:el('doorMode').value}});
+      reverseFaces:[...reversed].filter(kept),bindings:activeMap(bindings),doorMode:el('doorMode').value,...edgeControl?.settings()}});
     function activeAreas(areas){
       if(!areas||!removed.size)return areas;
       const next={};
@@ -256,6 +289,12 @@
     const ids=[...fields,'vehicleClass','audioName','wheelMode','rightMount','appearance','tires','paintMode','doorMode',...anchors.map(x=>x[0])];
     function cabin(){
       const count=el('cabin').value==='coupe'?9:anchors.length;
+      const coupe=count===9;
+      const side=el('doorSide');
+      if(coupe&&side.value.endsWith('Rear'))side.value=side.value.replace('Rear','Door');
+      for(const option of side.options)if(option.value.endsWith('Rear'))option.hidden=option.disabled=true;
+      for(const menu of [move,binding,groupLink])for(const option of menu.options)
+        if(/^door_(?:[lr]r|[dp]side_r)$/.test(option.value))option.disabled=option.hidden=coupe;
       pick.innerHTML=options([['',t('在模型上取点 · 选择位置','Pick on model · select an anchor')],...anchors.slice(0,count)]);
       anchors.forEach(([id],i)=>{el(id).parentElement.hidden=i>=count;el(id).disabled=i>=count});
       mark();
@@ -268,7 +307,7 @@
       if(!pick.value){highlightGroup();return}
       const key=pick.value,label=pick.selectedOptions[0].text;
       el('viewname').textContent=t('点击模型表面 · ','Pick a point · ')+label;
-      viewer.assist({throughGlass:!/^((left|right)Door)[AB]$/.test(key),pickPoint:(_,point)=>{
+      viewer.assist({throughGlass:!/^(left|right)(Door|Rear)[AB]$/.test(key),pickPoint:(_,point)=>{
         if(working||closed)return;
         try{
           const coords=V.native3engine.coordinates(model.bounds,el('front').value,Number(el('scale').value));
@@ -280,16 +319,17 @@
     }
     pick.onchange=mark;el('cabin').onchange=cabin;
     el('anchors').parentElement.ontoggle=()=>{if(!el('anchors').parentElement.open){pick.value='';mark()}};
-    function newModel(next,keys,nextBindings,nextReversed,nextPaint,nextGrouping=null,previous=null,nextRemoved=removed){
+    function newModel(next,keys,nextBindings,nextReversed,nextPaint,nextGrouping=null,previous=null,nextRemoved=removed,edgeSettings={}){
       fittings?.modelChanged?.(next);
       reversed=nextReversed;
       invalidate();model=next;splits=keys;bindings=nextBindings;paintParts=nextPaint||{};grouping=nextGrouping;beforeGrouping=previous;removed=nextRemoved;
-      groupControls();
+      edgeControl?.loaded(false);
+      groupControls(edgeSettings);
       refreshPaint();
       show(grouping?.groups.find(g=>g.ids.some(kept))?.key);
     }
     const groupingParams=()=>({front:el('front').value,cabin:el('cabin').value,rightHandDrive:el('side').value==='right'});
-    function groupControls(){
+    function groupControls(edgeSettings){
       const grouped=!!grouping;
       visible=model;
       if(removed.size){
@@ -304,11 +344,15 @@
       groupByKey=new Map(grouping?.groups.map(g=>[g.key,g]));
       groupOf=new Map();
       for(const {key,ids} of groupByKey.values())for(const id of ids)groupOf.set(id,key);
+      scanDoorEdges(edgeSettings);
       filterKey=null;
       if(!grouped)return;
       const groups=[...groupLabels].filter(([key])=>groupByKey.get(key)?.ids.some(kept));
       const n=groups.length,m=visible.parts.length;
       el('group-count').textContent=t(n+' 组 · '+m+' 个分件',n+(n===1?' group':' groups')+' · '+m+(m===1?' part':' parts'));
+      if(grouping.sideSeams===1)el('group-count').textContent+=grouping.version===2?
+        t(' · 已沿门缝分开内衬，请检查四门',' · Liners split at the seams. Check all four doors.'):
+        t(' · 按接缝识别四门，请检查窗框和内衬',' · Four doors detected by seams. Check the frames and liners.');
       group.innerHTML=options([['',t('全部分件','All parts')],...groups
         .map(([key,name])=>[key,name+' · '+activeGroup(groupByKey.get(key)).ids.length])]);
     }
@@ -316,14 +360,18 @@
       doors?.clear();
       fittings?.clear();
       if(showPaint&&!part.disabled){
-        viewer?.assist({ids:[...paintIds,...(studio?.look?.extraIds?.()||[])]});
+        viewer?.assist({front:el('front').value,ids:[...paintIds,...(studio?.look?.extraIds?.()||[])]});
         el('viewname').textContent=el('paint-count').textContent;
         return;
       }
       const g=host.dataset?.active==='paint'?null:activeGroup(groupByKey.get(group.value));
-      const single=host.dataset?.active==='parts'&&part.value;
-      viewer?.assist(single?{ids:[single]}:g?{ids:g.ids}:null);
+      const inParts=host.dataset?.active==='parts';
+      const single=inParts&&part.value;
+      if(inParts||host.dataset?.active==='paint')viewer?.assist({front:el('front').value,ids:single?[single]:g?.ids,
+        onHover:inParts?studio?.partHover:undefined});
+      else viewer?.assist(g?{ids:g.ids}:null);
       if(viewer)el('viewname').textContent=single||(g?groupLabels.get(g.key)+' · '+g.ids.length:el('view').selectedOptions[0].text);
+      if(inParts)studio?.posePartDoor?.();
     }
     function paintEnabled(){
       const mode=el('appearance').value;
@@ -385,7 +433,8 @@
     function refreshLink(){
       const g=groupByKey.get(group.value),link=g?commonLink(g):'';
       groupLink.disabled=!g||part.disabled;
-      groupLink.innerHTML=(link===null?'<option disabled value="mixed">'+t('多种绑定','Mixed bindings')+'</option>':'')+options(joints);
+      const allowed=grouping?.cabin==='coupe'?joints.filter(([id])=>!/^door_[dp]side_r$/.test(id)):joints;
+      groupLink.innerHTML=(link===null?'<option disabled value="mixed">'+t('多种绑定','Mixed bindings')+'</option>':'')+options(allowed);
       groupLink.value=link??'mixed';
     }
     function setLink(id,link){
@@ -393,8 +442,9 @@
     }
     function preserveLamps(model,cuts,undo=false){
       const data=fittings?.read();
-      if(!data?.lampAreas||!cuts.length)return;
-      V.ui.remapGroupedLamps(data.lampAreas,cuts,undo);
+      if(!data||!cuts.length||!data.lampAreas&&!data.lampCovers?.parts)return;
+      if(data.lampAreas)V.ui.remapGroupedLamps(data.lampAreas,cuts,undo);
+      V.ui.adaptiveLights.mapGroups(data.lampCovers,cuts,undo);
       fittings.check({...data,values:{front:el('front').value,scale:el('scale').value}},model);
       fittings.restore(data);
     }
@@ -414,9 +464,15 @@
     // The same assignments must feed the viewer, the build and any saved
     // project. A hand-bound or unusual source can still be built if the
     // geometric classifier cannot partition it.
-    function prepareMotion(){
+    function prepareMotion(building=false){
       try{groupParts()}
-      catch(e){return t('未能自动整理零件，请检查分件绑定。','Could not group parts. Check assignments. ') +V.i18n.text(e.message)}
+      catch(e){
+        if(e.linerLampConflict){
+          if(building)throw e;
+          return e.message;
+        }
+        return t('未能自动整理零件，请检查分件绑定。','Could not group parts. Check assignments. ') +V.i18n.text(e.message);
+      }
     }
     el('group-run').onclick=async()=>{
       if(working||closed||grouping||part.disabled)return;
@@ -445,7 +501,7 @@
       const g=groupByKey.get(group.value);
       if(!g||groupLink.disabled||!joints.some(([key])=>key===groupLink.value))return;
       for(const id of g.ids)if(kept(id))setLink(id,groupLink.value);
-      binding.value=bindings[part.value]||'';refreshLink();invalidate();refreshPaint();
+      binding.value=bindings[part.value]||'';refreshLink();scanDoorEdges();invalidate();refreshPaint();
     };
     move.onchange=()=>{
       const id=part.value,key=move.value,source=groupByKey.get(groupOf.get(id));
@@ -521,8 +577,9 @@
       else{
         const [suffix,level]=layer.split('/');
         const data=result.files['models/'+result.summary.id+suffix+'.zft'];
-        viewer?.load(V.model.parse(V.native.preview(data.buffer,{level:Number(level),turns:V.native3engine.previewTurns(result.summary)}).glb));
+        viewer?.load(V.ui.buildPreview(result,data.buffer,Number(level)),'native');
       }
+      edgeControl?.loaded(src);
       el('viewname').textContent=el('view').selectedOptions[0].text;
       part.disabled=!src;selectPart('',initialGroup);
     }
@@ -583,7 +640,7 @@
     fittings=V.ui.fittings?.(el('fittings'),{
       canvas:$('#car-preview'),
       viewer:()=>viewer,locked:()=>working||closed,change:()=>invalidate(),release:highlightGroup,
-      source:sourceState,activeAreas,front:()=>el('front').value,
+      source:sourceState,activeAreas,activeMap,edits:srcEdits,lensTint:()=>studio?.look?.lensTint?.(),front:()=>el('front').value,
       start(){
         doors?.clear();
         pick.value='';showPaint=false;
@@ -592,7 +649,7 @@
       },
       label:text=>{el('viewname').textContent=text}
     });
-    doors=V.ui.doorEditor?.({el,viewer,coordinates,locked:()=>working||closed,
+    doors=V.ui.doorEditor?.({el,viewer,coordinates,edgeControl,locked:()=>working||closed,
       source:sourceState,
       start(){
         pick.value='';showPaint=false;fittings?.clear();
@@ -607,7 +664,7 @@
       if(el('winding').value==='reverse')reversed.add(part.value);else reversed.delete(part.value);
       invalidate();
     };
-    binding.onchange=()=>{if(part.value){setLink(part.value,binding.value);if(grouping)refreshLink();invalidate();refreshPaint()}};
+    binding.onchange=()=>{if(part.value){setLink(part.value,binding.value);if(grouping)refreshLink();scanDoorEdges();invalidate();refreshPaint()}};
     function dirty(value){
       if(closed)return;
       session.independentDirty=value;
@@ -624,7 +681,7 @@
     form.oninput=e=>{
       if(studio&&e.target.closest('[data-os-input],#nv-cabin-tools,#nv-quick-tune'))return;
       if(e.target===el('audioSearch')||el('fittings').contains?.(e.target)||e.target===el('doorSide')||
-        el('door-tools').contains?.(e.target))return;
+        el('door-tools').contains?.(e.target)||el('door-edges').contains?.(e.target))return;
       if(installable&&e.target===el('name')){
         dirty(true);
         if(result)offerInstall();studio?.record();
@@ -648,11 +705,22 @@
       }
       const params=Object.fromEntries(fields.map(key=>[key,el(key).type==='number'?Number(el(key).value):el(key).value]));
       if(el('doorMode').value&&el('doorMode').value!=='auto')params.doorMode=el('doorMode').value;
-      if(grouping)params.grouping=grouping;
+      if(grouping)Object.assign(params,{grouping},edgeControl?.settings());
       if(el('vehicleClass').value!=='')params.vehicleClass=Number(el('vehicleClass').value);
       if(el('audioName').value)params.audioName=el('audioName').value;
       params.appearance=el('appearance').value||'neutral';
-      params.tires=el('tires').value;
+      if(params.appearance==='source'){
+        const choices=studio?.look?.cabinOverrides?.();
+        if(choices?.length)params.cabinOverrides=choices;
+      }
+      const tint=studio?.look?.lensTint?.();
+      if(tint)params.lensTint=tint;
+      const finish=studio?.look?.finish?.();
+      if(finish&&paintEnabled()&&paintIds.length)params.bodyFinish=finish;
+      // Legacy projects saved the original default as 'native'. Apply the
+      // guard on rebuild and let the user explicitly request the old fit.
+      params.tires=el('tires').value==='source'?'source':'native';
+      params.protectSpokes=el('tires').value==='native';
       params.paintMode=params.appearance==='palette'?'native':el('paintMode').value;
       const colors=activeMap(paintParts),flips=[...reversed].filter(kept);
       if(paintEnabled()&&Object.keys(colors).length)params.paintParts={...colors};
@@ -661,6 +729,7 @@
       params.rightMount=el('rightMount').value;
       params.handles={dside:coordinates('handleD'),pside:coordinates('handleP'),dside_r:coordinates('handleDR'),pside_r:coordinates('handlePR')};
       const fixtures=fittings?.read();
+      if(fixtures?.lampCovers?.parts)fixtures.lampCovers.parts=activeMap(fixtures.lampCovers.parts);
       if(fixtures?.lampAreas){
         fixtures.lampAreas=activeAreas(fixtures.lampAreas);
         if(!Object.keys(fixtures.lampAreas).length)delete fixtures.lampAreas;
@@ -671,7 +740,10 @@
         seats:{dside:coordinates('driver'),pside:coordinates('passenger'),dside_r:coordinates('rearD'),pside_r:coordinates('rearP')}};
     }
     el('appearance').onchange=()=>{el('colour-note').hidden=el('appearance').value!=='source';refreshPaint()};
-    el('tires').onchange=()=>{el('tyre-note').hidden=el('tires').value!=='native'};
+    el('tires').onchange=()=>{
+      el('tyre-note').hidden=el('tires').value==='source';
+      el('tyre-note').textContent=tyreNote(el('tires').value==='native');
+    };
     el('paintMode').onchange=refreshPaint;
     function restoreValues(values){
       el('audioSearch').value='';soundOptions(values.audioName??'');
@@ -685,7 +757,7 @@
     const setup=(draft=false)=>({...appearanceSettings(),format:'vishva-settings/1',source:digest,values:Object.fromEntries(ids.map(k=>[k,el(k).value])),bindings,splits,reverseFaces:[...reversed],paintParts:{...paintParts},
       ...(draft||stockSource?power?.draft():power?.read()),
       ...(stockSource?{stockPowerSource:{...stockSource}}:{}),
-      ...fittings?.read(),...(grouping?{grouping,beforeGrouping}:{}),
+      ...fittings?.read(),...(grouping?{grouping,beforeGrouping,...edgeControl?.save()}:{}),
       ...(installable?{displayName:el('name').value.trim()}:{})});
     function checkAlignment(g,params){
       if(g.front!==params.front||g.cabin!==params.cabin||g.rightHandDrive!==params.rightHandDrive)
@@ -709,9 +781,12 @@
         p={...p,downShiftCandidate:p.candidate84};
       if(!['auto','side','butterfly'].includes(p.values?.doorMode??'auto'))
         throw Error(t('请选择有效的车门开启方式。','Choose a valid front door style.'));
+      edgeControl?.check(p);
       if(!sounds.some(([id])=>id===(p.values?.audioName??'')))throw Error(t('请选择原车目录中的声浪。','Choose engine audio from the stock list.'));
       const nextStock=stockChoice(p.stockPowerSource,p.values?.audioName??'');
-      power?.check(p);studio?.look?.check(p.oasisLook);
+      power?.check(p);
+      // Initial archive and draft loads run before studio creation.
+      (studio?.look?.check??V.ui.oasisLook?.check)?.(p.oasisLook);
       const keys=p.splits??[];
       let next;
       if(p.grouping){
@@ -730,7 +805,7 @@
       fittings?.restore(p);
       power?.restore(p);
       stockSource=nextStock;
-      newModel(next,keys,p.bindings,new Set(p.reverseFaces),p.paintParts,p.grouping,p.beforeGrouping,new Set(hidden));
+      newModel(next,keys,p.bindings,new Set(p.reverseFaces),p.paintParts,p.grouping,p.beforeGrouping,new Set(hidden),p);
       if(p.grouping&&p.values?.doorMode===undefined)
         toast(t('已保留旧分组。如需识别门顶组件，请撤销分组后重新归类。','Old groups retained. Undo and regroup to detect roof inserts.'));
     }
@@ -749,7 +824,8 @@
         const keys=p.splits??[];
         if(p.format!=='vishva-settings/1'||p.source!==digest||!Array.isArray(keys)||new Set(keys).size!==keys.length||
           !fields.every(k=>typeof p.values?.[k]==='string')||
-          !['tires','paintMode'].every(k=>[undefined,'native','source'].includes(p.values[k])))throw Error(t('设置与当前模型不匹配。','Settings do not match this model.'));
+          ![undefined,'native','source','game'].includes(p.values.tires)||
+          ![undefined,'native','source'].includes(p.values.paintMode))throw Error(t('设置与当前模型不匹配。','Settings do not match this model.'));
         restoreModel(p);
         if(installable)el('name').value=typeof p.displayName==='string'?p.displayName:'';
         restoreValues(p.values);cabin();dirty(false);studio?.restored();
@@ -783,10 +859,24 @@
     }
     function finishReport(s){
       const rows=[],applied=s.appearance?.paint;
+      const edges=edgeControl?.report(s);
+      if(edges)rows.push(edges.title,...edges.labels);
+      if(s.appearance?.bodyFinish)rows.push(t('新增车辆主漆质感','Add-on paint finish')+' · '+V.ui.paintFinishName(s.appearance.bodyFinish));
+      for(const side of ['front','rear']){
+        const lenses=s.lamps?.sourceLenses?.filter(l=>l.side===side&&l.color);
+        if(!lenses?.length)continue;
+        const label=side==='front'?t('前灯罩','Front lenses'):t('后灯罩','Rear lenses');
+        const tones=new Set(lenses.map(l=>l.color.toUpperCase()+' · '+Math.round(l.alpha*100)+'%'));
+        rows.push(label+' · '+[...tones].join(' / '));
+      }
+      const textures=s.appearance?.textures;
+      if(textures?.auxTotal)rows.push(t('车标辅助贴图','Emblem detail maps')+' · '+textures.auxDecoded+' / '+textures.auxTotal);
+      if(textures?.resized)rows.push(t('已缩小贴图','Resized textures')+' × '+textures.resized);
       if(s.tires){
         const wheels=s.tires.mode==='native'?t('游戏轮胎 + 模型轮毂','Game tyres + model rims'):t('模型整轮','Complete model wheels');
         const fallback=s.tires.requested==='native'&&s.tires.mode==='source';
-        rows.push(wheels+(fallback?t('（已回退）',' (fallback)'):s.tires.mode==='native'?' · '+tyreNote():''));
+        if(s.tires.protection)rows.push(t('已保留模型整轮，保护轮辐开孔。未添加游戏胎壁、胎面和胎体。','Kept all four model wheels to preserve spoke openings. No game sidewalls, treads or tyre bodies were added.'));
+        else rows.push(wheels+(fallback?t('（已回退）',' (fallback)'):s.tires.mode==='native'?' · '+tyreNote():''));
       }
       if(applied?.mode==='native')rows.push(t('游戏主漆','Game paint')+' · '+applied.ids.length+t(' 个分件',' parts')+' · '+applied.triangles+t(' 个三角面',' triangles'));
       else if(applied?.mode==='source')rows.push(t('全部保留原色图集','Use the source atlas throughout'));
@@ -813,6 +903,14 @@
     }
     function wheelReport(s){
       const keys=['lf','rf','lr','rr'],exposure=s.layers.hi?.rimExposure?.[0];
+      if(s.tires?.protection&&exposure){
+        const coverage=row=>Math.round(100*(row.exposed+row.open)/row.samples)+'%';
+        const rows=keys.map(k=>'<tr>'+[jointNames.get('wheel_'+k),coverage(s.tires.protection[k]),coverage(exposure[k])]
+          .map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>');
+        return '<details id="nv-rim-report"><summary>'+t('轮辐开孔检查 · 模型整轮','Spoke check · complete model wheels')+'</summary>'+
+          '<table><thead><tr>'+[t('轮位','Wheel'),t('源模型','Source'),t('近景成品','Near build')].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+          '<p>'+t('从侧面检查轮心盖和轮缘之间的区域，统计露出制动件或留空的面积占比。','Side-view area between cap and lip where the brakes or the space behind the spokes are visible.')+'</p></details>';
+      }
       if(!exposure||s.tires?.mode!=='native'||!keys.every(k=>s.tires.corners[k]?.fit))return '';
       const heads=[t('轮位','Wheel'),t('轮辋半径','Rim radius'),t('胎宽','Width'),t('轮缘余量','Lip gap'),t('轮缘采样','Lip samples')];
       const mm=x=>(x*1000).toFixed(1);
@@ -964,8 +1062,10 @@
     form.onsubmit=async e=>{
       e.preventDefault();
       if(working||closed)return;
+      if(studio?.handleSubmit?.())return;
       studio?.go('finish');
       const add=auto?.checked;
+      let ownsBuildLock=true;
       invalidate(false);lock(true);
       try{
         let groupingIssue;
@@ -973,24 +1073,58 @@
           report.textContent=t('正在整理车门和方向盘…','Grouping doors and steering wheel…');
           await new Promise(resolve=>setTimeout(resolve,20));
           if(closed)return;
-          groupingIssue=prepareMotion();
+          groupingIssue=prepareMotion(true);
         }
         const spec=settings();
         const prepared=await studio?.look?.prepare?.(source);
         if(closed)throw Error('Cancelled');
-        result=await V.native3engine.build({bytes:new Uint8Array(prepared||source),splits,edits:srcEdits()},spec,async label=>{
+        // Lens colour goes to the cover shader through spec.lensTint.
+        // Keep the source lamp's colour intact for emitter detection.
+        const input={bytes:new Uint8Array(prepared||source),splits,edits:srcEdits(false)};
+        // Freeze editor selections once. Every confirmed comparison uses the
+        // same prepared GLB and the regular compiler with a fresh vehicle ID.
+        const labTemplate=studio&&spec.appearance==='source'&&V.native3engine.cabinLab?
+          structuredClone({spec,splits,edits:input.edits}):null;
+        const candidate=await V.native3engine.build(input,spec,async label=>{
           if(closed)throw Error('Cancelled');
           report.textContent=t(label,'Building and verifying…');await new Promise(r=>setTimeout(r,20));
         });
         if(closed)return;
+        // Choices exist only after the offline engine has measured the surface
+        // regions. Keep this draft private until it is accepted, before
+        // announcing a finished vehicle or enabling export and installation.
+        if(studio?.reviewMaterials&&!add){
+          const decision=studio.reviewMaterials(candidate);
+          if(decision){
+            ownsBuildLock=false;lock(false);
+            const accepted=await decision;
+            if(closed||!accepted)return;
+            ownsBuildLock=true;lock(true);
+          }
+        }
+        result=candidate;
         const s=result.summary,warnings=displayWarnings(installable?s.warnings.filter(row=>!row.startsWith('当前生成模型用于离线回读')):s.warnings);
+        const pointOnly=V.ui.fittings?.pointOnly?.(s.lamps);
+        if(pointOnly?.length)warnings.unshift(t('未能拟合灯面，仅生成灯点，请圈选发光面','Surface fit incomplete. Only points generated. Draw the missing surfaces')+' · '+pointOnly.join(t('、',', ')));
+        const lighting=V.ui.adaptiveLights;
+        const cluster=s.lamps && lighting.clusterNote(s.lamps),bar=s.lamps && lighting.barNote(s.lamps);
+        if(cluster)warnings.unshift(cluster);
+        if(bar)warnings.unshift(bar);
+        const pending=V.ui.fittings?.unplaced?.(s.lamps,true);
+        if(pending?.length)warnings.unshift(t('已识别灯组，以下功能未分配','Assembly found. Unassigned functions')+' · '+
+          pending.join(t('、',', '))+t('。请按功能圈选灯面。','. Draw an area for each function.'));
+        const skipped=V.ui.fittings?.unplaced?.(s.lamps,false);
+        if(skipped?.length)warnings.unshift(t('未自动布点，已跳过','Skipped unplaced lights')+' · '+skipped.join(t('、',', '))+t('。如有这些灯，请在「核对全部灯光」中手动定位。','. Use Review lights to position any that are present.'));
         if(groupingIssue)warnings.unshift(groupingIssue);
         const layers=Object.values(s.layers).flatMap(tier=>tier.surfaces);
         const paths=Object.values(s.layers).flatMap(tier=>tier.outletPaths??[]);
         const areas=Object.values(s.lamps?.areas??{});
+        const lenses=s.lamps?.coverReport && lighting.lensCounts(s.lamps);
+        const cells=lenses && lighting.fittedCells(s.lamps);
+        const tubes=Object.values(s.lamps?.ribbon??{}).filter(r=>r.emitter==='tube');
         const primary=s.layers.base.physics.primaryHull;
         const wheels=layers.filter(layer=>layer.wheelGroups===4).length;
-        const wheelCheck=s.tires?.mode==='native'?
+        const wheelCheck=s.tires?.protection?[t('轮辐开孔保护','Spoke protection'),t('模型整轮','Complete model wheels')]:s.tires?.mode==='native'?
           [t('保留 GLB 轮毂','GLB rims retained'),['lf','rf','lr','rr'].filter(k=>s.tires.corners?.[k]?.retainedTriangles>0).length+' / 4']:
           [t('胎面朝外','Outward treads'),Object.values(s.wheelDirections).filter(v=>v==='outward').length+' / 4'];
         const levels=[['/0',t('远景','Far')],['_mid/0',t('中景 1','Middle 1')],['_mid/1',t('中景 2','Middle 2')],['_hi/0',t('近景','Near')]];
@@ -1002,6 +1136,27 @@
            ...(s.outlets?[[t('排气口','Outlets'),s.outlets.items.length],
              ...(paths.length?[[t('排气路径畅通','Clear exhaust paths'),paths.filter(p=>!p.blocked).length+' / '+paths.length]]:[]),
              ...(areas.length?[[t('灯面填充面积','Filled light area'),(areas.reduce((n,a)=>n+a.areaMm2,0)/100).toFixed(1)+' cm²']]:[]),
+             ...(lenses?[
+               [t('模型灯罩 / 补罩','Model / added lenses'),lenses.original+' / '+lenses.added],
+               ...(lenses.reference?[[t('其中定位参考罩','Reference only'),lenses.reference]]:[]),
+               ...(cells?[[t('拟合灯室','Fitted cells'),cells]]:[]),
+               [t('混合分件拆分','Split lens parts'),s.lamps.coverReport.parts.filter(p=>p.split).length],
+               [t('实际远近光','Beam surfaces'),s.lamps.sharedHigh?t('共用','Shared'):
+                 Object.keys(s.lamps.points).some(k=>k.startsWith('headlight_')&&s.lamps.points[k].length)?t('分开','Separate'):t('无','None')]
+             ]:[]),
+             ...(s.lamps?.points?[
+               ...(s.lamps.match?[[t('原车灯组匹配','Stock lamp matching'),spec.lampMatch?.mode==='off'?t('关闭','Off'):V.ui.lampMatch.summary(s.lamps.match,s.lamps)]]:[]),
+               [t('日行灯点 · 左 / 右','DRL points · L / R'),(s.lamps.points.drlight_lf?.length??0)+' / '+(s.lamps.points.drlight_rf?.length??0)],
+               [t('日行灯材质 · 左 / 右','DRL material · L / R'),V.ui.adaptiveLights.drlMaterials(s.lamps)],
+               ...(tubes.length?[
+                 [t('灯腔 / 闭合路径','Tubes / closed paths'),tubes.length+' / '+tubes.reduce((n,r)=>n+r.paths.length,0)],
+                 [t('灯腔侧壁 / 新增罩面','Wall / added lens faces'),tubes.reduce((n,r)=>n+r.wallFaces,0)+' / '+tubes.reduce((n,r)=>n+r.coverFaces,0)]
+               ]:[]),
+               ...(s.lamps.centreStop?[[t('高位刹车灯','Centre stop lamp'),t('仅制动时点亮','Brake only')+(s.lamps.centreStop.obstruction>10?t(' · 后方遮挡 ',' · Rear obstruction ')+Math.round(s.lamps.centreStop.obstruction)+'%':'')]]:[]),
+               [t('实际制动灯','Brake control'),s.lamps.sharedBrake?t('整条增亮','Shared with tail'):
+                 ['l','r'].some(side=>s.lamps.points['brakelight_'+side]?.length)?t('分开点亮','Separate'):t('无','None')],
+               [t('左右投射角','Beam angles'),V.ui.adaptiveLights.independent(s.lamps.beamAim)?t('左右独立','Per side'):t('左右联动','Linked')]
+             ]:[]),
              [t('灯光功能 / 灯点','Controls / points'),s.layers.base.lights.controls+' / '+s.layers.base.lights.points],
              [t('游戏车牌','Game plates'),Object.values(s.plates).filter(p=>p.mode==='game').length]]:[]),
            ...(spec.powertrain?[[t('峰值功率','Peak power'),spec.powertrain.powerKw+' kW'],[t('最高转速','Maximum rpm'),spec.powertrain.maxRpm+' rpm'],
@@ -1016,17 +1171,29 @@
            ...(spec.downShiftCandidate!==undefined?[[t('降挡候选值（实验）','Downshift candidate (experimental)'),Number(spec.downShiftCandidate)]]:[]),
            wheelCheck,[t('自动修复分件','Auto-corrected parts'),s.repairedWheels.length],
            [t('补面轮位','Wheels with restored faces'),new Set(s.wheelCovers.map(p=>p.link)).size+' / 4'],[t('右轮补偿','Right wheel correction'),s.rightMount==='game'?t('已启用','On'):t('未启用','Off')],
-           [t('主漆源色','Source paint'),esc(s.appearance?.primary||'—')],[t('底色贴图','Colour textures'),s.appearance?.images??'—']]
+           [t('主漆源色','Source paint'),esc(s.appearance?.primary||'—')],[t('底色贴图','Colour textures'),s.appearance?.textures?
+             s.appearance.textures.baseDecoded+' / '+s.appearance.textures.baseTotal:s.appearance?.images??'—']]
           .map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')+'</div>'+finishReport(s)+'<details open><summary>'+t('待检查项目','Review')+' · '+warnings.length+'</summary><ul>'+
           warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(doors?.report(s)??'')+seatReport(s)+wheelReport(s)+damageReport(s)+windowReport(s)+motionReport(s);
         el('export').hidden=false;el('shared').hidden=false;studio?.ready(result,warnings);
+        if(labTemplate&&el('lab')&&V.native3engine.cabinLab.available(s)){
+          const base=result;
+          V.ui.cabinTestReady({host:el('lab'),base,lock,installable,warning:motionWarning(s),
+            stopped:()=>closed||result!==base,
+            rebuild:(id,update,cabinProbe)=>{
+              const {spec,splits,edits}=structuredClone(labTemplate);
+              // LAB comparisons intentionally use their historical routing.
+              delete spec.cabinOverrides;
+              return V.native3engine.build({bytes:input.bytes,splits,edits},{...spec,id,cabinProbe},update);
+            }});
+        }
         if(add&&!motionWarning(s))await install(result);
         else if(installable){
           offerInstall();
           if(add)el('delivery').scrollIntoView?.({block:'nearest'});
         }
       }catch(err){report.textContent=V.i18n.text(err.message);result=null;console.warn(err.message)}
-      finally{lock(false)}
+      finally{if(ownsBuildLock)lock(false)}
     };
     el('registration').hidden=!V.desktop?.available||!V.native3engine.previewRegistration;
     el('link').onclick=async()=>{
@@ -1086,6 +1253,7 @@
       if(installable)el('name').value=p.displayName??'';
       restoreValues(p.values);cabin();
     }
+    const freshImport=!draft&&!session.project&&!session.garage;
     let initialLook=draft?.oasisLook;
     if(session.project){
       try{applyRecipe(session.project);initialLook=session.project.oasisLook;dirty(false)}
@@ -1097,7 +1265,7 @@
       if(installable)el('name').value=session.garage.displayName||'';
       delete session.garage;
     }
-    studio=V.ui.oasisStudio?.({initialLook,original,el,host,viewer,groupLabels,doors,power,mark,anchors,coordinates,setup,applyRecipe,dirty,prepareMotion,
+    studio=V.ui.oasisStudio?.({initialLook,freshImport,defaultId,original,el,host,viewer,groupLabels,doors,power,mark,anchors,coordinates,setup,applyRecipe,dirty,prepareMotion,
       getStock:()=>stockSource,applyStock,activeSound,canKeepSound,
       file,source,title,selectPart,form,installable,lock,locked:()=>closed||working,release:highlightGroup,
       change:()=>invalidate(),changeRemoval,get:()=>({model:visible,allParts:model.parts,removed,grouping,groupOf,groupByKey,bindings,result,paintIds,paintPrimary,paintParts,showPaint}),
@@ -1107,7 +1275,7 @@
         for(const id of ids)if(value==='')delete paintParts[id];else paintParts[id]=value==='yes';
         invalidate();refreshPaint();
       },
-      sourceState,
+      sourceState,edgeControl,
       clear(){
         doors?.clear();fittings?.clear();showPaint=false;pick.value='';paintSelection();
         if(el('view').value!=='source'){el('view').value='source';show()}

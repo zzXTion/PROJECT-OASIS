@@ -101,9 +101,7 @@ namespace Workshop {
                     Require(IsClass(name),Changed);
                     classes++;
                 }
-                Require(names.Contains(ParkedProvider)==names.Contains(CombinedProvider)&&
-                    !(names.Contains(SingleProvider)&&names.Contains(CombinedProvider))&&
-                    (lists>0||!names.Contains(SingleProvider)&&!names.Contains(CombinedProvider)),Changed);
+                Require(lists>0||!names.Contains(SingleProvider),Changed);
                 Require(required.Count==0&&tables.Contains("vehiclecontent.zmt")&&classes>=1&&classes<=cars.Length&&images==2*lists&&
                     files.Single(f=>f.Path==handling).After==files.Single(f=>f.Path==Stream+"vehiclehandling.zmt").After,Changed);
             }
@@ -165,6 +163,82 @@ namespace Workshop {
                 if(g.Files.Length==0)return;
                 string expected=GarageStream.IsDirect(root)?HandlingPath(root,new GarageStream(root)):Handling;
                 Require(g.All.Any(f=>f.Path==expected),LayoutError);
+            }
+            // An enabled independent group owns BOTH indexes, even when the
+            // regular garage is empty. Never let a session writer flatten it.
+            // Older menu installers sometimes left either file at its recorded
+            // base value. Only that exact, reproducible state is recoverable.
+            internal static bool EnsureSessionMenus(string root,string basis){
+                Require(!GarageStream.IsDirect(root),DirectMenuError);
+                string dir=Store(root);
+                Action idle=()=>{
+                    Require(!File.Exists(Place(root,SwitchJournal))&&!File.Exists(Place(dir,"pending")),Changed);
+                };
+                idle();
+                Require(!File.Exists(dir),Changed);
+                if(!Directory.Exists(dir))return false;
+                string receipt=Token(dir);
+                var g=Read(dir,receipt);
+                if(!Enabled(root)||g.Selected.Length==0)return false;
+                CheckLayout(root,g);
+                var indexes=g.Files.Where(f=>f.Path==Menu||f.Path==Session).ToArray();
+                string rows=basis+String.Concat(g.Selected.Select(c=>c.Id+"\t"+c.Key+"\t"+c.DisplayName+"\n"));
+                Require(indexes.Length==2&&Utf8.GetByteCount(rows)<=192*1024,Changed);
+                string before=GarageFile.Hash(Utf8.GetBytes(basis)),after=GarageFile.Hash(Utf8.GetBytes(rows));
+                var missing=new List<Entry>();
+                foreach(var f in indexes){
+                    Require(f.Before==before&&f.After==after,Rebuild);
+                    string current=Hash(Place(root,f.Path));
+                    if(current==before)missing.Add(f);
+                    else Require(current==after,Changed);
+                }
+                if(missing.Count==0)return true;
+
+                // Check every source, including the filtered roster and its
+                // immutable base. A damaged model must never be republished.
+                Action recheck=()=>{
+                    idle();
+                    Require(!GarageBusy(root),Vice.Close);
+                    Require(Token(dir)==receipt&&Enabled(root)&&Hash(Place(dir,"group.json"))==receipt,Changed);
+                };
+                recheck();
+                Sources(dir,g);
+                foreach(var f in g.Files)if(f.Path!=Menu&&f.Path!=Session)
+                    Require(Hash(Place(root,f.Path))==f.After,Changed);
+                // Prepare replacements away from the live menu. If interrupted
+                // between renames, the next call can finish the other index.
+                var staged=new Dictionary<Entry,string>();
+                var backups=new Dictionary<Entry,string>();
+                try{
+                    foreach(var f in missing){
+                        string temp=Place(dir,Guid.NewGuid().ToString("N")+".tmp");
+                        staged.Add(f,temp);
+                        Copy(Source(dir,f,true),temp,after);
+                    }
+                    foreach(var f in indexes)
+                        Require(Hash(Place(root,f.Path))==(missing.Contains(f)?before:after),Changed);
+                    foreach(var f in missing){
+                        string path=Place(root,f.Path),backup=staged[f]+".bak";
+                        recheck();
+                        Require(Hash(path)==before&&Hash(staged[f])==after&&Hash(backup)==null,Changed);
+                        File.Replace(staged[f],path,backup);
+                        backups.Add(f,backup);
+                        Require(Hash(backup)==before&&Hash(path)==after,Changed);
+                    }
+                    recheck();
+                    CheckInventory(root,g,true);
+                }catch{
+                    foreach(var pair in backups){
+                        string path=Place(root,pair.Key.Path);
+                        recheck();
+                        if(Hash(path)==after&&Hash(pair.Value)==before)File.Replace(pair.Value,path,null);
+                    }
+                    throw;
+                }finally{
+                    foreach(string temp in staged.Values)if(Hash(temp)==after)File.Delete(temp);
+                }
+                foreach(string backup in backups.Values)if(Hash(backup)==before)File.Delete(backup);
+                return true;
             }
             internal static string VerifiedMenus(string root,string basis){
                 Require(!File.Exists(Place(root,SwitchJournal))&&!File.Exists(Place(Store(root),"pending")),DirectMenuError);
@@ -257,7 +331,7 @@ namespace Workshop {
                     Require(current==(on?f.Before:f.After),Changed);
                     Require(!GarageBusy(root,false),Vice.Close);
                     if(wanted==null){
-                        Require((!on&&f.Before==null&&current==f.After||on&&f.Path==ParkedProvider&&current==GarageRomaTextures.RomaDigest)&&
+                        Require(!on&&f.Before==null&&current==f.After&&
                             Hash(path)==current,Changed);
                         File.Delete(path);
                     }else{
@@ -330,6 +404,10 @@ namespace Workshop {
                 if(change){
                     CheckRoot(home,root);
                     Require(g!=null&&(action=="garage.independentEnable"||action=="garage.independentDisable"),Changed);
+                    if(!IsDirectRoot(home,root)&&Enabled(root)){
+                        Recover(root,g);
+                        EnsureSessionMenus(root,MenuContents(home,root));
+                    }
                     if(action=="garage.independentEnable"&&IsDirectRoot(home,root)&&
                         g.Files.Any(f=>f.Path.StartsWith(Textures,StringComparison.Ordinal)))CheckBadgeTarget(home,root,true);
                     Set(root,g,action=="garage.independentEnable");
@@ -361,18 +439,6 @@ namespace Workshop {
                 }
             }
             internal static void Bind(){
-                // Logical inventory checks still see each old owner's inputs
-                // after verifying the published joint file against this group.
-                Joint.CatalogueBase=(root,file)=>{
-                    var name=Path.GetFileName(file);
-                    if((name!="vehiclecontent.zmt"&&name!=GarageRomaTextures.RomaPlugin&&!IsClass(name))||!Enabled(root))return file;
-                    var f=Load(root).Files.FirstOrDefault(x=>x.Before!=null&&Same.Equals(file,Place(root,x.Path)));
-                    if(f==null)return file;
-                    var original=Source(Store(root),f,false);
-                    Require(Hash(file)==f.After&&Hash(original)==f.Before,Changed);
-                    return original;
-                };
-                Joint.IndependentCombined=root=>Enabled(root)&&Load(root).Files.Any(f=>f.Path==CombinedProvider);
                 GarageBadges.Additional=(root,path)=>{
                     if(!Enabled(root))return false;
                     var f=Load(root).Files.FirstOrDefault(x=>x.Path==Textures+Path.GetFileName(path));
@@ -383,6 +449,7 @@ namespace Workshop {
             // Reattach the independent set after that writer validates its
             // own sources and rebuilds both menus, before the launcher opens.
             internal static object Around(string root,bool launching,Func<object> run){
+                if(!String.IsNullOrEmpty(root))Originals.RequireStandalone(root);
                 if(!String.IsNullOrEmpty(root))RecoverSwitch(root);
                 var g=Load(root);
                 if(g==null)return run();
@@ -394,6 +461,7 @@ namespace Workshop {
                     CheckLayout(root,g);
                     return run();
                 }
+                Joint.CheckSessionMenus(root);
                 Set(root,g,false);
                 bool attached=false;
                 Action<string> attach=r=>{

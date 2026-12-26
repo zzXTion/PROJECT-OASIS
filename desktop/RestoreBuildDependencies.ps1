@@ -2,11 +2,10 @@
 param([Parameter(Mandatory)][string]$Archive)
 
 $ErrorActionPreference = 'Stop'
-$archiveHash = '0182186D8A4BB32F61E99C2F864D1FB70A4653BDC68B4DDEA25B2464C4F64A51'
+$legacyHash = '0182186D8A4BB32F61E99C2F864D1FB70A4653BDC68B4DDEA25B2464C4F64A51'
+$releaseHashes = @('AD0AE2908B0B5168543A9B4CF18FDB992EA67336BDF7B2A8CFE745B57996DFF7')
 $plugins = @{
     'VI.Hook.dll'     = @('ViceHook.dll',          'C9AE4E5CED8BFEDEE8FC0D67368F4AFB9C897617D7A53EB7AA0C94E45FBCF7EA')
-    'VI.Menu.asi'     = @('ViceMenu.asi',          'B3EF234E4B024E6AE2AEAADB1112C099C4C126DA7BF40C2C82DDD3CEBE91237D')
-    'VI.Combined.asi' = @('workshop-combined.asi', '185C9CF1BC717BDD03FBEADF9F8C87CF07EF32C420208F458F3EBB4BA2F7B15D')
     'VI.Badges.asi'   = @('workshop-badges.asi',   'FA9093D721291FA73FC0A3A545FBAC57920AAEF91B0DE99B286295B5E1015F7D')
 }
 
@@ -16,8 +15,11 @@ $zip = $pe = $null
 $exe = [IO.MemoryStream]::new()
 $payloads = @{}
 try {
-    if ((Get-FileHash -InputStream $file -Algorithm SHA256).Hash -ne $archiveHash) {
-        throw 'Expected the original PROJECT-OASIS-0.16.8-Windows-x64.zip. SHA-256 mismatch.'
+    $digest = (Get-FileHash -InputStream $file -Algorithm SHA256).Hash
+    if ($digest -in $releaseHashes) {
+        $plugins['VI.Menu.asi'] = @('ViceMenu.asi', 'E73C19CC96D9116A2673D99301C86DEE5EB795F7B268CA1FCBF5A2DC3306350F')
+    } elseif ($digest -ne $legacyHash) {
+        throw 'Expected the original 1.1.0 or legacy 0.16.8 Windows ZIP. SHA-256 mismatch.'
     }
     $file.Position = 0
     $zip = [IO.Compression.ZipArchive]::new($file, [IO.Compression.ZipArchiveMode]::Read)

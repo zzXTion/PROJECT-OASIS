@@ -89,12 +89,13 @@ namespace Workshop {
             if(addD3D)foreach(var file in HostParts.D3D)
                 if(Setup.Valid(Join(source,file.Key),file.Value))yield return file.Key;
         }
-        static bool HostMenuReady(string root) {
+        static bool HostMenuReady(string root,bool allowPrior=false) {
             var dir=Join(root,"mods");
             try {
                 return !Has(root,Vice.Hook) && !Has(root,Vice.Menu) && !Has(dir,"ViceHook.ini") &&
                     !Has(Join(dir,".disabled"),Vice.Hook) && !Has(Join(dir,".disabled"),Vice.Menu) &&
-                    Setup.Valid(Join(dir,Vice.Menu),Setup.MenuHash) &&
+                    (Setup.Valid(Join(dir,Vice.Menu),Setup.MenuHash) ||
+                        (allowPrior && Setup.Valid(Join(dir,Vice.Menu),Setup.PriorWorkshopMenu))) &&
                     Setup.Valid(Join(dir,Vice.Hook),Setup.HookHash) &&
                     Vice.Read(Join(dir,Vice.SettingsFile),65536,true).Length>0 &&
                     !Directory.EnumerateFileSystemEntries(dir,"Vice*.disabled").Any();

@@ -195,7 +195,9 @@ async function auditLayoutFile(file,id,bones){
   const layout=inspectLayout(await readTablesFile(file),id);
   return {...checkLayout(layout,bones),globalTablesChecked:true};
 }
-// Shared interior positions for browser builds without a local archive.
+// Only conventional interior positions are included. Numeric descriptors
+// are independently compared against the five locally installed dictionaries
+// by rig.test.cjs. This path requires no archive on a browser-only machine.
 const shared={
   '8b20ea40':[6,14,[0xa6ac8804,0x54cb3e1e,0x0b8f325d],[0x38e8aa19,0x67896717,0xbe03ee75]],
   'd9d664fe':[2,6,[0x639d9bf4,0xc2d76e96,0xd4673335],[0xc980b528,0x9c2399b4,0x472aae2c]],

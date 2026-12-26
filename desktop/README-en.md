@@ -1,10 +1,60 @@
-# PROJECT OASIS 1.0.3 for Windows x64
+# PROJECT OASIS 1.1.0 for Windows x64
+
+[Illustrated guide](https://zzxtion.github.io/PROJECT-OASIS/guide/) · [Web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) · [Windows download](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) · [Release notes](https://github.com/zzXTion/PROJECT-OASIS/releases/latest) · [中文](README.md)
+
+## Getting started on Windows
+
+Extract the entire ZIP to a writable folder and keep all files beside `PROJECT OASIS.exe`. You need .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The executable is unsigned. Compare the ZIP with [SHA256SUMS.txt](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/SHA256SUMS.txt). The executable hash is in `00-START-HERE.txt`.
+
+**Updating from 1.0.3?** Save your work and return to Home. Choose **Release notes → Check now → Update now**. OASIS checks the signed manifest and package checksum, then restarts. For a manual install, extract the new ZIP to a separate folder. The browser editor supports offline creation and export. Garage installation requires the Windows app.
+
+Updating the app leaves garage vehicles unchanged. Make a copy of an older project before regrouping parts. The project can retain manual assignments. Import the original GLB for a fresh automatic pass. To update an installed car, close the game and launcher, rebuild and add it to the garage under the original ID. Keep using 1.1.0 or later to manage garages with the new daytime running lights.
+
+## Make your first car
+
+1. Try the Tushek AEON E on the home screen. Drag to turn it, open its doors, change the paint or choose **Edit sample**. To work on your own vehicle, import a four-wheel GLB with embedded textures.
+2. For a new add-on, keep the suggested vehicle ID or enter a custom ID. The F4 menu name is optional. A new ID keeps both garage entries. Choose **Start editing**.
+3. Check the front, dimensions, cabin and driving side. Choose **Confirm & inspect parts**. Check all four wheels, then open the doors individually. Use **First person** in **Cabin** to check headroom and the view from the driver’s seat. Compare the estimates for Jason and Lucia, then check posture in game.
+4. Choose **Build & check → Start build**. Review the model and any suggested cabin finishes before delivery. Inspect the three detail levels and save your editable project as an `.oasis` file.
+5. Choose **Add new** for an independent car. The experimental **Replace** option keeps the stock target’s identity, handling and light controls. Installation needs a separate confirmation.
+6. Back up saves and mods, close the game and launcher, then check the selected profile before adding a build to the garage. For an add-on, check **Enabled** in **My Garage**. Launch the game, open **Add-on vehicles** in F4 or **Installed Add-ons** in VISE Menu and check the car. For a replacement, spawn the original vehicle. Avoid mod shops with independent add-ons due to a known crash.
+
+## Check doors, glass and GLB splitting
+
+Grouping uses panel seams, glass and the location of surfaces. Painted seams, joined panels or several components sharing one material can produce missing or incorrect groups. Check the highlighted area before moving or deleting a part.
+
+- **A liner stays behind.** In **Doors**, choose **Pick liner or trim with door open**. Select the part that stayed behind. If the highlight covers only the right area, assign it to that door. Close and reopen the door to confirm. On four-door cars, check the two rear doors separately. Preview edge fills individually before applying them. Fills are off by default.
+- **The whole side lights up when you select trim.** Save a copy. In **Parts**, open **Can I split this selection? → Check selected mesh**. You can separate disconnected pieces. Undoing grouping restores earlier assignments and can discard later edits. If the surface is still connected, separate it in a modelling tool and reimport the GLB.
+- **A rear light strip looks like glass.** Check the glass and rear strip highlights in Parts. One texture may cover several different surfaces. Confirm the light area under Lights before reassigning a full part.
+
+## Test lights and tint lenses
+
+In **Lights → Test lights**, choose **All off**. Keep the same view and try daytime lights, low and high beams, tail lights, braking, reverse and indicators. Try transparent covers or hide the body to see the light positions. A point marker only indicates a position. Use the projection wall to check aim and verify road lighting, brightness and switching in game.
+
+- **Stock references.** Add-ons can match lamps against 147 stock vehicles. The workshop compares covers, layouts and individual cells. Scores describe shape similarity. Multiple emitters can share a road beam. A light may stay unplaced if there is no reliable position.
+- **Shared or missing areas.** The model may lack a separate daytime strip. High and low beams may share a lens. Select the relevant function, then use **Draw area** to mark the correct surface or edit individual light sources. Saved edits can override automatic results. Reset only the group you intend to change.
+- **Braking.** Full-strip mode brightens the tail lamps and can activate a detected centre stop lamp. Use separate control for a dedicated brake area. Test both pressing and releasing the brake.
+- **Lens colour.** Tint front and rear covers separately. Both sides at the selected end change together. Emitted light retains its colour. Use **Check detection** if no tintable source cover is available. Automatically added covers cannot be tinted.
+- **Paint.** For a different body colour, check **Paint → Source atlas** and **Game paint + source details**. Only assigned paint areas change. Printed graphics may retain their original colours.
+- **Exhaust.** Detection follows the pipe walls to estimate outlet position and direction. Check height and width from the rear, rotate to the side to check depth, then rebuild to check the path again.
+
+## Adjust wheels and check damage
+
+Set the front and rear wheel gaps in millimetres. Auto tyre selection can keep all four model wheels when separate tyres would block open spokes or visible brakes. Compare the original wheels with the near-detail build. Check brake discs and calipers when steering. Replacement wheels also depend on the target rear axle.
+
+Try **Standard** for everyday driving or **Contour** for a closer fit on complex shapes. Start with a gentle low-speed impact in game. Check panel deformation and glass, then turn the wheels and open each door to check for clipping.
+
+## Review cabin finishes
+
+For add-ons, choose **Paint → Source atlas**. OASIS considers material data, local textures and where each surface sits. It can match stock leather, carbon weave, plastic, metal and fabric while preserving stitching, badges and display artwork where possible.
+
+In **Build & check**, keep the recommendations or open **Adjust cabin finishes**. Pick a region. Use the original texture for unique artwork, a compatible stock palette for a stock finish or a solid colour for a custom tint. Apply changes, rebuild and save. Missing textures, overlapping texture coordinates and mixed surfaces can still give unexpected results. Display artwork is static. Check dark trim, reflections and brightness in game.
 
 ## Choose handling for an independent car
 
 In **Power → Use stock car**, search 170 four-wheel land vehicles by name, ID or class. Preview a car, then choose **Apply settings** to inherit its base drivetrain, mass, suspension and handling. Your ID, model and wheel positions stay intact. Matching audio is on by default. Clear **Use stock sound** to keep a compatible sound from your manual setup.
 
-The game uses the original torque curve and gear ratios. The bench estimates speed, rpm and power. Choose **Manual** to restore your own settings. Projects retain both choices. Use 1.0.3 or later to manage garages containing stock setups. Replacements keep the target vehicle’s handling.
+The game uses the original torque curve and gear ratios. The bench estimates speed, rpm and power. Choose **Manual** to restore your own settings. Projects retain both choices. Replacements keep the target vehicle’s handling.
 
 ## Try a launch in Manual mode
 
@@ -33,91 +83,11 @@ The clip follows simulated rpm. Listen in game for the full dynamic mix. On the 
 
 To apply the sound in game, close the game and launcher. Rebuild with the same vehicle ID and install via **Add new**. OASIS uses your local 1.0.2.1 game data to link the active add-on to its selected sound through VISE. It leaves the original archive intact. If another mod owns the audio override, resolve the conflict before trying again.
 
-**Edit light sources**
-
-In **Lights**, select a function. Continuous lighting now fills wide lenses as well as narrow strips. Choose **Edit light sources** to see the individual emitters. Select an orange point or use the list. Drag the selected handle, choose **Pick on model**, or enter millimetres under **Precise values**.
-
-Use **Add source**, **Remove**, **Undo** and **Mirror side** to adjust the layout. Removing the last point switches off that function. Projects retain your changes. **Restore layout** discards the edits for that function and brings back its previous selection. Beam aim controls road illumination separately. Rebuild and reinstall an independent car with its existing ID, then restart the game.
-
-OASIS now supports the original 1.0.2.1 vehicle texture pool and the extended pool. Keep your own game files. If a build previously failed at the garage step, use this version to add the vehicle again.
-
-The full tail strip now doubles as the brake light by default. Choose separate control in Lights to keep independent areas. Existing garage cars retain their original lights until you rebuild and reinstall them.
-
-**Mod Your Way**
-
-See the [quick start](README.md) for setup and a first test drive. If your copy predates the repository rename, [download the current Windows release](https://github.com/zzXTion/PROJECT-OASIS/releases/latest) once and extract it to a new folder. Earlier versions cannot follow the update feed to its new address.
-
-Open **Release notes** under **Import vehicle**. Choose **Check now** to check for an update. Notes follow the Windows display language, using Simplified Chinese for Chinese and English otherwise. You can turn off daily checks at the bottom of the dialog.
-
-When an update is available, save your project, finish garage operations and close other OASIS instances and connected clients. **Update now** downloads and verifies the stable release, then restarts the app. Keep the application folder writable. If startup fails, the updater attempts to restore the previous files. Installed vehicles stay as they are.
-
-## OASIS Native Engine
-
-*Independent Vehicle Generation Engine*
-
-Open **Check and deliver** to build three model tiers, a skeleton and collision shapes from your GLB and project settings. A new vehicle needs no donor car. For an experimental replacement, choose the stock vehicle after the build.
-
-When a compatible game is detected, the desktop app automatically builds and caches up to 327 previews locally. Select Previews to check progress. Visible items are prioritised and pending items use category icons. Switching apps pauses generation. Reopening OASIS resumes incomplete work.
-
-The AEON E is a separate add-on in My Garage. Select Enable to install it. The car and platform turn together by default. Drag horizontally or use the left and right arrow keys to set the angle. Click the car name to pause or resume. You can also choose a colour or open the doors. Showroom settings include four local-time scenes, three levels of WebGL ray-traced environment reflections and a compatibility setting without ray tracing. Floor reflections use a mirrored camera.
-
-The showroom keeps the source model and starts in white. The game build uses white native paint, a native rear plate, Neon electric audio and a 300 kW two-speed AWD setup. The original ASPHALT plate is excluded. Existing installations stay unchanged until you rebuild and add the car to your garage with the same ID. Choose a new ID to keep both versions.
-
-In Parts, select a part and check the highlight before clicking Delete selected part. If the highlight includes other panels, split the part first. You can undo the deletion or restore the part from Deleted parts after reopening a project. The original model is preserved.
-
-[2025 Tushek Aeon E by Ddiaz Design](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) is listed as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The author cites Asphalt Legends, 3D Models Destination and @amogusstrikesback2. Converted to GLB with adjusted scale, surfaces, parts and add-on settings.
-
-## Getting started on Windows
-
-Extract the entire ZIP and keep all DLLs next to `PROJECT OASIS.exe`. You need .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Check the signature status and executable hash in `00-START-HERE.txt`.
-
-To update a vehicle, open the source project, preview both doors, rebuild and use the same ID. Ungrouped parts are organised before door preview, seat setup or generation. Orange strips show the geometry used to populate the in-game lighting catalogue. Imported rear covers are kept. Test lighting before and after a rear impact in game.
-
-Under AI assistant → Connect, use Copy local config to populate the current executable path. It may include your Windows username. Use Copy template for sharing. Replace the placeholder with the recipient's installation directory. After moving or upgrading the app, copy the local config again. Existing MCP entries can keep their names. Update the command to point to the new executable.
-
-Vehicles are the first creation module. Characters, buildings, maps, clothing, weapons, environment and gameplay are reserved for later releases.
-
-1. Orbit the sample car, try a colour, open the doors and choose Edit sample. You can also import a four-wheel GLB with embedded textures, up to 210 MiB.
-2. Check the front view, cabin and driver side, then group the parts. Select a component on the car to open its tools. In Parts, select a piece and choose what it follows.
-3. Choose Outwards, Upwards or Custom. In Custom, draw a hinge along a seam or pick two points. Drag an open panel to aim its motion. Check both sides before mirroring. The current generator uses a single axis with a 72° limit.
-4. Adjust paint coverage, axle position, lamps, exhausts, plates and seats. Recognised matching wheel covers use the colour chosen at export and remain fixed in game. Verify posture, lighting, sounds and performance presets in game.
-   In Cabin, choose Driver, Passenger or Steering. Select **First person** to the right of **Top** on the view bar. Drag to look around. Select **Pick surface** and click a point inside the car to set the anchor. Press Esc to cancel picking, then Esc again to leave first-person view.
-   For a seat, compare **Jason** and **Lucia**. These estimated seated heights affect the preview only. Aim for 3 cm of headroom with the doors closed. Lowering the seat changes the finished car. Check both characters in game.
-5. Save an .oasis project with the source GLB and settings. Open project also accepts old .viwork files. Original rig fitting and old settings are available under Vehicle → Settings & compatibility.
-   Under Lights, choose Continuous (default) or Dot matrix for the whole car. Draw over a lens to set its shape. Dot matrix also provides a spacing control. Rebuild and update the same ID to apply changes to older cars. Replacements retain the stock light table.
-6. Build and inspect the detail levels. Add new exports an independent vehicle. Installing it enables that car and updates the same ID. Use the card to disable, enable or delete it. Deleting the car retains saved local projects and test notes. Other vehicles keep their current state. Manage this garage with version 0.15.3 or later. The garage renders each independent car locally from its high-detail model. Missing materials and game-fitted tyres are approximations. Change ID first to keep both versions.
-7. Replace is experimental. Choose the target, inspect the wheelbase difference, then save the ZIP and mapping report. Review conflicts before installing. Stock identity, handling, seats and shared configuration remain in use. The replace target is selected at delivery.
-8. Back up your save, close the game and launcher, and confirm the garage profile and enabled vehicles. Use your existing profile and press Play manually. Spawn the stock vehicle to check a replacement. Verify entry, wheels, doors, steering, lights, collisions and traffic. Avoid mod shops due to a known crash with independent cars. To revert, exit the game and launcher and disable the replacement in the garage.
-
----
-
-## Build an independent vehicle
-
-1. Open a GLB and select **Add a vehicle · Independent build**. No reference vehicle is required. Check the forward axis, scale, cabin and class. The model must have four separable wheel groups and fit within ±4 metres on each axis after centring. Right-hand drive supports geometry checks only.
-2. To organise the model, confirm the driving side and choose **Part bindings → Group major parts**. Grouping runs only when you click this button. You can also skip it, use **Split loose parts** as needed and bind each wheel to its corner. Check the estimated seat, handle and hinge positions.
-3. **Source atlas** uses base colours and supported textures from the GLB. In-game display requires the texture component and the local shared vehicle texture index. Closest paint colour and neutral materials are also available. Recognised windows use a separate glass material. Lights and detail normals have limited support.
-4. Under **Part bindings**, automatic repair checks tread direction and restores missing front faces on qualifying double-sided wheel covers. Choose **Check only** to skip repairs or reverse an individual part. Right wheel compensation affects the two right wheel meshes. Choose **Keep source orientation** if the model was already compensated.
-5. For an offline build, clear **Add to My Garage after building** and choose **Build and check all tiers**. No game directory is needed. Review all four layers across three detail levels. Choose **Export independent bundle** to save a ZIP or **Add this build to garage** to install it.
-
-## Review and correct the groups
-
-1. Use **Highlight group** to inspect the body, doors, wheels and rims, hood, trunk lid and interior. Look for separate left and right headlights, taillights and the **Front light bar** and **Rear light bar**. Check **Other lights** for remaining lamp meshes. Only detected groups appear in the list.
-2. Pick a part in 3D or from the list and use **Move this part to**. The part takes the target group's common binding or a suggested binding. For example, move a door frame back to **Body**, then check **Bind this part to** and choose **Body** so it stays fixed. Use **Bind whole group to** to change all bindings together.
-3. Grouping preserves earlier manual bindings. Choose **Undo grouping** before changing the forward axis, cabin or driving side, or splitting loose parts. This restores the parts and bindings from before grouping and discards corrections made afterwards.
-
-**Limits**  On a continuous shell, a clear, closed groove can help separate a door, hood or trunk lid. A painted seam or a shallow or broken groove may require separation in a modelling tool. The wheels, doors and steering wheel have moving joints. The hood and trunk lid stay attached to the body by default. Review light points and beam direction in Vehicle fittings → Lights.
-
-**Keep your original GLB and settings.** The ZIP excludes the source GLB, shared game tables and character animations. For later edits, open the same GLB, select **Load settings** and choose `workshop-settings.json` from the extracted bundle. Exporting and previewing registration leave the garage unchanged. The browser version only offers offline creation and export. Use compatibility mode for donor-based projects. The `.viCAR` importer cannot install independent ZIPs directly.
-
-Created by **zzXTion**
-
-PROJECT OASIS and the bundled ViceMenu follow your **Windows display language**. Chinese variants use Simplified Chinese. All other languages use English. After changing your Windows display language, restart PROJECT OASIS and the game. In ViceMenu, choose **Language → Automatic** to follow Windows again after a manual selection.
-
 ## Using VISE with your own host
 
 **Only VODKA has been tested on a real installation.** Detection checks for LARP and other launchers use simulated folders. Verify in the game that your host loads VISE and registers the vehicle at startup.
 
-Close the game and back up saves and mods. In **Game setup → Quick setup**, review the detected launcher, VISE and game paths. If several configurations match, select one before saving. To set the paths manually, choose [Use existing VISE](README.md#install-through-your-existing-vise-setup). OASIS installs mods and records vehicles under the selected profile. You can leave the launcher field empty and start the game as usual.
+Close the game and back up saves and mods. In **Game setup → Quick setup**, review the detected launcher, VISE and game paths. If several configurations match, select one before saving. To set the paths manually, choose **Use existing VISE** and select the folder containing `vise_core.dll` and `plugins/vise-vfs.asi`. OASIS installs mods and records vehicles under the selected profile. You can leave the launcher field empty and start the game as usual.
 
 Quick setup checks several layouts. If your launcher manages multiple runners, choose the same runner in the launcher and in OASIS.
 
@@ -143,11 +113,15 @@ Existing separate profiles remain usable. If you want a new copy, check the path
 
 Custom audio and runtime observation require a separate copy with matching game resources, a working workshop menu and a linked launcher. Enable observation in **Launch options** to record seat, hinge and headlight positions locally. Start the launcher from OASIS and keep OASIS running during the test drive.
 
+F4 menu upgrades preserve enabled add-ons. If an older upgrade left an inventory mismatch, close the game and launcher and retry adding the vehicle. The workshop checks the registration and vehicle files before restoring a menu index. If a conflict remains, keep your backup and review other active mods.
+
 ## Before sharing
 
-Add-ons created in compatibility mode inherit donor settings. Check lights, doors, entry and exit, handling and collision damage in the game. Save your editable project as `.viwork`. Use **Manage vehicle** to export a `.viCAR` for sharing, roll back an update or uninstall a vehicle.
+Save an editable `.oasis` project to retain the GLB and settings. In compatibility mode, use the legacy project and vehicle export controls. Share only assets you have permission to distribute. Each user needs their own game files. OASIS stores local data under `%LOCALAPPDATA%\VI-Vehicle-Workshop`. Avoid editing garage records by hand.
 
-Share only assets you have permission to distribute. Each user needs their own game files. PROJECT OASIS stores local data under `%LOCALAPPDATA%\VI-Vehicle-Workshop`. Avoid editing garage records or deployment folders by hand.
+Under **AI assistant → Connect**, the local configuration can contain your Windows username. Use **Copy template** when sharing. After moving or updating the app, check that your local command still points to the right executable.
+
+[2025 Tushek Aeon E by Ddiaz Design](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) is listed as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The author cites Asphalt Legends, 3D Models Destination and @amogusstrikesback2. Converted to GLB with adjusted scale, surfaces, parts and add-on settings.
 
 ## Feedback
 

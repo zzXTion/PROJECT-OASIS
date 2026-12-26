@@ -14,8 +14,10 @@ namespace Workshop {
                 if(!OwnCopy(home,root) || !CurrentPaths(home,d))return false;
                 var meta=ReadMap(Join(Path.GetDirectoryName(root),HostMeta));
                 object menu;
+                // Existing, verified workshop copies retain recording and
+                // observation. Provisioning a new copy still pins the latest.
                 if(meta==null || !meta.TryGetValue("menu",out menu) || !Object.Equals(menu,true) ||
-                    !HostMenuReady(root))return false;
+                    !HostMenuReady(root,true))return false;
                 foreach(string file in new[]{"vise_core.dll","xinput1_4.dll",@"plugins\vise-vfs.asi"})
                     if(!Setup.Valid(Join(root,file),HostParts.Vise[file]))return false;
                 var saved=Saved(home);

@@ -2,8 +2,14 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const V=require('./workshop.cjs');
+const opticalEvidence=require('./optical-evidence.cjs');
+const {liftgate}=require('./hatch-glass.cjs');
 const damageParts=require('./damage-parts.cjs');
 const lampStrips=require('./lamp-strips.cjs'),lampStyle=require('./lamp-style.cjs');
+const separation=require('./lamp-separation.cjs');
+const ribbon=require('./lamp-ribbon.cjs');
+const lampDamage=require('./lamp-damage.cjs');
+const {normalLookup}=require('./lamp-orient.cjs');
 const rear=require('./lamp-rear.cjs');
 const outletsEngine=require('./outlets.cjs'),platesEngine=require('./plates.cjs'),lampsEngine=require('./lamps.cjs');
 const {fitSeats}=require('./seat-fit.cjs');
@@ -55,6 +61,11 @@ function coordinates(bounds,front,scale){
 }
 // A window assembly can include both transparent panes and solid seals.
 function surfaceRole(m,e){
+  // A dashboard or door assembly can contain transparent instrument covers.
+  // Require an explicit material hint as well as actual glTF transparency.
+  if(!e.role&&!e.glassBinding&&m.role==='内饰'&&m.alphaMode==='BLEND'&&
+    m.alpha>0&&m.alpha<1&&m.imageIndex==null&&!m.textures?.emission&&
+    /(?:^|[^a-z])(?:glass|gls|window|perspex)(?:$|[^a-z])|玻璃/i.test(m.material))return '玻璃';
   if(e.role||e.glassBinding||m.role!=='玻璃'||m.alphaMode!=='OPAQUE')return e.role||m.role;
   const name=(m.name+' '+m.material).replace(/[ ._-]/g,'');
   return /密封条|窗框|胶条|(?:window|glass|windshield|windscreen)(?:rubber|frame|seal|gasket|trim)|weatherstrip/i.test(name)?'其他':m.role;
@@ -153,7 +164,72 @@ function doorPoints(parts,link,side,dim){
   if(!guess.handle)guess.handle=skin([.16,.22,.28,.35],.81);
   return guess;
 }
-function vehicle(input,spec,previewModel){
+const lenses=require('./lamp-lenses.cjs');
+function fitLights(model,spec,point,damage,box,lensPlan,editing){
+  // The editing view always works on the original, independent selections.
+  if(spec.lamps!==undefined)lampsEngine.validate(spec.lamps);
+  const lighting=editing?spec:lampsEngine.sourceRecipe(spec);
+  let rearPlan=editing?null:rear.plan(lighting);
+  const overrides=rearPlan?{...rearPlan.lamps}:spec.lamps;
+  if(rearPlan?.shared)for(const side of rearPlan.automatic)delete overrides['brakelight_'+side];
+  const discovery=editing?undefined:separation.discover(spec);
+  const lamps=lampsEngine.resolve({model,parts:damage.parts,bounds:box,children:damage.children},overrides,spec.extraJoints,spec.beamAim,spec.beamCenters,discovery);
+  if(discovery)for(const {day,main} of Object.values(discovery)){
+    if(!day||!main)continue;
+    const part=damage.parts.find(p=>p.id===main.id);
+    // Some exporters model the projector itself with an opaque reflector
+    // material while only the separate running light is emissive.
+    if(part?.alphaMode==='OPAQUE'&&/projector|投射透镜/i.test(part.name+' '+part.material))part.lampCore=true;
+  }
+  if(lighting.lampAreas){
+    const fitted=rearPlan?.shared?{...lighting,lamps:overrides,lampAreas:rearPlan.lampAreas}:lighting;
+    require('./lamp-areas.cjs').attach(lamps,model,{convert:point},damage.parts,fitted,lampsEngine.inputTypes,rearPlan?.shared);
+    lampsEngine.validate(lamps.points);
+  }
+  lenses.bindClusterCovers(lamps,damage.parts,lensPlan,model);
+  lampsEngine.planLayers(lamps,damage.parts,spec.extraJoints);
+  if(!editing){
+    // Keep housing and damage mounts, but never resample exact emitters
+    // back onto an automatic strip, even if they sit on the original mesh.
+    for(const name of lampsEngine.sourceKeys(spec,rearPlan.shared)){
+      delete lamps.surfaces[name];
+      if(lamps.lenses)delete lamps.lenses[name];
+    }
+    const match=require('./lamp-match.cjs').make(lamps,spec,lampsEngine.inputTypes,damage.parts);
+    const originals=lampStrips.attach(lamps,damage.parts,spec.lampStyle!=='dots',match.heads(),{
+      turnCoverage:spec.turnCoverage,lampSampling:spec.lampSampling,
+      headlampMode:spec.headlampMode,extraJoints:spec.extraJoints});
+    const normalAt=normalLookup(damage.parts);
+    rearPlan=match.rear(rearPlan,lighting);
+    rear.apply(lamps,rearPlan,spec.lampStyle,normalAt);
+    lampsEngine.validate(lamps.points);
+    lampStyle.attach(lamps,spec.lampStyle,spec.lampOutput,normalAt);
+    require('./lamp-sides.cjs').apply(lamps,spec.extraJoints);
+    separation.apply(lamps,damage.parts,spec,discovery,originals);
+    require('./lamp-projector.cjs').enhance(lamps,spec);
+    match.sample();
+    ribbon.apply(lamps,spec);
+    lampDamage.mounts(lamps,damage);
+    lamps.optics='native';
+    if(spec.drlSurface==='switched'&&match.turns()!==false)lampsEngine.combineIndicators(lamps,spec);
+    separation.refine(lamps,spec,originals);
+    if(lamps.points.taillight_l.length||lamps.points.taillight_r.length)lamps.outwardTail=true;
+    require('./lamp-fitted.cjs').attach(lamps,{model,parts:damage.parts,children:damage.children,bounds:box},spec);
+    match.finish();
+    lampsEngine.validate(lamps.points,!!lamps.sideIndicators||!!lamps.centreStop);
+  }
+  delete lamps.opticalCandidates;
+  lenses.finish(lamps,damage.parts,lensPlan,spec.extraJoints);
+  if(!editing)require('./lamp-layers.cjs').apply(lamps,spec,damage.parts);
+  require('./lens-shader.cjs').configure(lamps,damage.parts,box,spec.lensTint);
+  if(!editing&&require('./lamp-layers.cjs').enabled(lamps,spec))
+    require('./lamp-photometry.cjs').apply(lamps,spec);
+  if(!editing&&spec.drlSurface==='led')require('./lamp-aperture.cjs').apply(lamps,spec);
+  for(const [name,r] of Object.entries(lamps.ribbon??{}))if(r.emitter==='tube'&&lamps.lenses?.[name])
+    r.coverFaces=lamps.fills[name].tube.cover.indices.length/3;
+  return lamps;
+}
+function vehicle(input,spec,previewModel,finalPreview=false){
   const {id,scale=1}=spec;
   assert(spec.rightHandDrive===undefined||typeof spec.rightHandDrive==='boolean','驾驶侧应为布尔值。');
   assert(V.vise.validId(id)&&!V.vise.reservedId(id),'请选择未占用的新车 ID');
@@ -180,6 +256,7 @@ function vehicle(input,spec,previewModel){
   assert(Array.isArray(reverse)&&reverse.every(x=>typeof x==='string')&&
     new Set(reverse).size===reverse.length,'反转面设置必须是无重复的分件 ID 列表');
   const pending=new Set(reverse),manualReverse=new Set(reverse),repairedWheels=[];
+  const opticalRole=opticalEvidence.prepare(model,spec,axesMap,scale);
   assert(spec.repairWheels===undefined||typeof spec.repairWheels==='boolean','轮面修复开关无效');
   if(!spec.front&&!src.front)warnings.push('按 +Z 作为车头，请核对导入方向。');
   for(const m of model.parts){
@@ -194,14 +271,39 @@ function vehicle(input,spec,previewModel){
       normals[i]=s*m.normals[j];
       if(k===2&&Math.hypot(normals[i-2],normals[i-1],normals[i])<1e-9)normals[i]=1;
     }
-    const role=surfaceRole(m,e),part={name:m.name,id:m.id,indices:m.indices,positions,normals,role,
+    const box=bounds([{positions}]),optical=opticalRole(m,e,box);
+    const role=optical?.role??surfaceRole(m,e),part={name:m.name,id:m.id,indices:m.indices,positions,normals,role,
+      ...optical,
       ...(m.auxiliaryDoor?{auxiliaryDoor:true,doorRoof:!!m.doorRoof,keep:true}:{}),
       doubleSided:m.doubleSided===true,alphaMode:m.alphaMode,alpha:m.alpha,
       color:e.color||m.color,imageIndex:m.imageIndex,wrapS:m.textures?.base?.wrapS,wrapT:m.textures?.base?.wrapT,
-      paintable:V.model.isPaintable(m,{...e,role}),material:m.material,uv:m.uv,member:e.member,edit:e};
-    if(role==='车标'){
-      part.textures=m.textures;part.alphaCutoff=m.alphaCutoff;
-      part.roughness=m.roughness;part.metalness=m.metalness;
+      paintable:!optical&&V.model.isPaintable(m,{...e,role}),material:m.material,uv:m.uv,member:e.member,edit:e};
+    part.textures=m.textures;part.alphaCutoff=m.alphaCutoff;
+    part.roughness=m.roughness;part.metalness=m.metalness;
+    // Retain the split mesh's own attributes. Looking up the original mesh
+    // later can use the wrong vertex order after islands, cuts or regrouping.
+    part.cabinVertexColor=m.cabinVertexColor;
+    part.cabinBaseFactor=e.color?V.model._materials.linearColor(e.color).concat(m.alpha??1):m.cabinBaseFactor;
+    part.cabinPbr=m.cabinPbr;
+    part.materialIndex=m.materialIndex;
+    part.ancestorNames=m.ancestorNames;
+    // The rig pass discards edit after resolving bindings. Retain only
+    // the two authored surface choices needed by the later atlas pass.
+    if(e.color||e.cabinFinish)part.cabinEdit={color:e.color,cabinFinish:e.cabinFinish};
+    // A glTF default metallic multiplier of 1 is useful with a packed
+    // map. Without a map it is not an explicit choice of metallic paint.
+    part.metalnessSpecified=model.document?.materials?.[m.materialIndex]?.pbrMetallicRoughness?.metallicFactor!=null;
+    // Navigation screens and button legends are sometimes stored solely in
+    // the emissive slot. Preserve the design as static colour, without adding
+    // any lamp, bloom or interaction. Explicit edits and base maps win.
+    if(role==='内饰'&&part.imageIndex==null&&!e.color&&m.textures?.emission?.uv){
+      const map=m.textures.emission,mat=model.document?.materials?.[m.materialIndex];
+      const strength=mat?.extensions?.KHR_materials_emissive_strength?.emissiveStrength??1;
+      const rgb=mat?.emissiveFactor;
+      if(Array.isArray(rgb)&&rgb.length===3&&rgb.every(Number.isFinite)&&rgb.some(v=>v>0)&&
+         Number.isFinite(strength)&&strength>0&&Number.isInteger(map.imageIndex)){
+        part.cabinGraphic={...map,color:V.model._materials.colorHex(rgb.map(x=>x*strength))};
+      }
     }
     if(role==='车灯'){
       const mat=model.document?.materials?.[m.materialIndex],emission=m.textures?.emission;
@@ -218,18 +320,30 @@ function vehicle(input,spec,previewModel){
       part.indices=reverseIndices(m.indices);
       for(let i=0;i<normals.length;i++)normals[i]=-normals[i];
     }
-    part.bounds=bounds([part]);parts.push(part);
+    part.bounds=box;parts.push(part);
   }
   assert(!pending.size,'找不到要反转的可见分件，请核对模型或拆分设置');
   const box=bounds(parts),dim=diff(box.slice(3),box.slice(0,3));
-  assert(box.every(x=>Math.abs(x)<=4)&&dim.every(x=>x>.1),'请核对模型单位和比例，车辆坐标须在 ±4 米内。');
+  const sizeIssue=V.model.vehicleSize.issue(box);
+  if(sizeIssue){
+    const en=V.i18n?.locale==='en';
+    const measured=(en?'L × W × H ':'长 × 宽 × 高 ')+[dim[1],dim[0],dim[2]].map(n=>n.toFixed(3)).join(' × ')+' m. ';
+    const reason=sizeIssue==='small'?
+      (en?'Each dimension must exceed 0.1 m. Check the units, scale and mesh.':'每个方向的尺寸都必须大于 0.1 米。请检查单位、比例和网格。'):
+      sizeIssue==='offset'?
+      (en?'Visible parts extend outside ±4 m from the original centre. Remove distant parts in the source model and import it again.':'可见分件偏离原中心，坐标超出 ±4 米。请在源模型中移除远处分件后重新导入。'):
+      (en?'Coordinates must stay within ±4 m. In Vehicle setup, check the units, remove distant parts or reduce the scale.':'车辆坐标须在 ±4 米内。请在整车设置中检查单位，移除远处分件或缩小比例。');
+    assert.fail(measured+reason);
+  }
   // Permit fitting on an unbound or incomplete source. The actual build
   // still requires all four wheels and runs the full authoring path.
   if(previewModel&&spec.geometryOnly){
-    const geometry={parts,bounds:box};
+    for(const part of parts)part.link=spec.bindings?.[part.id]||'chassis';
+    const lensPlan=lenses.prepare(parts,box,spec.lampCovers,model);
+    const geometry={parts,bounds:box,children:[]};
     const outlets=outletsEngine.resolve(geometry);
     return {bounds:box,parts,damageParts:[],outlets,
-      plates:platesEngine.prepare({parts,children:[]},box,undefined,warnings,outlets.items),lamps:lampsEngine.resolve(geometry)};
+      plates:platesEngine.prepare({parts,children:[]},box,undefined,warnings,outlets.items),lamps:fitLights(model,spec,point,geometry,box,lensPlan,!finalPreview),geometryOnly:true};
   }
   const wheels={},byName=new Map(),bones=[];
   function bone(name,position,parent='chassis',props={}){
@@ -280,44 +394,28 @@ function vehicle(input,spec,previewModel){
   if(spec.rightHandDrive)warnings.push('右舵几何已镜像，右舵乘员动画和进出路径尚未验证。');
   const glassBySide=resolveLinks(parts,targets,driveSign,cabin,warnings);
   if(!spec.grouping)require('./glass-panes.cjs').attachDoorExtras(parts,model,{...spec,front,cabin});
-  const glazing=require('./glass-panes.cjs').classify(parts,dim,cabin,warnings);
+  const sourceIds=parts.map(p=>p.id);
+  const lensPlan=lenses.prepare(parts,box,spec.lampCovers,model);
+  const glazing=require('./glass-panes.cjs').classify(parts,dim,cabin,warnings,spec.grouping?.sideSeams===1);
   const damage=damageParts.split(glazing.parts,spec,dim,wheels);
+  const hatch=liftgate(damage,glazing.panes.get('windscreen_r'),dim);
+  if(hatch)damage.children.find(c=>c.name==='boot').position=hatch;
   outletsEngine.checkBindings(spec);
   const outlets=outletsEngine.resolve({parts,bounds:box},spec.engineType==='ev'?[]:spec.outlets,{src,point,extraJoints:spec.extraJoints});
   const plates=platesEngine.prepare(damage,box,spec.plates,warnings,outlets.items);
   if(plates.front.mode!=='source'||plates.rear.mode!=='source')outletsEngine.recheck(outlets,damage.parts,plates);
-  // The editing view always works on the original, independent selections.
-  if(spec.lamps!==undefined)lampsEngine.validate(spec.lamps);
-  const lighting=previewModel?spec:lampsEngine.sourceRecipe(spec);
-  const rearPlan=previewModel?null:rear.plan(lighting);
-  const overrides=rearPlan?{...rearPlan.lamps}:spec.lamps;
-  if(rearPlan?.shared)for(const side of rearPlan.automatic)delete overrides['brakelight_'+side];
-  const lamps=lampsEngine.resolve({parts:damage.parts,bounds:box,children:damage.children},overrides,spec.extraJoints,spec.beamAim);
-  if(lighting.lampAreas){
-    const fitted=rearPlan?.shared?{...lighting,lamps:overrides,lampAreas:rearPlan.lampAreas}:lighting;
-    require('./lamp-areas.cjs').attach(lamps,model,{convert:point},damage.parts,fitted,lampsEngine.lampTypes,rearPlan?.shared);
-    lampsEngine.validate(lamps.points);
-  }
-  lampsEngine.planLayers(lamps,damage.parts,spec.extraJoints);
-  if(!previewModel){
-    // Keep housing and damage mounts, but never resample exact emitters
-    // back onto an automatic strip, even if they sit on the original mesh.
-    for(const name of lampsEngine.sourceKeys(spec,rearPlan.shared)){
-      delete lamps.surfaces[name];
-      if(lamps.lenses)delete lamps.lenses[name];
-    }
-    lampStrips.attach(lamps,damage.parts,spec.lampStyle!=='dots');
-    rear.apply(lamps,rearPlan,spec.lampStyle);
-    lampsEngine.validate(lamps.points);
-    lampStyle.attach(lamps,spec.lampStyle,spec.lampOutput);
-    lampsEngine.validate(lamps.points);
-  }
+  const lamps=fitLights(model,spec,point,damage,box,lensPlan,!!previewModel&&!finalPreview);
+  if(previewModel&&finalPreview==='lights')return {lamps};
   warnings.push(...outlets.warnings);
   // The rig is depth first. Insert movable accessories inside the correct
   // subtree before assigning indices, including the window mover indices.
   function appendDamage(parent){
     for(const child of damage.children)if(child.parent===parent){
       bone(child.name,child.position,parent,{damageRole:child.role});
+      if(hatch&&child.name==='boot'){
+        bone('windscreen_r',mid(bounds(glazing.panes.get('windscreen_r'))),'boot');
+        glassBones.push(byName.get('windscreen_r'));
+      }
       platesEngine.append(plates,child.name,bone);
       lampsEngine.append(bone,lamps,child.name);
     }
@@ -401,12 +499,15 @@ function vehicle(input,spec,previewModel){
     warnings.push('驾驶位与方向盘的相对位置偏离常见范围，请核对坐姿和手部距离。');
   if(cabin!=='coupe')for(const side of [-1,1]){
     const d=side===driveSign?'dside':'pside',key=d+'_r',door='door_'+key;
-    const pivot=spec.hinges?.[side<0?'leftRear':'rightRear'],estimate=doorPoints(parts,door,side,dim);
+    const rearKey=side<0?'leftRear':'rightRear';
+    const pivot=spec.hinges?.[rearKey],estimate=doorPoints(parts,door,side,dim);
     let axis=[0,0,1];
     if(pivot){const delta=diff(pivot.b,pivot.a),len=Math.hypot(...delta);assert(len>.01&&len<4);axis=delta.map(x=>x/len)}
     const pos=pivot?.a||estimate.hinge||[side*.44*width,-.045*wb,ground+.54*dim[2]];
     inCar(pos,side,door,.08);
     if(pivot)inCar(pivot.b,side,door,.08);
+    const fit=require('./door-fit.cjs').rearFit({parts,box,dim,driveSign},side,pos,pivot,!estimate.hinge);
+    if(fit)doorFit[rearKey]=fit;
     if(spec.handles?.[key])inCar(spec.handles[key],side,'handle_'+key,.1);
     if(spec.seats?.[key]){
       inCar(spec.seats[key],side,'seat_'+key);
@@ -420,7 +521,7 @@ function vehicle(input,spec,previewModel){
     if(!pivot||seatFit[key].source==='fallback')warnings.push(key+' 后排座椅或门轴为估计位置。');
   }
   if(cabin==='coupe')for(const corner of ['lr','rr'])windowBone(corner);
-  for(const name of ['windscreen','windscreen_r'])if(glazing.panes.has(name)){
+  for(const name of ['windscreen','windscreen_r'])if(glazing.panes.has(name)&&!(hatch&&name==='windscreen_r')){
     bone(name,mid(bounds(glazing.panes.get(name))));
     glassBones.push(byName.get(name));
   }
@@ -451,10 +552,13 @@ function vehicle(input,spec,previewModel){
     for(let i=0;i<p.positions.length;i+=stride)points.push([p.positions[i],p.positions[i+1],p.positions[i+2]]);
   }
   for(const b of bones.filter(b=>/^door_[dp]side_r$/.test(b.name)))if(!parts.some(p=>p.link===b.name))warnings.push(b.name+' 尚未分配独立网格。');
-  const withImages=spec.appearance==='source'||spec.appearance==='palette'&&damage.parts.some(p=>p.role==='车标');
+  const withImages=spec.appearance==='source'||spec.appearance==='palette'&&damage.parts.some(p=>p.role==='车标'||p.textures?.mr);
+  const doorEdges=spec.closeDoorEdges===true&&!previewModel&&
+    require('./door-edges.cjs').prepare(model,{...spec,front},damage.parts,edits,point,warnings);
   return {id,sourceModel:withImages?model:undefined,front,cabin,layoutKey,bones,glassBones,parts:damage.parts,
+    ...(doorEdges?{doorEdges}:{}),
     damageParts:damage.children,lamps,outlets,plates,seatFit,doorFit,driveSign,
-    sourceParts:parts.length,sourceIds:parts.map(p=>p.id),points,bounds:box,wheels,rightMount,repairedWheels,wheelbase:wb,ground,warnings,dimensions:dim};
+    sourceParts:sourceIds.length,sourceIds,points,bounds:box,wheels,rightMount,repairedWheels,wheelbase:wb,ground,warnings,dimensions:dim};
 }
 function inspectFixtures(model,settings){
   // The editor already applied splits and major group boundaries.
@@ -463,6 +567,7 @@ function inspectFixtures(model,settings){
   try{m=vehicle({},spec,model)}
   catch{m=vehicle({},{...spec,geometryOnly:true},model)}
   const {bounds,lamps,outlets,plates,damageParts,parts}=m;
+  const normalAt=normalLookup(parts);
   // Retain only the transformed surfaces for interactive placement.
   // The editor can probe manual paths without rebuilding the vehicle.
   function fitPlates(settings,items){
@@ -471,14 +576,68 @@ function inspectFixtures(model,settings){
     return {slots,blocked:entry=>outletsEngine.blocked(damage.parts,entry.position,entry.direction??[0,-1,0],slots,entry.radius)};
   }
   function stripPreview(name,manual){
-    const anchors=manual?.[name]??lamps.points[name];
+    const anchors=manual?.[name]??lamps.points[name]??[];
     return lampStrips.fit(lamps,parts,name,anchors)?.positions;
   }
-  function lampPreview(name,manual,area,style){
-    const anchors=manual?.[name]??lamps.points[name];
-    const fill=area??lampStrips.fit(lamps,parts,name,anchors,undefined,style!=='dots');
-    return {...lampStyle.preview(name,anchors,fill,style),strip:!!fill&&!area,emitters:fill?.points??anchors};
+  function lampPreview(name,manual,area,style,custom={}){
+    const heads=['headlight_l','headlight_r','headlight_hi_l','headlight_hi_r'];
+    const shared=custom.headlampMode!=='separate'&&name.startsWith('headlight_hi_')&&style!=='dots'&&!area&&lampStrips.commonHeads(lamps)&&
+      !heads.some(k=>manual?.[k]||custom.lampAreas?.[k]||custom.lampSources?.[k]);
+    const target=shared?'headlight_'+name.at(-1):name;
+    const anchors=manual?.[target]??lamps.points[target]??[];
+    const fill=area?(style==='dots'?area:lampStrips.resample(area,target,custom.lampSampling)):
+      lampStrips.fit(lamps,parts,target,anchors,undefined,style!=='dots',custom);
+    return {...lampStyle.preview(name,anchors,fill,style,normalAt),shared:shared&&!!fill,strip:!!fill&&!area,emitters:fill?.points??anchors};
   }
-  return {bounds,lamps,outlets,plates,parents:damageParts.map(p=>p.name),fitPlates,stripPreview,lampPreview};
+  function lampSourcePreview(name,point,style){
+    return lampStyle.bulbs(name,[point],style,style==='dots'?6:8,undefined,normalAt).positions;
+  }
+  function previewSurfaces(plan,filter=()=>true){
+    const emitters=[];
+    for(const [name,p] of Object.entries(plan.fills??{}))if(filter(name)){
+      const sourceId=plan.surfaces[name]??p.dominant;
+      emitters.push({name,sourceId,positions:p.aperture?.positions??p.positions,indices:p.indices,
+        ...(p.cellIds?{cellIds:p.cellIds}:{}),...(p.tube?{floor:true}:{})});
+      if(p.tube){
+        const {positions,indices}=p.tube.walls;
+        emitters.push({name,sourceId,positions,indices,wall:true});
+      }
+    }
+    return emitters;
+  }
+  function previewHeads(recipe,edits){
+    // Use the same fitter as export, without rebuilding the rig, door
+    // hinges, seats, or all the display meshes for every editor change.
+    const config={...spec,...recipe,geometryOnly:!!m.geometryOnly};
+    const {lamps:plan}=vehicle({edits},config,model,'lights');
+    const emitters=previewSurfaces(plan,name=>/^(headlight|drlight)_/.test(name)||!!plan.opticalFaces?.[name]||
+      !!plan.match?.groups[name]?.effects?.length||!!plan.match?.groups[name]?.layers);
+    return {lamps:plan,emitters};
+  }
+  function testLights(recipe,edits){
+    // Reuse the export path, including overrides, merged functions and assisted covers.
+    const config={...spec,...recipe,geometryOnly:!!m.geometryOnly};
+    const built=vehicle({edits},config,model,true),{lamps:plan,parts:pieces}=built;
+    const covers=lenses.preview(pieces,plan);
+    const emitters=[];
+    if(built.bones){
+      for(const p of lampsEngine.sections(plan,built.bones,lampsEngine.visible(plan,pieces),true)){
+        if(p.lampName)emitters.push({name:p.lampName,sourceId:plan.surfaces?.[p.lampName]??plan.fills?.[p.lampName]?.dominant,
+          positions:p.positions,indices:p.indices,...(p.cellIds?{cellIds:p.cellIds}:{}),
+          ...(p.tubeWall?{wall:true}:p.tubeFloor?{floor:true}:{})});
+        if(p.lampLens&&!p.sourceLens&&!covers.some(x=>x.id===p.id))covers.push({id:p.id,positions:p.positions,indices:p.indices});
+      }
+    }else{
+      emitters.push(...previewSurfaces(plan));
+    }
+    // Heavy projection work is requested only when the inspection table opens.
+    const diagnose=()=>require('./lamp-diagnostics.cjs').diagnose(emitters,covers,pieces);
+    // Show the same distant sources as the registration writer. A partial
+    // model without a rig cannot validate the complete parent transforms.
+    const lighting=built.bones&&require('./definitions-lights.cjs').plan(plan,built.plates,built.bones);
+    const optics=lighting?.sources.map(({pose,format})=>({pose,preset:format[1]}))??[];
+    return {lamps:plan,ground:built.ground??bounds[2],bounds,covers,emitters,optics,diagnose,geometryOnly:!!built.geometryOnly};
+  }
+  return {bounds,lamps,outlets,plates,testLights,previewHeads,covers:lenses.preview(parts,lamps),parents:damageParts.map(p=>p.name),fitPlates,stripPreview,lampPreview,lampSourcePreview};
 }
 module.exports={vehicle,readInput,bounds,coordinates,inspectFixtures};

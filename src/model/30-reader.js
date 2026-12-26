@@ -4,7 +4,8 @@
   const {check, item} = api._io;
   const supportedRequired = new Set([
     "KHR_materials_clearcoat", "KHR_materials_unlit", "KHR_materials_specular", "KHR_materials_ior",
-    "KHR_materials_transmission", "KHR_texture_transform", "EXT_texture_webp"
+    "KHR_materials_transmission", "KHR_materials_emissive_strength", "KHR_materials_sheen",
+    "KHR_texture_transform", "EXT_texture_webp"
   ]);
   const imageType = /^image\/(png|jpeg|webp)$/i;
   const dataImage = /^data:(image\/(?:png|jpeg|webp));base64,/i;
@@ -49,6 +50,9 @@
     space.walk(doc, (nodeIndex, node, world, frame, path) => {
       const mesh = item(doc.meshes, node.mesh, "模型");
       const name = String(node.name || mesh.name || ("部件 " + (nodeIndex + 1)));
+      // Exporters often leave the part name on an assembly above a generic
+      // mesh node. Keep the nearest first, independent of the GLB filename.
+      const ancestorNames = path.slice(-8).reverse();
       check(Array.isArray(mesh.primitives) && mesh.primitives.length, "网格缺少绘制分区。");
       activeMeshes.add(node.mesh);
       mesh.primitives.forEach((prim, primitiveIndex) => {
@@ -72,7 +76,7 @@
         if (!normalData) noNormals++;
         if (!surface.uv) noUV++;
         const part = {
-          id: "n" + nodeIndex + "p" + primitiveIndex, name, nodeIndex, meshIndex: node.mesh, primitiveIndex,
+          id: "n" + nodeIndex + "p" + primitiveIndex, name, ancestorNames, nodeIndex, meshIndex: node.mesh, primitiveIndex,
           bounds: partBounds, triangles: indices.length/3, vertices: count, positions, normals, indices, ...surface
         };
         Object.defineProperty(part, "_inverse", {value: frame.inverse});

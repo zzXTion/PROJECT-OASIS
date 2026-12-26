@@ -12,11 +12,10 @@ using Microsoft.Win32.SafeHandles;
 
 namespace Workshop {
     internal static partial class Profile {
-        // Only the two known files from the locally confirmed 75 profile are eligible.
+        // Retain the known menu digest so earlier workshop installs can be upgraded.
         // This code never starts a game or a plugin and accepts no web-supplied path.
         static class Vice {
             internal const string Hook="ViceHook.dll", Menu="ViceMenu.asi", SettingsFile="ViceMenu.ini";
-            internal const string Receipt="B33E8874DA851F7F455A1A18BD380EB226E0B979D2BEFDD84EE410646AA804EA";
             const string HookHash="C9AE4E5CED8BFEDEE8FC0D67368F4AFB9C897617D7A53EB7AA0C94E45FBCF7EA";
             internal const string MenuHash="94AB3BA353E2220B4F4A3587C82AFCA2C37A869B2983DC8BF71F306BC33FD8A6";
             internal const string ViseMenuHash="C4C90B64FF4AE8EC20396C7476678CD647B181FE3F8145CAAA5B0518EB4FFA78";
@@ -63,7 +62,7 @@ namespace Workshop {
             }
             static byte[] Verified(string path,int size,string expected) {
                 var bytes=Read(path,size);
-                Require(bytes.Length==size && Digest(bytes)==expected,"菜单文件版本与 75 号不同，已保留现有文件。");
+                Require(bytes.Length==size && Digest(bytes)==expected,"菜单文件未通过版本核对，已保留现有文件。");
                 return bytes;
             }
             static string ModDir(Report d) {
@@ -90,25 +89,6 @@ namespace Workshop {
                         found=trimmed.Substring(at+1).Trim();
                 }
                 return found;
-            }
-            internal static Dictionary<string,byte[]> Source(string home,Report d) {
-                string original=OriginalRunner(home,d);
-                Require(original!="","未找到已确认的原配置，无法从本机恢复 75 号菜单。");
-                var source=Scan(d.pair.game,original);
-                string dir=ModDir(source);
-                Require(source.launcherVersion=="0.7.7" && d.launcherVersion==source.launcherVersion &&
-                    source.locked && Has(original,"native75.json") && Digest(Read(Join(original,"native75.json"),1048576))==Receipt,
-                    "来源不是已核对的 75 号配置，不能自动恢复菜单。");
-                var text=Encoding.UTF8.GetString(Read(Join(dir,SettingsFile),65536));
-                Require(Same.Equals(Option(text,"menu","language"),"zh-CN") && Same.Equals(Option(text,"keys","open"),"F4"),
-                    "原菜单的语言或打开键已自定义，未复制个人设置。");
-                // Only carry over the verified language and opening key, never
-                // prior vehicle selections, recent entries, scripts or other mods.
-                return new Dictionary<string,byte[]>(Same) {
-                    {SettingsFile,Utf8.GetBytes("[menu]\r\nlanguage=auto\r\ncheckUpdates=0\r\n\r\n[keys]\r\nopen=F4\r\n")},
-                    {Menu,Verified(Join(dir,Menu),2169344,MenuHash)},
-                    {Hook,Verified(Join(dir,Hook),1125376,HookHash)}
-                };
             }
             internal static string Target(string home,Report d) {
                 Require(d!=null && d.isolated && !d.locked && d.pair.Equal(Saved(home)) && CurrentPaths(home,d)
@@ -143,7 +123,7 @@ namespace Workshop {
                 string plugins=Join(root,"plugins");
                 Require(Local(plugins)!="" && Directory.Exists(plugins),"无法确认独立目录的现有插件。");
                 foreach(string path in Directory.EnumerateFiles(plugins).Where(Code)) {
-                    if(Originals.KnownDependency(root,path)||KnownBadgePlugin(root,path)||CombinedPlugin(root,path))continue;
+                    if(KnownBadgePlugin(root,path))continue;
                     long size=new FileInfo(path).Length;
                     if(Same.Equals(Path.GetFileName(path),"vise-menu.asi")&&size==5647872&&
                         Digest(Read(path,6*1024*1024,true))==ViseMenuHash)continue;
@@ -165,7 +145,7 @@ namespace Workshop {
                 Require(found==3,"发现部分菜单文件，未覆盖，请检查独立目录。");
                 Verified(Join(dir,Hook),1125376,HookHash);
                 var menu=Digest(Read(Join(dir,Menu),8*1024*1024,true));
-                Require(menu==MenuHash||menu==Setup.PreviousMenuHash||menu==Setup.MenuHash,"当前为其他版本的 ViceMenu，已保留，不能直接升级。");
+                Require(menu==MenuHash||menu==Setup.PriorWorkshopMenu||menu==Setup.PreviousMenuHash||menu==Setup.MenuHash,"当前为其他版本的 ViceMenu，已保留，不能直接升级。");
                 var ini=Encoding.UTF8.GetString(Read(Join(dir,SettingsFile),65536,true));
                 // Expose only a known key name from a verified installation.
                 string key=Option(ini,"keys","open").ToUpperInvariant();
@@ -253,7 +233,7 @@ namespace Workshop {
         static object ViceState(string home,Report d) {
             try {
                 if(d==null || !d.isolated)
-                    return new {status="missing",message="仅在已保存的独立试车配置中恢复 75 号菜单。",canRestore=false};
+                    return new {status="missing",message="仅在已保存的独立试车配置中安装工坊菜单。",canRestore=false};
                 string dir=Vice.Target(home,d);
                 string status=Vice.Inventory(d,dir);
                 if(status=="disabled")return new {status,message="原生模组或菜单已停用，请检查启动器设置。",canRestore=false};
@@ -265,22 +245,6 @@ namespace Workshop {
                 if(TrialBusy())return new {status,message=Vice.Close,canRestore=false};
                 return new {status,message="可离线安装内置的中英文 ViceMenu 和 ViceHook 0.9.1。",canRestore=false,canInstall=true};
             } catch(Exception e) {return new {status="conflict",message=e.Message,canRestore=false};}
-        }
-        static object RestoreVice(string home) {
-            Require(!TrialBusy(),Vice.Close);
-            var d=Confirmed(home);
-            string dir=Vice.Target(home,d);
-            Require(Vice.Inventory(d,dir)=="missing","菜单已安装、停用或存在冲突，请先重新检测。");
-            string original=OriginalRunner(home,d);
-            Require(original!="","来源配置已变更，请重新检测。");
-            var files=Vice.Source(home,d);
-            Vice.Publish(dir,files,()=>{
-                Require(!TrialBusy(),Vice.Close);
-                var current=Confirmed(home);
-                Require(Same.Equals(dir,Vice.Target(home,current)) && Vice.Inventory(current,dir)=="missing" &&
-                    Same.Equals(OriginalRunner(home,current),original),"试车配置已变化，请重新检测。");
-            });
-            return new {message="已恢复 75 号 ViceMenu。下次从车库进入游戏后按 F4 打开。"};
         }
     }
 }

@@ -21,6 +21,12 @@
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   }
   function pick(accept,work,multiple=false) {
+    if(!multiple&&accept==='.glb'&&V.desktop?.nativeGlb&&V.desktop.elevated){
+      return busy(async()=>{
+        const file=await V.desktop.chooseGlb();
+        if(file)return work(file);
+      },V.i18n.locale==='en'?'Opening a local GLB model…':'正在打开本机 GLB 模型…');
+    }
     const f=$('#pick');f.value='';f.accept=accept;f.multiple=multiple;
     f.onchange=()=>{const files=[...f.files];if(files.length)busy(()=>work(multiple?files:files[0]))};f.click();
   }

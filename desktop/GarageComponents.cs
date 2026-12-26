@@ -217,7 +217,7 @@ namespace Workshop {
                 }
             }
         }
-        internal static byte[] Build(string game,string file,string[] ids,string[] donors,byte[] roma,byte[][] lights=null) {
+        internal static byte[] Build(string game,string file,string[] ids,string[] donors,byte[][] lights=null) {
             GarageNames.Require(ids!=null && ids.Length<=256 && donors!=null && donors.Length==ids.Length && Supported(file),
                 "新增组件表最多支持 256 辆车，请选择支持的参考车。");
             var hashes=new HashSet<uint>();var models=new HashSet<ulong>();
@@ -230,18 +230,10 @@ namespace Workshop {
             }
             byte[] source=Stock(game,Sources[file]);
             var stock=new Table(source);
-            if(roma!=null){
-                Check(file=="vehicles_cars_sport.zmt" && roma.Length==345808 &&
-                    GarageFile.Hash(roma)=="57716f273715b7a745fd27a6203e7d0c8e0ff5e0893085eb2e71808068002867");
-                var joint=new Table(roma);
-                CheckPreserved(stock,joint,1);
-                new Row(joint,"roma");
-                source=roma;stock=joint;
-            }
             if(ids.Length==0)return source;
             var rows=donors.Select(d=>new Row(stock,d)).ToArray();
             // Copy only the two verified lamp arrays. The rest of every row
-            // comes from the pristine catalog (or the checked Roma merge).
+            // comes from the pristine catalog.
             Check(lights==null||lights.Length==ids.Length);
             var payload=new byte[ids.Length][][];
             var controls=new uint[ids.Length];
@@ -296,7 +288,6 @@ namespace Workshop {
                 if(result[k]==null)continue;
                 Check(actual.B[k].SequenceEqual(result[k]));
             }
-            if(roma!=null)new Row(actual,"roma");
             for(int i=0;i<ids.Length;i++){
                 var row=new Row(actual,ids[i]);
                 Check(row.At.SequenceEqual(dest[i]) && row.Size.SequenceEqual(rows[i].Size));

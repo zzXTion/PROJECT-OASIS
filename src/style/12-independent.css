@@ -72,3 +72,17 @@
 .nv :is(#nv-rim-report,#nv-seat-report) th{color:var(--ink);font-weight:500}
 .nv :is(#nv-rim-report,#nv-seat-report) :is(th,td):first-child{text-align:left}
 @media(max-width:880px){.nv-layout{display:block}.nv-main{position:static;margin-bottom:16px}.nv .source-view{height:42vh}.nv .choose-title h1{font-size:19px}.nv-stats{grid-template-columns:1fr 1fr}.nv .choose-title{gap:8px;flex-wrap:wrap}}
+
+.nv-cabin-review{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;line-height:1.55}
+.nv-cabin-review summary{cursor:pointer;font-weight:600}
+.nv-cabin-materials{padding:8px 0;overflow-wrap:anywhere}
+.nv-cabin-materials article{padding:6px 0;border-top:1px solid var(--line)}
+.nv-cabin-review input{width:100%;min-width:0}
+.nv-cabin-review p,.nv-cabin-review small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.nv-cabin-scroll{margin-top:8px;max-height:min(39vh,430px);overflow:auto;overscroll-behavior:contain}
+.nv-cabin-scroll article{padding:10px 4px 12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.nv-cabin-scroll strong{display:block;font-size:12px;color:var(--ink)}
+.nv-cabin-avg{display:flex;gap:5px 10px;flex-wrap:wrap;margin:8px 0;font-size:12px;font-variant-numeric:tabular-nums}
+.nv-cabin-avg>div{flex:1 1 77px}
+.nv-cabin-avg span{white-space:nowrap}
+.nv-cabin-avg i{display:inline-block;vertical-align:middle;width:13px;height:13px;border-radius:4px;border:1px solid #8888;margin-right:4px}

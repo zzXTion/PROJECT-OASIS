@@ -96,7 +96,49 @@
       onCancel(){if(initial!=null)range.value=initial;restore()}};
   };
 
-  V.ui.oasisDirect=({el,viewer,doors,panels,source,coordinates,locked,change,anchors,view})=>{
+  // A temporary hand-off between Doors and Parts. Reuse the last checked fit
+  // for camera changes and picks. A new partition or binding needs a fresh fit.
+  V.ui.partDoorPreview=({doors,get,viewer})=>{
+    let state;
+    function transition(from,to,option){
+      const last=state;
+      state=null;
+      if(to==='parts'&&get().grouping){
+        if(from==='doors'){
+          const open=doors?.openState();
+          if(open)state={...open,groupOf:get().groupOf};
+        }else if(from==='parts')state=last;
+      }
+      if(to==='doors'&&last&&(!option||option===last.key))return last.degrees;
+    }
+    function pose(refresh=false){
+      if(!state)return;
+      const {grouping,groupOf}=get();
+      if(!grouping){state=null;return}
+      try{
+        // A move may also update the precise joint in the same input event.
+        // Wait for the studio sync before measuring the complete change.
+        if(state.groupOf!==groupOf){
+          if(!refresh)return;
+          state.groupOf=groupOf;state.fit=null;
+          state.fit=doors.inspect(state.key);
+          state.degrees=Math.min(state.degrees,doors.limit(state.fit));
+        }
+        if(state.fit){doors.pose(state.fit,state.degrees);state.error=''}
+      }catch(e){
+        viewer.pose([],null,null,0);state.error=V.i18n.text(e.message);
+      }
+    }
+    return {transition,pose,get active(){return state},
+      invalidate(){if(state)state.groupOf=null},
+      toggle(){
+        if(!state?.fit)return;
+        if(state.degrees){state.reopen=state.degrees;state.degrees=0}
+        else state.degrees=Math.min(state.reopen,doors.limit(state.fit));
+      }};
+  };
+
+  V.ui.oasisDirect=({el,viewer,doors,panels,source,coordinates,locked,change,anchors,view,edgeControl})=>{
     const {icon,toast,esc}=V.ui,labels=new Map(anchors);
     const seats={driver:'dside',passenger:'pside',rearD:'dside_r',rearP:'pside_r'};
     const fields=['driver','passenger','steering','rearD','rearP'];
@@ -108,9 +150,12 @@
     original.querySelector('summary').textContent=t('门轴与把手细调','Hinge and handle details');
     original.open=false;
     row.firstChild.textContent=t('正在调整','Editing');
-    el('doorMode').parentElement.firstChild.textContent=t('未自定义的前门','Default for unedited doors');
+    el('doorMode').parentElement.firstChild.textContent=t('未自定义的前门','Default for unedited front doors');
     el('doorMode').parentElement.parentElement.className='oa-axis-preset';
-    original.before(row,el('door-tools'));
+    original.before(row,el('door-tools'),el('door-edges'));
+    if(edgeControl)for(const type of ['pointerdown','focusin'])listen(panels.doors,type,e=>{
+      if(!el('door-edges').contains(e.target))edgeControl.leave();
+    });
     original.querySelector('p').textContent=t('关门后可拖动轴点，或点选轴点再点车身。坐标按左右、前后、高低填写，单位为米。','Close the door to drag either pin or click a pin and then the body. Enter right, forward and up in metres.');
     original.querySelectorAll('p')[1].remove();
     panels.doors.classList.add('oa-direct-panel');
@@ -136,8 +181,8 @@
       '<p id="nv-cabin-note"></p><div class="oa-seat-pair">'+button('mirror',t('同步另一侧','Match other side'),'arrow-left-right')+
       button('reset',t('恢复自动','Reset'),'rotate-ccw')+'</div>'+
       '<small id="nv-cabin-explain"></small>'+
-      '<details><summary>'+t('精确定位','Precise placement')+'</summary><p>'+
-      t('按左右、前后、高低输入米制坐标。留空恢复自动。','Enter right, forward and up coordinates in metres. Clear for auto.')+
+      '<details><summary>'+t('手动输入座位与转轴坐标','Enter seat and steering pivot coordinates')+'</summary><p>'+
+      t('通常用上方按钮微调就够了。手动输入时，按左右、前后、高低填写米制坐标。留空恢复自动。','The buttons above are usually enough for fine adjustments. For manual placement, enter right, forward and up coordinates in metres. Clear for auto.')+
       '</p><div class="nv-two" id="nv-cabin-fields"></div></details>';
     const cabin=id=>el('cabin-'+id);
     for(const id of fields)cabin('fields').append(el(id).parentElement);
@@ -231,7 +276,7 @@
       cabin('reset').disabled=!el(key).value;
       cabin('note').textContent=t('每次微调 1 厘米，按住 Shift 微调 1 毫米。','Each step moves 1 cm. Hold Shift for 1 mm.');
       try{
-        if(!viewer)throw Error(t('三维预览不可用，可展开精确定位。','3D unavailable. Use precise placement.'));
+        if(!viewer)throw Error(t('三维预览不可用，可展开「手动输入座位与转轴坐标」。','3D unavailable. Expand “Enter seat and steering pivot coordinates”.'));
         doors.start();
         cached??=prepare();
         const {coords,front,frame}=cached;
@@ -294,28 +339,34 @@
     for(const id of fields)listen(el(id),'change',()=>display());
     listen(el('doorMode'),'change',()=>{if(active==='doors'){doors.clear();doors.preview(0)}});
     for(const [id] of anchors)if(!fields.includes(id))
-      listen(el(id),'change',()=>{if(active==='doors'&&!el('pick').value&&el(id).value)doors.preview(0)});
+      listen(el(id),'change',()=>{
+        if(active!=='doors'||el('pick').value)return;
+        const key=/^(left|right)(Door|Rear)[AB]$/.test(id)&&id.slice(0,-1);
+        if(key)el('doorSide').value=key;
+        doors.clear();doors.preview(0);
+      });
     listen(window,'keydown',e=>{
       if(e.key!=='Escape'||e.defaultPrevented||locked()||viewer?.busyEditing||document.querySelector('dialog[open]'))return;
       if(active==='cabin'&&picking){picking=false;display();return}
       if(viewer?.inCabin){view('exitCockpit');return}
       if(active==='doors'&&(el('door-aim').ariaPressed==='true'||el('door-trace').ariaPressed==='true'))doors.preview(0);
     });
-    function sync(focus=false){
+    function sync(focus=false,degrees=0){
       cached=null;
       for(const option of el('pick').options)option.hidden=fields.includes(option.value);
-      if(active==='doors')doors.preview(0,'test',focus);
+      if(active==='doors')doors.preview(degrees,'test',focus);
       if(active==='cabin')display(focus);
     }
     function leave(){
       if(!active)return;
+      if(active==='doors')edgeControl?.leave();
       active='';cached=null;picking=false;
       el('pick').value='';
       doors.clear();viewer?.assist(null);
     }
-    function enter(k){
+    function enter(k,degrees){
       if(k!=='doors'&&k!=='cabin')return;
-      active=k;sync(true);
+      active=k;sync(true,degrees);
     }
     return {enter,leave,camera,display,sync:()=>sync(),dispose(){ctrl.abort();leave()}};
   };

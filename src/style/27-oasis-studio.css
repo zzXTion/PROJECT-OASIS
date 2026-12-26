@@ -134,3 +134,14 @@
 .os-look p:last-child{margin-bottom:0}
 .os-look input[type=range]{width:100%}
 .os-editor .nv-config .os-look .os-text{margin:8px 0}
+#nv-wheel-gap{margin-bottom:0;padding-bottom:12px}
+#nv-wheel-gap+.os-look{margin-top:0;border-top:0}
+#nv-wheel-gap strong{margin-bottom:5px}
+.os-axle-gap{margin:10px 0 12px}
+.os-axle-gap>div{display:flex;align-items:center;gap:6px}
+#nv-wheel-gap .os-axle-gap>div label{margin:0 auto 0 0;font-weight:600}
+#nv-wheel-gap .os-axle-gap input[type=number]{width:78px;min-width:0;height:32px;text-align:right;padding:3px 6px;font-variant-numeric:tabular-nums}
+#nv-wheel-gap .os-text{margin:0 0 0 6px}
+.os-axle-gap .os-gap-scale{justify-content:space-between;color:var(--muted);font-size:11px}
+#nv-wheel-gap output{font:inherit;font-size:12px;color:var(--oa)}
+#nv-wheel-gap .os-gap-alert{color:#ff946b;font-weight:600}

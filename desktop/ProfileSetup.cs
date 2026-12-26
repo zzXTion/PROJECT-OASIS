@@ -11,7 +11,8 @@ namespace Workshop {
         // The page can request an item by key. Paths, URLs and pinned digests
         // are chosen only here. A download never executes or unpacks anything.
         static class Setup {
-            internal const string MenuHash="B3EF234E4B024E6AE2AEAADB1112C099C4C126DA7BF40C2C82DDD3CEBE91237D";
+            internal const string MenuHash="E73C19CC96D9116A2673D99301C86DEE5EB795F7B268CA1FCBF5A2DC3306350F";
+            internal const string PriorWorkshopMenu="B3EF234E4B024E6AE2AEAADB1112C099C4C126DA7BF40C2C82DDD3CEBE91237D";
             internal const string PreviousMenuHash="CA7B90E4D34759246CF60A9A798C35A4957CFCA6B873F6877E34D55168723807";
             internal const string HookHash="C9AE4E5CED8BFEDEE8FC0D67368F4AFB9C897617D7A53EB7AA0C94E45FBCF7EA";
             internal sealed class Package {
@@ -184,12 +185,17 @@ namespace Workshop {
                     var current=Confirmed(home);
                     Require(Unchanged(d,current)&&Same.Equals(dir,Vice.Target(home,current))&&Vice.Inventory(current,dir)==inventory,"配置已更改，请重新检测。");
                 };
+                // Preflight the active roster before installing or replacing
+                // the plugin. SessionMenu checks again after publication.
+                Action checkMenus=()=>Independent.EnsureSessionMenus(d.pair.runner,MenuContents(home,d.pair.runner));
                 if(inventory=="missing"){
+                    checkMenus();
                     Vice.Publish(dir,MenuFiles(),check);
                 }else{
                     var menu=Embedded("VI.Menu.asi",MenuHash);
-                    string previous=Valid(path,PreviousMenuHash)?PreviousMenuHash:Vice.MenuHash;
+                    string previous=Valid(path,PriorWorkshopMenu)?PriorWorkshopMenu:Valid(path,PreviousMenuHash)?PreviousMenuHash:Vice.MenuHash;
                     Require(inventory=="installed"&&Valid(path,previous),"只能升级已核验的原版工坊菜单。其他版本会保留。");
+                    checkMenus();
                     Folder(d.pair.runner,"WorkshopMenuBackup");
                     var backup=Join(d.pair.runner,@"WorkshopMenuBackup\"+Guid.NewGuid().ToString("N")+".bak");
                     var tmp=Join(dir,Guid.NewGuid().ToString("N")+".tmp");

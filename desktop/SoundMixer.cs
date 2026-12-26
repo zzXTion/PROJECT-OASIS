@@ -66,7 +66,7 @@ namespace Workshop {
         internal double Pitch { get {return rate;} }
         static double Clamp(double x) {return Math.Min(1,Math.Max(0,x));}
 
-        // Roma's road-speed estimator with hysteresis. Never equate the
+        // Road-speed estimator with hysteresis. Never equate the
         // synthesized rotation speed with the game's actual tachometer.
         void Drive(double speed,double throttle) {
             if(Math.Abs(speed-smooth)>15) {

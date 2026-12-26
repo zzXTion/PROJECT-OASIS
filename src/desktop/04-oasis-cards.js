@@ -7,7 +7,6 @@
  if(!D.available)return;
  const {esc,$,icon}=V.ui,{btn,pageView,actions}=D,t=(zh,en)=>V.i18n.locale==='en'?en:zh;
  let opening,group;
- const originalPictures=new Map();
  // Invalidate old geometry-only and simplified-wheel thumbnails without
  // invalidating the user's project or notes when the render changes.
  const renderId=c=>'studio3/'+(c.renderKey||c.detailKey||c.previewKey);
@@ -52,10 +51,9 @@
    if(project&&c.previewKey&&project.previewKey===c.previewKey)return project;
  }
  // Only keep one off-screen renderer, and release it on leaving the garage.
- function mount(data,originals=[],profileId='',packages=[]){
+ function mount(data,_unused=[],profileId='',packages=[]){
    group=data;
-   const queue=[...(data?.cars||[]),...packages.filter(c=>c.previewKey&&c.modelKey).map(c=>({...c,compatible:true})),
-     ...originals.map(item=>({id:item.key,original:true}))];
+   const queue=[...(data?.cars||[]),...packages.filter(c=>c.previewKey&&c.modelKey).map(c=>({...c,compatible:true}))];
    const articles=[...document.querySelectorAll('#desk .dw-grid>.dw-entry')];
    let live=true,renderer,canvas;
    const alive=()=>live&&D.page==='garage';
@@ -70,10 +68,7 @@
      const node=card.querySelector('.dw-portrait');
      try{
        let k,editable;
-       if(c.original){
-         k=identity(profileId,c.id);
-         if(image(node,originalPictures.get(k)))return;
-       }else if(c.compatible){
+       if(c.compatible){
          k='compat/'+identity(profileId,c.id);
          const index=await store(k).catch(()=>null);
          if(!alive()||index?.renderId===renderId(c)&&image(node,index.picture))return;
@@ -91,7 +86,7 @@
        }
        if(V.ui.foreground?.active===false)await V.ui.foreground.wait();
        if(!alive())return;
-       const bytes=c.original?await D.originalPreview(c.id,alive):c.compatible?await D.packageModel(c,alive):await D.independentModel(c,alive);
+       const bytes=c.compatible?await D.packageModel(c,alive):await D.independentModel(c,alive);
        if(!alive()||!bytes)return;
        const view=D.renderGarageModel?await D.renderGarageModel(bytes,c,alive):V.api.get('importer','zft').read(bytes,0);
        if(V.ui.foreground?.active===false)await V.ui.foreground.wait();
@@ -107,8 +102,7 @@
        if(!alive())return;
        const picture=renderer.thumbnail();
        if(image(node,picture)){
-         if(c.original)originalPictures.set(k,picture);
-         else await store(k,{previewKey:c.previewKey,editable,picture,renderId:renderId(c)}).catch(()=>{});
+         await store(k,{previewKey:c.previewKey,editable,picture,renderId:renderId(c)}).catch(()=>{});
        }
      }catch{
        if(alive()&&!c.compatible&&!node.querySelector('img'))node.innerHTML=icon('car',42)+'<small>'+t('暂无模型预览','Model preview unavailable')+'</small>';
@@ -117,7 +111,7 @@
    (async()=>{
      try{for(const c of queue){
        if(!alive())break;
-       const key=c.original?'originalId':c.compatible?'packageId':'carId';
+       const key=c.compatible?'packageId':'carId';
        const card=articles.find(a=>a.dataset[key]===c.id);
        if(card)await load(c,card);
      }}finally{close()}

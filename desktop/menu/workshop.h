@@ -1,5 +1,4 @@
-// Included in the reviewed ViceMenu translation unit after the legacy Roma
-// adapter. A menu item retains a SpawnModel pointer, so read and publish the
+// A menu item retains a SpawnModel pointer, so read and publish the
 // roster exactly once, on script startup, before building any menu pages.
 namespace workshop {
 struct Entry {
@@ -12,7 +11,6 @@ struct Entry {
 std::vector<Entry> entries;
 std::vector<SpawnModel> models;
 std::map<uint64_t,size_t> lookup;
-bool legacy=true;
 
 Entry* find(uint64_t key) {
     auto it=lookup.find(key);
@@ -20,16 +18,13 @@ Entry* find(uint64_t key) {
 }
 std::string name(const SpawnModel& model) {
     auto row=find(model.key);
-    // Only the bundled label belongs to the menu. Never translate a user's
-    // own display name or substitute it for the ID sent to the game.
-    if(n15::isRoma(model.key)&&(!row||row->name=="Ferrari Roma"||row->name=="Roma"||row->name=="roma"))
-        return g_zh?"法拉利 Roma":"Ferrari Roma";
+    // Display names are user data. Never localise them or use them as IDs.
     return row?row->name:model.name;
 }
 std::string label(const SpawnModel& model) {
     auto row=find(model.key);
     auto display=name(model);
-    return !row || display==row->id || n15::isRoma(model.key) ? display : display+" ["+row->id+"]";
+    return !row || display==row->id ? display : display+" ["+row->id+"]";
 }
 bool matches(const SpawnModel& model,const std::string& query) {
     auto row=find(model.key);
@@ -129,14 +124,9 @@ void load(HMODULE self) {
     std::string text;
     bool absent=false;
     if(!read(self,text,absent)){
-        if(!absent){
-            kG45[0].count=0;
-            legacy=false;
-        }
         logLine(absent?"VIWorkshop: index missing":"VIWorkshop: index unreadable");
         return;
     }
-    legacy=false;
     // Gallery and menu stock lists differ. Reserve the union of both.
     // Also reserve ped and prop keys so favourites can never change kind.
     const uint64_t stock[]={
@@ -148,7 +138,6 @@ void load(HMODULE self) {
             for(int j=0;j<s.groups[i].count;j++)reserved.insert(s.groups[i].models[j].key);
     };
     reserve(kVehicles);
-    reserved.erase(n15Roma[0].key);
     reserve(kPeds);
     for(const auto& shelf:kProps)reserve(shelf);
     unsigned bad=0,duplicates=0;
@@ -160,7 +149,7 @@ void load(HMODULE self) {
         if(!line.empty()&&line.back()=='\r')line.pop_back();
         if(line.empty())continue;
         Entry row{};
-        if(!parse(line,row)||reserved.count(row.key)||(n15::isRoma(row.key)&&row.id!="roma")){++bad;continue;}
+        if(!parse(line,row)||reserved.count(row.key)){++bad;continue;}
         if(find(row.key)){++duplicates;continue;}
         if(entries.size()==256){++bad;continue;}
         lookup.emplace(row.key,entries.size());
@@ -174,9 +163,31 @@ void load(HMODULE self) {
     logLine(line);
 }
 
+constexpr uint64_t isValid=0xF848F103C6D37271ull, isVehicle=0xD21824F5CAB09D98ull;
+constexpr uint64_t entityModel=0x6DEF2C9A2589560Cull;
+bool available(){
+    return nativeExists(isValid) && nativeExists(isVehicle) && nativeExists(entityModel)
+        && nativeExists(0xD1F0E9882BD42914ull) && me().valid() && ENTITY::DOES_ENTITY_EXIST(me());
+}
+bool registered(uint64_t key){
+    return vh::invoke<BOOL>(isValid,key) && vh::invoke<BOOL>(isVehicle,key);
+}
+bool catalogReady(){
+    if(!available())return false;
+    // Group zero is the optional user roster. Probe a few distinct stock
+    // groups, never one particular model. Do not load or spawn any of them.
+    unsigned checked=0;
+    for(int i=1;i<kVehicles.count && checked<4;++i){
+        const auto& group=kVehicles.groups[i];
+        if(!group.count)continue;
+        ++checked;
+        if(registered(group.models[0].key))return true;
+    }
+    return false;
+}
 bool catalog(Entry& row) {
-    const bool valid=vh::invoke<BOOL>(n15::valid,row.key);
-    const bool vehicle=valid && vh::invoke<BOOL>(n15::vehicle,row.key);
+    const bool valid=vh::invoke<BOOL>(isValid,row.key);
+    const bool vehicle=valid && vh::invoke<BOOL>(isVehicle,row.key);
     char s[192];
     snprintf(s,sizeof(s),"VIWorkshop: catalog id=%s valid=%d vehicle=%d key=%016llX",
              row.id.c_str(),int(valid),int(vehicle),(unsigned long long)row.key);
@@ -192,7 +203,7 @@ void observe() {
     const auto now=GetTickCount64();
     if(now<next)return;
     next=now+100;
-    if(!n15::canCheck() || !me().valid() || !n15::stockReady(n15::reference)){next=now+1500;return;}
+    if(!catalogReady()){next=now+1500;return;}
     // Bound native calls per frame. Never spawn, seat, edit or stream on a timer.
     unsigned calls=0;
     bool pending=false;
@@ -216,18 +227,19 @@ bool result(const Entry& row,bool ok,const char* reason) {
     logLine(s);
     return ok;
 }
-bool before(Entry& row) {
-    if(!n15::canCheck()||!me().valid()||!n15::stockReady(n15::reference)){
+bool before(Entry* row,uint64_t key) {
+    if(!(row?catalogReady():available())){
         notifyText(g_zh?"载具目录尚未就绪，请读档后再试":"Vehicle catalog not ready. Load a save and try again.","Vehicle catalog not ready");
-        return result(row,false,"unavailable");
+        return row?result(*row,false,"unavailable"):false;
     }
-    if(catalog(row))return true;
+    if(row?catalog(*row):registered(key))return true;
     notifyText(g_zh?"尚未注册为可用载具，已取消生成":"Vehicle not registered. Spawn cancelled.","Vehicle is not registered");
-    return result(row,false,"unregistered");
+    return row?result(*row,false,"unregistered"):false;
 }
-bool after(const Entry& row,Entity entity) {
-    if(n15::owns(entity,row.key))return result(row,true,"ok");
+bool after(const Entry* row,uint64_t key,Entity entity) {
+    if(entity.valid() && ENTITY::DOES_ENTITY_EXIST(entity) && vh::invoke<uint64_t>(entityModel,entity)==key)
+        return row?result(*row,true,"ok"):true;
     notifyText(g_zh?"未生成对应车型，已取消自动上车":"Requested vehicle not found. Auto-entry cancelled.","Requested vehicle not found");
-    return result(row,false,"identity");
+    return row?result(*row,false,"identity"):false;
 }
 } // namespace workshop

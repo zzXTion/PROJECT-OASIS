@@ -4,12 +4,12 @@
  const V=globalThis.VW,T=THREE;
  V.regionLayer=({camera,group,canvas,refresh,stopCamera,meshes})=>{
    const overlays=[],restore=[];
-   let raster,key,prepareDots;
+   let raster,key,prepareDots,mask;
    function clear(){
      while(restore.length)restore.pop()();
      for(const item of overlays){group.remove(item);item.geometry.dispose();item.material.dispose()}
      overlays.length=0;
-     raster=key=prepareDots=null;
+     raster=key=prepareDots=mask=null;
    }
    function overlay(m,faces,color,transform,style){
      if(!faces?.length)return;
@@ -58,16 +58,18 @@
    }
    // Project in CSS coordinates, after the same orientation, fit and edit matrices
    // used for the visible car. Reuse the depth buffer within a camera pose.
-   function project(){
+   function project(skipped){
      stopCamera();camera.updateMatrixWorld();group.updateMatrixWorld(true);
      const w=canvas.clientWidth,h=canvas.clientHeight;
      const vp=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
      const signature=[...vp.elements,w,h].join(',');
-     if(raster&&key===signature)return raster;
+     if(raster&&key===signature&&mask===skipped)return raster;
      const data=[];
      for(const mesh of meshes()){
        const part=mesh.userData.part;
        if(!mesh.visible||!part||part.alpha===0)continue;
+       const skip=skipped?.get(part.id);
+       if(skip===true)continue;
        const t=new T.Matrix4().multiplyMatrices(vp,mesh.matrixWorld).elements;
        const a=part.positions,screen=new Float64Array(a.length);
        for(let i=0;i<a.length;i+=3){
@@ -76,9 +78,9 @@
          screen[i+1]=(1-(t[1]*x+t[5]*y+t[9]*z+t[13])/d)*h/2;
          screen[i+2]=d;
        }
-       data.push({part,screen});
+       data.push({part,screen,skip});
      }
-     raster=V.model.contour.raster(data,w,h);key=signature;
+     raster=V.model.contour.raster(data,w,h);key=signature;mask=skipped;
      return raster;
    }
    function candidate(ray){

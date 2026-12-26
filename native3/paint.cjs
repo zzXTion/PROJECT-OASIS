@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const V=require('./workshop.cjs');
 const {types}=require('./effects.cjs');
+const diode=require('./diode-strip.cjs');
 const damage=require('./paint-damage.cjs');
 const {pack,streams}=damage;
 
@@ -15,15 +16,57 @@ function eligible(p){
   const label=(p.name+' '+p.material).toLowerCase();
   return !/carbon|fib(?:er|re)glass|rubber|tyre|tire|brake|caliper|steering|interior|dashboard|cockpit|seatbelt|seat[_ -]|glass|window|windscreen|lens|emblem|badge|grille|碳纤|橡胶|轮胎|轮毂|方向盘|内饰|座椅|玻璃|镜片|车标|格栅/.test(label);
 }
-function area({positions:v,indices:t}){
+function area({positions:v,indices:t},sample){
   let sum=0;
   for(let i=0;i<t.length;i+=3){
     const a=3*t[i],b=3*t[i+1],c=3*t[i+2];
     const x=v[b]-v[a],y=v[b+1]-v[a+1],z=v[b+2]-v[a+2];
     const u=v[c]-v[a],w=v[c+1]-v[a+1],h=v[c+2]-v[a+2];
-    sum+=Math.hypot(y*h-z*w,z*u-x*h,x*w-y*u);
+    const weight=Math.hypot(y*h-z*w,z*u-x*h,x*w-y*u)/2;
+    if(sample)sample(t[i],t[i+1],t[i+2],weight);
+    sum+=weight;
   }
-  return sum/2;
+  return sum;
+}
+// The game has one shared primary surface. Pick its finish by visible area,
+// so a dense trim mesh cannot turn a painted van into bare metal. A packed
+// MR texture modulates both factors. Its multipliers are not measurements.
+function pixel(x,wrap,n){
+  if(wrap===33648)x=1-Math.abs(((x%2)+2)%2-1);
+  else if(wrap!==33071)x-=Math.floor(x);
+  return Math.max(0,Math.min(n-1,Math.floor(x*n)));
+}
+function finish(panels,images){
+  let size=0,rough=0,metal=0;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  for(const p of panels){
+    const map=p.textures?.mr,image=map&&images?.get(map.imageIndex);
+    if(image&&map.uv?.length===p.positions.length/3*2){
+      // Sample the centre of each actual triangle. UV transforms were
+      // applied on import. G and B are linear glTF data, never sRGB.
+      const {uv,wrapS,wrapT}=map,{width,height,rgba}=image;
+      const r=clamp(p.roughness??1)/255,m=clamp(p.metalness??1)/255;
+      area(p,(a,b,c,weight)=>{
+        const x=pixel((uv[2*a]+uv[2*b]+uv[2*c])/3,wrapS,width);
+        const y=pixel((uv[2*a+1]+uv[2*b+1]+uv[2*c+1])/3,wrapT,height);
+        const offset=4*(x+width*y);
+        size+=weight;rough+=weight*r*rgba[offset+1];metal+=weight*m*rgba[offset+2];
+      });
+      continue;
+    }
+    const weight=area(p);
+    if(!Number.isFinite(weight)||weight<=0)continue;
+    const scalar=!p.textures?.mr&&Number.isFinite(p.roughness)&&Number.isFinite(p.metalness);
+    const specified=scalar&&(p.roughness!==1||p.metalness!==1);
+    size+=weight;
+    rough+=weight*(specified?clamp(p.roughness):.36);
+    metal+=weight*(specified&&p.metalnessSpecified!==false?clamp(p.metalness):0);
+  }
+  if(!size)return;
+  if(rough/size>=.64)return 'matte';
+  if(metal/size>=.65)return 'metallic';
+  if(rough/size>=.46)return 'satin';
+  return 'solid';
 }
 // Rank colours by painted surface area, not tessellation density. Only
 // untextured, primary body finishes participate in automatic selection.
@@ -122,9 +165,35 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
   if(!paint)return [];
   assert.equal(levels.length,level==='mid'?2:1,'unexpected paint layers');
   const parts=new Map(summary.assignments.map(p=>[p.id,p]));
+  // Render-only instrument faces keep their original collision and motion
+  // owner. Require the reported parent, chart and actual source assignment.
+  for(const {id,evidence:e} of a.interiorDisplay?.parts??[]){
+    if(!e||id===e.source)continue;
+    const parent=parts.get(e.source);
+    assert(parent?.link==='chassis'&&!parent.pane&&(!parts.has(id)||
+      parts.get(id).link===parent.link&&parts.get(id).inferredDisplay?.source===e.source)&&
+      id.startsWith(e.source+'~display')&&/^[1-9]\d*$/.test(id.slice(e.source.length+8))&&
+      Object.hasOwn(a.tiles,e.source)&&Object.hasOwn(a.tiles,id)&&
+      a.cabinParts.some(r=>r.id===id&&r.selector===57)&&
+      !a.paint.ids.includes(e.source)&&!a.paint.ids.includes(id)&&
+      require('./interior-display-infer.cjs').qualifies(e),'invalid instrument face owner');
+    parts.set(id,{id,link:parent.link});
+  }
   const covers=new Set(summary.lamps?.sourceLenses?.map(p=>p.link)||
     summary.assignments.filter(p=>p.sourceLens).map(p=>p.link));
   const targets=new Set(),atlas=new Set(),fixed=new Set();
+  const passes=require('./atlas-shader.cjs').passes(a,null,level),cabin=new Set(),interior=new Map();
+  if(a.doorEdges)for(const p of a.doorEdges.panels)cabin.add(p.link+'/'+a.doorEdges.selector);
+  for(const {id,selector,regions} of a.cabinParts||[]){
+    assert(Object.hasOwn(a.tiles,id)&&parts.has(id)&&a.cabinFinishes.includes(selector)&&
+      V.cabin.fromSelector(selector)&&!interior.has(id),'invalid cabin finish assignment');
+    interior.set(id,selector);
+    cabin.add(parts.get(id).link+'/'+selector);
+    for(const region of regions||[]){
+      assert(a.cabinFinishes.includes(region.selector)&&V.cabin.fromSelector(region.selector),'invalid cabin region selector');
+      cabin.add(parts.get(id).link+'/'+region.selector);
+    }
+  }
   const ids=new Set(paint.ids);
   assert(ids.size===paint.ids.length&&(!ids.size||paint.mode==='native'),'invalid paint targets');
   for(const id of ids){
@@ -135,7 +204,7 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
   for(const id of Object.keys(a.tiles||{})){
     const p=parts.get(id);
     assert(a.mode==='source'&&p&&!p.pane&&!ids.has(id),'invalid paint atlas target');
-    atlas.add(p.link);
+    if(!interior.has(id))atlas.add(p.link);
   }
   for(const [id,p] of parts)if(!ids.has(id)&&!p.pane&&!Object.hasOwn(a.tiles||{},id))fixed.add(p.link);
   const lined=new Set();
@@ -161,6 +230,9 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
   const legacy=/^0\.12\.[12]$/.test(summary.tool);
   return levels.map((draws,i)=>{
     const low=level==='base'||i===1,body=low?types.low:types.paint;
+    const plan=require('./interior-plan.cjs');
+    const atlasStart=diode.atlasStart(draws,summary.lamps,level,a)+plan.extra(a,level);
+    const slots=diode.slotsIn(draws,summary.lamps,level);
     if(ids.size&&!legacy)damage.verifyMaterial(buffer,gpu.byteOffset,low);
     const seen=new Set(),backs=new Map();
     let triangles=0;
@@ -170,22 +242,42 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
       assert(n>0&&joint?.width===2&&colour?.width===4,'invalid paint streams');
       const index=gpu.getUint16(joint.offset,true),name=bones[index]?.name;
       const selector=gpu.getUint8(colour.offset+3);
+      const bound=require('./interior-render.cjs').binding(buffer,a,level,i,shader);
+      const projector=bones[index]?.lampControl&&/^headlight_[lr]$/.test(name)&&
+        summary.lamps?.drlSurface==='switched'&&summary.lamps?.strips?.[name]?.projectorFaces===60;
       assert(name,'invalid paint binding');
       if(bones[index].lampLens){
-        assert(selector===255&&effect===types.trim&&shader===3,'lamp lens has the wrong material');
+        const tube=summary.lamps?.ribbon?.[bones[bones[index].parent].name]?.emitter==='tube';
+        assert(selector===255&&effect===types.trim&&shader===(tube?slots.cover:3),'lamp lens has the wrong material');
+      }else if(require('./interior-pane.cjs').is(bound)){
+        const pane=require('./interior-pane.cjs'),owner=pane.get(a,bound);
+        assert(parts.get(owner.id)?.link===name&&interior.get(owner.id)===43,'unassigned cabin pane');
+        pane.verifyDraw(gpu,draw,bones[index]);
       }else if(effect===types.trim){
         assert(covers.has(name)&&fixed.has(name),'unexpected transparent lamp cover');
         require('./lamp-lenses.cjs').checkDraw(gpu,draw,bones[index]);
       }else if(bones[index].lampControl){
-        assert(selector===11&&effect===(low?types.low:types.lamp)&&shader===(low?1:2),
-          'lamp emitter uses a paint surface');
+        const r=summary.lamps?.ribbon?.[name];
+        if(level!=='base'&&r?.ledFloor&&effect===0x5a693bbe){
+          assert(selector===255&&r.emitter==='tube'&&shader===slots.ledIndex,'invalid static lamp floor binding');
+        }else if(level!=='base'&&(diode.usesDiode(r)||r?.emitter==='tube'&&effect===diode.effect)){
+          assert(selector===255&&effect===diode.effect&&shader===slots.dynamicIndex,'invalid strip paint binding');
+        }else{
+          assert((selector===11||projector&&selector===23)&&effect===(low?types.low:types.lamp)&&shader===(low?1:2),
+            'lamp emitter uses a paint surface');
+        }
+      }else if(bound){
+        if(bound===plan.displayKey)assert(effect===0x5a693bbe&&selector===255&&cabin.has(name+'/57'),'wrong screen binding');
+        else assert(effect===body&&cabin.has(name+'/'+selector),'wrong original surface binding');
       }else if(effect===types.glass||effect===types.lamp){
         assert(selector===255&&shader===(effect===types.glass?4:2),'glass or lamp uses a paint surface');
       }else{
         assert.equal(effect,body,'unexpected paint effect');
-        if(selector===120){
-          assert(shader===5+i&&atlas.has(name),'wrong paint atlas binding');
-          if(lined.has(name)){
+        if(selector===120||V.cabin.fromSelector(selector)){
+          const pass=passes.indexOf(require('./cabin-native.cjs').material(a,selector));
+          assert(pass>=0&&shader===atlasStart+i*passes.length+pass&&
+            (selector===120?atlas.has(name):cabin.has(name+'/'+selector)),'wrong paint atlas binding');
+          if(selector===120&&lined.has(name)){
             const {x,y}=a.lining.tile,lane=fields[3],uv=pack((x+2)/2048,(y+2)/2048);
             const ids=V.native.fragment.indices(gpu,draw);
             let count=0;
@@ -208,7 +300,7 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
           }else{
             // Base-level lamps share the low opaque shader. Ordinary
             // unpainted panels in palette mode use the same selector.
-            assert(selector===255&&fixed.has(name)&&(low||a.mode!=='source'||a.requested==='palette'&&a.emblems?.length),'wrong fixed paint binding');
+            assert(selector===255&&fixed.has(name)&&(low||a.mode!=='source'||a.requested==='palette'&&(a.emblems?.length||a.doorEdges)),'wrong fixed paint binding');
           }
         }
       }
@@ -216,7 +308,8 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
       if(starts)assert.equal(13 in starts,low,'wrong paint declaration');
       for(let k=0;k<n;k++){
         const at=4*k;
-        assert(gpu.getUint16(joint.offset+2*k,true)===index&&gpu.getUint8(colour.offset+at+3)===selector,
+        const tag=gpu.getUint8(colour.offset+at+3);
+        assert(gpu.getUint16(joint.offset+2*k,true)===index&&(projector?tag===11||tag===23:tag===selector),
           'mixed paint binding');
         if(!starts||!legacy)continue;
         const word=ch=>gpu.getUint32(starts[ch]+at,true);
@@ -240,5 +333,5 @@ function checkDraws({levels,gpu,buffer},bones,level,summary){
     return triangles;
   });
 }
-module.exports={select,eligible,frame,apply,verify,checkDraws,partition:damage.partition,damageReport:damage.damageReport,
+module.exports={select,eligible,frame,apply,verify,checkDraws,finish,partition:damage.partition,damageReport:damage.damageReport,
   nearest:require('./palette-colours.cjs').nearest};

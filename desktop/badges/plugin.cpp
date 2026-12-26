@@ -1,4 +1,4 @@
-// Vehicle Workshop. Based on the project’s Roma 65 adapter. VISE 0.9.0 plug-in, local 1.0.2.1 build only.
+// Vehicle Workshop. VISE 0.9.0 plug-in, local 1.0.2.1 build only.
 // The model bytes, file handles, texture requests, priority and lifetime stay
 // in the game. These two synchronous lookups use validated model-specific directories.
 // No file/stream operation (including the normal GetCollection path) sees a View.
@@ -190,11 +190,7 @@ vise_status_t install(U target,void* cb,void** orig) {
 VISE_PLUGIN_ENTRY(const vise_host_api_v1 *host,vise_plugin_info_v1 *info) {
     if (!vise_host_compatible(host) || !info)
         return VISE_ERR_ABI_MISMATCH;
-#ifdef WORKSHOP_COMBINED
-    *info={sizeof(*info),VISE_ABI_MAJOR,VISE_ABI_MINOR,sv("workshop-combined"),sv("1.0.0"),sv("VI Vehicle Workshop")};
-#else
     *info={sizeof(*info),VISE_ABI_MAJOR,VISE_ABI_MINOR,sv("workshop-badges"),sv("1.0.0"),sv("VI Vehicle Workshop")};
-#endif
     if (!host->target_image || !host->register_tick || !host->register_hook || !host->log)
         return VISE_ERR_NOT_SUPPORTED;
     api=host;

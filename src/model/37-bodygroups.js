@@ -13,6 +13,8 @@
   const steering=/steeringwheel|steerwheel|steeringrim|steeringhub|^steering$|^steer$|volant|方向盘/;
   const fixedControls=/column|shaft|stalk|dashboard|instrument|turnsignal|wiper|转向柱|转向轴|拨杆|仪表|雨刷/;
   const seat=/seat|headrest|headrestraint|座椅|坐垫|座垫|头枕/;
+  const rearPane=({c:[x,y,z],d:[w,l,h]})=>Math.abs(x)<.055&&y<-.14&&z>.09&&
+    w>.35&&w<.88&&l<.32&&h>.115&&h<.55;
   function classify(item,name,material) {
     const {part:{role,alphaMode,alpha},c:[x,y,z],d:[w,l,h]}=item;
     const ax=Math.abs(x),ay=Math.abs(y),label=name+' '+material;
@@ -38,10 +40,12 @@
     if(fixed.test(name))return 'body';
     if(/enginecover|enginelid|发动机盖/.test(label) && Math.abs(y)>.12)return y>0?'hood':'trunk';
     if(/bonnet|hood|frunk|fronttrunk|引擎盖|机盖|前盖|前备箱/.test(label)||role==='前盖')return y>.03?'hood':'body';
-    if(/trunk|bootlid|tailgate|decklid|hatchbacklid|rearhatch|后盖|尾盖|尾门|后备箱|行李厢盖/.test(label)||role==='后盖')
+    if(/trunk|bootlid|tailgate|decklid|hatchbacklid|rearhatch|后盖|尾盖|尾门|后备箱|行李厢盖/.test(label)||
+       /^boot(?:mesh)?\d*$/.test(name)||role==='后盖')
       return y<-.03?'trunk':'body';
     if(/spoiler|wing|尾翼|扰流板/.test(label))return y<-.12?'wing':'body';
     const pane=glass.test(label)||role==='玻璃';
+    if((pane||alphaMode==='BLEND'&&alpha<.75)&&rearPane(item))return 'glass';
     if(pane && ay>.34 && w<.32 && h<.22 && l<.19 && z<.22)return 'lights';
     if(pane && ay<.43 && l<.58)return 'glass';
     if(trim.test(material)||role==='内饰'||(cabin && /^(floor|vents|speed|dash)$/.test(name)))return 'interior';
@@ -82,6 +86,42 @@
     }
     return top>area*.72;
   }
+  // Rear glass provides a reference edge on a sedan and an opening on a
+  // hatchback. A horizontal parcel shelf under the pane is not a boot lid.
+  function rearLid(unknown,panes,available,o){
+    if(!o.point||!panes.length||panes.length>16)return;
+    const ranked=[];
+    for(const i of unknown){
+      const {b,c:[x,y],d:[w,l,h],part:p}=i;
+      if(!available(i)||o.panelLocked?.(p)||p.alphaMode==='BLEND'&&p.alpha<.98||i.n<12||Math.abs(x)>.045||
+         w<.39||w>.91||y>-.30||l>.29||b[5]<.045||h>.8||
+         /bumper|grille|diffuser|trim|shelf|floor|liner|roof|undertray|decal|livery|玻璃|后杠|底盘/i.test(p.name+' '+p.material))continue;
+      for(const pane of panes){
+        const g=pane.b;
+        const hatch=h>.32&&b[2]<g[2]-.12&&b[5]>=g[5]-.035&&
+          b[0]<=g[0]+.01&&b[3]>=g[3]-.01&&b[1]<=g[1]+.01&&b[4]>=g[4]-.025;
+        const deck=h<.36&&l>.07&&b[1]<g[1]-.055&&Math.abs(b[4]-g[1])<Math.min(.035,.18*l)&&
+          Math.abs(b[5]-g[2])<.12&&w>.76*pane.d[0];
+        if(!hatch&&!deck)continue;
+        // Prefer the outer layer beside the window over a wider interior
+        // backing that can extend down to the cargo floor.
+        ranked.push({i,hatch,rank:b[5]-b[1]-.5*Math.abs(w-pane.d[0])-.25*h});
+        break;
+      }
+      if(ranked.length>64)return;
+    }
+    for(const {i,hatch} of ranked.sort((a,b)=>b.rank-a.rank)){
+      // The candidate must be a substantial projected surface. This keeps
+      // gaskets and window mouldings from moving instead of the outer skin.
+      const a=hatch?2:1,{part,faces,d}=i,stride=Math.ceil(faces.length/4096);
+      let area=0;
+      for(let k=0;k<faces.length;k+=stride){
+        const v=j=>o.point(part,part.indices[faces[k]*3+j]),p=v(0),q=v(1),r=v(2);
+        area+=Math.abs((q[0]-p[0])*(r[a]-p[a])-(q[a]-p[a])*(r[0]-p[0]));
+      }
+      if(area*stride>2*d[0]*d[a]*(hatch ? .23:.34))return i;
+    }
+  }
   function bodyGroups(items,options={},assigned=new Map()){
     const out=new Map(),unknown=[],cabin=[],found=new Set(assigned.values()),labels=new Map();
     for(const item of items){
@@ -102,16 +142,39 @@
       out.set(item,key||'body');
     }
     const available=i=>out.get(i)==='body'||out.get(i)==='interior';
-    function collect(key,anchor,source,pad){
+    function collect(key,anchor,source,pad,prior){
       if(!anchor)return;
+      prior?.set(anchor,out.get(anchor));
       out.set(anchor,key);
-      for(const i of source)if(available(i)&&inside(i,anchor,pad))out.set(i,key);
+      for(const i of source)if(available(i)&&inside(i,anchor,pad)){
+        prior?.set(i,out.get(i));
+        out.set(i,key);
+      }
+    }
+    // A low deck can be as flat and wide as a spoiler. Check the window
+    // joint first. A separate wing or roof lip remains eligible below.
+    const rearPanes=items.filter(i=>out.get(i)==='glass'&&rearPane(i));
+    if(!found.has('trunk')){
+      const rear=rearLid(unknown,rearPanes,available,options);
+      if(rear){out.set(rear,'trunk');found.add('trunk')}
     }
     // Geometry supplements missing semantics only. A named part always wins.
     if(!found.has('wing')){
+      // A parcel shelf, the rear screen surround and a folded roof can
+      // have the same span as an aerofoil. Look for an exposed top surface
+      // at the trailing edge of the deck or just above the rear glass.
+      const panes=items.filter(i=>out.get(i)==='glass'&&rearPane(i));
+      const trimOnly=i=>/gasket|weatherstrip|parcel|shelf|windowframe|headliner|convertibletop|softtop|密封|搁板|顶篷/.test(labels.get(i.part).join(' '))||
+        /^(gap|seal|frit|rubber|weatherstrip|seam)\d*$/.test(labels.get(i.part)[1]);
       const wing=unknown.filter(({c:[x,y,z],d:[w,l,h],n})=>n>=32 && Math.abs(x)<.045 &&
-        y<-.3 && z>.15 && w>.51 && l>.022 && l<.19 && h<.21).sort((a,b)=>b.d[0]-a.d[0])[0];
-      collect('wing',wing,unknown,[.015,.012,.038]);
+        y<-.3 && z>.15 && w>.51 && l>.022 && l<.19 && h<.21).sort((a,b)=>b.d[0]-a.d[0])
+        .slice(0,32).find(i=>{
+          if(!available(i)||trimOnly(i)||options.panelLocked?.(i.part)||i.part.alphaMode==='BLEND')return false;
+          const above=panes.some(p=>i.c[2]>=p.b[5]&&i.b[1]<p.b[4]&&i.b[4]>p.b[1]);
+          if(!above&&(i.b[1]>-.4||panes.some(p=>i.b[1]>=p.b[1]-.012&&i.b[4]<=p.b[4]+.02)))return false;
+          return !options.point||horizontal(i,options);
+        });
+      if(wing)collect('wing',wing,unknown.filter(i=>i===wing||!trimOnly(i)&&!options.panelLocked?.(i.part)),[.015,.012,.038]);
     }
     if(!found.has('mirror_l')&&!found.has('mirror_r')){
       const mirrors=paired(unknown.filter(({c:[x,y,z],d:[w,l,h],n})=>
@@ -132,7 +195,11 @@
       if(wheel){
         const depth=Math.min(.017,.15*wheel.d[0]*dim[0]/dim[1]);
         const controls=cabin.filter(i=>!fixedControls.test(labels.get(i.part).join(' ')));
-        collect('steering',wheel,controls,[.015,depth,.018]);
+        // A bounding-box estimate is provisional when an anonymous mesh
+        // also contains a shell and seats. Never mark named controls here.
+        const prior=new Map();
+        collect('steering',wheel,controls,[.015,depth,.018],prior);
+        Object.defineProperty(out,'estimatedSteering',{value:{wheel,prior}});
       }
     }
     if(!found.has('seat_l')&&!found.has('seat_r')){
@@ -145,8 +212,12 @@
         cabin.filter(p=>p.c[1]<i.c[1] || p.b[5]<i.c[2]+.035),[.009,.013,.035]);
     }
     for(const key of ['hood','trunk'])if(!found.has(key)){
+      const panes=key==='trunk'?rearPanes:items.filter(i=>out.get(i)==='glass'&&
+        Math.abs(i.c[0])<.06&&i.c[1]>.05&&i.c[2]>.08&&i.d[0]>.35&&i.d[2]>.115);
       const candidates=unknown.filter(i=>{
         const {c:[x,y,z],d:[w,l,h],n}=i;
+        if(options.panelLocked?.(i.part)||i.part.alphaMode==='BLEND'&&i.part.alpha<.98||
+           panes.some(p=>i.b[1]>=p.b[1]-.022&&i.b[4]<=p.b[4]+.03&&i.b[5]<=p.b[5]))return false;
         return available(i) && n>=32 && Math.abs(x)<.04 && (key==='hood'?y:-y)>.23 &&
           Math.abs(y)<.43 && z>-.095 && z<.24 && w>.44 && w<.93 && l>.115 && l<.35 && h<.36;
       }).sort((a,b)=>b.d[0]*b.d[1]-a.d[0]*a.d[1]);

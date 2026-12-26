@@ -99,7 +99,7 @@
    const blend=p.alphaMode==='BLEND'||p.alpha<1||glass;
    const tire=p.role==='车轮'&&/tires?|tyres?|轮胎/i.test(p.material);
    const carbon=/carbon|碳纤/i.test(p.material);
-   const body=paint;
+   const body=paint,cabin=!paint&&!p.compiled&&(p.role==='内饰'||V.cabin?.trim(p));
    const mat=new T.MeshStandardMaterial({
      color:paint&&color?color:glass?0x1b181b:p.color,side:T.DoubleSide,
      transparent:blend,opacity:glass?clamp(p.alpha,.62,.82):p.alpha,depthWrite:!blend,
@@ -107,7 +107,9 @@
      metalness:body?.38:glass?.34:tire?.03:carbon?.16:Math.min(.78,p.metalness??.25),
      roughness:body?.238:glass?.105:tire?.76:carbon?.39:clamp(p.roughness??.5,.14,.95)
    });
-   if(carbon&&p.textures?.base)mat.color.multiplyScalar(3.52);
+   if(cabin){
+     mat.color.set(p.color);mat.metalness=p.metalness??.22;mat.roughness=p.roughness??.42;
+   }else if(carbon&&p.textures?.base)mat.color.multiplyScalar(3.52);
    if(tire&&p.textures?.base)mat.color.multiplyScalar(1.52);
    // The rim barrel sits in the shade of the wheel well. Measure distance
    // from the exposed face of each wheel instead of painting spokes black.
@@ -142,25 +144,13 @@
  }
  function assets(model,store){
    const queue=new Map(),doc=model.document;
-   const read=doc&&model._source&&V.model._io.accessorReader(doc,model._source.binary);
    function maps(part,geom,mat,source){
+     // Work with the transformed UVs belonging to this split part.
      const slots={...part.textures};
-     // VW.model.parse leaves secondary AO coordinates in the GLB document.
-     const ao=source?.occlusionTexture;
-     if(ao&&read&&ao.strength!==0&&!ao.extensions?.KHR_texture_transform){
-       const tex=doc.textures?.[ao.index],img=tex?.source??tex?.extensions?.EXT_texture_webp?.source;
-       const prim=doc.meshes[part.meshIndex]?.primitives[part.primitiveIndex];
-       const index=prim?.attributes['TEXCOORD_'+(ao.texCoord??0)];
-       if(index!=null&&img!=null){
-         const uv=read(index,'VEC2');
-         if(uv.length*3===part.positions.length*2){
-           slots.ao={...doc.samplers?.[tex.sampler],imageIndex:img,uv};
-           mat.aoMapIntensity=ao.strength??1;
-         }
-       }
-     }
+     mat.aoMapIntensity=part.cabinPbr?.occlusionStrength??source?.occlusionTexture?.strength??1;
      const channels=new Map();
-     for(const [slot,spec] of Object.entries(slots)){
+     for(const slot of ['base','normal','mr','emission','ao']){
+       const spec=slots[slot];
        if(!spec?.uv||spec.imageIndex==null)continue;
        if(!channels.has(spec.uv))channels.set(spec.uv,channels.size);
        const channel=channels.get(spec.uv);
@@ -171,7 +161,7 @@
        const imageName=doc?.images?.[spec.imageIndex]?.name||'';
        const scalar=part.paintable&&/^(?:ao|occlusion|ambient[ _-]?occlusion)(?:[._ -]|$)/i.test(imageName);
        const color=(slot==='base'&&!scalar)||slot==='emission';
-       const weave=/carbon|碳纤/i.test(part.material)&&/carbon|碳纤/i.test(imageName)&&
+       const weave=part.role!=='内饰'&&!V.cabin?.trim(part)&&/carbon|碳纤/i.test(part.material)&&/carbon|碳纤/i.test(imageName)&&
          !spec.uv.some(n=>n<-.01||n>1.01);
        const key=[spec.imageIndex,channel,spec.wrapS,spec.wrapT,color,weave].join('/');
        if(!queue.has(key))queue.set(key,{spec,channel,color,weave,uses:[]});
@@ -230,6 +220,9 @@
      geo.setAttribute('normal',new T.BufferAttribute(p.normals,3));
      geo.setIndex(new T.BufferAttribute(p.indices,1));
      const mat=buildMaterial(p,source,painted.has(p.id),options.color,quality,space);
+     if(!p.compiled&&p.cabinVertexColor?.length===4*p.positions.length/3){
+       mat.vertexColors=true;geo.setAttribute('color',new T.BufferAttribute(p.cabinVertexColor,4));
+     }
      textures.maps(p,geo,mat,source);
      if(painted.has(p.id))paint.push(mat);
      const mesh=new T.Mesh(geo,mat),owner=owners.get(p);

@@ -7,6 +7,17 @@
   const label=p=>p.role==='车轮'||
     /wheel|t[iy]re|(?:^|[\s_-])rim(?:s|[ _-]|$)|caliper|rotor|轮毂|轮胎|车轮|卡钳|刹车盘/i.test(p.name);
   const fixed=p=>/steer|fender|wheel[ _-]?(?:arch|house|well)|control[ _-]?arm|suspension|mudguard|方向盘|翼子板|轮拱|悬挂|悬架/i.test(p.name);
+  // Some authors put all four calipers in one paint primitive on the body.
+  // A brake material can relax the outboard-face test inside an established
+  // wheel, but cannot propose a wheel, capture a whole panel or override a
+  // named suspension component. The same paint can occur on the grille.
+  const brakePart=/call?iper|brake[ _.-]*(?:pad|rotor|dis[ck])|制动钳|刹车钳|卡钳|制动盘|刹车盘/i;
+  function brakeIsland(p){
+    const parent=(p.ancestorNames||[]).slice(0,3).find(name=>brakePart.test(name));
+    const scope=[p.name,p.material,parent].join(' ');
+    return brakePart.test(scope)&&!fixed({name:scope})&&
+      !/strut|shock|knuckle|wishbone|spring|brake[ _.-]*(?:hose|line|duct|light)|减震|减振|转向节|弹簧|刹车灯/i.test(scope);
+  }
   function bounds(rows){
     if(rows.length===1)return rows[0].b;
     const b=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
@@ -100,7 +111,10 @@
       if(Math.abs(i.c[0]-middle)+i.d[0]/2>span+(known ? .18 : .11)*r/w)return false;
       // Unrelated suspension and chassis detail can lie inside the tyre.
       // Accept unlabelled details on the rim face or from a wheel source.
-      if(!known&&!group&&side*(i.c[0]-middle)<.04*r/w)return false;
+      if(!known&&!group&&side*(i.c[0]-middle)<.04*r/w){
+        if(!brakeIsland(i.part)||Math.hypot((i.c[1]-y)*l,(i.c[2]-z)*h)>.8*r||
+          i.d[0]*w>.8*r||i.d[1]*l>1.65*r||i.d[2]*h>1.65*r)return false;
+      }
       const d=Math.max(y-b[1],b[4]-y)*l,e=Math.max(z-b[2],b[5]-z)*h;
       const limit=(known||group?1.035:1.005)*r;
       if(d>limit||e>limit)return false;
@@ -113,8 +127,34 @@
     }
     for(const i of items)if(within(i))result.set(i,'wheel_'+corner(i));
   }
+  // A single brake primitive can contain a stationary caliper, its shield,
+  // and a separate rotating disc. Split only whole islands. An open shield
+  // can have almost circular bounds, so require a complete outer ring.
+  function mixedDiscs(result,items,{r,y,z},{dim:[w,l,h],point}){
+    const pads=new Set(),rings=[];
+    for(const i of items){
+      if(!result.has(i)||!brakeIsland(i.part))continue;
+      const offset=Math.hypot((i.c[1]-y)*l,(i.c[2]-z)*h)/r;
+      const depth=i.d[0]*w/r,u=i.d[1]*l/r,v=i.d[2]*h/r,span=Math.max(u,v);
+      if(offset>.27&&offset<.75&&depth>.04&&depth<.8&&span>.25&&span<1.2&&Math.min(u,v)<.65)
+        pads.add(i.part);
+      if(offset>.045||depth>.35||span<.7||span>1.55||Math.abs(u-v)>.075)continue;
+      const bins=new Set(),radius=(u+v)*r/4;
+      let peak=0,inner=Infinity;
+      for(const face of i.faces)for(let k=0;k<3;k++){
+        const p=point(i.part,i.part.indices[3*face+k]),a=(p[1]-y)*l,b=(p[2]-z)*h;
+        const dist=Math.hypot(a,b)/radius;
+        inner=Math.min(inner,dist*radius/r);
+        peak=Math.max(peak,dist);
+        if(dist>.8)bins.add((Math.round(Math.atan2(b,a)*12/Math.PI)+24)%24);
+      }
+      if(inner>.15&&peak<1.09&&bins.size>=22)rings.push({i,span,depth});
+    }
+    return rings.filter(t=>pads.has(t.i.part));
+  }
   M.wheelGroups=function wheelGroups(items,options){
     const result=new Map(),groups={lf:[],rf:[],lr:[],rr:[]};
+    options.rotorIslands=new Set();
     for(const i of items){
       const b=i.b;
       if(b[0]*b[3]>0&&b[1]*b[4]>0&&Math.abs(i.c[0])>=.12&&Math.abs(i.c[1])>=.1&&!fixed(i.part))
@@ -131,6 +171,11 @@
           Math.abs(p.y-q.y)*l<.24*p.r&&Math.abs(p.z-q.z)*h<.2*p.r);
         if(!q)continue;
         attach(result,left,a,p,options);attach(result,right,b,q,options);
+        const lhs=mixedDiscs(result,left,p,options),rhs=mixedDiscs(result,right,q,options);
+        if(lhs.length<=32&&rhs.length<=32)for(const a of lhs)for(const b of rhs){
+          if(Math.abs(a.span-b.span)>.065||Math.abs(a.depth-b.depth)>.06)continue;
+          options.rotorIslands.add(a.i);options.rotorIslands.add(b.i);
+        }
         break;
       }
     }

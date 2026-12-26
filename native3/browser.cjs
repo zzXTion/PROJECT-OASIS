@@ -74,6 +74,7 @@ function bundle(entry='./assemble.cjs'){
       "globalThis.VW.native3engine.previewRegistration=require('./registration.cjs').previewRegistration;\n"+
       "globalThis.VW.native3engine.garageTables=require('./garage-web.cjs').garageTables;\n"+
       "globalThis.VW.native3engine.garagePaint=require('./definitions.cjs').garagePaint;\n"+
+      "globalThis.VW.native3engine.lensTint=require('./lens-shader.cjs').read;\n"+
       "globalThis.VW.native3engine.pngCrc=crc32;\n"+
       "globalThis.VW.native3engine.readSourceColours=require('./colour-input.cjs').loadImages;\n"+
       "globalThis.VW.native3engine.oasisReplace=require('./oasis-replace.cjs').oasisReplace;\n":"")+

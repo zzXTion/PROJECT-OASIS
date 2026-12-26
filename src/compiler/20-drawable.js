@@ -20,6 +20,10 @@
       check(Number.isInteger(bone) && bone>=0 && bone<boneCount,'分件骨骼超出底车骨架。');
       if(lampU!=null)check(lampU instanceof Int16Array&&lampU.length===p.length/3&&
         !!lampName&&!badgeUV&&!source.paintable,'车灯通道或绑定不完整。');
+      if(source.diodeStrip)check(source.diodeStrip===true&&(/^drlight_[lr]f$/.test(lampName)||
+        source.tubeFloor&&/^(?:(?:taillight|brakelight|reversinglight)_[lr]|indicator_[lr][fr])$/.test(lampName))&&
+        !badgeUV&&!source.paintable&&source.lampUV instanceof Float32Array&&
+        source.lampUV.length===p.length/3*2&&source.lampUV.every(Number.isFinite),'日行灯带的表面坐标或绑定无效。');
       if(badgeUV!=null){
         check(badgeUV instanceof Float32Array&&badgeUV.length===p.length/3*2&&
           badgeUV.every(v=>v>=0&&v<=1),'车标图案坐标无效，请检查源模型的 UV。');
@@ -52,23 +56,37 @@
         const positions=new Float32Array(3*remap.size), normals=new Float32Array(positions.length);
         const uv=badgeUV?new Float32Array(2*remap.size):null;
         const lamp=lampU?new Int16Array(remap.size):null;
+        const cellPower=lamp&&source.cellPower?new Array(remap.size):null;
         const lightUV=source.lampUV?new Float32Array(2*remap.size):null;
         for(const [id,local] of remap) {
           if(uv){uv[2*local]=badgeUV[2*id];uv[2*local+1]=badgeUV[2*id+1]}
           if(lamp)lamp[local]=lampU[id];
+          if(cellPower)cellPower[local]=source.cellPower[id];
           if(lightUV){lightUV[2*local]=source.lampUV[2*id];lightUV[2*local+1]=source.lampUV[2*id+1]}
           for(let axis=0;axis<3;axis++) {
             positions[3*local+axis]=p[3*id+axis];
             normals[3*local+axis]=n[3*id+axis];
           }
         }
+        // Preserve chart ownership across the 16-bit index batch boundary.
+        const cabinRanges=source.cabinRanges?.filter(r=>r.first<end&&r.end>start)
+          .map(r=>({id:r.id,first:Math.max(start,r.first)-start,end:Math.min(end,r.end)-start,...(r.zone==null?{}:{zone:r.zone})}));
         const mirrorLens=source.mirrorLens===true;
         check(!mirrorLens||(!source.paintable&&!uv&&source.role==='后视镜'),'镜片不能同时作为车漆或车标。');
         const {name,member,id,material,role,damage,cabinFinish,liveryInk,paintable,pane,paneSide}=source;
-        parts.push({positions,normals,ids,bone,lo,hi,role,paintable,badgeUV:uv,mirrorLens,
+        parts.push({positions,normals,ids,bone,...(cabinRanges?{cabinRanges}:{}),lo,hi,role,paintable,badgeUV:uv,mirrorLens,
+          ...(source.interiorKey?{interiorKey:source.interiorKey}:{}),
+          ...(source.cabinOwnership?{cabinOwnership:source.cabinOwnership}:{}),
+          ...(source.cabinZone==null?{}:{cabinZone:source.cabinZone}),
           ...(source.nativePaint?{nativePaint:true}:{}),
-          ...(source.sourceLens?{sourceLens:true}:{}),
+          ...(source.sourceLens?{sourceLens:true,lensShader:source.lensShader}:{}),
+          ...(source.diodeStrip?{diodeStrip:true}:{}),
+          ...(source.ledFloor?{ledFloor:true}:{}),
+          ...(source.tubeFloor?{tubeFloor:true}:{}),
+          ...(source.tubeWall?{tubeWall:true}:{}),
+          ...(source.tubeCover?{tubeCover:true}:{}),
           ...(lightUV?{lampUV:lightUV}:{}),
+          ...(cellPower?{cellPower}:{}),
           ...(lamp&&source.surfaceUV==='mapped'?{surfaceUV:'mapped'}:{}),
           name,member,id,material,damage,cabinFinish,liveryInk,pane,paneSide,lampU:lamp,lampName,lampHousing:source.lampHousing,lampLens:source.lampLens});
       }

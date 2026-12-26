@@ -1,0 +1,36 @@
+/* The light selector, preview and source lens tint stay above the tools. */
+#nv-fittings.oa-fittings #nv-fit-adaptive{gap:10px;margin:0 0 8px}
+#nv-fittings.oa-fittings #nv-fit-adaptive[hidden]~.oa-lamp-group{display:none}
+#nv-fittings.oa-fittings #nv-fit-adaptive>.ol-title{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#nv-fittings.oa-fittings #nv-fit-bench{
+  background:var(--os-orange);color:var(--os-print);border-color:transparent;min-height:39px;
+  padding:6px 15px;font-size:13px;white-space:nowrap
+}
+#nv-fittings.oa-fittings #nv-fit-bench:hover:enabled{background:var(--os-sun);color:var(--os-print)}
+#nv-fittings.oa-fittings #nv-fit-lenses{border-top:1px solid var(--os-line);padding:9px 0 2px;min-width:0}
+#nv-fittings.oa-fittings .oa-lens-title{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:6px}
+#nv-fittings.oa-fittings :is(#nv-fit-lensReset,#nv-fit-lensCheck){background:none;border:0;padding:0;min-height:24px;color:var(--os-sun)}
+#nv-fittings.oa-fittings #nv-fit-lenses .oa-fit-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#nv-fittings.oa-fittings #nv-fit-lenses .oa-fit-choices button{grid-row:1;min-height:36px;gap:7px}
+#nv-fittings.oa-fittings #nv-fit-lenses i{
+  display:block;width:15px;height:15px;border-radius:50%;border:1px solid #ffffff70;flex:none
+}
+#nv-fittings.oa-fittings #nv-fit-lenses button:disabled i{border-style:dashed}
+#nv-fittings.oa-fittings #nv-fit-lenses label{margin:0;display:flex;align-items:center;cursor:pointer;font-size:12px;gap:6px}
+#nv-fittings.oa-fittings #nv-fit-lenses output{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#nv-fittings.oa-fittings .oa-lens-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:center;gap:4px;margin:9px 0 6px}
+#nv-fittings.oa-fittings .oa-lens-palette button{min-height:32px;background:none;padding:3px;border-color:transparent}
+#nv-fittings.oa-fittings .oa-lens-palette button:is([aria-pressed=true],:hover){background:var(--os-down);border-color:var(--os-sun)}
+#nv-fittings.oa-fittings #nv-fit-lenses .oa-lens-palette i{width:22px;height:22px}
+#nv-fittings.oa-fittings #nv-fit-lensColor{cursor:pointer;width:30px;height:30px;padding:1px 3px;margin:0}
+#nv-fittings.oa-fittings #nv-fit-lensOpacity{flex:1;min-width:0;accent-color:var(--os-sun);padding:0;height:22px;cursor:pointer}
+#nv-fittings.oa-fittings .oa-lens-opacity output{min-width:4ch;text-align:right}
+#nv-fittings.oa-fittings #nv-fit-lensTip{margin:5px 0 0;line-height:1.5}
+#nv-fittings.oa-fittings #nv-fit-review{padding:0;margin:0;border-bottom:none}
+#nv-fittings.oa-fittings #nv-fit-reviewTitle{margin:0;padding:4px 1px}
+#nv-fittings.oa-fittings .oa-lamp-group>.ol-panel{margin:0;padding:2px 10px 11px}
+#nv-fittings.oa-fittings .oa-lamp-group+.oa-lamp-group{margin-top:8px!important}
+#nv-fittings.oa-fittings #nv-fit-position :is(#nv-fit-author,#nv-fit-status,#nv-fit-actions,#nv-fit-sourceTools,#nv-fit-areaTools,#nv-fit-lampRows,#nv-fit-tools,#nv-fit-precision,#nv-fit-note,.oa-fit-tip){margin:0}
+#nv-fittings.oa-fittings #nv-fit-position #nv-fit-precision{justify-self:start}
+#nv-fittings.oa-fittings #nv-fit-lightSetup :is(#nv-fit-lampStyle,#nv-fit-rearLampMode){margin:0 0 5px}
+#nv-fittings.oa-fittings #nv-fit-lightSetup #nv-fit-rearLampMode{grid-template-columns:repeat(3,minmax(0,1fr))}

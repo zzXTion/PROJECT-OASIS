@@ -9,7 +9,11 @@ const center=(b,k)=>(b[k]+b[k+3])/2;
 function candidate(p,[width,length,height],cabin){
   const b=p.bounds,x=center(b,0),y=center(b,1),w=b[3]-b[0],l=b[4]-b[1],h=b[5]-b[2];
   if(h<.065*height||center(b,2)<.035*height||b[5]<.11*height)return;
-  if(w>.26*width&&b[0]<0&&b[3]>0&&Math.abs(x)<.14*width&&l<.37*length&&Math.abs(y)<.41*length){
+  // A near-vertical hatch window can sit almost at the rear bumper.
+  // Require a wide, high, transparent pane crossing the vehicle centre.
+  const tail=y<-.4*length&&y>-.5*length&&w>.4*width&&h>.1*height&&l<.2*length&&
+    Math.abs(x)<.06*width&&p.alphaMode==='BLEND'&&p.alpha>0&&p.alpha<1;
+  if(w>.26*width&&b[0]<0&&b[3]>0&&Math.abs(x)<.14*width&&l<.37*length&&(Math.abs(y)<.41*length||tail)){
     if(p.link!=='chassis'&&!/^windscreen(_r)?$/.test(p.link))return;
     return y<0?'windscreen_r':'windscreen';
   }
@@ -42,7 +46,7 @@ function orient(p,name,side){
   const normals=(normal<0)!==!!side?p.normals.map(x=>-x):p.normals;
   return {...p,link:name,pane:name,paneSide:side,indices,normals,paintable:false,doubleSided:false,keep:true};
 }
-function classify(parts,dimensions,cabin,warnings){
+function classify(parts,dimensions,cabin,warnings,verifiedSides=false){
   const groups=new Map(),out=[];
   for(const p of parts){
     const label=p.name+' '+p.material;
@@ -65,6 +69,9 @@ function classify(parts,dimensions,cabin,warnings){
       const name=candidates[i],item=pieces.length===1?p:{...q,id:p.id+'@'+i,originId:p.id};
       out.push(item);
       if(!name)continue;
+      // A verified door has its own pane. A longer fixed quarter window
+      // cannot displace it just because the cargo area has more glass.
+      if(verifiedSides&&item.link==='chassis'&&name.startsWith('window_'))continue;
       const f=facing(item,name),area=Math.max(f.positive,f.negative);
       if(area<.012)continue;
       const pair=groups.get(name)||[null,null];

@@ -13,7 +13,7 @@
         hi[k]=Math.max(hi[k],n);
       }
     }
-    // 12-bit UNORM over [-128,128]. Centre at the half-code, as on Roma.
+    // 12-bit UNORM over [-128,128]. Centre at the half-code.
     const q=lo.map((n,k)=>Math.round((n+hi[k])*4095/512+2047.5));
     const [x,y,z]=q.map(n=>(n-2047.5)*256/4095);
     let r2=0;

@@ -1,0 +1,19 @@
+/* Comparison controls are scoped to the optional Finish accordion. */
+.os-editor .lab-run{display:grid;gap:10px;min-width:0;padding:8px 1px 4px;font-size:13px;line-height:1.5}
+.os-editor .lab-run [hidden]{display:none!important}
+.os-editor .lab-run p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+.os-editor .lab-run strong{font-size:14px;font-weight:650}
+.os-editor .lab-shortcuts{display:flex;gap:5px;flex-wrap:wrap}
+.os-editor .lab-shortcuts button.os-action{width:auto;min-width:32px;padding:6px 10px;font-size:12px}
+.os-editor .lab-options{display:grid;gap:4px}
+.os-editor .lab-options label{display:grid;align-items:center;grid-template-columns:16px 15px minmax(0,1fr);gap:7px;margin:0;padding:6px;border:1px solid #8884;border-radius:7px;cursor:pointer;font-size:12px;line-height:1.5}
+.os-editor .lab-options input[type=checkbox]{width:15px;height:15px;margin:0;padding:0;cursor:pointer}
+.os-editor .lab-options label:has(input:checked){background:#d47b2222;border-color:#bf742b}
+.os-editor .lab-options label:has(input:disabled){opacity:.58;cursor:default}
+.os-editor .lab-confirm{display:grid;gap:7px;padding:10px;background:#8881;border:1px solid #8885;border-radius:9px}
+.os-editor .lab-confirm code{display:block;font:12px/1.45 Consolas,monospace;overflow-wrap:anywhere}
+.os-editor .lab-offline summary{font-size:13px;cursor:pointer;font-weight:600}
+.os-editor .lab-offline p{margin:8px 0}
+.os-editor .lab-note,.os-editor .lab-warn{white-space:pre-line}
+.os-editor .lab-note{font-size:12px}
+.os-editor .lab-warn{padding-left:8px;border-left:3px solid #d47b22}

@@ -17,29 +17,39 @@ export const chapters=[
        'Keep a copy of the source. Prepare a four-wheel .glb with embedded textures. Separate meshes for door panels, side windows, wheels and the steering wheel make it easier to bind moving parts.'],
       ['选「导入车辆」→「选择模型文件」，也可以把 .glb 拖进窗口。模型放在目录里时，用「选择文件夹」查找。已有 .oasis 工程用「打开作品」。',
        'Choose Import vehicle → Choose model file, or drop the .glb into the window. Use Choose folder to find a model in a directory. For a saved .oasis file, use Open project.'],
-      ['绕车看一圈，核对贴图、左右轮和车身是否齐全。整车缺色先检查 GLB 的贴图是否打包，车头朝侧面则留到下一步校正。',
-       'Orbit the car and check the textures, body and wheels on both sides. If colour is missing everywhere, check the embedded textures. Correct a sideways car in the next step.']
+      ['Windows 新导入的车会先问「给这辆车起名」。保留默认 ID，或用 1 至 48 个小写字母、数字和下划线自定义。可选填 F4 菜单名称，再点「开始调整」。',
+       'On Windows, a fresh import opens Name your vehicle. Keep the default ID or enter 1–48 lowercase letters, digits or underscores. Add an optional F4 menu name and choose Start editing.'],
+      ['网页用户和打开旧作品的玩家可在「整车」里核对车型 ID。沿用同一个 ID 会更新车库里的独立车。想另存一辆蓝色样车，可以用 aeon_blue_01。',
+       'In the web editor or a saved project, check the ID in Vehicle. Reusing an ID updates the matching add-on in the garage. Give the blue sample its own ID, such as aeon_blue_01, to keep both cars.']
     ],['.glb 是原模型，.oasis 保存原模型和编辑设置。继续上次的工作时，打开后者。','A .glb is the source model. An .oasis file keeps the model and your settings together. Reopen it to resume editing.'])
   ],{note:['网页可以编辑、生成并导出。安装到游戏需要 Windows 版、匹配的游戏目录、启动器和 VISE。已在 Windows 版制作的作品可以直接在本机继续。','The browser can edit, build and export. Installation requires the Windows app, matching game files, a launcher and VISE. If you started on Windows, stay in the app.']}),
   chapter('vehicle',['整车','Vehicle'],['先让车头、比例和驾驶位对上','Set the front, scale and driving side'],[
     panel('vehicle',['整车设置','Vehicle setup'],[
       ['打开「整车」并查看正面。看到侧面就用「旋转 90°」，看到车尾就用「掉头」。正确时，前灯面向你，两侧轮胎分列左右。',
        'In Vehicle, check the Front view. Use Rotate 90° if you see a side, or Flip if you see the rear. Both headlights should face you, with a tyre on either side.'],
-      ['展开「模型比例与车型」，按源文件选米、厘米或毫米。对照真实车长核对尺寸。若一辆跑车长达几百米，先检查单位。',
-       'Open Scale and class. Choose metres, centimetres or millimetres to match the source. Compare the length with the real car. A sports car hundreds of metres long is a sign to check units.'],
-      ['按实际车门和座位选座舱，再选驾驶侧。样车是双门双座、左舵。新模型点「自动整理零件」，已整理的样车可以直接「查看分件」。',
-       'Match the cabin to the door and seat count, then set Driving side. The sample has two doors, two seats and left-hand drive. Choose Group parts on a new model or Inspect parts on the pre-grouped sample.']
+      ['先看显示的车长。工坊会根据外形估算单位，车型默认跟随座舱。尺寸明显偏差时才展开「调整比例与车型」，按原文件选择米、厘米或毫米。',
+       'Compare the displayed length with the real car. OASIS estimates units from the shape and sets the class from the cabin. If the size looks wrong, open Scale & class and choose m, cm or mm to match the file.'],
+      ['核对车门、座位和驾驶侧。样车是双门双座、左舵。新模型点「确认并查看分件」。已整理的样车可以直接打开「分件」。',
+       'Check the doors, seats and driving side. The sample has two doors, two seats and left-hand drive. For a new model, choose Confirm & inspect parts. On a grouped sample, open Parts directly.']
     ],['分组会用到车头方向。重设车头与座舱会还原分组前的归属，返工前先存一份作品。','Grouping depends on the front direction. Reset layout restores the earlier assignments, so save a copy before using it.'])
   ]),
   chapter('parts',['分件','Parts'],['弄清哪些零件应该一起动','Group the parts that move together'],[
     panel('parts',['左前门的零件归属','Front left door assignments'],[
-      ['在「高亮大件」选择左前门，切到左侧。橙色应覆盖门板、随门移动的玻璃和后视镜。观察门缝，车顶和前翼子板应留在车身组。',
-       'Choose the front left door under Highlight group and switch to Left. Orange should cover the panel, moving window and door-mounted mirror. The roof and front fender should stay with the body.'],
-      ['点选漏掉的零件，或从分件列表找到它。把「此分件归属」改成左前门。多选进去的固定件移回车身，再切换高亮组复查。',
-       'Pick a missing piece on the model or select it from the list. Set Move this part to the front left door. Return any fixed pieces to the body, then switch groups to verify the result.'],
-      ['依次检查右门、四个轮位和方向盘。点「编辑所选部件」进入相应工具。误删时从「已删除的分件」选中零件并点「恢复」。',
-       'Repeat for the other door, all four wheels and the steering wheel. Edit selected part jumps to the related tool. If you delete a part accidentally, select it in the removed parts list and choose Restore.']
-    ],['图中 AEON E 的左前门有 8 个分件。自己的车只需确认该跟着门动的都在这一组。','The AEON E has eight pieces on this door. Your count can differ. Check that everything attached to the moving door is included.'])
+      ['把鼠标放到门板上查看归属。想看整扇门，展开「高亮大件与整组绑定」，选择左前门。门上的侧窗、内衬和后视镜应随门移动，车顶和翼子板应留在原处。',
+       'Hover over the panel to see its group. Open Highlight & bind groups and pick the front left door. Check that the moving window, liner and door-mounted mirror belong to it. The roof and fender should stay put.'],
+      ['点选漏掉的零件，看清整片高亮范围，再改「此分件归属」。如果座椅、另一扇门或大片车身也亮了，先按下方步骤检查能否拆开。',
+       'Pick a missing part and check the entire highlight before changing its group. If it also covers a seat, the opposite door or a large body panel, check whether the selection can be split first.'],
+      ['点「玻璃」，从车尾找误归到玻璃的横向灯条。只有灯条本身高亮时才点「改为尾灯带」，再「去灯光页检查」实际亮起的范围。',
+       'Choose Glass and check the rear for a light bar grouped with the windows. If only the bar is highlighted, choose Assign to rear light bar, then Check in Lights to inspect the lit area.']
+    ],['同一辆车的不同 GLB 也可能分成不同数量的零件。用实际开门和转向的效果判断归属是否正确。','Two GLBs of the same car can have different part counts. Test door movement and steering to check the assignments.']),
+    panel('split',['一点击就选中一大片，怎么办？','What if a click selects too much?'],[
+      ['先保存一份作品。在「分件」点选目标，展开「选中了一整块，能拆开吗？」。若已经整理，点「检查选中的网格」。',
+       'Save a copy of the project. In Parts, pick the piece and expand Can I split this selection? If the car is grouped, choose Check selected mesh.'],
+      ['如果原件含有互不相连的部分，按提示「撤销整理并选中原件」→「拆开不相连的网格」。重新整理后逐块核对车门、侧窗、车轮与方向盘。拆错时可「撤销上次拆分」。',
+       'If the original contains separate pieces, use Ungroup & select original, then Split loose parts. You can undo the last split. Group the parts again and check each door, side window, wheel and the steering wheel.'],
+      ['自动整理可能漏掉内衬，也可能把车灯、玻璃或饰条分到错误的组。如果门板与车身连成同一张表面，或分件过于复杂，这里无法沿门缝任意切开。请在原建模软件中分件，重新导出 GLB 再导入。',
+       'Automatic grouping can miss liners or misplace lamps, glass and trim. The splitter cannot cut an arbitrary door seam through a continuous surface. For joined or overly complex geometry, separate the parts in the modelling tool and import a fresh GLB.']
+    ],['图中左前门外板的原件有 3 块独立网格。若都该随门移动，可以保留现状。','The highlighted front left door panel contains three loose pieces. Keep them together if they should all move with the door.'])
   ]),
   chapter('doors',['车门','Doors'],['从门缝检查铰链和开启方向','Trace the hinge and test the swing'],[
     panel('doors',['车门开合预览','Door motion preview'],[
@@ -47,54 +57,59 @@ export const chapters=[
        'Start with the front left door. Choose Outwards for a conventional hinge or Upwards for a butterfly door like the sample. Click the panel or drag Preview to inspect the gap halfway through the swing.'],
       ['若门板向车内穿，选「自定义」→「沿缝划线」，沿铰链位置依次点两处。想让门抬高，也可以用「拖门定方向」向上拖打开的门板。',
        'If the door cuts into the cabin, choose Custom → Trace seam and mark two points along the hinge. To lift the panel higher, use Drag to aim and pull the open door upwards.'],
-      ['点「慢放一次」看前缘有没有蹭到翼子板。左右结构对称再「镜像到对侧」，换到另一边独立复查。',
-       'Use Slow replay to watch the front edge clear the fender. If the doors are symmetrical, choose Mirror to other side and check the opposite side separately.']
-    ],['滑杆只负责试开。整扇门绕错位置转，调整门轴。只有窗户留在原地，就回「分件」修正归属。','The slider previews the swing. If the entire door pivots in the wrong place, adjust the hinge. If only the glass stays behind, fix its assignment in Parts.'])
+      ['如果门开了，内衬却没动，点「开门选内衬和饰条」。在门保持打开时选中遗留的内衬，确认只高亮该动的部分，再让它随这扇门移动。固定件选「固定到车身」。',
+       'If the door opens without its liner, choose Pick liner or trim with door open. Pick the piece left behind. Check the highlight, then make it follow that door. Use Attach to body for stationary pieces.'],
+      ['关门再打开，点「慢放一次」检查门缝和内衬。左右结构对称时再「镜像到对侧」，换边独立复查。四门车也要分别试开两扇后门。',
+       'Close and reopen the door. Use Slow replay to check the seam and liner. If the doors are symmetrical, mirror to the other side and inspect it separately. On a four-door car, test both rear doors as well.'],
+      ['若有「可补门边」，在「核对位置」逐处比较「查看原样」和「查看补面」。确认列表中的缺口都需要补齐，再勾选「导出时补齐这些门边」。只看预览不会改变导出结果。',
+       'If Door edges to fill appears, use Inspect location to compare Show original and Show fill at each gap. Select Fill these door edges on export only if you want all listed gaps filled. Previewing leaves the export setting unchanged.']
+    ],['整扇门绕错位置转时调整门轴。只有一块留在原地时，先查该零件归属。若点到连成一体的车身，先回「分件」检查拆分条件。','Adjust the hinge if the entire door pivots in the wrong place. Check assignments if only one piece stays behind. If picking it also selects the body, review the split options in Parts.'])
   ]),
   chapter('paint',['外观','Paint'],['换车身颜色，保留玻璃和饰条','Repaint the body and keep the trim'],[
     panel('paint',['主漆范围与匹配色','Paint selection and matched colour'],[
-      ['打开「外观」，在「车身主色」里挑一个明显的颜色，或在「自定义车色」输入 #204fb3，跟着图里的蓝色做一次。',
-       'Open Paint and choose a distinct Body colour. To follow this example, enter #204fb3 in Custom colour for the blue finish shown here.'],
-      ['点「高亮主漆范围」。检查前盖、车门和车顶。点选遗漏的面板并设「随主色」，把误染的饰条、碳纤维等改为「保留原色」。',
-       'Choose Highlight paint. Inspect the bonnet, doors and roof. Select a missed panel and choose Match paint. Use Keep original on trim or carbon fibre that picked up the body colour.'],
-      ['看不到色板时，展开「贴图和车漆设置」。按样车选「原色图集」和「游戏主漆 + 保留其他原色」，再从两侧核对材质边界。',
-       'If the swatches are hidden, expand Textures and paint settings. Try the sample’s Source atlas and Game paint + source details options. Check both sides where different materials meet.']
+      ['打开「外观」，点「车身主色」下方的蓝色色块。图中蓝色为 #204fb3。下方的「主漆质感」控制光泽等表面效果，保留自动即可。',
+       'Open Paint and pick the blue swatch under Body colour. The example uses #204fb3. Leave the finish on Auto to keep the model’s surface properties.'],
+      ['用「高亮主漆范围」查看哪些面板会改色。展开「选择改色部件」，把漏掉的面板设为「随主色」，饰条设为「保留原色」。想留赛车涂装时，注意使用主漆可能覆盖原贴图。',
+       'Use Highlight paint to check coverage. Open Choose parts to recolour, set a missing panel to Match paint and set trim to Keep original. Check for a texture replacement warning before repainting a livery.'],
+      ['颜色没变化时，检查「贴图和车漆设置」里的「原色图集」与「游戏主漆 + 保留其他原色」。部分透明混合贴图无法改色。「查看部件用色」可查哪些部件保留原材质或仅在导出时固定颜色。',
+       'If the paint stays the same, check Source atlas and Game paint + source details in Textures and paint settings. Some blended materials cannot be recoloured. Inspect the part list to see which pieces keep their material or get a fixed colour at export.']
     ],['游戏会匹配接近的车漆色。图中的 #204fb3 对应 #0637c2。后面的截图继续用原车白色，便于对照各项设置。','The game uses the closest available paint. Here #204fb3 maps to #0637c2. Later screenshots use the original white finish for comparison.'])
   ]),
   chapter('wheels',['车轮','Wheels'],['把轮心放到轮拱中间','Centre each wheel in its arch'],[
     panel('wheels',['左前轮与轮距','Front left wheel and track'],[
-      ['选左前轮。样车用「游戏轮胎 + 模型轮毂」。源车自带完整轮胎和轮毂时，也可以试「模型整轮」，再看胎壁有没有重叠。',
-       'Select Front left. The sample uses Game tyres + model rims. If your model includes complete tyres and rims, try Complete model wheels and check for overlapping sidewalls.'],
-      ['切到左侧，用前后位置把轮心移到轮拱中央，再调轮心高度。用正面检查前轮轮距，顺着翼子板看轮胎是否伸出车身。',
-       'From Left, use Position to centre the hub in the arch, then adjust Wheel height. Switch to Front and use Track to bring the tyres just inside the fenders.'],
-      ['同一根轴的左右两轮同步调整。选后轮再做一次，从车尾复查后轮轮距。调乱了可以只「还原本轴」。',
-       'Both wheels on an axle move together. Select a rear wheel and repeat, checking the rear track from Rear. Use Reset axle to undo changes to that axle alone.']
+      ['选左前轮，切到左侧，用「前后位置」把轮心移到轮拱中央。切到正面，用「轮距」调到轮胎刚好收在翼子板内。选后轮再做一次，从车尾复查。',
+       'Select Front left. From the left side, use Position to centre the hub in the arch. Switch to Front and use Track to bring the tyres just inside the fenders. Repeat for the rear wheels and check from behind.'],
+      ['在「轮拱间隙」分别调前轴和后轴。同一轴左右同步，输入 +5 会把车轮上移 5 毫米，缩小间隙。下方估算取左右两侧较小的间隙。「还原」只重置高度，「还原本轴全部位移」也会重置轮距和前后位置。',
+       'Adjust each axle under Wheel arch gap. Enter 5 to raise both wheels by 5 mm and reduce the gap. The estimate shows the smaller clearance on that axle. Reset restores height alone. Reset all axle offsets also restores track and position.'],
+      ['轮胎来源可先用「自动 · 保护轮辐开孔」。生成后从侧面看轮辐之间能否看见刹车。原模型自带完整轮胎和轮毂时，可对比「模型整轮」和「游戏轮胎 + 模型轮毂」。',
+       'Start with Auto · protect spoke openings. After building, check whether the brakes show through the spokes from the side. If your model includes tyres and rims, compare Complete model wheels with Game tyres + model rims.']
     ],['看不到滑杆时，点「检查选中轮组的零件」，确认同一轴左右轮都已分组。进游戏还要打满方向检查轮胎会不会擦到车身。','Missing sliders? Choose Review wheel parts and check both sides of the axle in Parts. In game, turn to full lock and look for tyres clipping through the body.'])
   ]),
   chapter('lights',['灯光、排气与车牌','Lights, exhaust & plates'],['把灯、排气口和车牌装对位置','Place the lights, exhausts and plates'],[
-    panel('lights',['灯光','Lights'],[
-      ['进「灯光」，在正面视角选「左近光」。用「连续灯面」做整条灯带，用「点阵灯」做独立灯珠。先看橙色区域是否只落在灯罩上。',
-       'Open Lights and select Left low beam from Front. Choose Continuous for a light strip or Dot matrix for individual LEDs. Check that the orange selection stays on the lens.'],
-      ['新灯区点「圈选填充」，已有灯面缺一块就点「追加区域」。沿着灯罩边缘逐点描出轮廓。点错可用退格键撤销一点，按 Enter 或点「填充」确认。',
-       'Use Draw area for a new outline or Add area for a missing section. Click around the edge of the lens. Backspace removes the last point. Press Enter or choose Fill to apply.'],
-      ['检查右近光，再切到「车尾」。依次选「左尾灯」和「左刹车灯」，看两块橙色选区合起来是否覆盖整条红色灯带。右侧也检查一遍。',
-       'Check the right low beam, then switch to Rear. Select Left tail light and Left brake light in turn. Together, the two orange selections should cover the red strip. Repeat on the right.'],
-      ['在「尾灯和刹车灯」下保留默认的「整条增亮」。生成时，同侧两块选区会合并。开灯后整条亮起，踩刹车时整条增亮，松开后恢复尾灯亮度。',
-       'Under Tail and brake lights, keep Brighten full strip selected. The build combines both areas on each side. The full strip lights up with the lights on, brightens when you brake and dims again when you release the pedal.'],
-      ['如果刹车灯有独立灯位，选「分开点亮」。切换模式会保留原选区。转向灯和倒车灯始终单独设置，点阵灯的间距也可以单独调。',
-       'For dedicated brake lights, choose Separate. Switching modes keeps both selections. Indicators and reverse lights stay independent. In Dot matrix mode, use Spacing to adjust the distance between LEDs.']
-    ],['图中只高亮了正在编辑的左尾灯。要让整条灯带随刹车增亮，请保留尾灯和刹车灯两项功能。单独停用其中一项会让车辆改用分开控制。','The picture highlights only the left tail light currently being edited. Keep both tail and brake functions enabled for full-strip braking. Disabling just one function switches the vehicle to separate controls.']),
-    panel('sources',['编辑光源','Edit light sources'],[
-      ['选「左近光」和「连续灯面」，放大车头。1.0.0 会沿窄灯带排点，在圆灯和宽灯面的中间也铺上光源。「编辑光源」旁的数字是当前灯组的光源数。',
-       'Choose Left low beam and Continuous, then zoom in on the front. Version 1.0.0 follows the centre of narrow strips and fills the middle of round and wide lenses. The number beside Edit light sources is the count for this function.'],
+    panel('lights',['试灯与灯罩颜色','Test lights and tint lenses'],[
+      ['打开「灯光 → 全车试灯」，选夜间和正面。先「全部熄灭」，再逐项看日行灯、近光、远光和转向。切到车尾，比较尾灯、刹车、倒车和转向。记下漏亮或亮错的部位。',
+       'Open Lights → Test lights, choose night and face the car. Select All off, then try daytime running lights, low beams, high beams and indicators one at a time. From behind, check the tail, brake and reversing lights and both indicators. Note missing or misplaced light.'],
+      ['「显示灯点」标出控制位置。「前灯投影墙」帮助比较光束方向。「未分离」表示没有自动分出独立的日行灯与主灯区域。多透镜灯组尤其需要你对照实车确认各排用途。',
+       'Show light points marks control positions. The Headlight wall helps compare beam aim. Unsplit means the automatic pass could not separate the daytime strip from the main light. On multi-lens units, compare each row with the real car.'],
+      ['返回编辑，在「灯罩颜色」切换前灯罩和后灯罩。每次同时改变左右灯罩的颜色和不透明度，灯光颜色保持原样。如果没有可调的灯罩，按提示整理零件并检查识别结果。',
+       'Return to editing. Under Lens colour, choose Front lenses or Rear lenses. Tint and opacity apply to both sides at that end. Emitted light keeps its colour. If no tintable lenses appear, follow the prompt to group the parts and check detection.'],
+      ['在「全车灯效与自动识别」里按实际结构选择尾灯和刹车灯。AEON E 用「整条增亮」。如果有独立的刹车灯区，选「分开点亮」。',
+       'In Light styles and detection, match the tail and brake behaviour to the car. The AEON E uses Brighten full strip. If there is a dedicated brake area, choose Separate.'],
+      ['想对比原车灯效，在同一栏展开「原车灯组匹配」。使用连续灯面时，选中一组灯，先点「试亮本组」。有候选车时可「仅预览」。点「选用此车」会替代这组灯原来的分层匹配，点「本组恢复自动」可撤回。',
+       'To compare stock layouts, open Stock lamp matching in the same section. With Continuous lights, select a function and use Test this group. If candidates are available, try Preview only. Use for this light replaces layer matching for the selected group. Reset this light restores automatic matching.']
+    ],['图中选中左尾灯，后灯罩可以调色，前灯罩没有可调的独立材质。试灯模拟独立新增车的发光范围，实际亮度和开关联动请进游戏确认。替换车沿用目标车的灯点和开关。','The left tail light is selected. On this sample, lens tint is available at the rear only. Test lights estimates coverage for an add-on. Confirm brightness and switching in game. Replacements use the target car’s light points and switches.']),
+    panel('sources',['灯亮错了位置，怎么调？','Correct a misplaced light'],[
+      ['展开「逐个检查车灯」，选对应功能和侧别。看到「未自动布点」时，先确认车上是否有这盏灯。需要补灯时，转到正面或车尾并放大目标。',
+       'Expand Check individual lights and choose the function and side. If you see No automatic point, check whether the car actually has that light. To place it, zoom in from the front or rear.'],
+      ['展开「调整灯位与光束」。用「圈选填充」沿着应该发亮的区域描边，按 Enter 确认。少一段就用「追加区域」。若近光和远光有各自的灯面，先在「全车灯效与自动识别 → 远近光与采样」选「独立灯面」，再分别圈选。',
+       'Open Position lights and aim beams. Use Draw area to trace the part that should light up. Press Enter to fill, and use Add area for any missing section. For distinct low and high beam surfaces, choose Light styles and detection → Beam modes and sampling → Separate surfaces first. Draw each beam separately.'],
       ['点「编辑光源」。点选橙点，或从「当前灯点」列表选择一个点，再拖动手柄。展开「精确输入」按毫米调整位置。X、Y、Z 的正方向分别是向右、向前、向上。',
        'Choose Edit light sources. Click an orange point or choose one from Selected point, then drag the handle. Open Precise values to adjust the position in millimetres. Positive X moves right, Y moves forward and Z moves up.'],
       ['点「添加光源」，再用「在车上点选」放到灯罩上。选中多余的点后用「删除光源」移除，删掉最后一个点会关闭该灯组。左右对称时，用「镜像到对侧」复制整组灯位。',
        'Choose Add source, then Pick on model to place it on the lens. Select an unwanted source and choose Remove. Removing the last one turns that function off. For symmetrical lights, Mirror side copies the entire layout to the opposite side.'],
       ['「撤销」只退回上一步。「恢复原布局」会清除这组的手动光源，找回之前的选区或自动灯位。想保留手动布局，直接「保存作品」即可。',
        'Undo reverses the last change. Restore layout discards the manual sources for this function and brings back the previous area or automatic positions. To keep your manual layout, choose Save project.']
-    ],['图中选中的是左近光的第 43 个光源。光源位置决定灯面哪里发亮。要调整照在路面上的光束方向，请改「外偏角」和「俯仰角」。',
-       'The example shows point 43 on the left low beam. Source positions control where the lens lights up. To aim the beam on the road, adjust Spread and Pitch.']),
+    ],['图中选中一个近光灯点。要改变路面照射方向，请调「光束朝向」和「光束高度」，再回到全车试灯核对。','The picture shows a selected low-beam point. Use Beam spread and Beam aim to change the direction of road lighting, then return to Test lights to check it.']),
     panel('exhaust',['排气','Exhaust'],[
       ['纯电车会隐藏「排气」。想跟着图练习，先保存 AEON E 的纯电版，到「性能 → 手动调教」选「燃油车」，再回「灯光、排气与车牌 → 排气」。',
        'Electric mode hides Exhaust. To follow the example, save the electric AEON E, select Combustion in Power → Manual, then return to Lights, exhaust & plates → Exhaust.'],
@@ -102,7 +117,7 @@ export const chapters=[
        'Try Auto or select 1, 2 or 4 to match your pipes. This example uses two outlets. Pick a pipe under Selected outlet and use Pick on model to mark its centre. For a symmetrical pair, you can also start with one outlet and use Mirror.'],
       ['切换侧面和车尾，调整「喷射方向」与「喷射俯仰」，让箭头指向车外并避开后杠和车牌。展开「精确输入」可按毫米微调位置。',
        'Compare side and rear views. Adjust Exhaust aim and Exhaust pitch so each arrow points outwards and clears the bumper and plate. Open Precise values to adjust positions in millimetres.']
-    ],['从 1.0.2 起，工坊会按管口位置生成排气骨架。橙色标记是当前选中的管口。要设置回火，请至少保留一个排气口。','From 1.0.2, OASIS builds the exhaust rig from the outlet positions. The selected outlet is orange. Keep at least one outlet for backfire.']),
+    ],['正后方只能对准左右和高度。仍提示喷射路径有遮挡时，从侧面检查管口是否埋在后杠内，调整前后位置和喷射方向，重新生成后再看提示。','The rear view only shows height and side-to-side alignment. If the path is still obstructed, check from the side for an outlet buried in the bumper. Adjust depth and direction, rebuild and read the notes again.']),
     panel('plates',['车牌','Plates'],[
       ['分别检查前牌和后牌。保留原模型的牌面选「沿用模型」，需要游戏生成的牌面选「游戏车牌」，无需车牌的一侧选「不安装」。',
        'Check Front and Rear separately. Choose Source plate to keep the model’s plate, Game plate to place a game-generated plate, or Off to leave that end clear.'],
@@ -121,7 +136,9 @@ export const chapters=[
       ['选「第一人称」看仪表、挡风玻璃和路面。拖动环视，WASD 移动，Q/E 升降。这里只移动相机，坐姿要回「主驾」调整。',
        'Use First person to check the instruments, windscreen and road. Drag to look, use WASD to move and Q/E to change height. These keys move the camera. Return to Driver to change the seat.'],
       ['把「方向盘」转轴对准方向盘中心。若只有转轴在动，回「分件」检查方向盘的绑定。四座车型还要逐一检查后排。',
-       'Align the Steering pivot with the centre of the steering wheel. If the wheel stays still, check its binding in Parts. Check both rear seats on four-seat cars.']
+       'Align the Steering pivot with the centre of the steering wheel. If the wheel stays still, check its binding in Parts. Check both rear seats on four-seat cars.'],
+      ['内饰图案发暗时，在第一人称查看「内饰贴图底色」。先保留模型底色，太暗再试「减弱底色，适当提亮」。要看未经底色染色的图案，选「去掉底色，仅用贴图」。单块材质留到生成过程再调。',
+       'If cabin details look dark, compare the tint options in first person. Start with Keep model tint. Try Lighten the tint for a brighter result or Use untinted textures to see the artwork without the model tint. You can adjust individual finishes during the build.']
     ],['角色切换用于比较坐高。进游戏上下车一次，确认头部、手臂和车顶的实际间距。','The character selector compares seated heights. In game, get in and out and check the actual clearance around the head and arms.'])
   ]),
   chapter('power',['性能','Power'],['手动调教，或套用原车参数','Tune by hand or use a stock setup'],[
@@ -180,30 +197,50 @@ export const chapters=[
     panel('physics',['碰撞精度和检查说明','Collision detail and checks'],[
       ['先用「标准」碰撞精度生成一次。把侧面、车头和车尾的外轮廓记下来，特别留意宽体轮拱、低矮前唇以及突出的尾部。',
        'Build once with Standard collision detail. Inspect the side, front and rear profiles, especially wide arches, a low splitter or an extended tail.'],
-      ['生成后展开技术报告，查看碰撞体、车损单元和相关提示。若实车还没碰到障碍就停下，或车身已经穿入障碍，改用「精细轮廓」重新生成再比较。',
-       'After building, inspect the Technical report for collision shapes, damage cells and warnings. If the car stops short of an obstacle or clips into it, rebuild with Contour and compare.'],
+      ['生成后回「物理」查看碰撞体和车损单元数量。车身还没碰到障碍就停住，或已经穿进障碍时，试「精细轮廓」并重新生成，对比接触位置。',
+       'After the build, return to Physics for collider and damage counts. If the car stops short of an obstacle or clips through it, try Contour, rebuild and compare contact positions.'],
       ['游戏内找一根细柱，用低速分别测试车头和车侧。看接触点、外板变形和侧窗受击位置，再检查开门、转向和修复后的表现。',
        'In game, approach a narrow post slowly, first with the nose and then from the side. Compare the contact point with panel and window damage. Check door movement and steering again after repairs.']
     ],['以接触位置是否吻合为准。需要重新对照的两版作品，保存时用不同文件名。','Judge the result by where contact occurs. Save the versions under separate filenames if you want to compare them later.'])
   ],{note:['现在点「保存作品」或按 Ctrl+S。换电脑或从网页转到 Windows 版时，带走最新的 .oasis 文件。修改了车型 ID 或其他设置后要再存一次。','Use Save project or Ctrl+S now. Take the latest .oasis file to Windows or another computer. Save again if you change the vehicle ID or any settings.']}),
-  chapter('build',['生成与检查','Build & check'],['生成三档模型，读懂检查结果','Build and inspect all three detail levels'],[
-    panel('build',['给新车一个独立编号','Choose an ID for this version'],[
-      ['点左下角「完成」，或点右上角「检查与生成」，在「检查与交付」中展开「车辆名称与编号」。记下车型 ID，方便稍后核对车库。',
-       'Choose Finish at the bottom left or Build & check at the top right. In Check & deliver, expand Vehicle name & ID. Note the ID so you can find this build in the garage.'],
-      ['用 1 至 48 位小写英文字母、数字和下划线。样车是 tushek_aeon_e。想保留白色原版和蓝色练习版，可给后者用 aeon_blue_01。更新已有独立车才沿用同一 ID。',
-       'Use 1–48 lowercase letters, digits or underscores. The sample is tushek_aeon_e. To keep the white original and the blue exercise, use aeon_blue_01 for the latter. Reuse an ID to update an existing add-on.'],
-      ['点面板内的「生成并检查」，等待基础、中、高三档模型处理完毕。完成后检查车身轮廓、轮胎和玻璃。若改过参数，点「重新生成」。',
-       'Choose Build & check in the panel. Wait for the base, mid and high models to finish. Inspect the silhouette, tyres and glass. Rebuild after any changes.']
-    ],['文件名用于区分工程。独立车型 ID 决定车库里更新的是哪一辆车。','Filenames distinguish editable projects. The vehicle ID determines which add-on gets updated in the garage.']),
-    panel('export',['检查提示，再选交付方式','Review the checks and choose a delivery option'],[
-      ['看到「三档模型已检查」后，展开「查看检查提示」。门窗或轮组绑定有误就回「分件」，灯区有误回「灯光」。修正、保存，再生成一次。',
-       'When All detail levels checked appears, open View check notes. Return to Parts for door, window or wheel bindings, and Lights for lens issues. Correct the issue, save and rebuild.'],
+  chapter('build',['检查与交付','Build & check'],['检查模型、确认内饰，再交付','Check the model, review finishes and deliver'],[
+    panel('build',['开始生成','Start the build'],[
+      ['回到「整车」确认车型 ID。记下样车的 tushek_aeon_e 或你的自定义 ID。点左下角「完成」或右上角「检查与生成」。',
+       'Check the ID in Vehicle. Note tushek_aeon_e for the sample or your own custom ID. Choose Finish at the bottom left or Build & check at the top right.'],
+      ['点「开始生成」，等待基础、中、高三档模型处理完毕。生成期间可能会停在「内饰」让你做选择。若直接到了「交付」，继续下一步即可。',
+       'Choose Start build and wait for the base, medium and high detail levels. The app may pause at Finishes to ask for a choice. If it goes straight to Delivery, continue there.']
+    ],['文件名用于区分作品。独立车型 ID 决定车库里更新的是哪辆车。','Filenames distinguish editable projects. The vehicle ID determines which add-on gets updated in the garage.']),
+    panel('finishes',['内饰材质如何选？','Choose cabin finishes'],[
+      ['「独立新增」使用「原色图集」时，工坊会尝试匹配游戏里的内饰材质并保留模型的图案。第一次制作可选「使用推荐材质，继续」。',
+       'For an add-on with Source atlas, OASIS tries to match stock cabin finishes and keep the model’s artwork. For your first build, choose Continue with suggested finishes if prompted.'],
+      ['想修正个别地方，展开「逐项调整内饰」。点选模型上的部件，或筛选「建议查看」。高亮的是整个零件，同一个零件可能有多个分区。先确认列表中选的是哪一块。',
+       'To change a detail, open Adjust cabin finishes. Pick a part on the car or filter by Suggested. The highlight covers the whole part. Check the selected region in the list, as one part can contain several finishes.'],
+      ['「基础材质」决定表面的质感，例如皮革或碳纤维。「表面颜色」决定图案和配色。有专属字样或图标时选「保留原贴图」。想用游戏配色，选可用的「原车材质配色」。自己指定颜色选「自选纯色」。',
+       'Base finish controls the surface look, such as leather or carbon fibre. Under Surface colour, use Keep texture for lettering and badges. Choose Stock material when available for game colours or Solid colour for your own shade.'],
+      ['改完点「应用修改并重新生成」，再保存作品。若提示缺图或缺少贴图坐标，回原模型检查图片和贴图映射。更换材质无法补回丢失的文字或仪表图案。',
+       'Choose Apply changes & rebuild, then save your project. For missing images or UVs, check the textures and their placement in the source model. Changing the finish cannot recreate missing labels or instrument graphics.']
+    ],['图中方向盘细节的推荐材质是皮革。想知道推荐的原因，可展开「查看位置与识别依据」。进游戏后，白天看反光，夜间看仪表和屏幕。','The suggested finish for this steering wheel detail is leather. Expand the section under the suggestion to see the location and evidence. Check reflections in daylight and the instruments and displays at night in game.']),
+    panel('export',['读懂提示，选择交付方式','Review notes and choose delivery'],[
+      ['在「查看检查提示」中先找会影响使用的项目。门或方向盘不会动，先回「分件」检查绑定。未布点的灯到「灯光」核对。估算的座位和门把手请进游戏上下车验证。已补齐单层玻璃反面的说明通常无需操作。',
+       'Open View check notes. For a door or steering wheel that will not move, review Parts. Check skipped lights in Lights. Test estimated seats and handles by getting in and out in game. A note that OASIS added the reverse face to single-layer glass usually needs no action.'],
+      ['修正并保存后点「重新生成」，检查同一条提示是否仍在。切换模型精度，核对车身、车轮和玻璃。看到「三档模型已检查」后仍需在自己的游戏里试车。',
+       'Save any corrections, choose Rebuild and check for the same note again. Compare the body, wheels and glass across detail levels. After All detail levels checked, test the car in your own game.'],
       ['本教程用「独立新增」，原车保留，新车有单独的菜单项。选「替换原车」时要再选目标车型，游戏里使用目标车的名称和操控。',
        'This guide uses Add new. It keeps the stock car and gives your build a separate entry. With Replace, pick the target vehicle and look for that original name and handling in game.'],
       ['网页可以「导出独立车辆包」交付成品。想接着调车，请再次「保存作品」，用最新的 .oasis 在 Windows 版打开。已经在 Windows 生成的成品可直接入库。',
        'On the web, Export independent bundle produces a finished package. To keep editing, use Save project again and open the latest .oasis on Windows. A finished build in the Windows app can go straight into the garage.']
-    ],['图中已完成离线检查，仍有 5 条提示可查看。是否能在当前游戏环境加载，还要通过车库和实车验证。','This build passed the offline checks and still has five notes to read. Verify installation and registration in your own game setup.'])
+    ],['检查提示的数量取决于模型和设置。先处理阻止生成的问题，再核对可能影响驾驶和外观的项目。','The number of notes varies by model and settings. Fix anything blocking the build first, then review items that may affect driving or appearance.'])
   ]),
+  chapter('update',['更新软件','Update'],['从 Windows 1.0.3 升级到 1.1.0','Update the Windows app from 1.0.3 to 1.1.0'],[
+    panel('update',['更新 Windows 版','Update the Windows app'],[
+      ['首次安装或已经是 1.1.0，可直接看下一节。升级前先保存作品，退出游戏和启动器。在 Windows 版首页点「查看公告」→「检查更新」。看到 1.1.0 后点「一键更新」，等待校验、安装和自动重启。',
+       'For a first install or if you already have 1.1.0, skip to the next section. Before updating, save your work and close the game and launcher. On the Windows home screen, choose Release notes → Check now. When 1.1.0 appears, choose Update now and wait for the app to verify, install and restart.'],
+      ['回到首页核对版本号。若下载或验证失败，稍后重试，或用下方完整包解压到新的可写文件夹，连同 DLL 一起保留。网页版不提供桌面更新。',
+       'Check the version on the home screen. If downloading or verification fails, retry later or extract the full Windows ZIP below into a new writable folder. Keep all DLLs with the app. Desktop updates are available on Windows only.'],
+      ['软件更新后，车库里的成品仍是原版本。要把新效果应用到已安装的车，打开原作品，检查设置，沿用原车型 ID 重新生成并入库，再完整重启游戏。',
+       'Existing garage builds stay as installed. To update a car, open its project, review the settings and rebuild with the same vehicle ID. Add the new build to your garage and restart the game.']
+    ],['更新完成后，首页应显示 1.1.0。','Check for version 1.1.0 on the home screen after the update.'])
+  ],{stage:'windows'}),
   chapter('garage',['安装到车库','Install'],['把成品装进实际使用的车库','Install in the garage you launch from'],[
     panel('setup',['一键配置，核对目录和存档','Match the launcher, game and saves'],[
       ['先退出游戏和启动器，备份存档与模组。把 Windows ZIP 完整解压到可写目录，保留同目录的 DLL，运行 PROJECT OASIS.exe 并打开「一键配置」。',
@@ -216,12 +253,12 @@ export const chapters=[
     panel('add',['打开最新作品并入库','Open the latest project and install it'],[
       ['从网页过来，点「打开作品」载入最新 .oasis，确认预览颜色和车型 ID。若只是想先练习，Windows 版也能直接「编辑样车」。',
        'Coming from the browser? Use Open project to load your latest .oasis. Check the paint and ID. For a fresh exercise, Edit sample is also available in the Windows app.'],
-      ['在 Windows 版重新「生成并检查」。如果刚才就在此处完成生成，直接展开「独立新增」，确认是否保留本机可编辑副本。',
-       'Run Build & check in the Windows app. If the current build is already complete there, open Add new and choose whether to keep an editable copy on this device.'],
+      ['在 Windows 版点「检查与生成」→「开始生成」。若已在此完成检查，直接选择「独立新增」。核对车型 ID 和车库中已有的同名车辆。',
+       'On Windows, choose Build & check → Start build. If you already built the car here, choose Add new. Check the ID against any similarly named vehicles in the garage.'],
       ['带贴图的车辆入库时，工坊会自动校验原版（约 186 MiB）或扩展版（约 197 MiB）车辆贴图库。若提示校验失败，检查提示中的 ttdb_vehicles.ttpf 路径和车库所选的游戏目录，无需手动替换游戏文件。',
        'For cars with custom textures, OASIS checks the original vehicle texture pool (about 186 MiB) or the extended one (about 197 MiB) automatically. If verification fails, check the ttdb_vehicles.ttpf path in the message and the game folder selected in My Garage. Keep your existing game files.'],
-      ['点「将成品加入车库」。如果已选择自动入库，等待完成提示。先确认成品已加入，再关闭编辑器。',
-       'Choose Add this build to garage. If automatic installation is selected, wait for confirmation. Check that the build was added before closing the editor.']
+      ['点「将成品加入车库」，等待「已加入车库并启用」或「已更新并启用」提示，再关闭编辑器。',
+       'Choose Add this build to garage. Wait for Added to garage and enabled or Updated and enabled before closing the editor.']
     ],['升级工坊会保留已安装的成品。要更新灯光、回火或动力，先保存作品并退出游戏，沿用原 ID 重新生成、入库，再启动游戏。想保留两版对照时，给新车换一个 ID。','Updating OASIS keeps your installed cars. To update lights, flames or power, save your edits, close the game, rebuild with the same ID and add the car to the garage again. Restart the game. Use a different ID to keep both versions.']),
     panel('garage',['核对启用状态，再打开启动器','Confirm the car is enabled before launch'],[
       ['打开「我的车库」，对照刚才的名称、车型 ID 和「已启用」状态。如果同名车有好几辆，以 ID 为准。',

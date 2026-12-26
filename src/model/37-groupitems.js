@@ -3,7 +3,7 @@
   'use strict';
   const M=globalThis.VW.model;
   const axes={'+Z':[-1,3,2],'-Z':[1,-3,2],'+X':[3,1,2],'-X':[-3,-1,2]};
-  function groupItems(model,{front='+Z',cabin='coupe',rightHandDrive=false}={}){
+  function groupItems(model,{front='+Z',cabin='coupe',rightHandDrive=false,bindings}={}){
     const a=axes[front],b=model.bounds;
     if(!Array.isArray(a)||!['coupe','sedan','suv'].includes(cabin))throw Error('请先设置方向和比例。');
     const index=M.regions.index(model),islands=index.islands();
@@ -25,7 +25,9 @@
       return Array.isArray(mat?.emissiveFactor)&&mat.emissiveFactor.some(v=>v>0)&&
         mat.extensions?.KHR_materials_emissive_strength?.emissiveStrength!==0;
     }));
-    return {items,options:{front,cabin,rightHandDrive,dim,point,index,item,emissive}};
+    const panelLocked=p=>!!(bindings&&(Object.hasOwn(bindings,p.id)||
+      p.sourceId&&Object.hasOwn(bindings,p.sourceId)));
+    return {items,options:{front,cabin,rightHandDrive,dim,point,index,item,emissive,panelLocked}};
   }
   M.groupItems=groupItems;
 })();

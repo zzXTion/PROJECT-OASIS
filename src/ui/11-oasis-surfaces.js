@@ -84,8 +84,10 @@
  V.ui.oasisSurfaces=(ctx,colour,refresh)=>{
    const {get,el,viewer,host,paintEnabled,paintSelection,applyPaint,eligible,groupLabels}=ctx;
    const section=host.querySelector('[data-section=paint]');
-   const caps=document.createElement('div');caps.className='os-caps';caps.hidden=true;
-   const bar=section.querySelector('.os-pigments').parentElement;bar.after(caps);
+   const covers=document.createElement('details');covers.className='os-more';covers.hidden=true;
+   const heading=document.createElement('summary'),caps=document.createElement('div');
+   caps.className='os-caps';covers.append(heading,caps);
+   section.querySelector('#nv-body-colour').after(covers);
    const source=ctx.original,base=V.native3engine.paint.select(source.parts).primary;
    const anchors=new Set(['wheel_lf','wheel_rf','wheel_lr','wheel_rr']);
    let previous,front,scan=Promise.resolve(),current=[],cancelled=false,epoch=0,cache=new Map(),loading=false;
@@ -125,13 +127,11 @@
      viewer?.paintMaps?.(maps);
    }
    function draw(){
-     caps.hidden=!active()||!current.length&&!loading;
-     if(caps.hidden)return;
+     covers.hidden=!active()||!current.length&&!loading;
+     if(covers.hidden)return;
      const count=current.filter(selected).length;
      caps.replaceChildren();
-     const heading=document.createElement('strong');
-     heading.textContent=loading?t('正在识别轮盖…','Finding wheel covers…'):t('轮盖随主色','Match wheel covers')+'  '+count+' / '+current.length;
-     caps.append(heading);
+     heading.textContent=loading?t('正在识别轮盖…','Finding wheel covers…'):t('轮盖配色','Wheel cover colour')+' · '+count+' / '+current.length;
      if(loading)return;
      function option(text,ids,on){
        const b=document.createElement('button');b.type='button';b.className='os-action';b.textContent=text;
@@ -141,7 +141,7 @@
      if(current.length>1)option(t('全部','All'),current.map(c=>c.p.id),count===current.length);
      for(const c of current)option(groupLabels.get(c.key)||c.p.name,[c.p.id],selected(c));
      const line=document.createElement('p');
-     line.textContent=t('点亮的轮盖会随本次选色导出，进游戏后颜色固定。','Selected covers use this paint at export. Their in-game colour stays fixed.');
+     line.textContent=t('选中轮盖后，在上方选色。轮盖颜色在导出时固定。','Select covers and choose a colour above. Cover colours are fixed at export.');
      caps.append(line);
    }
    function rescan(){
@@ -201,6 +201,6 @@
      }
      return write(doc,blocks);
    }
-   return {rescan,canTint,extraIds,simple,preview,prepare,draw,dispose(){cancelled=true;cache.clear();current=[]}};
+   return {rescan,canTint,extraIds,coverCount:()=>current.length,simple,preview,prepare,draw,dispose(){cancelled=true;cache.clear();current=[]}};
  };
 })();

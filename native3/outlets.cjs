@@ -4,10 +4,18 @@
 const assert=require('node:assert/strict');
 const V=require('./workshop.cjs'),C=V.compiler;
 const plateEngine=require('./plates.cjs');
+const {profiles}=require('./outlet-bore.cjs');
 const MAX=16,axes=[0,1,2],rear=[0,-1,0];
 const emitter=/^(?:mod_)?exhaust(?:_\d+)?$/;
 const branchNames=['exhaust_midsec_engineRev','exhaust_midsec_mesh','exhaust_pipe_break','exhaust_tip_lr','mod_attach_exhaust_lr'];
 const named=p=>/exhaust|tail[ _.-]?pipe|muffler|auspuff|排气|尾喉|尾管|消音器/i.test([p.name,p.material,p.member].join(' '));
+const decoration=/decor|dummy|fake|假排气|装饰/i;
+function pipeParent(part){
+  const parents=part.ancestorNames?.slice(0,4);
+  if(!parents?.some(name=>named({name})))return false;
+  return !decoration.test(parents.join(' '))&&!/badge|cover|hanger|bracket|bolt|shield|grille|tow[ _.-]?(?:hook|eye)|挂钩|隔热/i
+    .test([part.name,part.material,...parents].join(' '));
+}
 const vec=p=>Array.isArray(p)&&p.length===3&&Array.from(p).every(Number.isFinite);
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -68,6 +76,21 @@ function obstruction(parts,position,direction,plates,radius=.015){
 function blocked(parts,position,direction,plates,radius){
   return !!obstruction(parts,position,direction,plates,radius);
 }
+// Symmetry corroborates a measured passage. It never creates a missing
+// socket, and a late plate veto can turn a pair back into a single outlet.
+function pairs(items){
+  for(const a of items){
+    if(a.reason!=='bore'&&a.reason!=='bore-pair')continue;
+    const [x,y,z]=a.opening,[dx,dy,dz]=a.direction;
+    const pair=items.some(b=>b!==a&&(b.reason==='bore'||b.reason==='bore-pair')&&
+      x*b.opening[0]<0&&Math.abs(a.radius-b.radius)<.25*a.radius&&
+      Math.hypot(x+b.opening[0],y-b.opening[1],z-b.opening[2])<.75*a.radius&&
+      dot([-dx,dy,dz],b.direction)>.97);
+    a.reason=pair?'bore-pair':'bore';
+    a.confidence=pair?'high':'medium';
+  }
+  return items;
+}
 function recheck(report,parts,plates){
   const {items,mode,extra=[]}=report,warnings=[];
   for(const item of items){
@@ -80,13 +103,14 @@ function recheck(report,parts,plates){
   // automatic point. User and imported sockets always retain their poses.
   if(mode==='auto'&&items.some(p=>p.blocked)){
     report.items=items.filter(p=>!p.blocked);
+    pairs(report.items);
     report.items.forEach((p,i)=>p.name=socket(i));
     if(report.items.length<=10)delete report.modifierSockets;
     report.skippedBlocked=true;
   }
   if(report.skippedBlocked)warnings.push('已跳过受遮挡的自动排气口，可手动指定位置和方向。');
   if(items.length+extra.length>4)warnings.push('原车样本最多有 4 个排气点，更多排气点的游戏效果需实车确认。');
-  if(mode==='auto'&&!items.length)warnings.push('未识别到可靠的排气口，如需尾气请手动添加。');
+  if(mode==='auto'&&!report.items.length)warnings.push('未识别到可靠的排气口，如需尾气请手动添加。');
   report.warnings=warnings;
   return report;
 }
@@ -127,7 +151,7 @@ function contours(part,region,collect){
   }
   // Outer and inner lips may have different bevel angles. Only simple
   // cycles are considered, never a chain ending at a crop or a branch.
-  const cycles=new Set();
+  const cycles=new Set(),follow=profiles(points,edges,ids.length);
   for(const threshold of [.819152,.5,-1]){
     const graph=new Map();
     function link(a,b){
@@ -153,7 +177,7 @@ function contours(part,region,collect){
       }
       if(b===start&&loop.length>=4&&loop.length<=192&&graph.get(start).length===2){
         const key=loop.slice().sort((x,y)=>x-y).join('/');
-        if(!cycles.has(key)){cycles.add(key);collect(loop.map(i=>points[i]))}
+        if(!cycles.has(key)){cycles.add(key);collect(loop.map(i=>points[i]),seed=>follow(seed,loop))}
       }
     }
   }
@@ -238,17 +262,44 @@ function sleeveEnd(c,axis,pipes){
     return {...c,center:along(c.center,axis,hi)};
   }
 }
+// Concentric rings alone also occur on grilles, towing hardware and badges.
+// Verify there is a hollow passage of the expected size at two depths.
+function hasWalls(parts,inside,outside,radius){
+  const line=sub(outside,inside),depth=Math.hypot(...line);
+  if(depth<1.3*radius)return false;
+  const rays=ringRays(unit(line)),reach=1.5*radius;
+  for(const t of [.28,.63]){
+    const point=along(inside,line,t);
+    let hits=0;
+    for(const [x,y,z] of rays){
+      const {distance}=V.native.traceExhaust(parts,{point,direction:[x,-z,y]},reach);
+      if(distance<reach&&distance>.5*radius)hits++;
+    }
+    if(hits<6)return false;
+  }
+  return true;
+}
 function detect({parts,bounds},diagnostics={}){
-  const list=[],eligible=p=>!/^wheel_/.test(p.link)&&!['车轮','车灯','玻璃','车牌','车标'].includes(p.role);
+  const list=[],eligible=p=>!/^wheel_/.test(p.link)&&!['车轮','车灯','玻璃','车牌','车标'].includes(p.role)&&
+    !decoration.test([p.name,p.material].join(' '));
+  const inherited=new Map();
   const region={tail:bounds[1]+.22*(bounds[4]-bounds[1]),side:.24*(bounds[3]-bounds[0]),
     top:bounds[2]+.47*(bounds[5]-bounds[2])};
   for(const part of parts){
     if(!eligible(part))continue;
-    const explicit=named(part);
-    contours(part,explicit?null:region,loop=>{
+    const explicit=named(part),parent=!explicit&&pipeParent(part);
+    contours(part,explicit?null:region,(loop,follow)=>{
       const c=measure(loop,bounds,explicit);
       if(c){
         c.hole=/exhaust[ ._-]?(?:hole|opening|bore)|排气孔|排气内壁/i.test(part.name+' '+part.material);
+        if(!c.lipOnly)c.roll=follow(c);
+        else if(c.axis===2&&c.center[1]<region.tail&&c.center[2]<region.top&&c.direction[1]>.15){
+          // A steep downward bore has the opposite sign from a roof stack.
+          // Only permit the reversal if the connected tube returns at its lip.
+          c.roll=follow({...c,direction:c.direction.map(x=>-x)});
+          if(c.roll)c.lipOnly=false;
+        }
+        if(parent&&c.axis===1&&!c.lipOnly)inherited.set(c,part);
         list.push(c);
       }
     });
@@ -260,6 +311,7 @@ function detect({parts,bounds},diagnostics={}){
   const bores=list.filter(p=>p.hole);
   for(const c of list)c.bore=c.explicit&&bores.some(p=>overlaps(c,p));
   list.sort((a,b)=>Number(b.bore)-Number(a.bore)||Number(b.explicit)-Number(a.explicit)||
+    Number(!!b.roll)-Number(!!a.roll)||
     depthKey(b)-depthKey(a)||b.radius-a.radius);
   const selected=[],rejected=[],pipes=parts.filter(p=>eligible(p)&&named(p));
   const used=c=>selected.some(p=>overlaps(c,p)||p.lip&&overlaps(c,p.lip));
@@ -271,21 +323,27 @@ function detect({parts,bounds},diagnostics={}){
     const sleeve=list.find(p=>{
       if(p===c||!overlaps(c,p)||p.radius>radius*1.6||p.radius<radius*.47)return false;
       const depth=dot(sub(center,p.center),axial);
-      return depth>.8*radius&&depth<Math.min(.55,9*radius);
+      return depth>(explicit?.8:1.3)*radius&&depth<Math.min(.55,9*radius);
     });
     const axisHint=sleeve?unit(sub(center,sleeve.center)):axial;
     const normal=sleeve&&dot(direction,axisHint)>.72?axisHint:direction;
-    let lip=outerLip(c,normal,list,parts);
-    if(!explicit&&!sleeve){
-      // Two ends of an unnamed slash cut can classify on separate axes.
-      // Require real surrounding walls halfway down the inferred tube.
-      if(!lip||overlaps(c,lip)||Math.hypot(...sub(lip.center,center))<.8*radius)continue;
-      const midway=center.map((v,i)=>(v+lip.center[i])/2);
-      if(ringRays(normal).filter(ray=>trace(parts,midway,ray,1.5*radius)).length<6)continue;
+    let lip=c.roll?{...c,...c.roll}:outerLip(c,normal,list,parts);
+    // A labelled parent may contain an otherwise anonymous, bevelled pipe
+    // with no second circular contour. Require actual side walls on this
+    // primitive, plus a clear path through the bore and across the lip.
+    // Keep ordinary geometric detection and all plume/plate vetoes intact.
+    const single=!explicit&&!sleeve&&!c.roll&&(!lip||overlaps(c,lip));
+    if(single){
+      if(!inherited.has(c)||c.inner<.75*radius)continue;
+      const inside=along(center,axial,-1.4*radius);
+      if(!hasWalls([inherited.get(c)],inside,center,radius)||trace(parts,inside,axial,1.4*radius+.02))continue;
+    }else if(!explicit||c.roll){
+      if(!c.roll&&c.inner<.75*radius&&(!sleeve||sleeve.inner<.75*sleeve.radius))continue;
+      if(!hasWalls(parts,lip?center:sleeve.center,lip?lip.center:center,radius))continue;
     }
     const choices=lip?[unit(sub(lip.center,center))]:[normal,axial,direction];
     const d=choices.find(q=>!trace(parts,center,q));
-    if(!d){if(explicit&&(c.bore||lip||sleeve))rejected.push(c);continue}
+    if(!d){if(c.roll||explicit&&(c.bore||lip||sleeve))rejected.push(c);continue}
     if(!explicit){
       // A solid centre cap or a circular rear fog lamp closes the bore.
       if(trace(parts,along(center,d,-.02),d,.04))continue;
@@ -296,15 +354,20 @@ function detect({parts,bounds},diagnostics={}){
     // Leave a little extra space at a cut lip for the lower-detail mesh.
     const position=along(origin,d,lip?Math.min(.012,.25*c.inner):.002);
     if(position.some(x=>Math.abs(x)>4))continue;
-    if(blocked(parts,position,d,undefined,radius)){if(explicit)rejected.push(c);continue}
-    selected.push({...c,position,direction:d,lip});
+    if(blocked(parts,position,d,undefined,radius)||c.roll&&blocked(parts,origin,d,undefined,radius)){
+      if(explicit||c.roll)rejected.push(c);
+      continue;
+    }
+    selected.push({...c,explicit:explicit||single,position,direction:d,lip});
     if(selected.length>=MAX)break;
   }
   if(rejected.some(c=>!used(c)))diagnostics.skippedBlocked=true;
-  return selected.sort((a,b)=>a.center[0]-b.center[0]||a.center[2]-b.center[2])
-    .map(({position,direction,explicit,radius,center,lip},i)=>({name:socket(i),position,direction,radius,
+  return pairs(selected.sort((a,b)=>a.center[0]-b.center[0]||a.center[2]-b.center[2])
+    .map(({position,direction,explicit,radius,center,lip,roll},i)=>({name:socket(i),position,direction,radius,
       ...(lip?{opening:lip.center,lipAdvanceMm:Math.round(1000*Math.hypot(...sub(lip.center,center)))}:{}),
-      source:explicit?'named':'geometry',blocked:false}));
+      ...(roll?{boreDepthMm:Math.round(1000*roll.depth)}:{}),
+      confidence:explicit&&lip?'high':'medium',reason:explicit?'named':roll?'bore':'rings',
+      source:explicit?'named':'geometry',blocked:false})));
 }
 
 function resolve(m,override,{src={},point,extraJoints={}}={}){
@@ -324,7 +387,8 @@ function resolve(m,override,{src={},point,extraJoints={}}={}){
       '排气口 '+(i+1)+' 位置超出范围。');
     assert(vec(direction),'排气口 '+(i+1)+' 方向无效。');
     return {name,position:[...position],direction:unit(direction),source:mode==='auto'?row.source:mode,
-      ...(mode==='auto'?{radius:row.radius}:{}),
+      ...(mode==='auto'?{radius:row.radius,confidence:row.confidence,reason:row.reason}:{}),
+      ...(mode==='auto'&&row.boreDepthMm?{boreDepthMm:row.boreDepthMm}:{}),
       ...(mode==='auto'&&row.opening?{opening:row.opening,lipAdvanceMm:row.lipAdvanceMm}:{})};
   });
   return recheck({mode,items,...diagnostics,...(extra.length?{extra}:{}),

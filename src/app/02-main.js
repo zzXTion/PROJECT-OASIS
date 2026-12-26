@@ -44,6 +44,9 @@
  }
  async function importSource(file,route,again,project,garage){
    if(ctx&&!project&&!garage)return ctx.importFile(file,true);
+   return openModel(file,route,again,project,garage);
+ }
+ async function openModel(file,route,again,project,garage){
    if(!allowed())return;
    if(file.size>210*V.io.MiB)throw Error('模型上限 210 MiB。');
    const source=await file.arrayBuffer(),model=V.api.get('importer','glb').read(source);
@@ -105,7 +108,8 @@
    }
    return ctx?.handle(action,el);
  }
- V.app={home,open,allowed,current:()=>ctx,editing:()=>!!ctx||!!$('#nv-form'),importSource,openPackage};
+ V.app={home,open,allowed,current:()=>ctx,editing:()=>!!ctx||!!$('#nv-form'),importSource,openPackage,
+   openVehicle:file=>openModel(file,'addon')};
  document.addEventListener('click',e=>{
    const el=e.target.closest('[data-do]');if(!el||el.disabled)return;
    run(el.dataset.do,el).catch(x=>toast(x.message,true));

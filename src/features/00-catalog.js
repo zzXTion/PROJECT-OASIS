@@ -1,6 +1,6 @@
 // Registry snapshot, 1.0.2.1. Names only, not templates or game assets.
 // Compared both model-name arrays and the full priority set from three
-// local Native15 manifests (probe, Link2 and registration), excluding Roma.
+// local Native15 manifests (probe, Link2 and registration), excluding add-ons.
 // Identifiers are independently calculated with the VISE name convention.
 (() => {
   "use strict";

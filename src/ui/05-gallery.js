@@ -1,11 +1,9 @@
-// Gallery changes only the target selected by the user. A suggested car is never a command.
+// Only measured vehicle fit can earn a recommendation.
 (() => {
  'use strict';
  const V=globalThis.VW,{$,modal,esc,icon,toast}=V.ui;
  function gallery(c,special=false){
    const p = c.store.data,replace=p.route==='replace',key=replace?'id':'donor',selected=p[key];
-   const preset=V.discovery.describe(p.sourceName).preset;
-   const suggested=replace?preset?.slot:preset?.donor;
    const inventory=special?V.vehicles.items.filter(x=>V.doorLayouts.includes(x.id)):V.vehicles.items,d=$('#dialog');
    let category='',limit=48;
    const rank=V.compiler.match.rank(c.model,p,inventory);
@@ -37,7 +35,7 @@
      if(id===pending)return id===selected?'已选':'待确认';
      const row=rank.byId.get(id);
      if(measured && row.available && row.error!=null && row.order<3)return '推荐 '+(row.order+1);
-     return !measured&&row.available&&id===suggested?'推荐':'';
+     return '';
    }
    function measures(row){
      if(!row.dimensions)return '无尺寸数据';
@@ -98,7 +96,7 @@
      const items=V.vehicles.search(search.value,category).filter(x=>(!special||inventory.includes(x))&&eligible(x));
      if(!search.value.trim())items.sort((a,b)=>order?.checked?
        rank.byId.get(a.id).order-rank.byId.get(b.id).order:
-       Number(supported(b))-Number(supported(a))||Number(b.id===suggested)-Number(a.id===suggested)||Number(b.id===pending)-Number(a.id===pending));
+       Number(supported(b))-Number(supported(a))||Number(b.id===pending)-Number(a.id===pending));
      $('#garage-count').textContent=(category||'全部车型')+' · '+items.length+' 辆';
      for(const b of tabs.querySelectorAll('button')){
        const k=categories[+b.dataset.cat];

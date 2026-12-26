@@ -50,7 +50,7 @@
    }
    return created;
  }
- function subset(part,op,mask,inside,id){
+ function subset(part,op,mask,inside,id,label){
    const {indices:src}=part,verts=[],ids=new Map(),mix=new Map(),out=[];
    const add=(key,v,weights)=>{
      if(!ids.has(key)){ids.set(key,verts.length);if(weights)mix.set(verts.length,weights);verts.push(v)}
@@ -69,7 +69,7 @@
          const w=[a,b,c].map((n,j)=>[src[face*3+j],n/unit]).filter(x=>x[1]).sort((a,b)=>a[0]-b[0]);
          add(w.map(([i,x])=>i+'@'+x).join('/'),w[0][0],w);
        }
-     }else if(!!mask[face]===inside){
+     }else if(label===undefined?!!mask[face]===inside:mask[face]===label){
        whole(src[3*face]);whole(src[3*face+1]);whole(src[3*face+2]);
      }
    }
@@ -91,7 +91,8 @@
    const uv=data=>{if(!uvs.has(data))uvs.set(data,compact(data,2));return uvs.get(data)};
    const textures=Object.fromEntries(Object.entries(part.textures||{}).map(([k,t])=>[k,{...t,uv:uv(t.uv)}]));
    const child={...part,sourceId:sourceOf(id),id,vertices:verts.length,triangles:out.length/3,indices:new Uint32Array(out),
-     positions,normals,uv:uv(part.uv),textures,bounds:M._space.transformPositions(positions)};
+     positions,normals,uv:uv(part.uv),textures,cabinVertexColor:compact(part.cabinVertexColor,4),
+     bounds:M._space.transformPositions(positions)};
    const original=i=>part._sourceVertices?.[i]??i,weights=new Map();
    for(let i=0;i<verts.length;i++){
      const w=mix.get(i),prior=part._mix?.get(verts[i]);
@@ -103,6 +104,54 @@
    Object.defineProperties(child,{_inverse:{value:part._inverse},_flipped:{value:part._flipped},_world:{value:part._world},
      _sourceVertices:{value:Uint32Array.from(verts,original)},_mix:{value:weights}});
    return child;
+ }
+ // Clip in barycentric space. One quantised intersection per edge is used
+ // by both doors, even when adjacent source faces traverse it in reverse.
+ // row = [original face, front label, rear label, signed offsets at A/B/C].
+ function linerTriangles(row){
+   need(Array.isArray(row)&&row.length===6);
+   const d=row.slice(3),corners=[[0,0],[unit,0],[0,unit]],polys=[[],[]];
+   need(d.every(x=>Number.isFinite(x)&&Math.abs(x)<=2)&&Math.min(...d)<0&&Math.max(...d)>0);
+   for(let i=0;i<3;i++){
+     const j=(i+1)%3;
+     if(d[i]>=0)polys[0].push(corners[i]);
+     if(d[i]<=0)polys[1].push(corners[i]);
+     if(d[i]===0||d[j]===0||(d[i]>0)===(d[j]>0))continue;
+     const pos=d[i]>0?i:j,neg=d[i]<0?i:j;
+     const t=Math.max(1,Math.min(unit-1,Math.round(unit*d[pos]/(d[pos]-d[neg]))));
+     const xy=corners[pos].map((v,k)=>v+(corners[neg][k]-v)*t/unit);
+     for(const poly of polys)poly.push(xy);
+   }
+   let sum=0;
+   const triangles=polys.map(poly=>{
+     const pts=[];
+     for(let i=2;i<poly.length;i++){
+       pts.push(...poly[0],...poly[i-1],...poly[i]);
+       const area=tri(pts,pts.length-6);
+       need(area>0);sum+=area;
+     }
+     need(pts.length===6||pts.length===12);
+     return pts;
+   });
+   need(Math.abs(sum-1)<1e-9);
+   return triangles;
+ }
+ function partitionLiners(part,labels,count,rows){
+   need(Array.isArray(rows)&&rows.length>0&&rows.length<=Math.min(part.triangles,32768));
+   const edges=Array.from({length:count},()=>[]);
+   let last=-1;
+   for(const row of rows){
+     const [front,rear]=linerTriangles(row),[f,a,b]=row;
+     need(Number.isInteger(f)&&f>last&&f<part.triangles&&a!==b&&
+       [a,b].every(x=>Number.isInteger(x)&&x>=0&&x<count)&&(labels[f]===a||labels[f]===b));
+     last=f;
+     // Preserve the original face numbers in saved spans. During expansion
+     // neither target may receive the unsplit source triangle as well.
+     labels[f]=255;
+     edges[a].push([f,front]);
+     edges[b].push([f,rear]);
+   }
+   return edges.map((edge,j)=>subset(part,{n:part.triangles,edge},labels,true,j?part.id+'g'+j:part.id,j));
  }
  function apply(base,cuts,offset=0){
    const parts=base.parts.slice();
@@ -154,5 +203,5 @@
    validate(p);
    return {model:apply(model,ops,offset),ids};
  }
- M.cuts={validate,expand,divide,unit};
+ M.cuts={validate,expand,divide,unit,linerTriangles,partitionLiners};
 })();

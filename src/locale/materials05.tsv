@@ -1,0 +1,3 @@
+部分分件缺少可用的主色贴图或 UV，已使用材质底色。	Some parts have missing or unusable base colour maps or UVs. Their material colour was used.
+部分车标缺少可用的法线、粗糙度图或遮罩，请检查贴图和 UV。	Some emblems lack usable normal, roughness or mask data. Check the maps and UVs.
+部分主漆金属与粗糙度贴图缺失或缺少 UV，已使用普通漆参数。	Some paint metallic/roughness maps or UVs were unavailable. Solid finish values were used.

@@ -1,0 +1,16 @@
+/* Part assignment and open-door inspection. */
+.os-editor .nv-config .os-part-checks{margin:0 0 15px;gap:6px}
+.os-editor .nv-config .os-part-checks button{min-height:32px;font-variant-numeric:tabular-nums}
+.os-editor .nv-config .os-part-checks button:disabled{color:var(--os-quiet);background:var(--os-field)}
+.os-editor .nv-config #nv-part-rear-bar{margin:0 0 12px}
+.os-editor .nv-config #nv-individual #nv-move{border-color:var(--os-orange-edge);color:var(--os-sand)}
+.os-editor .nv-config #nv-group-panel .nv-settings{margin:0;font-size:13px;flex-wrap:wrap;gap:5px}
+.nv .oa-direct-panel #nv-door-parts{width:100%;margin:0 0 10px}
+.nv .oa-direct-panel #nv-door-live{margin-top:0}
+.os-editor .os-part-door{padding:12px;margin:0 0 15px;border-radius:8px;background:var(--os-field)}
+.os-editor .os-part-door-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}
+.os-editor .os-part-door-head strong{margin-right:auto;font-variant-numeric:tabular-nums}
+.os-editor .nv-config .os-part-door .os-text{margin:0;min-height:26px}
+.os-editor .nv-config .os-part-door .os-action{width:100%;margin:8px 0 0}
+.os-editor .nv-config .os-part-door p{margin:5px 0 0}
+.os-editor .nv-config .os-part-door .os-part-warning{color:var(--os-caution)}

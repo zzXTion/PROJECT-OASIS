@@ -36,7 +36,21 @@
    return boxes;
  }
  function describe(buffer,{report,model},spec,build){
-   const {gpu,draws}=N.fragment.layout(buffer),rig=V.compiler.readRig(buffer);
+   const parsed=N.fragment.layout(buffer),{gpu,draws}=parsed,rig=V.compiler.readRig(buffer);
+   // A standalone model may be inspected before its texture files arrive.
+   // Preserve the screen's identity without treating it as a daytime lamp.
+   let extra;
+   if(!model.badgeAtlas&&V.compiler.badgeMaterials?.previewInteriors){
+     try{
+       const library=V.compiler.badgeMaterials;
+       extra=library.previewInteriors(buffer,parsed);
+       // Reduced carbon and vehicle lamps share a vertex control value.
+       // An intact private atlas table identifies the former without its DDS.
+       for(const [i,finish] of library.surfaces(buffer,parsed))
+         if(finish&&!extra.has(i))extra.set(i,{finish});
+     }
+     catch{/* Unsupported stock models retain the ordinary preview. */}
+   }
    const cpu=new DataView(buffer,16),paneTable=cpu.getUint32(240,true)-0x50000000;
    const panes=paneTable>=0&&paneTable+12<=cpu.byteLength&&cpu.getUint32(paneTable,true)===0x56475748?cpu.getUint16(paneTable+6,true):0;
    const result={affected:0,vertices:0,glass:0,panes,
@@ -92,17 +106,26 @@
        if(!result.joints.has(bone))result.joints.set(bone,[]);
        result.joints.get(bone).push(p.id);
      }
-     const glass=d.effect===0xfa9cc069,light=d.effect===0x03b27476||
+     const cabin=extra?.get(row.index);
+     if(cabin?.pane){
+       Object.assign(p,{role:'内饰',cabinPane:true,cabinFinish:cabin.finish,color:cabin.color,
+         name:'内饰 · 仪表透明盖 · 绘制 '+row.index,alpha:cabin.opacity,alphaMode:'BLEND',metalness:0,roughness:.12});
+     }else if(cabin){
+       const {label,metalness,roughness}=V.cabin.finishes[cabin.finish];
+       Object.assign(p,{role:'内饰',cabinStock:!!cabin.stock,cabinScreen:!!cabin.screen,cabinFinish:cabin.finish,
+         name:'内饰 · '+label+'（示意） · 绘制 '+row.index,color:'#414950',metalness,roughness});
+     }
+     const glass=d.effect===0xfa9cc069,light=!p.cabinFinish&&(d.effect===0x03b27476||d.effect===0x29648098||d.effect===0x5a693bbe||
        d.effect===0x476ac73a&&fields[15]?.width===4&&fields[1]?.width===4&&
-       [7,10,11].includes(gpu.getUint8(fields[1].offset+3))&&gpu.getInt16(fields[15].offset+2,true)===8192;
+       [7,10,11].includes(gpu.getUint8(fields[1].offset+3))&&gpu.getInt16(fields[15].offset+2,true)===8192);
      const isPaint=[0x4aa38282,0x476ac73a].includes(d.effect)&&fields[1]&&gpu.getUint8(fields[1].offset+3)===0;
-     if(!row.badge){
+     if(!row.badge&&!cabin&&!p.cabinStock&&!p.cabinScreen&&!p.cabinPane){
        p.name=label+' · '+row.index;
        p.color=glass?'#7396a5':light?'#f6efda':isPaint?'#a5bdce':'#414950';
        p.metalness=glass?.35:isPaint?.42:.14;p.roughness=glass?.1:isPaint?.31:.55;
        p.alpha=glass?.27:1;p.alphaMode=glass?'BLEND':'OPAQUE';
        p.role=glass?'玻璃':light?'车灯':/^plate_[rf]$/.test(bone)?'车牌':'车身';
-     }else result.atlas++;
+     }else if(row.badge)result.atlas++;
      const bind=link?.width===8?new Uint16Array(gpu.buffer,gpu.byteOffset+link.offset,n*4).slice():null;
      p.compiled={label,bone,colors,affected,n,bind,shader:d.shader,index:row.index,light,glass,isPaint};
      result.groups++;result.vertices+=n;result.affected+=affected;

@@ -110,6 +110,7 @@ function compile(model,coords,area,style='surface',queue,surfacePitch=.024,merge
   assert(triangles.length&&surface>=.000001,'灯区太小，请重新选择可见表面。');
   const dominant=[...owners].sort((a,b)=>b[1]-a[1])[0][0];
   function finish(fill){
+    if(aligned)fill.coverDirection=front;
     fill.dominant=dominant;fill.areaMm2=Math.round(surface*1e6);
     const item={fill,view:front};
     if(queue)queue.push(item);
@@ -163,7 +164,9 @@ function batch(model,coords,areas,style,pitch,shared,refine){
   let faces=0;
   for(const [name,area] of Object.entries(areas)){
     const data=compile(model,coords,area,style,queue,pitch,shared&&name.startsWith('taillight_'),
-      refine&&/^(headlight|taillight|brakelight)_[lr]$/.test(name));
+      refine&&strips.continuousName(name));
+    queue.at(-1).secondary=style==='surface'&&strips.secondary.test(name);
+    if(style==='surface')strips.orientTurn(queue.at(-1),name);
     faces+=data.faces;
     assert(faces<=limit,dense);
     fills[name]=data;

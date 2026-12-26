@@ -91,6 +91,7 @@ namespace Workshop {
                 }
             }
             static InstallPlan Gather(string root,string game,string id,string displayName,string menu){
+                Originals.RequireStandalone(root);
                 GarageNames.CheckTarget(id,true);
                 var old=Load(root);
                 var p=new InstallPlan{Root=root,Game=game,Id=id,MenuText=menu,Old=old,Active=old!=null&&Enabled(root),Direct=GarageStream.IsDirect(root),
@@ -150,7 +151,9 @@ namespace Workshop {
                 Require(d!=null&&Same.Equals(root,d.pair.runner)&&d.ready&&d.hasGame&&(d.directVise||d.hasLauncher),Rebuild);
                 var vfs=new GarageStream(root);
                 Require(vfs.Ready&&Same.Equals(vfs.Root,Place(root,"mods/stream")),Rebuild);
-                return Gather(root,d.pair.game,id,displayName,MenuContents(home,root));
+                string basis=MenuContents(home,root);
+                if(!d.directVise&&old!=null&&Enabled(root))EnsureSessionMenus(root,basis);
+                return Gather(root,d.pair.game,id,displayName,basis);
             }
         }
     }

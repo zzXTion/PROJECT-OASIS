@@ -9,6 +9,7 @@ const {colours}=require('./palette-colours.cjs');
 const {writePreset,readPreset}=require('./definitions-tyres.cjs');
 const plates=require('./plates.cjs');
 const lightDefs=require('./definitions-lights.cjs');
+const lampFinishes=require('./lamp-finishes.cjs');
 const CAR='e59aa857',SPEC='78814510',PRESET='fc1c7000',VARIANT='51019114',PART='0caef606',MOUNT='77f2b89e',STREAM='f14244fd';
 const key=name=>parseInt(V.metaKey(name),16),hash=name=>BigInt('0x'+V.hashId(name));
 // Built-in vehicle effect sets. The last key is shared by Comet7, Emerus
@@ -22,13 +23,48 @@ function effectKey(choice='sports'){
 const stockKeys=new Set(globalThis.VW.stock.ids.map(key));
 const defaultLayout=0x8b20ea40; // shared by 21 indexed coupe/sport records
 const paintKeys=new Set(colours.map(c=>c.key));
-const bodyFinish=0xe0dc4c3a,atlasFinish=0x9ff7793e;
-function colourOptions({paintKey=0,atlasSurface=false}){
+const bodySurface=0xe0dc4c3a,atlasFinish=0x9ff7793e;
+// Shared 1.0.2.1 material keys (307f162c). Keep slot 0 eligible for
+// repainting, even on a low-gloss car. 7b84483e belongs to old builds.
+const finishes={solid:0x1086d3d7,satin:0x62eed5e5,matte:0xe110bcdc,metallic:0xaba900f1};
+// The white body paint was used in 1.1.3 through 1.2.2. Read old
+// packages exactly, but never assign this key to new cabin finishes.
+// Each new tuple matches the most frequent stock record with this
+// selector, surface and material pair. Source RGB stays in the atlas.
+const interiorSlots=new Set([40,43,54,57]);
+const atlasWhite=colours.find(c=>c.rgb==='#ffffff').key;
+const cabinSlots={
+  7:[0x68631cb6,0xe9b9da2a],9:[0xba1bc026,0xd2521a58],40:[0x5015ed7c,0x43755c56],
+  43:[0x5015ed7c,0xf62ea3e8],54:[0x070f2eb7,0xcfdf6412],57:[0x42725904,0x15a77896]
+};
+// The four material words go together. Choose the modal COMPLETE stock
+// row for each matching key + finish + selector, including its second
+// layer. No correspondence to unverified packed roughness channels is
+// assumed. See tools/check-cabin-finishes.cjs for a reproducible census.
+const cabinLayers={
+  7:[0xba1bc026,0x11ebe399,0x86f572f3,0x5f844fcc],
+  9:[0x5015ed7c,0x5f844fcc,0x62eed5e5,0x5f844fcc],
+  40:[0x68631cb6,0x5f844fcc,0x5f844fcc,0x11ebe399],
+  43:[0x44d6c4d9,0x11ebe399,0x1086d3d7,0x8f727655],
+  54:[0x44d6c4d9,0x06b7b5c9,0xd072d2b0,0x8f727655],
+  57:[0x49d552ed,0xf51cef85,0x86f572f3,0x8f727655]
+};
+function colourOptions({paintKey=0,atlasSurface=false,bodyFinish,cabinFinishes}){
   assert(paintKey===0||paintKeys.has(paintKey),'unknown shared paint key');
   assert(typeof atlasSurface==='boolean','atlasSurface must be boolean');
   const out={};
   if(paintKey)out.paintKey=paintKey;
   if(atlasSurface)out.atlasSurface=true;
+  if(bodyFinish!==undefined){
+    assert(paintKey&&typeof bodyFinish==='string'&&Object.hasOwn(finishes,bodyFinish),'invalid body finish');
+    out.bodyFinish=bodyFinish;
+  }
+  if(cabinFinishes!==undefined){
+    assert(atlasSurface&&Array.isArray(cabinFinishes)&&cabinFinishes.length>0&&
+      cabinFinishes.every((s,j)=>Number.isInteger(s)&&Object.hasOwn(cabinSlots,s)&&(!j||cabinFinishes[j-1]<s)),
+      'invalid cabin surface selectors');
+    out.cabinFinishes=cabinFinishes.slice();
+  }
   return out;
 }
 function k32(input){
@@ -69,8 +105,9 @@ function modelOptions(input){
   const plateType=input.plates?plates.plateType(input.plates):2;
   return {id,n,handling:handle,layout:k32(layoutKey),audio:audioName?key(audioName):0,
     wheelScale,wheelScaleRear,vehicleClass,nativeTires,plateType,gamePlates:!!input.plates&&plateType!==3,
-    lighting:lightDefs.plan(input.lamps,input.plates),exhaustVfx:input.exhaustVfx,
-    exhaustEffect:input.exhaustEffect??'default',turbo:input.turbo??0,...colourOptions(input)};
+    lighting:lightDefs.plan(input.lamps,input.plates,input.bones),exhaustVfx:input.exhaustVfx,
+    exhaustEffect:input.exhaustEffect??'default',turbo:input.turbo??0,...colourOptions(input),
+    ...lampFinishes.options(input.lampFinishSlots)};
 }
 function mainData({id,n,handling,layout,audio,wheelScale,wheelScaleRear,vehicleClass,nativeTires=false,
   plateType,gamePlates=false,lighting,turbo=0,exhaustVfx,exhaustEffect='default'}) {
@@ -117,7 +154,17 @@ function mainData({id,n,handling,layout,audio,wheelScale,wheelScaleRear,vehicleC
   }
   return d.finish();
 }
-function streamData({n,paintKey,atlasSurface}) {
+function nativeRows(native){
+  if(!native)return;
+  const catalog=require('./cabin-recipes.json'),rows={};
+  for(const p of native.profiles){
+    const r=catalog.slots[p.selector]?.recipes[p.recipe];
+    assert(r&&require('./cabin-native.cjs').candidates(p.selector).includes(r)&&r.record.length===108,'bad stock recipe');
+    rows[p.selector]=r.record;
+  }
+  return rows;
+}
+function streamData({n,cabinRecords,paintKey,atlasSurface,bodyFinish,cabinFinishes,lampFinishSlots,whiteCabin=false,markInterior=true,stockLayers=true}) {
   const d=new Dictionary('stream'),r=d.row(STREAM);
   const a=d.add('8b464cf4',64),b=d.add('578f6a03',40);
   const paints=d.add('3d9aef8b',256*12),surfaces=d.add('f5908771',256*36);
@@ -132,7 +179,27 @@ function streamData({n,paintKey,atlasSurface}) {
   // distinguishes an explicit black paint from an untouched legacy palette.
   if(paintKey){
     u(paints.b,0,paintKey);
-    words(surfaces.b,0,[bodyFinish,0x3c003c00,0x3c003c00,0x40063f4f,0x7b84483e,0x86f572f3,0xea6ba34b,0x8f727655,0]);
+    // The neutral solid row occurs intact in 31 of the 98 indexed cars.
+    // Use its shared finish pair without the old very smooth first layer.
+    if(bodyFinish){
+      u(surfaces.b,0,bodySurface);
+      u(surfaces.b,16,finishes[bodyFinish]);
+    }else words(surfaces.b,0,[bodySurface,0x3c003c00,0x3c003c00,0x40063f4f,0x7b84483e,0x86f572f3,0xea6ba34b,0x8f727655,0]);
+  }
+  for(const selector of cabinFinishes||[]){
+    if(cabinRecords?.[selector]){
+      const buf=Buffer.from(cabinRecords[selector],'hex');
+      assert.equal(buf.length,54);
+      paints.b.set(buf.subarray(0,12),12*selector);
+      surfaces.b.set(buf.subarray(12,48),36*selector);
+      toggles.b.set(buf.subarray(48),6*selector);
+      continue;
+    }
+    const [colour,surface]=cabinSlots[selector];
+    u(paints.b,12*selector,whiteCabin?atlasWhite:colour);
+    u(surfaces.b,36*selector,surface);
+    if(stockLayers)words(surfaces.b,36*selector+12,cabinLayers[selector]);
+    if(markInterior&&interiorSlots.has(selector))toggles.b[6*selector+4]=1;
   }
   // The exterior enamel selector in 24-badge-materials.js. The complete
   // combination below was shared by 69 of 98 independent VST dictionaries.
@@ -140,6 +207,7 @@ function streamData({n,paintKey,atlasSurface}) {
     u(paints.b,120*12,0x42725904);
     u(surfaces.b,120*36,atlasFinish);
   }
+  lampFinishes.write(paints.b,surfaces.b,lampFinishSlots);
   array(a.b,0,256,paints.slot);words(a.b,48,[n.palette,n.finish]);
   array(b.b,0,256,surfaces.slot);u(b.b,32,n.finish);
   q(r,8,n.owner);u(r,16,0x100);array(r,24,1,a.slot,true);array(r,40,1,b.slot,true);array(r,56,256,toggles.slot);
@@ -155,17 +223,38 @@ function inspectColours(s,n){
   const paints=s.list(a,0,false,'3d9aef8b'),surfaces=s.list(b,0,false,'f5908771');
   assert.equal(paints.length,256*12);
   assert.equal(surfaces.length,256*36);
-  assert.equal(s.list(slot,56,false,'b5feb11f').length,256*6);
-  return colourOptions({paintKey:surfaces.readUInt32LE(0)===bodyFinish?paints.readUInt32LE(0):0,
-    atlasSurface:surfaces.readUInt32LE(120*36)===atlasFinish});
+  const flags=s.list(slot,56,false,'b5feb11f');
+  assert.equal(flags.length,256*6);
+  const painted=surfaces.readUInt32LE(0)===bodySurface;
+  const finish=painted?Object.keys(finishes).find(k=>finishes[k]===surfaces.readUInt32LE(16)):undefined;
+  const cabin=Object.keys(cabinSlots).map(Number).filter(j=>surfaces.readUInt32LE(36*j)===cabinSlots[j][1]);
+  // Canonical byte comparison below enforces one complete palette and
+  // flag family, including 1.1.2, 1.2.2 and the A–E diagnostic exports.
+  const whiteCabin=cabin.length>0&&cabin.every(j=>paints.readUInt32LE(12*j)===atlasWhite);
+  const stockLayers=cabin.some(j=>surfaces.readUInt32LE(36*j+16)!==0x1086d3d7);
+  const markInterior=cabin.some(j=>interiorSlots.has(j)&&flags[j*6+4]===1);
+  if(stockLayers)assert(!whiteCabin&&(!cabin.some(j=>interiorSlots.has(j))||markInterior),'noncanonical stock cabin');
+  return {...colourOptions({paintKey:painted?paints.readUInt32LE(0):0,
+    bodyFinish:finish,cabinFinishes:cabin.length?cabin:undefined,
+    atlasSurface:surfaces.readUInt32LE(120*36)===atlasFinish}),whiteCabin,markInterior,stockLayers,...lampFinishes.read(paints,surfaces)};
 }
 // A garage thumbnail has just the stream dictionary. Check the same owner
 // and canonical palette as registration before accepting an explicit tint.
-function garagePaint(bytes,id){
+function garagePaint(bytes,id,details){
   assert(bytes instanceof ArrayBuffer||bytes instanceof Uint8Array);
   assert(bytes.byteLength>0&&bytes.byteLength<=1024*1024);
   const stream=Buffer.from(bytes),n=names(id),options=inspectColours(inspect('stream',stream),n);
-  assert(streamData({n,...options}).equals(stream),'noncanonical paint dictionary');
+  if(!streamData({n,...options}).equals(stream)){
+    const d=inspect('stream',stream),cabinRecords={};
+    for(const j of options.cabinFinishes||[]){
+      const row=[['3d9aef8b',12],['f5908771',36],['b5feb11f',6]].map(([tag,w])=>
+        d.byTag[tag].subarray(j*w,j*w+w).toString('hex')).join('');
+      assert(require('./cabin-native.cjs').candidates(j).some(r=>r.record===row),'noncanonical cabin record');
+      cabinRecords[j]=row;
+    }
+    assert(streamData({n,...options,cabinRecords}).equals(stream),'noncanonical paint dictionary');
+  }
+  if(details)details.bodyFinish=options.bodyFinish;
   return colours.find(c=>c.key===options.paintKey)?.rgb;
 }
 function inspectDefinitions({main,hull,stream},id,context) {
@@ -193,7 +282,10 @@ function inspectDefinitions({main,hull,stream},id,context) {
     const ids=m.list(b,p,false,'0000004a');assert.equal(ids.length,4);assert.equal(ids.readUInt32LE(0),k);
   }
   assert.equal(mount.readBigUInt64LE(32),n.owner,'chassis mount must select this model');
-  const options=inspectColours(s,n);
+  const {whiteCabin,markInterior,stockLayers,...options}=inspectColours(s,n);
+  const cabinRecords=nativeRows(context?.cabinNative);
+  if(cabinRecords)assert.deepEqual(Object.keys(cabinRecords).map(Number),options.cabinFinishes,'cabin record coverage');
+  assert(!options.lampFinishSlots||lighting,'lamp finish without registered lights');
   const plateType=car.readUInt32LE(564);
   const exhaustVfx=Object.keys(vfxSets).find(key=>vfxSets[key]===car.readUInt32LE(344));
   assert(exhaustVfx,'unknown native exhaust effect set');
@@ -203,7 +295,11 @@ function inspectDefinitions({main,hull,stream},id,context) {
   const profile={id,n,handling,layout,audio,plateType,lighting,exhaustVfx,...options,...tyreOptions,wheelScale:car.readFloatLE(392),wheelScaleRear:car.readFloatLE(396),vehicleClass:car.readUInt32LE(568)};
   assert(profile.wheelScale>.05&&profile.wheelScale<1&&profile.wheelScaleRear>.05&&profile.wheelScaleRear<1);
   assert(enums['320e22c4'].fields.some(([v])=>v===profile.vehicleClass)&&profile.vehicleClass>=0);
-  assert(mainData(profile).equals(main)&&streamData(profile).equals(stream),'noncanonical metadata payload');
+  assert(mainData(profile).equals(main)&&streamData({...profile,whiteCabin,markInterior,stockLayers,cabinRecords}).equals(stream),'noncanonical metadata payload');
+  if(context?.sourceCabin&&options.cabinFinishes){
+    assert((stockLayers||cabinRecords)&&!whiteCabin&&(!options.cabinFinishes.some(j=>interiorSlots.has(j))||markInterior),
+      "Expected stock cabin colours and interior flags");
+  }
   const envelope=checkHull(inspect('hull',hull),n.owner);
   return {id,owner:V.hashId(id),gameName:hex(n.model),handlingKey:hex(handling),layoutKey:hex(layout),audioKey:hex(audio),
     vehicleClass:profile.vehicleClass,wheelScale:profile.wheelScale,wheelScaleRear:profile.wheelScaleRear,...options,...tyreOptions,
@@ -217,8 +313,8 @@ function inspectDefinitions({main,hull,stream},id,context) {
 function buildDefinitions(input) {
   const profile=modelOptions(input);
   const {hull,samples,observedCells}=makeHull({owner:profile.n.owner,bounds:input.bounds,points:input.points});
-  const main=mainData(profile),stream=streamData(profile);
-  const report=inspectDefinitions({main,hull,stream},input.id,{lamps:input.lamps,plates:input.plates,requireLights:true});
+  const main=mainData(profile),stream=streamData({...profile,cabinRecords:nativeRows(input.cabinNative)});
+  const report=inspectDefinitions({main,hull,stream},input.id,{lamps:input.lamps,plates:input.plates,bones:input.bones,requireLights:true,sourceCabin:true,cabinNative:input.cabinNative});
   assert.equal(report.layoutKey,hex(profile.layout));assert.equal(report.handlingKey,hex(profile.handling));
   return {main,hull,stream,report:{...report,...(input.plates?{plateType:profile.plateType}:{}),samples,observedCells,source:samples?'grid-from-points':'box-only',
     limitations:['Empty LSNS namespace list is unverified at startup.',profile.nativeTires?

@@ -90,6 +90,7 @@ function verifyRig(buffer,spec={}){
   }
   markers.forEach((x,i)=>check.equal(u(sk+96+4*i),x,'骨架标识与内容不一致 +'+(96+4*i)));
   const constrained=new Set();
+  const lampFrames=spec.lamps?.optics==='native'&&spec.bones&&require('./rig.cjs').frames(spec.bones);
   let special=0,maxPositionError=0,aligned=0;
   for(const {index:i,name,end,parent,world} of bones){
     const p=table+80*i,t=pose+64*i,flags=u(p+64);
@@ -103,6 +104,8 @@ function verifyRig(buffer,spec={}){
     if(spec.bones){
       const original=spec.bones[i];
       check.equal(original.name,name);check.equal(original.parent,parent);
+      if(lampFrames&&(spec.lamps.points[name]?.length||original.lampLens||original.plateRole==='light'))
+        check(H.near(world,lampFrames[i].world),'灯光节点方向与灯光定义不一致 '+name);
       const delta=Math.hypot(...H.sub(H.row(world,3),original.position));
       check(delta<.00002,'关节位置与输入不一致 '+name);maxPositionError=Math.max(delta,maxPositionError);
       check.equal(!!limits(original),!!(flags&8));

@@ -13,7 +13,6 @@ namespace Workshop {
         // A missing VODKA component must never silently switch a profile.
         internal static Func<string,bool> IsDirect=p=>false;
         internal static Func<string,bool> HostBusy=p=>false;
-        internal static Func<string,string,bool> IsRomaTable=(root,file)=>false;
         readonly string runner;
         internal string Root="";
         internal string ModsRoot="", PluginRoot="", BundleVersion="", AddonIssue="";
@@ -28,12 +27,17 @@ namespace Workshop {
         internal bool Fixed;
 
         internal static bool Running(string root="") {
+#if TEST_BUILD
+            // The WebView smoke harness can only mount its own inert fixture.
+            return false;
+#else
             foreach(string name in new []{"vodka","larp","vesper","victory","game_scarlett_master"}) {
                 var list=Process.GetProcessesByName(name);
                 foreach(var process in list)process.Dispose();
                 if(list.Length!=0)return true;
             }
             return root!="" && IsDirect(root) && HostBusy(root);
+#endif
         }
         // VISE 0.9.0 core_config.cpp and vfs_config.hpp both accept keys
         // before the first section. Only VFS has quoted paths and comments
@@ -235,7 +239,6 @@ namespace Workshop {
                     if(String.Equals(entry,target,StringComparison.OrdinalIgnoreCase) && old!=null)continue;
                     if((attr&FileAttributes.Directory)!=0){pending.Push(entry);continue;}
                     string name=Path.GetFileName(entry);
-                    if(next.IsSet&&expected.Contains(name)&&IsRomaTable(runner,entry))continue;
                     if(expected.Contains(name) || expected.Contains(Regex.Replace(name,@"^0[xX]","")))return "已有 MOD 占用同一资源，无法同时加载。\n"+entry;
                     if(++count>MaxFiles)return "流式资源数量可能超过 VISE 限制。";
                 }

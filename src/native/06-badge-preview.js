@@ -43,10 +43,29 @@
    const keys=B.keys(buffer);
    check(atlas.keys.every(k=>keys.includes(k)),'当前模型未引用这套车标贴图。');
    const parsed=layout(buffer),ids=B.surfaces(buffer,parsed,atlas.keys);
+   const extras=B.previewInteriors(buffer,parsed,atlas.keys);
    const {gpu,draws}=parsed,choices=[],livery=[],cabin=[];
    for(const row of report.draws){
-     if(!ids.has(row.index))continue;
+     const extra=extras.get(row.index);
+     if(!ids.has(row.index)&&!extra)continue;
      const p=model.parts[row.partIndex],draw=draws[row.index];
+     if(extra?.pane){
+       const {finish,color,opacity}=extra;
+       Object.assign(p,{role:'内饰',cabinPane:true,cabinFinish:finish,color,alpha:opacity,
+         alphaMode:'BLEND',metalness:0,roughness:.12});
+       p.name=row.name='内饰 · 仪表透明盖 · 绘制 '+row.index;
+       row.cabinPane=true;row.cabinFinish=finish;
+       cabin.push({id:p.id,name:p.name,finish,pane:true});continue;
+     }
+     if(extra?.stock){
+       // Stock patch coordinates may legitimately be negative. They have no
+       // dependency on the GLB colour sheet loaded by this viewer.
+       const finish=extra.finish,{label,metalness,roughness}=V.cabin.finishes[finish];
+       Object.assign(p,{role:'内饰',cabinStock:true,cabinFinish:finish,color:'#414950',metalness,roughness});
+       p.name=row.name='内饰 · '+label+'（示意） · 绘制 '+row.index;
+       row.cabinStock=true;row.cabinFinish=finish;
+       cabin.push({id:p.id,name:p.name,finish,stock:true});continue;
+     }
      check(p.uv?.length===draw.vb.n*2,'车标底色坐标无效。');
      p.badgeNormalUV=readBadgeNormals(gpu,draw);
      p.role='车标';p.color='#ffffff';p.metalness=0;p.roughness=.55;
@@ -54,7 +73,8 @@
      const x=mid(0),z=mid(2);
      const label=(z<0?'前部':'后部')+(Math.abs(x)>.12?(x<0?'左侧':'右侧'):'中央');
      row.badge=true;
-     const finish=ids.get(row.index);
+     const finish=extra?.finish??ids.get(row.index);
+     if(extra?.screen){p.cabinScreen=row.cabinScreen=true;p.screenGain=extra.gain}
      if(finish){
        const {label,roughness,metalness}=V.cabin.finishes[finish];
        p.role='内饰';p.cabinFinish=row.cabinFinish=finish;
@@ -76,7 +96,9 @@
    choices.sort((a,b)=>a.score-b.score);
    model.badgeAtlas={...atlas,choices,livery,cabin};
    if(cabin.length){
-     report.warnings[0]='内饰的表面类型、底色与法线来自成品。反射、光泽和光照为预览效果，请在游戏中核对。';
+     report.warnings[0]=extras.size?
+       '屏幕取自成品图集。游戏库内饰使用示意色，屏幕亮度和材质反射请在游戏中核对。':
+       '内饰的表面类型、底色与法线来自成品。反射、光泽和光照为预览效果，请在游戏中核对。';
      return;
    }
    if(livery.length){

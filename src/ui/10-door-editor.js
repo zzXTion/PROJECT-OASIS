@@ -4,15 +4,17 @@
   'use strict';
   const V=globalThis.VW;
   const t=(zh,en)=>V.i18n?.locale==='en'?en:zh;
-  V.ui.doorEditor=({el,viewer,coordinates,locked,source,start,change,release})=>{
+  V.ui.doorEditor=({el,viewer,coordinates,locked,source,start,change,release,edgeControl})=>{
     const {toast,esc}=V.ui;
-    const keys=['leftDoor','rightDoor'];
-    const labels={leftDoor:t('左前门','Front left'),rightDoor:t('右前门','Front right')};
+    const labels={leftDoor:t('左前门','Front left'),rightDoor:t('右前门','Front right'),
+      leftRear:t('左后门','Rear left'),rightRear:t('右后门','Rear right')};
+    const keys=Object.keys(labels),left=k=>k.startsWith('left'),rear=k=>k.endsWith('Rear');
+    const opposite={leftDoor:'rightDoor',rightDoor:'leftDoor',leftRear:'rightRear',rightRear:'leftRear'};
     const types={side:t('普通侧开','Side hinged'),butterfly:t('蝶翼上掀','Butterfly')};
     const origins={auto:t('自动识别','Detected'),forced:t('指定方式','Selected style'),
       manual:t('手动坐标','Manual pins'),fallback:t('按尺寸估算','Estimated')};
     const helpers={
-      test:t('点击车门或拖动门板试开。选「自定义」可拖动改方向或沿门缝画轴。','Click or drag the door to preview. Choose Custom to steer the door or trace a hinge.'),
+      test:t('点击或拖动高亮门板试开。点另一扇门可切换，选「自定义」可调整门轴。','Click or drag the highlighted door to preview. Click another door to switch. Choose Custom to edit its hinge.'),
       trace:t('沿门缝划线或依次点两处。想向上开，可从门的前缘斜划到车顶。','Draw along the seam or tap twice. For upward motion, draw from the front edge towards the roof.'),
       aim:t('拖动打开的门板，松手保存方向。往上拖，门就会抬高。','Drag the open panel upwards for more lift. Release to save the direction.')};
     const button=(id,label,icon)=>'<button type="button" id="nv-door-'+id+'">'+V.ui.icon(icon,15)+label+'</button>';
@@ -35,7 +37,7 @@
     const range=el('door-angle'),info=el('door-info'),hint=el('door-hint');
     el('door-custom').setAttribute('aria-controls','nv-door-methods');
     const fmt=p=>p.map(x=>Number(x.toFixed(5))).join(', ');
-    let current,coords,settings,box,first,mode='test',playFrame=0;
+    let current,coords,settings,box,first,mode='test',playFrame=0,fits={};
     const play=el('door-play');
     function stopPlay(){
       if(!playFrame)return;
@@ -55,8 +57,9 @@
     const description=(fit,swing)=>[origins[fit.source],types[fit.type],
       swing?.roofLiftMm!=null?t('门顶上抬 ','Roof lift ')+swing.roofLiftMm+' mm':''].filter(Boolean).join(' · ');
     function clear(){
+      edgeControl?.leave();
       if(current)viewer?.pose([],null,null,0);
-      current=null;setMode('test');range.value='0';el('door-live').hidden=true;
+      current=null;fits={};setMode('test');range.value='0';el('door-live').hidden=true;
       for(const k of keys)for(const key of ['A','B'])el(k+key).placeholder='x, y, z';
     }
     function outside(key){
@@ -65,14 +68,14 @@
     // A seam at the roof centre can lie just across the centre plane due
     // to picking depth. Keep a small inset, never flip a far-side gesture.
     function surface(p,key=side()){
-      const sign=key==='leftDoor'?-1:1;
+      const sign=left(key)?-1:1;
       if(p[0]*sign<-.025||p.some((n,i)=>n<box[i]-.08||n>box[i+3]+.08||Math.abs(n)>4))
         throw Error(outside(key));
       return [sign*Math.max(.005,sign*p[0]),p[1],p[2]];
     }
     function problem(e){
       const text=String(e.message||e);
-      return /door_[dp]side_f/.test(text)?outside(side()):V.i18n.text(text);
+      return /door_[dp]side_[fr]/.test(text)?outside(side()):V.i18n.text(text);
     }
     function save(key,a,b,open=mode!=='test'||key!==side()){
       if(locked())return;
@@ -85,6 +88,7 @@
         const next=read(key,{a:fmt(a).split(', ').map(Number),b:fmt(b).split(', ').map(Number)});
         el(key+'A').value=fmt(a);el(key+'B').value=fmt(b);change();
         el('doorSide').value=key;current={...next,key};
+        range.max=String(limit(current));
         setMode('test');range.value=open?range.max:'0';draw(null,prev!==key);
       }catch(e){
         if(current)draw();
@@ -102,17 +106,25 @@
       }catch(e){draw();message(problem(e),true)}
       return false;
     }
-    function swing(){
-      const {ids,axis,pivot,radians}=current;
-      const deg=Number(range.value);
-      const signed=deg===Number(range.max)?radians:Math.sign(radians)*deg*Math.PI/180;
+    const limit=fit=>Math.round(Math.abs(fit.radians)*180/Math.PI);
+    // Parts can use the same checked rotation without taking over pointer input.
+    function pose(fit,deg){
+      const {ids,axis,pivot,radians}=fit;
+      const signed=deg===limit(fit)?radians:Math.sign(radians)*deg*Math.PI/180;
       if(!viewer.pose(ids,pivot,axis,signed)&&deg)throw Error(t('此车门没有可预览的网格','No visible mesh for this door'));
+    }
+    function swing(){
+      edgeControl?.leave();
+      const deg=Number(range.value);
+      pose(current,deg);
       el('door-degrees').textContent=deg+'°';
       el('door-preview').lastChild.textContent=deg?t('关闭车门','Close door'):t('打开车门','Open door');
       el('viewname').textContent=labels[side()]+' · '+deg+'°';
     }
     function draw(active,focus=false){
       const key=side(),{ids,a,b}=current;
+      edgeControl?.leave();
+      if(focus)edgeControl?.match(key);
       const tracing=mode==='trace';
       const hinge=tracing?null:{a:coords.local(a),b:coords.local(b),active,editable:mode==='test',
         onChange:pin,onSelect:which=>draw(which)};
@@ -131,10 +143,14 @@
         onCancel(){message(t('将线尾放回车身表面，再松开。','Release the end of the line on the car.'),true)}}
         :V.ui.doorDrag?.({viewer,fit:current,mode,range,coords,locked,box,swing(){stopPlay();swing()},
           adjust:(a,b)=>save(key,a,b),restore:()=>draw()});
-      const doorView=key==='leftDoor'?1:-1;
+      const doorView=left(key)?1:-1;
       viewer.assist({front:settings.front,doorView,sideHinge:current.type==='side',hinge,directPin,ids,
         markers:first?[{point:first,label:t('轴点 A','Pin A')}]:[],
-        pickPoint:active?(_,q)=>{try{pin(active,q)}catch(e){toast(e.message,true)}}:()=>{}});
+        pickPoint:active?(_,q)=>{try{pin(active,q)}catch(e){toast(e.message,true)}}:id=>{
+          if(mode!=='test'||locked())return;
+          const other=keys.find(k=>k!==key&&fits[k]?.ids.includes(id));
+          if(other){el('doorSide').value=other;preview(+range.value,'test',true)}
+        }});
       if(focus)viewer.focusParts(ids,'side');
       play.disabled=mode!=='test'||!!active;
       swing();
@@ -150,26 +166,37 @@
       el('door-live').hidden=false;
       el(key+'A').placeholder=fmt(a);el(key+'B').placeholder=fmt(b);
     }
+    function availability(){
+      for(const option of el('doorSide').options){
+        if(rear(option.value))option.hidden=option.disabled=!fits[option.value]?.ids.length;
+      }
+      el('door-mirror').disabled=!fits[opposite[side()]]?.ids.length;
+    }
     function read(sideKey=side(),candidate,style){
       const src=source(),model=src.model;settings=src.settings;
       coords=V.native3engine.coordinates(model.bounds,settings.front,settings.scale);
       const size=coords.convert(model.bounds.slice(3)).map(Math.abs);
       box=size.map(x=>-x).concat(size);
       const hinges={};
-      for(const key of keys){
-        if(key===sideKey&&style)continue;
-        const {a,b}=key===sideKey&&candidate?candidate:{a:coordinates(key+'A'),b:coordinates(key+'B')};
+      // Preview one independently edited axis. Half-typed pins on another
+      // door must not block this one; export still validates every pair.
+      if(!style){
+        const key=sideKey;
+        const {a,b}=candidate||{a:coordinates(key+'A'),b:coordinates(key+'B')};
         if(!!a!==!!b)throw Error(t('每根转轴需要 A、B 两点。','Each hinge needs points A and B.'));
         if(a){
           for(const p of [a,b]){
-            if(p[0]*(key==='leftDoor'?-1:1)<=0)throw Error(outside(key));
+            if(p[0]*(left(key)?-1:1)<=0)throw Error(outside(key));
             surface(p,key);
           }
           hinges[key]={a,b};
         }
       }
-      const fit=V.native3engine.inspectDoors(model,{...settings,doorMode:style||settings.doorMode,hinges})[sideKey];
-      if(!fit.ids.length)throw Error(labels[sideKey]+t('没有绑定门板。请到「分件」选中门板，再指定跟随哪扇门。',' has no panel. Select the panel in Parts and choose which door it follows.'));
+      const lift=rear(sideKey)&&style==='butterfly'?sideKey:undefined;
+      fits=V.native3engine.inspectDoors(model,{...settings,doorMode:!rear(sideKey)&&style||settings.doorMode,hinges},lift);
+      availability();
+      const fit=fits[sideKey];
+      if(!fit?.ids.length)throw Error(labels[sideKey]+t('没有绑定门板。请到「分件」选中门板，再指定跟随哪扇门。',' has no panel. Select the panel in Parts and choose which door it follows.'));
       return fit;
     }
     function preview(degrees,next='test',focus=false){
@@ -180,11 +207,11 @@
         // grouping or manual coordinate changes clear the fit.
         if(!current||focus||current.key!==side())current={...read(),key:side()};
         setMode(next);
-        range.max=String(Math.round(Math.abs(current.radians)*180/Math.PI));
+        range.max=String(limit(current));
         range.value=String(degrees??Number(range.max));draw(null,focus);
       }catch(e){fail(e)}
     }
-    // The engine style field is shared by both doors. Copy only the selected
+    // The engine style field is shared by the front doors. Copy only the selected
     // fit into the existing pin fields so the opposite side stays untouched.
     function direction(style){
       if(locked()||!viewer)return;
@@ -229,23 +256,26 @@
     el('door-mirror').onclick=()=>{
       if(locked())return;
       try{
-        const fit=read(),other=keys.find(k=>k!==side());
+        const fit=read(),other=opposite[side()];
         const mirror=([x,y,z])=>[-x,y,z];
         save(other,mirror(fit.a),mirror(fit.b));
       }catch(e){fail(e)}
     };
     function report(s){
       if(!s.doorFit)return '';
-      const detail=s.layers.hi,rows=keys.map(key=>{
+      const detail=s.layers.hi,rows=keys.filter(key=>s.doorFit[key]).map(key=>{
         const fit=s.doorFit[key],swing=detail.doorSwing?.[key];
         const extras=detail.doorExtras?.[0]?.filter(x=>x.door===fit.joint).length;
-        return '<li>'+labels[key]+' · '+esc(description(fit,swing))+
+        const travel=swing?t(' · 向外 ',' · Outward ')+swing.outwardMm+' mm':'';
+        return '<li>'+labels[key]+' · '+esc(description(fit,swing))+travel+
           (extras?' · '+extras+t(' 个附属件',' attached parts'):'')+'</li>';
       });
-      return '<details id="nv-door-report"><summary>'+t('前门开合检查','Front door checks')+'</summary><ul>'+
+      return '<details id="nv-door-report"><summary>'+t('车门开合检查','Door motion checks')+'</summary><ul>'+
         rows.join('')+'</ul><p>'+t('上抬量按全开时门顶内侧后缘计算。实际间隙需试车确认。',
           'Lift is measured at the rear inner roof edge at full opening. Check clearance in game.')+'</p></details>';
     }
-    return {clear,report,preview,start};
+    return {clear,report,preview,start,pause:stopPlay,pose,limit,
+      inspect:key=>read(key),
+      openState:()=>current&&+range.value?{key:current.key,degrees:+range.value,fit:current}:null};
   };
 })();

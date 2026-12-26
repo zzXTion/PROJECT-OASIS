@@ -809,7 +809,6 @@
 试车说明应为 1 至 2000 个字符。	Test notes must contain 1 to 2,000 characters.
 /3 档	/3 levels
 同时启用的带图案车辆超过加载器的 32 辆上限。	The loader supports up to 32 active vehicles with custom graphics.
-无法核对 Roma 75 的贴图组件。	Cannot verify the Roma 75 texture module.
 需要原始 1.0.2.1 版 packs.rpf 中的车辆目录。	Requires the stock vehicle catalog from the original packs.rpf in version 1.0.2.1.
 启动资源名只支持 1 至 14 位小写英文字母和数字。	Startup asset names must contain 1 to 14 lowercase letters or digits.
 车型组件表与参考车不符或回读失败，请检查 1.0.2.1 原始 levels.rpf。	The component table differs from the donor or failed verification. Check the original levels.rpf for version 1.0.2.1.
@@ -832,11 +831,6 @@ F4 · 该编号未识别为载具	F4 · ID not recognized as a vehicle
 新增车辆流式注册当前仅支持 VODKA 0.7.7。	Streaming registration for add-on vehicles currently requires VODKA 0.7.7.
 新增车需要 1.0.2.1 的原车目录。	Add-on vehicles require the stock 1.0.2.1 vehicle catalog.
 替换目标不在当前版本的 327 辆原车目录里。	The replacement target is missing from this version’s catalog of 327 stock vehicles.
-缺少 Roma 75 原始目录。	The original Roma 75 catalog is missing.
-Roma 75 原始表长度有变化，无法合并	The original Roma 75 table size has changed. Cannot merge
-启用 Roma 75 时最多可同时启用 252 辆新增车。	Up to 252 add-on vehicles can be active alongside Roma 75.
-新增车的代号或模型与 Roma 75 或其他车辆冲突。	The add-on code or model conflicts with Roma 75 or another vehicle.
-Roma 75 原始车辆目录与核验版本不一致，无法合并。	Cannot merge. The original Roma 75 vehicle catalog differs from the verified version.
 VISE 0.9.0 流式覆盖配置已核对。	VISE 0.9.0 streaming overrides verified.
 VISE 配置目录不明确。	Ambiguous VISE configuration folder.
 工坊仅管理当前启动器下的独立 MOD 目录。	PROJECT OASIS manages only the separate mod folder under this launcher.
@@ -852,12 +846,10 @@ VISE 流式覆盖已关闭，请先在启动器启用。	Streaming overrides are
 上次安装的 VISE 路径已改变，请恢复当时的配置再打开车库。	The VISE path has changed since installation. Restore the previous settings before opening My Garage.
 已修复新增载具注册。请从车库打开游戏，在 F4 中生成车辆。	Add-on vehicle registration repaired. Launch the game from My Garage and press F4 to spawn a vehicle.
 安装前检测到 VISE 配置变化，请重试。	VISE settings changed before installation. Try again.
-新增车文件已在外部变更，未启用 Roma。	Add-on vehicle files were modified externally. Roma was not enabled.
 无法读取启动器设置或 VISE 清单。	Could not read the launcher settings or VISE manifest.
 需要 1.0.2.1 和匹配的 levels、packs、data 资源。	Requires game version 1.0.2.1 and matching levels, packs and data assets.
 请选择包含 VODKA 启动器和运行程序的目录。	Select the folder containing the VODKA launcher and runtime.
 未找到匹配的 VISE 0.9.0 和流式加载组件。	Could not find matching VISE 0.9.0 and streaming modules.
-发现未登记的 Roma 贴图组件，请先核对来源。	Unregistered Roma texture module detected. Verify its source first.
 选择含 levels.rpf 的 GTA6 游戏目录	Select the GTA6 game folder containing levels.rpf
 选择含 vodka-launcher.exe 的启动器目录	Select the launcher folder containing vodka-launcher.exe
 请先选定 1.0.2.1 的完整游戏目录。	Select the complete game folder for version 1.0.2.1 first.
@@ -873,32 +865,14 @@ VODKA 便携版启动配置缺失。	Launch settings for portable VODKA are miss
 未能打开 VODKA 启动器。	Could not open the VODKA launcher.
 VODKA 启动器已打开。	VODKA launcher opened.
 正在等待 VODKA 启动器打开。	Waiting for the VODKA launcher to open.
-独立车型代号与 Roma 75 重复。	This add-on model code is already used by Roma 75.
 F4 菜单目录不可用。	F4 menu folder unavailable.
 F4 菜单索引回读失败。	F4 menu index verification failed.
-文件与 75 号清单不一致：	File differs from the version 75 manifest
-Divo 14 · 替换 Thrax	Divo 14 · Replaces Thrax
-Roma 75 · 独立车型	Roma 75 · Add-on vehicle
 需要启用当前工坊配置的 mods/stream 流式加载。	Enable mods/stream streaming in the current PROJECT OASIS profile.
-原 75 号清单不存在或版本不符。	The original version 75 manifest is missing or has a different version.
-请先恢复 ViceMenu 并开启原生模组，再启用 Roma。	Restore ViceMenu and enable native mods before enabling Roma.
 在 ViceMenu 中选择 Thrax。	Select Thrax in ViceMenu.
-使用 75 号车辆定义、模型及贴图，在 ViceMenu 中选择 Roma。	Uses version 75 vehicle definitions, models and textures. Select Roma in ViceMenu.
-当前底包是 Divo 08。启用后由 14 版三档模型覆盖。	The current base package is Divo 08. Enabling this vehicle replaces all three detail levels with version 14 models.
 启用后用 14 版三档模型替换 Thrax。	Enabling this vehicle replaces all three Thrax detail levels with version 14 models.
-启用后会合并已核验的工坊车辆目录，Roma 会出现在新版 F4 的「新增载具」。	Enabling merges the verified PROJECT OASIS catalog. Press F4 in the updated menu to find Roma under Add-on vehicles.
-请先启用已继承的 Roma。	Enable the inherited Roma first.
 请关闭游戏与 VODKA 启动器，再重新检测设置。	Close the game and the VODKA launcher, then check settings again.
 bindings.ini 含有无法确认的键位格式，未复制。	Unrecognized key bindings in bindings.ini. The file was not copied.
 当前 MFG 开关仍保持关闭。	MFG remains off.
-不认识这个 RomaFinish 脚本版本，已保留现有文件。	Unrecognized RomaFinish script version. Existing files preserved.
-工坊缺少 Roma 后备箱更新。	The Roma trunk update is missing from PROJECT OASIS.
-工坊内置的 Roma 后备箱更新未通过核验。	The built-in Roma trunk update failed verification.
-Roma 车辆状态已改变，请刷新车库。	Roma’s status has changed. Refresh My Garage.
-Roma 原版备份位置被占用或含有链接。	The original Roma backup path is occupied or contains links.
-Roma 原版备份核验失败，未覆盖已有文件。	The original Roma backup failed verification. Existing files were preserved.
-Roma 脚本或运行状态发生变化，未更新。	The Roma script or running status has changed. No update applied.
-Roma 后备箱脚本更新后核验失败。	The updated Roma trunk script failed verification.
 已匹配 1.0.2.1 和制作资源。	Version 1.0.2.1 and build assets detected.
 选择已安装的 1.0.2.1 游戏目录，工坊不提供游戏本体。	Select the folder containing game version 1.0.2.1. PROJECT OASIS does not include the game.
 请选择本机已有的 VODKA 0.7.7 配置。	Select an existing VODKA 0.7.7 profile on this PC.
@@ -906,7 +880,6 @@ Roma 后备箱脚本更新后核验失败。	The updated Roma trunk script faile
 独立试车需要 Microsoft Agility SDK 1.620.2。	A separate test profile requires Microsoft Agility SDK 1.620.2.
 需要 0.9.0 的流式与贴图组件。使用启动器配置，勿直接覆盖已有模组。	Requires streaming and texture modules from version 0.9.0. Use the launcher to configure them and keep existing mods intact.
 按 F4 打开「新增载具」，列表随启用车辆更新。	Press F4 to open Add-on vehicles. The list updates as you enable vehicles.
-旧菜单只列出 Roma。更新后保留个人设置。	The old menu lists only Roma. Updating preserves personal settings.
 内置中文菜单和已核验的 ViceHook，可离线安装。	Install the built-in bilingual menu and verified ViceHook offline.
 0.9.1 已核验。	Version 0.9.1 verified.
 工坊内置 0.9.1，随 F4 一起安装。官网下载包中的菜单不包含工坊扩展。	PROJECT OASIS includes 0.9.1 with the F4 menu. The official download lacks the Workshop extension.
@@ -924,38 +897,19 @@ VI 车辆包	VI vehicle package
 无法创建「GTA6 - 原有配置」，桌面已有入口均已保留。	Cannot create “GTA6 - Original profile”. Existing desktop shortcuts preserved.
 打开 PROJECT OASIS 已确认的 VODKA 配置	Open the VODKA profile confirmed by PROJECT OASIS
 使用原 VODKA 配置，无额外辅助程序	Use the original VODKA profile without additional tools
-独立配置中的车辆贴图库与 Roma 75 不匹配。工坊已保留现有文件，请检查冲突或停用 Roma。	The Test profile vehicle texture library does not match Roma 75. Existing files preserved. Check for conflicts or disable Roma.
-游戏目录中的车辆贴图库缺失或版本不符。请核对 75 号游戏目录，或先停用 Roma。	The game’s vehicle texture library is missing or has a different version. Check the version 75 game folder or disable Roma.
-独立试车目录空间不足。请腾出至少 197 MiB 再打开启动器，或先停用 Roma。	Insufficient space in the test folder. Free up at least 197 MiB before opening the launcher or disable Roma.
 下次从车库打开启动器时，会在独立配置中复制约 197 MiB 车辆贴图库。	Next time you open the launcher from My Garage, PROJECT OASIS will copy about 197 MiB of vehicle textures to the Test profile.
-进游戏后生成 Roma，工坊会检查彩色和法线贴图的实际读取记录。	Spawn Roma in the game. PROJECT OASIS will check whether the game reads the color and normal maps.
 请选择路径匹配的便携版 VODKA 和 VISE。	Select portable VODKA and VISE installations with matching paths.
 请退出游戏并关闭 VODKA 启动器，再重新检测。	Exit the game and close the VODKA launcher, then check again.
 贴图插件找不到游戏目录。退出游戏和 VODKA 后，从新版车库重新打开启动器，工坊会自动检查并补齐车辆贴图库。	The texture plugin cannot find the game folder. Exit the game and VODKA, then reopen the launcher from the updated My Garage. PROJECT OASIS will check and restore missing vehicle textures.
 贴图插件处于待机状态，请检查 VISE 日志。	The texture plugin is on standby. Check the VISE log.
-，请检查 Roma 资源。	. Check the Roma assets.
-请在游戏中生成 Roma，靠近车头和两侧车标。	Spawn Roma in the game and move closer to the front and side badges.
-本次日志尚未记录两张贴图的全部数据，请靠近 Roma 后再次查看。	The log does not yet show a full read of both textures. Move closer to Roma and check again.
-本次已挂载 Divo 三档模型	All three Divo detail levels mounted this session
-/3 档 Divo 模型	/3 Divo detail levels
-本次游戏未注册 Roma	The game did not register Roma this session
-本次游戏已确认 Roma 为可用车型	The game confirmed Roma is available this session
-游戏识别到 Roma，挂载记录不完整	The game recognizes Roma, but mount records are incomplete
-Roma 资源已挂载，尚无游戏注册确认	Roma assets mounted. In-game registration pending.
 请先退出游戏并关闭 VODKA 启动器，再重新检测。	Exit the game and close the VODKA launcher, then check again.
-菜单文件版本与 75 号不同，已保留现有文件。	Menu files differ from version 75. Existing files preserved.
 启动器版本或原生 MOD 目录不匹配。	Launcher version or native mod folder mismatch.
-未找到已确认的原配置，无法从本机恢复 75 号菜单。	No verified original profile found. Cannot restore the version 75 menu locally.
-来源不是已核对的 75 号配置，不能自动恢复菜单。	The source is not the verified version 75 profile. Cannot restore the menu automatically.
 独立 MOD 目录为只读。	The separate mod folder is read-only.
 当前为其他版本的 ViceMenu，已保留，不能直接升级。	A different version of ViceMenu is installed. It was preserved and cannot be upgraded directly.
-仅在已保存的独立试车配置中恢复 75 号菜单。	Restore the version 75 menu only in the saved Test profile.
 此配置已停用原生模组或菜单，请在 VODKA 中检查开关。	This profile has native mods or the menu disabled. Check the switches in VODKA.
-此版本的新增列表只支持 Roma。升级可读取工坊已启用的车型。	This version lists only Roma. Upgrade to show vehicles enabled in PROJECT OASIS.
 本次试车已加载 ViceMenu。	ViceMenu loaded for this test drive.
 已安装 ViceMenu，本次试车尚未确认加载。	ViceMenu installed. Loading not yet confirmed for this test drive.
 可离线安装内置的中文 ViceMenu 和 ViceHook 0.9.1。	Install the built-in bilingual ViceMenu and ViceHook 0.9.1 offline.
-已恢复 75 号中文 ViceMenu。下次从车库进入游戏后按 F4 打开。	Version 75 of the bilingual ViceMenu restored. Next time you launch from My Garage, press F4 to open it.
 已确认的	confirmed
 请访问 https://developer.microsoft.com/microsoft-edge/webview2/ 下载运行库。	Visit https://developer.microsoft.com/microsoft-edge/webview2/ to download the runtime.
 游戏目录已更改，请重新选择。	The game folder has changed. Select it again.
@@ -1136,7 +1090,6 @@ Roma 资源已挂载，尚无游戏注册确认	Roma assets mounted. In-game reg
 号双语	bilingual
 内置双语菜单和已核验的 ViceHook，可离线安装。	Install the built-in bilingual menu and verified ViceHook offline.
 可离线安装内置的双语 ViceMenu 和 ViceHook 0.9.1。	Install the built-in bilingual ViceMenu and ViceHook 0.9.1 offline.
-已恢复 75 号双语 ViceMenu。下次从车库进入游戏后按 F4 打开。	Version 75 of the bilingual ViceMenu restored. Next time you launch from My Garage, press F4 to open it.
 无法启动界面，请检查 Microsoft Edge WebView2 Runtime。	Cannot open the interface. Check the Microsoft Edge WebView2 Runtime.
 是否从微软下载官方安装程序？下载后请手动运行。	Download the official installer from Microsoft? Run it manually after downloading.
 双语菜单	Bilingual menu
@@ -1144,10 +1097,13 @@ Roma 资源已挂载，尚无游戏注册确认	Roma assets mounted. In-game reg
 内置中英文菜单和已核验的 ViceHook，可离线安装。	Install the built-in English and Chinese menu and verified ViceHook offline.
 升级后可查看新增载具，菜单默认跟随系统语言。	Upgrade to see Add-on vehicles. The menu follows the system language by default.
 可离线安装内置的中英文 ViceMenu 和 ViceHook 0.9.1。	Install the built-in English and Chinese ViceMenu and ViceHook 0.9.1 offline.
-已恢复 75 号 ViceMenu。下次从车库进入游戏后按 F4 打开。	ViceMenu version 75 restored. Next time you launch from My Garage, press F4 to open it.
 升级后菜单默认跟随系统语言	After updating, the menu follows the system language by default
 保留个人设置	Personal settings are preserved
 内置中英文菜单和已核验的	Built-in bilingual menu and verified
 升级后可查看新增载具	Upgrade to see Add-on vehicles
 菜单默认跟随系统语言	The menu follows the system language by default
 可离线安装内置的中英文	Install the built-in English and Chinese version offline
+内饰显示图读取失败，已保留材质底色	Cabin display texture unavailable. The material colour was retained.
+内饰遮罩未找到可见区域，已保留原分件	No visible area in cabin mask. The original part was retained.
+检测到旧版专车包或未完成的操作。请先用旧版停用专车包并完成恢复，工坊未覆盖旧文件。	Legacy package or unfinished operation detected. Disable the package and complete recovery in the earlier app first. Existing files have been preserved.
+其他贴图组件可能冲突，请先用原版工坊停用旧车包。	Conflicting texture provider. Disable the legacy package with its original workshop first.

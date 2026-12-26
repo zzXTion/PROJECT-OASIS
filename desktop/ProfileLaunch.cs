@@ -85,7 +85,7 @@ namespace Workshop {
             Require(d!=null && d.pair.Equal(Saved(home)) && CurrentPaths(home,d) && d.launcherCompatible &&
                 d.hasGame && d.matched && d.compatible && !d.locked,"请确认已保存的启动配置。");
             string root=d.pair.runner;
-            Originals.CheckLaunch(home,d);
+            if(d.isolated)Originals.RequireStandalone(root);
             if(d.isolated && BadgeLaunch!=null)BadgeLaunch(home,root);
             // All entry points stop at the VODKA window. Only the player starts the game.
             var info=new ProcessStartInfo(Join(root,Launcher)) { WorkingDirectory=root, UseShellExecute=false };
@@ -93,8 +93,6 @@ namespace Workshop {
             if(BeforeGameStart!=null)BeforeGameStart(root);
             if(d.isolated) {
                 info.EnvironmentVariables.Remove("LARP_PROMOTE_BINDINGS");
-                if(d.launcherVersion=="0.7.7" && Get(ReadMap(Join(root,"workshop-profile.json")),"bindingsMode")=="roma75")
-                    info.EnvironmentVariables["LARP_PROMOTE_BINDINGS"]="0";
             }
             return info;
         }
@@ -144,7 +142,7 @@ namespace Workshop {
             var trial = !direct && Has(root,"workshop-profile.json") ? Scan(pair.game,root) : null;
             var result = new { workshopVersion=launched?BuildVersion:null, running, launcherOpen, started = watch.seen, phase, message, log, viseLog, logTime,
                 observation=watch.observation==null?null:watch.observation(),
-                vice=trial==null?null:ViceState(home,trial), originals=direct?null:Originals.Describe(home,trial) };
+                vice=trial==null?null:ViceState(home,trial) };
             if (launched && (phase != watch.phase || (phase == "running" && (DateTime.UtcNow-watch.written).TotalSeconds > 20))) {
                 try {
                     Atomic(Join(home,"last-run.json"),Json.Serialize(new {

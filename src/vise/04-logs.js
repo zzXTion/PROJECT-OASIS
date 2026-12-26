@@ -22,6 +22,28 @@
     return end;
   }
 
+  // The badge directory names one of the three model tiers, in key order.
+  // Texture mounts can precede that declaration in the same session.
+  function textureDirectory(rows, models) {
+    let pair, ready = false, first = Infinity;
+    for (const [i,row] of rows.entries()) {
+      if (row.length > 8192) continue;
+      if (/\[vw-badges\] stage=disabled\b/i.test(row)) return;
+      if (/\[vw-badges\] stage=ready\b/i.test(row)) {
+        if (ready || pair) return;
+        ready=true;
+        continue;
+      }
+      const entry = row.match(/\[vw-badges\] stage=directory model=([a-z0-9_]+) diffuse=([a-f0-9]{16}) normal=([a-f0-9]{16})(?:\s|$)/i);
+      if (!entry || !models.has(entry[1].toLowerCase())) continue;
+      const keys = entry.slice(2).map(k=>k.toLowerCase());
+      if (keys[0] === keys[1] || pair && pair.some((k,i)=>k!==keys[i])) return;
+      pair = keys;
+      if (ready && first===Infinity) first=i;
+    }
+    if (pair) return {first, textures:new Map(pair.map(k=>[k,{ranges:[],size:0}]))};
+  }
+
   function logs({route,id,text}) {
     const checks = [];
     const add = (level,title,detail) => checks.push({level,title,detail});
@@ -42,8 +64,9 @@
     const spawn = new RegExp("Spawned(?: & entered)? (?:[a-z0-9_'-]+ )*" + id + "(?:[.! ]|$)","i");
     let version, build, registration, generated = 0, entered = 0, repairs = 0;
     let textureFailure = false;
-    const textures = new Map(), expanded = new Set();
-    for (const row of rows) {
+    const models = new Set(targets.map(file=>file.slice(0,-4)));
+    const {first,textures} = textureDirectory(rows,models)||{}, expanded = new Set();
+    for (const [i,row] of rows.entries()) {
       if (row.length > 8192) continue;
       const ver = row.match(/vise_core bootstrap started; version=([\d.]+)/i);
       const game = row.match(/(?:matched target image: build='|Xbox Series )([\d.]+)/i);
@@ -65,24 +88,27 @@
         }
       }
       if (/ViceMenu: Vehicle repaired/.test(row)) repairs++;
-      // Extended diagnostics are only meaningful with the matching Roma adapter.
-      if (id !== "roma" || !isAddon) continue;
-      const declaration = row.match(/\[roma65\] stage=ready .*diffuse=([A-F0-9]{16}) normal=([A-F0-9]{16})/i);
-      if (declaration) for (const k of declaration.slice(1)) textures.set(k.toLowerCase(),{ranges:[],size:0});
+      const dep = row.match(/\[vw-badges\] stage=(expanded|mismatch) model=([a-z0-9_]+) .*?\bexpanded=(\d+) mismatches=(\d+)(?:\s|$)/i);
+      if (dep && models.has(dep[2].toLowerCase())) {
+        if (dep[1].toLowerCase()==="mismatch" || +dep[4]) textureFailure = true;
+        else if (i>first && +dep[3]) expanded.add(dep[2].toLowerCase());
+      }
+      if (!textures) continue;
       const read = row.match(/\[vise-textures\]\s+read ([A-F0-9]{16}): bytes (\d+)-(\d+) of its data/i);
-      const info = row.match(/\[vise-textures\]\s+adding ([A-F0-9]{16}) .*?: (\d+) bytes/i);
+      const info = row.match(/\[vise-textures\]\s+adding ([A-F0-9]{16}) \(texture \d+\) from (?:VI-Workshop[\\/])?([A-F0-9]{16})\.dgtex: (\d+) bytes/i);
       if (info) {
         const item = textures.get(info[1].toLowerCase());
-        if (item) item.size = Number(info[2]);
+        if (item) {
+          item.ranges.length=0;
+          // A badge atlas is one 2048² RGBA8 image, without the DGTX header.
+          item.size=info[1].toLowerCase()===info[2].toLowerCase() && +info[3]===2048*2048*4 ? +info[3] : 0;
+        }
       }
       if (read) {
         const item = textures.get(read[1].toLowerCase());
         if (item && +read[2] < +read[3] && +read[3] <= item.size)
           item.ranges.push([+read[2],+read[3]]);
       }
-      const dep = row.match(/\[roma65\] stage=expanded model=(roma(?:_hi|_mid)?) .*mismatches=(\d+)/);
-      if (dep && +dep[2]) textureFailure = true;
-      else if (dep) expanded.add(dep[1]);
     }
     if (version || build) checks.push(vise.versionCheck(version,build));
     if (skipped.size) add("error","流式模型未被接受","请检查 " + [...skipped].join("、") + " 的版本和文件冲突。");
@@ -102,9 +128,9 @@
     else add("info","未见明确的车型生成记录","请核对车型内部名和游戏内实际结果。");
     if (repairs) add("info","维修记录","本局有 " + repairs + " 次菜单维修，车辆归属和零件显示情况需人工确认。");
     if (textureFailure) add("error","贴图依赖不符","检查各档材质和贴图目录，再单独生成该车。");
-    if (textures.size === 2) {
+    if (textures) {
       const complete = [...textures.values()].filter(t=>t.size && coverage(t.ranges) === t.size).length;
-      add(complete === 2 && expanded.size === 3 && !textureFailure ? "pass" : "warn","Roma 独立贴图",
+      add(complete === 2 && expanded.size === 3 && !textureFailure ? "pass" : "warn","独立贴图",
         complete + "/2 张有完整读取记录，" + expanded.size + "/3 档有依赖展开记录。缓存可能减少读取。请目测图案、颜色和位置。");
     }
     return {checks,ok:!checks.some(c=>c.level==="error"),sessions,version,build,

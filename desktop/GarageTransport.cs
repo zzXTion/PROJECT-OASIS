@@ -334,5 +334,40 @@ namespace Workshop {
     static Table DoorInfo(Stream f){
       return new Table(Read(f,145240064,105256,"671d42437889c6142d75ca72b8e8be2cb417478aaa253ab926443579102f2154",8488,38392),4,1,88);
     }
+    // Kept only to reproduce 0.9.5 fixtures during offline migration tests.
+    // Never publish these dictionaries or use their keys as a CAR layout.
+    internal static Dictionary<string,byte[]> BuildLegacyFixture(string game,GarageCar[] cars){
+      var result=new Dictionary<string,byte[]>();
+      var active=cars.Where(c=>c.Current.Transport!=null).ToArray();
+      if(active.Length==0)return result;
+      Need(active.Length<=256);
+      var path=Path.Combine(game,"packs.rpf");GarageFile.Safe(path);
+      Table l,a=null,s=null,g=null,e=null;
+      byte[] template;
+      using(var f=File.OpenRead(path)){
+        Need(f.Length==4798213264L);
+        template=GarageMainDefinition.StartupTemplate(f,active[0].Current.Donor??"phoenix");
+        l=Layouts(f);
+        if(active.Any(c=>Files(c.Current.Transport).Contains(SeatFile))){
+          a=SeatAnimations(f);s=SeatInfo(f);
+        }
+        if(active.Any(c=>c.Current.Transport[6]==1)){
+          g=DoorAnimations(f);e=DoorInfo(f);
+        }
+      }
+      foreach(var car in active){
+        var m=car.Current.Transport;Check(m,car.Route=="addon");
+        string donor=car.Current.Donor??"phoenix",prefix="vishva_"+car.Id;
+        var row=l.Row(GarageMainDefinition.Layout(game,donor));
+        Seats(l,a,s,row,prefix,m);
+        Entries(l,g,e,row,prefix,GarageNames.Model(donor),GarageNames.Model(car.Id),m);
+        l.CopyList(row,56,5,8);l.CopyList(row,136,4,8);
+        l.Append(PrivateKey(car).Value,row);
+      }
+      if(a!=null)result.Add(SeatFile,a.Finish(template));
+      if(g!=null)result.Add(EntryFile,g.Finish(template));
+      result.Add(LayoutFile,l.Finish(template));
+      return result;
+    }
   }
 }

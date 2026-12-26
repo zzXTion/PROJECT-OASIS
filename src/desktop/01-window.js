@@ -2,6 +2,7 @@
  'use strict';
  const V=globalThis.VW,D=V.desktop,{esc,icon,$,toast}=V.ui;
  if(!D.available)return;
+ const t=(zh,en)=>V.i18n.locale==='en'?en:zh;
  // The native host checks both executables and the active launcher config.
  // Old hosts only knew the original 0.7.7 layout.
  D.directVise=p=>p?.directVise===true;
@@ -51,6 +52,7 @@
    if(root.hidden)prev=document.activeElement;
    D.page=id;
    root.hidden=false;$('#app').inert=true;
+   if(id==='garage'&&D.nativeGlb)lead=btn('chooseGlb',t('打开 GLB','Open GLB'),'folder-open','soft')+lead;
    root.innerHTML=`<header class="dw-top"><div class="dw-brand">${V.shell.brand}</div>
      <nav>${['garage','community','settings'].map((x,i)=>btn(x,['我的车库','社区车辆','设置'][i],'',id===x?'active':'nav')).join('')}</nav>
      ${btn('close',V.app.editing()?'返回制作':'返回首页','arrow-left','back')}</header>
@@ -72,7 +74,12 @@
    catch(e){fail(e)}
    finally{if(owns)b.hidden=true;lock=false}
  }
- const actions={close};
+ async function openVehicle(file){
+   if(file&&await V.app.openVehicle(file))close();
+ }
+ const actions={close,async chooseGlb(){
+   if(D.nativeGlb)return openVehicle(await D.chooseGlb());
+ }};
  document.addEventListener('DOMContentLoaded',()=>{
    root=document.createElement('div');root.id='desk';root.hidden=true;
    document.body.append(root);
@@ -93,11 +100,21 @@
    window.addEventListener('drop',e=>{
      if(root.hidden)return;
      e.preventDefault();e.stopImmediatePropagation();document.body.classList.remove('drag');
-     const f=e.dataTransfer.files[0];
-     if(!lock&&f&&/\.vicar$/i.test(f.name))D.import(f);else fail(Error('请拖入一个 .viCAR 车辆包。'));
+     if(lock||!$('#busy').hidden||$('dialog[open]'))return;
+     const files=e.dataTransfer.files,f=files.length===1&&files[0];
+     if(f&&/\.glb$/i.test(f.name))return work(()=>openVehicle(f),t('正在打开 GLB 模型…','Opening a GLB model…'));
+     if(f&&/\.(vicar|zip)$/i.test(f.name))return D.import(f);
+     fail(Error(t('请拖入单个 GLB 模型或 .viCAR、.zip 车辆包。','Drop one GLB model or one .viCAR or .zip vehicle package.')));
    },true);
    work(async()=>{
-     const {mode,updates}=await D.call('app.start',{ready:!!$('#os-bulletin')});
+     const {mode,updates,nativeGlb,elevated}=await D.call('app.start',{ready:!!$('#os-bulletin')});
+     D.nativeGlb=nativeGlb===true;
+     D.elevated=elevated===true;
+     if(D.nativeGlb&&D.elevated){
+       D.glbHint=t('管理员模式下请点「导入车辆」选择 GLB','In administrator mode, use Import vehicle for GLB files.');
+       const hint=$('.os-copy small');
+       if(hint&&$('.os-copy [data-do="import-vehicle"]'))hint.textContent=D.glbHint;
+     }
      if(updates)V.ui.releases.start();
      let profile;
      try{profile=await D.call('profile.current');D.setup?.update(profile)}

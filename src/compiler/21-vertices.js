@@ -14,6 +14,7 @@
     const u=z<0 ? Math.sign(x||1)*(1-Math.abs(y)/sum) : x/sum;
     const v=z<0 ? Math.sign(y||1)*(1-Math.abs(x)/sum) : y/sum;
     out.setUint32(at,0x80000000 | quant10(u) | quant10(v)<<10,true);
+    if(tan===undefined)return;
     const tx=Math.abs(x)>Math.abs(z)?-y:0, ty=Math.abs(x)>Math.abs(z)?x:-z;
     const tz=Math.abs(x)>Math.abs(z)?0:y;
     const s=1/Math.sqrt(tx*tx+ty*ty+tz*tz);
@@ -35,7 +36,8 @@
       size=align4(size+count*width);
     }
     check(fields[0]?.width===8 && fields[2]?.format===33 && fields[2]?.width===4 &&
-      fields[11]?.format===39 && fields[11]?.width===4 && [1,2].includes(fields[8]?.width) &&
+      ((part.diodeStrip===true||part.interiorKey==='@display')?!fields[11]:fields[11]?.format===39 && fields[11]?.width===4) &&
+      [1,2].includes(fields[8]?.width) &&
       fields[17]?.width===8 && fields[1]?.width===4,'底车材质的顶点布局不匹配。');
     const bytes=new Uint8Array(size), out=new DataView(bytes.buffer);
     bytes.set(donor.subarray(off,off+128));
@@ -74,7 +76,7 @@
       out.setUint32(pos+4,q[1]>>>8 | q[2]<<16,true);
       if(wide) out.setUint16(offset[8]+2*i,bone,true);
       else bytes[offset[8]+i]=bone;
-      frame(out,offset[2]+i*4,offset[11]+i*4,normals,k);
+      frame(out,offset[2]+i*4,offset[11]===undefined?undefined:offset[11]+i*4,normals,k);
     }
     return {bytes,lanes,count,expanded:fields[8].width===1 && wide};
   };

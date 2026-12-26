@@ -94,11 +94,20 @@
     const textures = Object.fromEntries(Object.entries(part.textures||{}).map(([k,t])=>[k,{...t,uv:subset(t.uv)}]));
     const child = {...part, id, sourceId:part.sourceId||part.id, textures,
       bounds:M._space.transformPositions(positions), vertices:vertices.length, triangles:indices.length/3,
-      positions, normals:compact(part.normals, 3), uv:subset(part.uv), indices};
+      positions, normals:compact(part.normals, 3), cabinVertexColor:compact(part.cabinVertexColor,4),
+      uv:subset(part.uv), indices};
     Object.defineProperties(child, {
       _inverse:{value:part._inverse}, _flipped:{value:part._flipped}, _world:{value:part._world},
       _sourceVertices:{value:part._sourceVertices?vertices.map(v=>part._sourceVertices[v]):vertices}
     });
+    if(part._mix?.size){
+      const mix=new Map();
+      for(let j=0;j<vertices.length;j++){
+        const weights=part._mix.get(vertices[j]);
+        if(weights)mix.set(j,weights);
+      }
+      if(mix.size)Object.defineProperty(child,'_mix',{value:mix});
+    }
     return child;
   }
   function pieces(part) {

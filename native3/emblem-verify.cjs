@@ -1,12 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict');
 const V=require('./workshop.cjs');
+const diode=require('./diode-strip.cjs');
 
 // Draws combine all atlas parts of a joint. Count indexed triangles, not
 // loose vertices, and report shared UV swatches only once per joint.
 const key=t=>[t.x,t.y,t.width,t.height].join('/');
-function verifyEmblems({levels,gpu},bones,appearance){
+function verifyEmblems({levels,gpu},bones,appearance,lamps,level){
   if(!appearance?.emblems?.length)return [];
+  const passCount=require('./atlas-shader.cjs').passes(appearance,null,level).length;
   const {tiles,emblems}=appearance,groups=[],links=new Map(),uses=new Map();
   for(const t of Object.values(tiles))uses.set(key(t),(uses.get(key(t))||0)+1);
   for(const {id,link,faces} of emblems){
@@ -26,11 +28,11 @@ function verifyEmblems({levels,gpu},bones,appearance){
   }
   assert(levels.length,'missing emblem layers');
   return levels.map((draws,layer)=>{
-    const counts=new Uint32Array(groups.length);
+    const counts=new Uint32Array(groups.length),atlasShader=diode.atlasStart(draws,lamps,level,appearance)+require('./interior-plan.cjs').extra(appearance,level)+layer*passCount;
     for(const draw of draws){
       // paint.checkDraws already verifies the shader, selector and rigid
       // ownership of every vertex, including the second pass in mid.
-      if(draw.shader!==5+layer)continue;
+      if(draw.shader!==atlasShader)continue;
       const {fields,n}=draw.vb;
       const bone=gpu.getUint16(fields[8].offset,true),rows=links.get(bones[bone]?.name);
       if(!rows)continue;

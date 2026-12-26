@@ -6,8 +6,9 @@
  const cross=(a,b,x,y)=>(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);
  const first=x=>Math.ceil(x-.5);
  const last=x=>Math.floor(x-.5);
- function fill(screen,indices,base,width,height,depth,owner){
+ function fill(screen,indices,base,width,height,depth,owner,skip){
    for(let j=0;j<indices.length;j+=3){
+     if(skip?.[j/3])continue;
      const i=3*indices[j],k=3*indices[j+1],l=3*indices[j+2];
      const wa=screen[i+2],wb=screen[k+2],wc=screen[l+2];
      if(!(wa>0&&wb>0&&wc>0))continue;
@@ -110,10 +111,10 @@
    if(!(width>0&&height>0&&width*height<=16777216))throw Error('请在尺寸合适的三维视图中选取表面。');
    const depth=new Float64Array(width*height),owner=new Uint32Array(width*height),parts=[];
    let base=1;
-   for(const {part,screen} of items){
+   for(const {part,screen,skip} of items){
      if(!part.indices.length)continue;
      parts.push({part,screen,base});
-     fill(screen,part.indices,base,width,height,depth,owner);
+     fill(screen,part.indices,base,width,height,depth,owner,skip);
      base+=part.indices.length/3;
    }
    function find(id){

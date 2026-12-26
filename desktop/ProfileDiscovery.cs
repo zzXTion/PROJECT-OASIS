@@ -204,8 +204,10 @@ namespace Workshop {
             bool saved = previous && CurrentPaths(home,d) && (d.directVise?d.ready:d.pair.runner == "" || (d.launcherCompatible && d.matched));
             string warning = previous && !CurrentPaths(home,d)
                 ? (d.directVise?ReviewVise:"存档或缓存位置已改变。请先确认配置再保存。 ") + d.warning : d.warning;
+            bool hostSession=saved&&HostSessionReady(home,d);
             return new {
-                hostCopy=d.directVise&&OwnCopy(home,d.pair.runner),hostSession=saved&&HostSessionReady(home,d),
+                hostCopy=d.directVise&&OwnCopy(home,d.pair.runner),hostSession,
+                hostMenuUpgrade=hostSession&&HostMenuUpgradeCandidate(home,d),
                 hostTools=d.directVise&&d.pair.runner!=""&&!d.locked,
                 saved, game = d.pair.game, runner = d.pair.runner, launcher = d.directVise?"":Join(d.pair.runner,Launcher),
                 d.gameSource,d.inferredGame,d.canBootstrap,hasD3D12=Has(d.pair.runner,@"D3D12\D3D12Core.dll"),
@@ -246,10 +248,10 @@ namespace Workshop {
                     case "hostSource":return PickHostSource(home,args);
                     case "hostCopy":return ApplyHostTrial(home,args);
                     case "hostMerge":return MergeHostSettings(home,Get(args,"id"));
+                    case "hostMenuUpgrade":return UpgradeHostMenu(home,args);
                     case "setupInstall":
-                    case "originals": case "changeOriginals": case "mergePreferences": case "restoreVice":
+                    case "mergePreferences":
                         if(Draft!=null && Draft.directVise) {
-                            if(action=="originals")return null;
                             throw new InvalidOperationException(ViseOnly);
                         }
                         Require(Draft!=null && Draft.id==Get(args,"id") && Draft.pair.Equal(Saved(home)) && CurrentPaths(home,Draft),
@@ -258,10 +260,7 @@ namespace Workshop {
                             Require(Get(args,"key")=="" || Get(args,"key")=="menu" || Get(args,"key")=="hook","不支持的本地配置操作。");
                             return Setup.Install(home,Draft);
                         }
-                        if(action=="originals")return Originals.Describe(home,Confirmed(home));
-                        if(action=="changeOriginals")return Originals.Change(home,Confirmed(home),Get(args,"key"),Get(args,"mode"));
-                        if(action=="mergePreferences")return MergePreferences(home);
-                        return RestoreVice(home);
+                        return MergePreferences(home);
                     case "status": return Status(home);
                     case "associate": return Associate();
                     case "shortcuts": return CreateLinks(home);

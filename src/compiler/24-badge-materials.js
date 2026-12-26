@@ -156,7 +156,8 @@
   mesh.surfaceSelector=part=>{
     if(!part.cabinFinish)return mesh.badgeSelector;
     const selector=V.cabin.finishes[part.cabinFinish]?.selector;
-    check(selector&&(part.role==='内饰'||V.cabin.trim(part))&&part.badgeUV&&!part.paintable,'内饰材质与分件分类不符。');
+    const inferred=part.cabinOwnership?.id===part.id&&part.cabinOwnership?.confidence>=.9&&['车身','车门','其他'].includes(part.role);
+    check(selector&&(part.role==='内饰'||inferred||V.cabin.trim(part))&&part.badgeUV&&!part.paintable,'内饰材质与分件分类不符。');
     return selector;
   };
   const quant=x=>Math.max(0,Math.min(1023,Math.round(511.5*(x+1))));
@@ -226,12 +227,12 @@
       }
     }
   }
-  function verifyShader(reader,s,refs,cabin){
+  function verifyShader(reader,s,refs,cabin,variant){
     const {bindings,values,data,detail}=profile(reader,s,cabin);
     for(const [off,value] of values)
       check(reader.d.getFloat32(data+off,true)===value,cabin?'成品的内饰材质参数异常。':'成品的车标材质参数异常。');
     for(const [j,kind] of bindings){
-      const ref=kind==='detail'?detail:refs[kind],h=s.handles.get(j);
+      const ref=variant&&j===variant.bound?variant.ref:kind==='detail'?detail:refs[kind],h=s.handles.get(j);
       if(ref)check(ref.key===h.key&&ref.token===h.token,'车标贴图标识与成品材质不符。');
     }
   }
@@ -268,20 +269,32 @@
   // Reopen from ZFT alone, including packages without a source project.
   // One or both private materials can be present. Every level must own and
   // use the same set, and each draw must have one unambiguous selector.
-  function surfaces(buffer,parsed,expected){
+  const blank={key:0xe2a94fec5fcbceb5n,token:0xece40a20};
+  const baseMap={key:0x791610a0630895ebn,token:0xf557773d};
+  function nativeBinding(s){
+    const key=j=>s.handles.get(j)?.key;
+    if(!(key(13)>0xffff56e7c92d3d03n&&key(13)===key(21)))return;
+    for(const j of [0,8]){
+      if(!(key(j)>0xffff56e7c92d3d03n&&key(13)>key(j)))continue;
+      const other=8-j;
+      if(key(j)===key(other))return {color:j,bound:null,kind:'same'};
+      if(key(other)===blank.key)return {color:j,bound:other,ref:blank,kind:'white'+other};
+      if(other===0&&key(other)===baseMap.key)return {color:j,bound:0,ref:baseMap,kind:'control0'};
+    }
+  }
+  function surfaces(buffer,parsed,expected,native){
     const matches=new Map(),reader=inspect(buffer);
     const {levels,gpu}=parsed||V.native.fragment.layout(buffer);
     const slots=[];
     for(const [i,s] of reader.shaders.entries()){
       if(!BODY.has(s.effect))continue;
-      const key=j=>s.handles.get(j)?.key;
-      if(key(0)>0xffff56e7c92d3d03n&&key(13)>key(0)&&key(0)===key(8)&&key(13)===key(21))slots.push(i);
+      if(nativeBinding(s))slots.push(i);
     }
     if(!expected&&!slots.length)return matches;
     const first=reader.count-slots.length,stride=slots.length/levels.length;
-    check((stride===1||stride===2)&&first>0&&slots.every((id,i)=>id===first+i),'图集材质表与精度层不匹配。');
+    check(Number.isInteger(stride)&&stride>=1&&stride<=4&&first>0&&slots.every((id,i)=>id===first+i),'图集材质表与精度层不匹配。');
     const handles=reader.shaders[first].handles;
-    const refs=normalize({color:handles.get(0),normal:handles.get(13)});
+    const refs=normalize({color:handles.get(nativeBinding(reader.shaders[first]).color),normal:handles.get(13)});
     if(expected)check(expected[0]===hex(refs.color.key)&&expected[1]===hex(refs.normal.key),'模型没有引用本车图集。');
     const kinds=[];
     for(const [i,level] of levels.entries()){
@@ -295,8 +308,20 @@
         const selector=gpu.getUint8(fields[1].offset+3),finish=V.cabin?.fromSelector(selector);
         check(selector===mesh.badgeSelector||finish,'无法识别成品图集表面。');
         const cabin=!!finish;
-        if(kinds[j]===undefined)kinds[j]=cabin;
-        check(kinds[j]===cabin&&(stride===1||cabin===(j===1)),'内饰与车标材质混用。');
+        const s=reader.shaders[draw.shader],variant=nativeBinding(s);
+        const layerData=reader.ptr(s.sh+8,576)+8;
+        const signature=[16,48].map(off=>reader.d.getFloat32(layerData+off,true)).join('/');
+        const tag=cabin?variant.kind+'/'+signature:'exterior';
+        if(kinds[j]===undefined){check(!kinds.includes(tag),'重复的图集材质');kinds[j]=tag}
+        check(kinds[j]===tag&&(cabin||j===0&&variant.kind==='same'),'内饰与车标材质混用。');
+        if(cabin){
+          const p=native?.profiles.find(p=>p.selector===selector),data=reader.ptr(s.sh+8,576)+8;
+          if(native)check(!!p&&(p.baseControl?'control0':p.white===null?'same':'white'+p.white)===variant.kind,'错误的原车内饰组合');
+          for(const [i,off] of [16,48].entries()){
+            const tint=reader.d.getFloat32(data+off,true);
+            if(native)check(tint===p.tint[i],'内饰染色参数不符。');
+          }
+        }
         for(let v=0;v<n;v++)check(gpu.getUint32(fields[1].offset+v*4,true)===(selector<<24)>>>0,'图集表面选择器不一致。');
         if(expected){
           const {readUV,readBadgeNormals}=V.native.fragment;
@@ -305,7 +330,7 @@
           check(uv.every((q,k)=>q>=0&&q<=1&&Math.abs(q-normal[k])<=tolerance),'图集底色和法线坐标不一致。');
         }
         if(!used.has(j)){
-          verifyShader(reader,reader.shaders[draw.shader],refs,cabin);
+          verifyShader(reader,s,refs,cabin,variant);
           used.add(j);
         }
         matches.set(draw.index,finish||null);
@@ -315,5 +340,79 @@
     return matches;
   }
   const draws=(buffer,parsed)=>new Set(surfaces(buffer,parsed).keys());
-  C.badgeMaterials={keys,verify,draws,surfaces};
+  // For preview only. Keep these draws out of surfaces(): their controls,
+  // samplers and UV conventions are not those of an editable atlas draw.
+  function previewInteriors(buffer,parsed,expected){
+    const result=new Map(),reader=inspect(buffer);
+    const {shaders,u,w,ptr,d}=reader,{draws,gpu}=parsed||V.native.fragment.layout(buffer);
+    const owner=shaders.find(s=>BODY.has(s.effect)&&nativeBinding(s));
+    if(!owner||!V.vise?.hashBytes)return result;
+    const color=owner.handles.get(nativeBinding(owner).color),normal=owner.handles.get(13);
+    if(expected&&(expected[0]!==hex(color.key)||expected[1]!==hex(normal.key)))return result;
+    const same=(a,b)=>!!a&&!!b&&a.key===b.key&&a.token===b.token;
+    const declaration=(s,n)=>V.vise.hashBytes(new Uint8Array(buffer,16+ptr(s.sh+32,n),n));
+    // OASIS adds private interior passes after the five vehicle materials
+    // and before the ordinary atlas. The reduced vehicle lamp draw can
+    // otherwise impersonate rubber by using the same selector and controls.
+    const candidates=new Map(),firstAtlas=shaders.indexOf(owner);
+    for(const [index,s] of shaders.entries()){
+      if(index<5||index>=firstAtlas)continue;
+      const {sh,handles}=s;
+      if(s.effect===0x389206d1&&u(sh+24)===0&&w(sh+56)===256&&w(sh+58)===536&&u(sh+60)===0xff02&&
+         declaration(s,672)==='b853709f00848796'){
+        const data=ptr(sh+8,536);
+        if(s.slots!==data+392||ptr(data,384)!==data+8)continue;
+        const rgba=[0,1,2,3].map(i=>d.getFloat32(data+56+4*i,true));
+        if(rgba.every(v=>v>=0&&v<=1)&&rgba[3]>=.035&&rgba[3]<=.70)
+          candidates.set(index,{pane:true,color:V.model._materials.colorHex(rgba),opacity:rgba[3]});
+        continue;
+      }
+      if(u(sh+24)!==0||w(sh+56)!==0||u(sh+60)!==0xff01)continue;
+      if(s.effect===0x5a693bbe){
+        // Daytime running lights share this effect. Only two exact, distinct
+        // private handles and the opaque screen ABI are evidence of a panel.
+        if(!same(handles.get(0),color)||!same(handles.get(7),normal)||w(sh+58)!==424||
+           declaration(s,520)!=='9fecc6fbf3fb6181')continue;
+        const data=ptr(sh+8,424);
+        if(ptr(data,320)!==data+8||s.slots!==data+328)continue;
+        const gain=d.getFloat32(data+8+24,true);
+        if([1,3,30].includes(gain))candidates.set(index,{screen:true,gain});
+      }else if(BODY.has(s.effect)&&!nativeBinding(s)&&w(sh+58)===576&&
+          same(handles.get(0),baseMap)&&(same(handles.get(8),blank)||same(handles.get(8),baseMap))&&
+          same(handles.get(13),handles.get(21))&&declaration(s,792)==='d85ed935e93800c8'){
+        candidates.set(index,{stock:true});
+      }
+    }
+    for(const draw of draws){
+      const entry=candidates.get(draw.shader),{fields:f,n}=draw.vb;
+      if(!entry||shaders[draw.shader].effect!==draw.effect||!n||f[1]?.width!==4||f[12]?.width!==4)continue;
+      const word=(c,i)=>gpu.getUint32(f[c].offset+4*i,true);
+      let valid=true,finish;
+      if(entry.pane){
+        const controls=[[1,0xffe0ff3f],[3,0],[4,0],[12,0],[13,0x00808000],[14,0x1fff0001],[15,0x1fff0001]];
+        finish=V.cabin.fromSelector(43);
+        for(const [ch,value] of controls){
+          if(f[ch]?.width!==4){valid=false;break}
+          for(let i=0;i<n;i++)if(word(ch,i)!==value){valid=false;break}
+          if(!valid)break;
+        }
+      }else if(entry.screen){
+        if(f[15]||![3,4].every(c=>f[c]?.width===4&&f[c].format===40))continue;
+        finish='display';
+        for(let i=0;i<n;i++){
+          const uv=word(3,i);
+          if(word(1,i)!==0xffffffff||word(12,i)!==0xffffffff||uv!==word(4,i)||
+             (uv&65535)>8192||(uv>>>16)>8192){valid=false;break}
+        }
+      }else{
+        const selector=word(1,0)>>>24;
+        finish=V.cabin?.fromSelector(selector);
+        if(!finish||f[14]?.width!==4||f[15]?.width!==4)continue;
+        for(let i=0;i<n;i++)if(word(1,i)!==(selector<<24)>>>0||word(12,i)!==0x3f808000){valid=false;break}
+      }
+      if(valid)result.set(draw.index,{...entry,finish});
+    }
+    return result;
+  }
+  C.badgeMaterials={keys,verify,draws,surfaces,previewInteriors};
 })();

@@ -13,10 +13,13 @@ https://fluxer.gg/tcIoCmYG
 
 完整解压，保留同目录 DLL，打开 PROJECT OASIS.exe。需要 .NET Framework 4.8 与 Edge WebView2。NotSigned 表示程序没有数字签名。请核对文件来源及发布者另行提供的校验值，保留系统防护。
 
-1. 在三维展厅试开车门、换色，点「编辑样车」，或用「导入车辆」选择模型文件或文件夹。
-2. 确认车头、座舱和驾驶侧，点「自动整理零件」。在车上点选部件进行调整。选「向上开」试开车门。在「座舱」选好座位，点顶部「俯视」右侧的「第一人称」，再点「在模型取点」设置位置。切换杰森和露西亚的参考坐高，检查头顶余量。
-3. 点「保存作品」保留源模型和设置。点「检查与生成」并在完成页生成三档模型，按提示检查。
-4. 选择「独立新增」或实验性「替换原车」。生成只做离线检查，加入车库或启用替换需要单独确认。在车库卡片上单独启停或删除独立车。替换沿用原车身份与操控。
+图文指南（中英文） https://zzxtion.github.io/PROJECT-OASIS/guide/
+Windows 版更新前先保存作品。回首页选择「查看公告 → 检查更新」。发现新版后点「一键更新」，程序会在验证更新后重启。
+
+1. 点「编辑样车」试用 AEON E，或导入带贴图的四轮车 GLB。新车可自定义车型 ID 和 F4 菜单名称，点「开始调整」。用相同 ID 入库会更新旧车。
+2. 确认车头、整车尺寸、座舱和驾驶侧，点「确认并查看分件」。逐扇试开车门。内衬没跟着动时，点「开门选内衬和饰条」。若选中整片车身，请先在「分件」检查能否拆开。连在一起的表面可能需要在建模软件里分件后重新导入。
+3. 用「全车试灯」逐组开灯，检查方向和位置。在「座舱」用第一人称确认视野。需要为内饰选材时，先在「外观」选「原色图集」。
+4. 点「检查与生成」，检查模型、内饰和交付选项。若修改了内饰，请应用后重新生成并保存作品。检查三档模型后选择「独立新增」或实验性「替换原车」。加入车库或启用替换仍需单独确认。
 
 在「性能」中选择动力类型和声浪。打开「模拟试车」，按住 W 加速、S 制动，也可用手柄 RT 和 LT。燃油车的全油门升挡比例会写入独立新增车辆，界面按曲线末点转速乘以该比例估算升挡转速。纯电车使用单挡。
 
@@ -54,10 +57,13 @@ Getting started
 
 Extract all files. Keep the DLLs next to PROJECT OASIS.exe. Requires .NET Framework 4.8 and Edge WebView2. NotSigned indicates an unsigned build. Verify the source and independently supplied checksum before use. Keep system protection enabled.
 
-1. Rotate the car, change its colour and open its doors. Choose Edit sample or import a four-wheel GLB.
-2. Confirm the front, cabin and steering side. Group parts, then select components on the car. In Cabin, choose a seat. Select First person to the right of Top, then Pick surface to place the seat anchor. Compare the headroom estimates for Jason and Lucia.
-3. Save an .oasis project to retain the model and settings. Build and inspect the detail levels.
-4. Add a new car or create an experimental replacement using stock identity and handling. Manage individual vehicles from their garage cards. Building does not install the car.
+Illustrated guide in English and Chinese   https://zzxtion.github.io/PROJECT-OASIS/guide/
+Save your project before updating Windows builds. On Home, choose Release notes → Check now. If a release is available, select Update now. OASIS verifies the update and restarts.
+
+1. Choose Edit sample to try the AEON E or import a four-wheel GLB with textures. For a new add-on, choose an ID and optional F4 name, then select Start editing. The same ID updates the existing car in the garage.
+2. Check the front, dimensions, cabin and driving side. Choose Confirm & inspect parts and try each door. If a liner stays behind, use Pick liner or trim with door open. If the highlight includes bodywork, check the mesh in Parts first. Joined surfaces may need to be split in a modelling tool and imported again.
+3. Use Test lights to check each switch. Check the view from the driver’s seat in First person. For editable cabin finishes, choose Paint → Source atlas.
+4. Choose Build & check to inspect the model and finishes. Apply any finish changes, rebuild and save an .oasis project. Review the three detail levels and choose Add new or the experimental Replace option. Installation is a separate step.
 
 In Power, choose a powertrain and sound. In Test drive, hold W or RT to accelerate and S or LT to brake. Combustion add-ons use the full-throttle upshift ratio. The last rpm on the torque curve times this ratio gives the estimated upshift rpm. Electric uses one forward gear.
 

@@ -17,7 +17,7 @@
   }
   // The pool's texture dictionary is in ascending name-key order. Use a
   // stable vehicle and artwork namespace, retaining valid JOAAT name tokens
-  // and 64-bit identifiers. Keep both names above all stock and Roma rows.
+  // and 64-bit identifiers. Keep the same reserved range for existing packages.
   function keys(id,revision=''){
     need(V.vise.validId(id)&&typeof revision==='string'&&/^[0-9a-f]{0,16}$/i.test(revision),'车型或图案版本不正确');
     const stem='vwb_'+id+'_'+(revision?revision.toLowerCase()+'_':'');
@@ -111,5 +111,5 @@
     }
     return {...info,rgba:new Uint8Array(result.buffer)};
   }
-  C.badgeTextures={SIZE,keys,encode,inspect,decode};
+  C.badgeTextures={SIZE,RESERVED_LAST,keys,encode,inspect,decode};
 })();

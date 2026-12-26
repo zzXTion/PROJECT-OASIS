@@ -19,10 +19,6 @@ namespace Workshop {
                 Require(new FileInfo(src).Length<=192*1024,"菜单索引异常。");
                 contents=File.ReadAllText(src,Utf8);
             }else if(direct)Require(!File.Exists(src)&&!Directory.Exists(src),DirectMenuError);
-            if(!direct&&Get(ReadMap(Join(runner,"workshop-originals-v1.json")),"roma")=="enabled"){
-                Require(!("\n"+contents).Contains("\nroma\t"),"独立车型代号与 Roma 75 重复。");
-                contents="roma\tb9d9c1064519ac32\tFerrari Roma\n"+contents;
-            }
             Require(Utf8.GetByteCount(contents)<=192*1024,"菜单条目过多。");
             return contents;
         }
@@ -64,6 +60,7 @@ namespace Workshop {
         internal static string SessionMenu(string home,string runner) {
             Require(!IsDirectRoot(home,runner),DirectMenuError);
             string contents=MenuContents(home,runner);
+            if(Independent.EnsureSessionMenus(runner,contents))return Join(runner,"WorkshopSession");
             // F4 reads a per-profile directory next to the menu, independent
             // of the launcher's working directory or inherited environment.
             Folder(runner,@"mods\VIWorkshop");

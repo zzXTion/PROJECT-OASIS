@@ -69,8 +69,8 @@ function singleStation(fill){
 }
 // Small individual emitters for dot mode. A free pin with no fitted
 // surface gets a wider lens in surface mode. No line spans an empty gap.
-function bulbs(name,points,style,steps,fill){
-  const dir=/^(?:headlight|indicator_[lr]f)/.test(name)?1:-1;
+function bulbs(name,points,style,steps,fill,normalAt){
+  const dir=/^(?:headlight|drlight|indicator_[lr]f)/.test(name)?1:-1;
   const positions=[],normals=[],indices=[],stations=[],lampUV=[];
   const radius=style==='dots'?.00165:.012;
   const at=new Map();
@@ -84,7 +84,9 @@ function bulbs(name,points,style,steps,fill){
   }
   for(const [j,q] of points.entries()){
     const idx=at.get(j);
-    const n=idx===undefined?[0,dir,0]:Array.from(fill.normals.subarray(idx,idx+3));
+    // Preserve the fitted panel's own normals. Free points stay at their
+    // authored XYZ, rotating only the little disc around its centre.
+    const n=idx===undefined?(normalAt?.(name,q)??[0,dir,0]):Array.from(fill.normals.subarray(idx,idx+3));
     const u=Math.abs(n[0])<.9?[0,n[2],-n[1]]:[-n[2],0,n[0]];
     const scale=radius/Math.hypot(...u);
     const v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
@@ -98,11 +100,11 @@ function bulbs(name,points,style,steps,fill){
     indices:Uint32Array.from(indices),stations,lampUV:Float32Array.from(lampUV),
     faces:indices.length/3,areaMm2:Math.round(indices.length/3*5e5*radius**2*Math.sin(2*Math.PI/Math.max(steps,3)))};
 }
-function preview(name,anchors,fill,style){
+function preview(name,anchors,fill,style,normalAt){
   if(styleOf(style)==='dots')return {points:fill?.points??anchors};
-  return {positions:fill?.positions??bulbs(name,anchors,style,8).positions,points:[]};
+  return {positions:fill?.positions??bulbs(name,anchors,style,8,undefined,normalAt).positions,points:[]};
 }
-function attach(lamps,style,options){
+function attach(lamps,style,options,normalAt){
   lamps.style=styleOf(style);
   const {uv,control}=outputOf(style,options===undefined&&lamps.style==='surface'?surfaceDefault:options);
   if(uv)lamps.surfaceUV=uv;
@@ -116,12 +118,12 @@ function attach(lamps,style,options){
   for(const k of groups){
     const fill=lamps.fills?.[k];
     if(!dots&&!fill&&!free(k))continue;
-    const data=dots||!fill?bulbs(k,lamps.points[k],lamps.style,steps,fill):
+    const data=dots||!fill?bulbs(k,lamps.points[k],lamps.style,steps,fill,normalAt):
       control==='single'?singleStation(fill):continuous(fill);
     if(!lamps.fills)Object.defineProperty(lamps,'fills',{value:{}});
     lamps.fills[k]=data;
     lamps.points[k]=data.points;
-    if(lamps.lenses)delete lamps.lenses[k];
+    if(lamps.lenses&&(dots||!lamps.strips?.[k]))delete lamps.lenses[k];
     const meta=lamps.areas?.[k]??lamps.strips?.[k];
     if(meta){
       const s=data.stations;

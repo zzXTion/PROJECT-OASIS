@@ -1,5 +1,5 @@
 // Verified 1.0.2.1 offsets, page lengths and digests. No original game data.
-// Component pages share the lamp catalog inputs. Definition
+// Component pages use the same inputs as tools/catalog-lamps.py. Definition
 // identities are zeroed before hashing. Skeleton digests cover the ordered
 // (bone name, parent) pairs produced by GarageResource.Model, including root.
 using System.Collections.Generic;

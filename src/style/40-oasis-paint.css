@@ -1,0 +1,19 @@
+
+/* Keep colour controls and their effective scope together. */
+.os-editor #nv-paint-scope{margin:0 0 12px;row-gap:9px}
+.os-editor #nv-body-colour{margin:0;padding:0;border:0}
+.os-editor #nv-body-colour strong{margin:0 0 8px;font-size:15px}
+.os-editor #nv-body-colour p{margin:4px 0 8px}
+.os-editor #nv-body-colour label{margin:10px 0 0}
+.os-editor #nv-body-colour .os-pigments{padding:4px;gap:9px 6px}
+.os-editor #nv-body-colour .os-pigments button{cursor:pointer;flex-basis:25px;height:25px}
+.os-editor #nv-body-colour .os-pigments button:hover{box-shadow:0 0 0 2px var(--os-edge)}
+.os-editor #nv-body-colour .os-pigments input{cursor:pointer}
+.os-editor #nv-body-colour .os-tone{margin-top:3px}
+.os-editor #nv-body-colour .os-tone .os-text{margin:3px 0}
+.os-editor [data-section=paint] :is(.os-paint-choice,.os-caps){padding-bottom:0;border-bottom:0}
+.os-editor [data-section=paint] .os-paint-info{margin:9px 0}
+.os-editor [data-section=paint] .os-caps{margin:9px 0}
+.os-editor [data-section=paint] .os-caps p{margin:0}
+.os-editor [data-section=cabin] .os-look:has(#nv-cabin-tint){margin:14px 0 0;padding:12px 0 0;border-bottom:0}
+.os-editor [data-section=cabin] .os-look label:has(#nv-cabin-tint){margin:0}

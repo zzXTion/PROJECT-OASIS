@@ -32,22 +32,33 @@
    ['plastic',/plastic|vinyl|polymer|塑料|塑胶|树脂/],
    ['metal',/metal|alumin[iu]|steel|chrome|bronze|brass|copper|titanium|alloy|anodized|金属|拉丝|镀铬|铝|钢|铜|合金/]
  ];
+ function label(part){
+   // Render-only, supported by a separate panel geometry and texture audit.
+   if(part.inferredDisplay)return 'display';
+   for(const name of [part.material,part.name]){
+     const match=rules.find(([,pattern])=>pattern.test(String(name||'').toLowerCase()));
+     if(match?.[0]==='display'&&/bezel|frame|surround|housing|(?:^|[_ .-])edge|边框|饰框|外壳/i.test(name)&&
+        !part.cabinGraphic&&!part.textures?.emission&&!part.cabinPbr?.emissiveFactor?.some(x=>x>0))return 'plastic';
+     if(match)return match[0];
+   }
+ }
  function finish(part,edit){
    const manual=edit?.cabinFinish;
    if(manual&&manual!=='auto'){
      if(!Object.hasOwn(finishes,manual))throw Error('内饰材质选项无效。');
      return manual;
    }
-   for(const name of [part.material,part.name]){
-     const match=rules.find(([,pattern])=>pattern.test(String(name||'').toLowerCase()));
-     if(match)return match[0];
-   }
+   const named=label(part);
+   if(named)return named;
    // glTF defaults both factors to one. A packed map modulates those factors,
    // so a factor of one alone is not evidence that the upholstery is metallic.
    // Mixed cockpit atlases often omit a metallic map and keep glTF's
    // default factor of 1. A named metal finish still takes precedence.
    if(/interior|cockpit|interieur|内饰|座舱/i.test(part.material||''))return 'plastic';
-   if(!part.textures?.mr&&part.metalness>=.58&&part.roughness<.95)return 'metal';
+   if(!part.textures?.mr&&part.metalnessSpecified!==false&&part.metalness>=.58&&part.roughness<.95)return 'metal';
+   // A printed legend may be a separate mesh on a wheel or seat. Its
+   // substrate is not evidence that the print itself is upholstered.
+   if(part.alphaMode==='MASK'&&/(?:^|[^a-z])(?:label|decal|legend|sticker|print)s?(?![a-z])|标签|贴纸|标识/i.test(part.material||''))return 'plastic';
    if(/seat|steer|座椅|方向盘/i.test(part.name))return 'leather';
    return 'plastic';
  }
@@ -65,5 +76,5 @@
      !!part.textures?.base?.uv&&part.textures.base.imageIndex!=null;
    return role==='内饰'||part.alphaMode==='OPAQUE'&&trim(part,role)&&!(edit?.paintable??part.paintable);
  }
- V.cabin={finishes:Object.freeze(finishes),finish,eligible,trim,fromSelector:n=>selectors.get(n)};
+ V.cabin={finishes:Object.freeze(finishes),label,finish,eligible,trim,fromSelector:n=>selectors.get(n)};
 })();

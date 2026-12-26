@@ -1,5 +1,5 @@
 param(
- [ValidatePattern('^(PROJECT-OASIS|Windows)(-[0-9]+\.[0-9]+\.[0-9]+)?$')][string]$ReleaseFolder='PROJECT-OASIS-1.0.3',
+ [ValidatePattern('^(PROJECT-OASIS|Windows)(-[0-9]+\.[0-9]+\.[0-9]+)?$')][string]$ReleaseFolder='PROJECT-OASIS-1.1.0',
  [ValidatePattern('^[A-Fa-f0-9]{40}$')][string]$SignThumbprint,
  [uri]$TimestampUrl
 )
@@ -10,10 +10,6 @@ if ($SignThumbprint -or $TimestampUrl) {
  if (!$SignThumbprint -or !$TimestampUrl) {throw 'Both signing parameters are required for a release.'}
  $signing=@{SignThumbprint=$SignThumbprint;TimestampUrl=$TimestampUrl}
 }
-$finishDigest = (Get-FileHash -LiteralPath 'desktop\RomaFinish.lua' -Algorithm SHA256).Hash
-if (!(Select-String -LiteralPath 'desktop\ProfileRomaFinish.cs' -SimpleMatch -Quiet -Pattern ('FinishDigest="' + $finishDigest + '"'))) {
-  throw 'RomaFinish.lua does not match the approved script.'
-}
 $version = "1.0.3537.50"
 $sha = '5EA526BBD728ADDA0DA4D31219267E96460494A427E4894C4E09D9F320F4B9AA'
 $vendor = Join-Path $PSScriptRoot 'vendor'
@@ -23,14 +19,9 @@ if (!(Test-Path -LiteralPath $badgePlugin)) {
   if ($LASTEXITCODE) {throw 'Cannot build badge lookup provider.'}
 }
 if ((Get-FileHash -LiteralPath $badgePlugin).Hash -ne 'FA9093D721291FA73FC0A3A545FBAC57920AAEF91B0DE99B286295B5E1015F7D') {throw 'Badge provider does not match reviewed build.'}
-if (!(Test-Path -LiteralPath (Join-Path $vendor 'workshop-combined.asi'))) {
-  python -I -B -X utf8 desktop/badges/build.py --combined
-  if ($LASTEXITCODE) {throw 'Cannot build combined texture provider.'}
-}
 $pins=@{
  'ViceHook.dll'='C9AE4E5CED8BFEDEE8FC0D67368F4AFB9C897617D7A53EB7AA0C94E45FBCF7EA'
- 'ViceMenu.asi'='B3EF234E4B024E6AE2AEAADB1112C099C4C126DA7BF40C2C82DDD3CEBE91237D'
- 'workshop-combined.asi'='185C9CF1BC717BDD03FBEADF9F8C87CF07EF32C420208F458F3EBB4BA2F7B15D'
+ 'ViceMenu.asi'='E73C19CC96D9116A2673D99301C86DEE5EB795F7B268CA1FCBF5A2DC3306350F'
 }
 foreach($name in $pins.Keys){
  $bin=Join-Path $vendor $name
@@ -46,7 +37,7 @@ if ((Get-FileHash -LiteralPath $zip).Hash -ne $sha) { throw 'WebView2 package di
 Expand-Archive -LiteralPath $zip -DestinationPath $sdk -Force
 $out = "dist/$ReleaseFolder"
 New-Item -Path $out -ItemType Directory -Force | Out-Null
-node .\build.cjs
+node .\build.cjs --release
 if ($LASTEXITCODE) { throw 'Frontend failed.' }
 $files = @('Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll')
 foreach ($file in $files) { Copy-Item -LiteralPath "$sdk\lib\net462\$file" -Destination "$out\$file" -Force }
@@ -55,11 +46,10 @@ foreach ($file in @('LICENSE.txt','NOTICE.txt')) { Copy-Item -LiteralPath "$sdk\
 $refs = @('System.dll','System.Core.dll','System.Xml.dll','System.Web.Extensions.dll','System.Windows.Forms.dll','System.Drawing.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll','Microsoft.CSharp.dll')
 $refs += @($files | ForEach-Object { "$out\$_" })
 $opts = @('/nologo','/platform:x64','/target:winexe','/optimize+','/codepage:65001','/win32manifest:desktop\app.manifest','/resource:dist\PROJECT-OASIS.html,VI.html','/main:Workshop.Program',"/out:$out\PROJECT OASIS.exe")
-$opts += '/resource:desktop\RomaFinish.lua,VI.RomaFinish.lua'
 $opts += '/resource:desktop\Sound.lua,VI.Sound.lua'
 $opts += '/resource:desktop\Observe.lua,VI.Observe.lua'
 $opts += '/resource:desktop\vendor\workshop-badges.asi,VI.Badges.asi'
-$opts += @('/resource:desktop\vendor\ViceHook.dll,VI.Hook.dll','/resource:desktop\vendor\ViceMenu.asi,VI.Menu.asi','/resource:desktop\vendor\workshop-combined.asi,VI.Combined.asi')
+$opts += @('/resource:desktop\vendor\ViceHook.dll,VI.Hook.dll','/resource:desktop\vendor\ViceMenu.asi,VI.Menu.asi')
 $opts += @($refs | ForEach-Object { "/reference:$_" })
 & "$PSScriptRoot\Icon.ps1" -Target "$vendor\VI.ico"
 $opts += "/win32icon:$vendor\VI.ico"
@@ -73,6 +63,8 @@ Copy-Item -LiteralPath 'desktop\menu\LICENSE' -Destination "$out\ViceHook-LICENS
 Copy-Item -LiteralPath 'desktop\menu\NOTICE.md' -Destination "$out\ViceHook-NOTICE.md" -Force
 $release=@('ViceHook-LICENSE.txt','ViceHook-NOTICE.md','PROJECT OASIS.exe','WebView2Loader.dll','WebView2-LICENSE.txt','WebView2-NOTICE.txt','VISE-SDK-LICENSE.txt','README.md','README-en.md') + $files
 $release+='00-START-HERE.txt'
+# All previous one-click installers enforce the same flat twelve-file package.
+# Additional technical documentation belongs in the repository.
 $allow=@($release | ForEach-Object {Join-Path $out $_})
 $archive="dist\$ReleaseFolder-Windows-x64.zip"
 Compress-Archive -LiteralPath $allow -DestinationPath $archive -Force

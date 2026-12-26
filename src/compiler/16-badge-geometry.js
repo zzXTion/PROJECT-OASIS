@@ -14,8 +14,13 @@
      }
    }
    const coords=[],positions=[],normals=[],indices=[],seen=new Map();
+   const tags=t.cabinFinish&&s.cabinFaceSelectors,regions=tags?[]:null;
+   if(tags&&tags.length*3!==s.indices.length)throw Error('内饰遮罩与分区三角面不匹配。');
+   // Test a moved exterior tile on the stable source grid, then write
+   // interpolated coordinates relative to its actual output origin.
+   const grid=t.silhouette??t;
    function vertex(i){
-     return [(t.uv[2*i]*2048-t.left)/w,(t.uv[2*i+1]*2048-t.top)/h,
+     return [(grid.uv[2*i]*2048-grid.left)/w,(grid.uv[2*i+1]*2048-grid.top)/h,
        ...s.positions.subarray(3*i,3*i+3),...s.normals.subarray(3*i,3*i+3)];
    }
    function add(v){
@@ -66,20 +71,20 @@
    // A stitched seam can already contain thousands of triangles and cross
    // many repeats. Bound only the additional splits, not the input geometry.
    const depthLimit=t.cabinFinish?Math.max(0,Math.floor(Math.log2(4096*3/s.indices.length))):19;
-   const overflow={},budget=Math.max(24000,s.indices.length+3000);
-   let splits;
+   const overflow={},budget=t.wheelDecal?3*1024:Math.max(24000,s.indices.length+3000);
+   let splits,discarded;
    function triangle(a,b,c,depth){
      if(!t.cabinFinish&&indices.length>budget)throw overflow;
      const l=x(Math.min(a[0],b[0],c[0])),r=x(Math.max(a[0],b[0],c[0]))+1;
      const top=y(Math.min(a[1],b[1],c[1]))*(w+1),bottom=(y(Math.max(a[1],b[1],c[1]))+1)*(w+1);
      const count=sums[bottom+r]-sums[bottom+l]-sums[top+r]+sums[top+l];
-     if(!count)return;
+     if(!count){discarded=true;return}
      if(count!==(r-l)*((bottom-top)/(w+1))){
        const ab=dist(a,b),bc=dist(b,c),ca=dist(c,a);
        if(depth<depthLimit&&Math.max(ab,bc,ca)>limit){
          if(!t.cabinFinish){
            const visible=coverage(a,b,c,top/(w+1),bottom/(w+1));
-           if(visible<0)return;
+           if(visible<0){discarded=true;return}
            if(visible>0){add(a);add(b);add(c);return}
            if(++splits>24000)throw overflow;
          }
@@ -88,7 +93,7 @@
          const mid=a.map((q,i)=>(q+b[i])/2);
          triangle(a,mid,c,depth+1);triangle(mid,b,c,depth+1);return;
        }
-       if(alpha[y((a[1]+b[1]+c[1])/3)*w+x((a[0]+b[0]+c[0])/3)]<threshold*255)return;
+       if(alpha[y((a[1]+b[1]+c[1])/3)*w+x((a[0]+b[0]+c[0])/3)]<threshold*255){discarded=true;return}
      }
      add(a);add(b);add(c);
    }
@@ -96,9 +101,14 @@
    // Retry the whole mesh on a coarser grid if a noisy alpha mask exceeds
    // the extra geometry budget. Never truncate the remaining decal islands.
    for(;;){
-     limit=(Math.max(w,h)/resolution)**2;splits=0;scanBudget=2000000;
+     limit=(Math.max(w,h)/resolution)**2;splits=0;scanBudget=2000000;discarded=false;
      try{
-       for(let i=0;i<s.indices.length;i+=3)triangle(input[s.indices[i]],input[s.indices[i+1]],input[s.indices[i+2]],0);
+       for(let i=0;i<s.indices.length;i+=3){
+         triangle(input[s.indices[i]],input[s.indices[i+1]],input[s.indices[i+2]],0);
+         // Clipping can discard a face entirely or replace it with several
+         // smaller ones. Each retained child uses its source selector.
+         if(tags)while(regions.length*3<indices.length)regions.push(tags[i/3]);
+       }
        if(!t.cabinFinish&&indices.length>budget)throw overflow;
        break;
      }catch(e){
@@ -107,12 +117,18 @@
        if(resolution<=.5)throw Error('车标图案的坐标超出图集，请检查贴图坐标。');
        resolution=Math.max(.5,resolution*.75);
        seen.clear();positions.length=normals.length=indices.length=coords.length=0;
+       if(regions)regions.length=0;
      }
    }
+   // The image can contain both ink and holes while the selected UVs
+   // cover only one. Keep the original wheel mesh in either case.
+   if(t.wheelDecal&&(!indices.length||!discarded))return {badgeUV:t.uv};
    if(!indices.length&&t.cabinFinish&&resolution<64)return cut(s,t,64);
+   if(!indices.length&&t.cabinFinish&&t.onEmpty){t.onEmpty();return {badgeUV:t.uv}}
    if(!indices.length)throw Error((t.cabinFinish?'内饰':'车标')+'「'+s.name+' · '+s.material+'」的可见面全在透明区域，请检查图案和位置。');
    return {...s,positions:new Float32Array(positions),normals:new Float32Array(normals),
-     indices:new Uint32Array(indices),badgeUV:new Float32Array(coords)};
+     ...(regions?{cabinFaceSelectors:Uint8Array.from(regions)}:{}),
+     indices:new Uint32Array(indices),badgeUV:new Float32Array(coords),vertexCount:positions.length/3};
  }
  function apply(raw,atlas){
    if(!atlas)return raw;
@@ -133,7 +149,7 @@
      }
      if(t.uv.length*3!==s.positions.length*2)throw Error('车标缺少完整的贴图坐标。');
      if(t.cabinFinish)s.cabinFinish=t.cabinFinish;
-     if(t.alpha)Object.assign(s,cut(s,t,t.cabinFinish?24:100));
+     if(t.alpha)Object.assign(s,cut(s,t,t.cabinFinish?24:t.wheelDecal?48:100));
      else s.badgeUV=t.uv;
      s.paintable=false;
    }

@@ -21,11 +21,9 @@ def run(*args):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--combined", action="store_true", help="Roma 75 plus workshop badge provider")
-    combined = parser.parse_args().combined
-    flags = [*FLAGS, "-DWORKSHOP_COMBINED"] if combined else FLAGS
-    output = VENDOR / ("workshop-combined.asi" if combined else "workshop-badges.asi")
+    argparse.ArgumentParser().parse_args()
+    flags = FLAGS
+    output = VENDOR / "workshop-badges.asi"
     check(hashlib.sha256((HERE / "sdk/vise.h").read_bytes()).hexdigest() ==
           "8d52d2aeb76ff11b6d528bbde7db51ba9e62ecf1f6231f14567b5a20a15c3494", "Unexpected VISE SDK")
     check(subprocess.check_output(["g++", "-dumpmachine"]).strip() == b"x86_64-w64-mingw32",
@@ -45,8 +43,7 @@ def main():
         run("g++", *options, "-o", check_path)
         check(check_path.read_bytes() == content, "Non-reproducible x64 adapter")
         digest = hashlib.sha256(content).hexdigest()
-        if not combined:
-            check(digest == "fa9093d721291fa73fc0a3a545fbac57920aaef91b0de99b286295b5e1015f7d",
+        check(digest == "fa9093d721291fa73fc0a3a545fbac57920aaef91b0de99b286295b5e1015f7d",
                   "Unexpected solo provider digest; original retained")
         if not output.exists() or output.read_bytes() != content:
             candidate.replace(output)

@@ -2,13 +2,28 @@
 (()=>{
   'use strict';
   const V=globalThis.VW;
-  V.ui.drawLampArea=({surface,canvas,commit,cancel,toolbar})=>{
+  V.ui.drawLampArea=({surface,canvas,commit,cancel,toolbar,brush=false,skipFaces})=>{
     const layer=document.createElement('canvas'),w=canvas.clientWidth,h=canvas.clientHeight;
     layer.className='nv-lamp-draw';
     layer.width=w;layer.height=h;
-    const ctx=layer.getContext('2d'),raster=surface.project(),view=surface.direction();
+    const ctx=layer.getContext('2d'),raster=surface.project(skipFaces),view=surface.direction();
     const points=[];
-    let down,drag;
+    let down,drag,trail=[];
+    function stroke(p){
+      if(!trail.length||Math.hypot(p[0]-trail.at(-1)[0],p[1]-trail.at(-1)[1])>=4)trail.push(p);
+      // A short editable ribbon on the same visible-face raster as polygons.
+      const a=[],b=[],step=Math.max(1,Math.ceil((trail.length-1)/13)),samples=trail.filter((_,i)=>i%step===0);
+      if(trail.at(-1)!==samples.at(-1))samples.push(trail.at(-1));
+      if(samples.length===1)samples.push([p[0]+.5,p[1]]);
+      for(const [i,q] of samples.entries()){
+        const left=samples[i-1]??q,right=samples[i+1]??q,
+          dx=right[0]-left[0],dy=right[1]-left[1],l=Math.hypot(dx,dy)||1;
+        const offset=i===0?-6:i===samples.length-1?6:0;
+        const at=s=>[Math.max(0,Math.min(w,q[0]+(dx*offset-dy*s)/l)),Math.max(0,Math.min(h,q[1]+(dy*offset+dx*s)/l))];
+        a.push(at(7));b.push(at(-7));
+      }
+      drag=a.concat(b.reverse());draw();
+    }
     function draw(cursor){
       ctx.clearRect(0,0,w,h);
       const path=drag||points;
@@ -25,7 +40,7 @@
     function apply(){
       if(points.length<3)return;
       try{
-        if(w!==canvas.clientWidth||h!==canvas.clientHeight||surface.project()!==raster){cancel();return}
+        if(w!==canvas.clientWidth||h!==canvas.clientHeight||surface.project(skipFaces)!==raster){cancel();return}
         commit(raster.cut(points),view);
       }catch(e){V.ui.toast(V.i18n?.text?.(e.message)??e.message,true)}
     }
@@ -44,6 +59,7 @@
     }
     function move(e){
       const p=xy(e);
+      if(brush&&down)return stroke(p);
       if(!points.length&&down){
         const [x,y]=down;
         drag=Math.abs(x-p[0])>3&&Math.abs(y-p[1])>3?[down,[p[0],y],p,[x,p[1]]]:null;
@@ -53,6 +69,7 @@
     layer.onpointerdown=e=>{
       if(!e.isPrimary||e.button!==0)return;
       e.preventDefault();layer.setPointerCapture(e.pointerId);down=xy(e);
+      if(brush){points.length=0;trail=[];stroke(down)}
     };
     layer.onpointermove=e=>{if(e.isPrimary)move(e)};
     layer.onpointercancel=()=>{down=drag=null;draw()};

@@ -1,7 +1,7 @@
 'use strict';
 const check=require('node:assert/strict');
 const {fit,xyz,writeTree}=require('./physics-geometry.cjs');
-const {grids,writeDamage,damageUV,damageTags}=require('./physics-damage.cjs');
+const {grids,writeDamage,damageUV,damageTags,encode}=require('./physics-damage.cjs');
 const {attachment}=require('./physics-parts.cjs');
 const glass=require('./physics-glass.cjs');
 const V=require('./workshop.cjs'),H=V.compiler.hinges;
@@ -197,8 +197,10 @@ function writePhysics(arena,spec){
   const plan=fit(spec),frames=require('./rig.cjs').frames(bones);
   for(const o of plan.owners)o.q=H.math.quat(frames[o.bone].world);
   writeParts(arena,plan,frames,level==='base');
-  const grid=grids(plan),tags=damageTags(spec.id,plan,grid);
-  // Physics-only builds have no drawable. Full builds always have one.
+  const grid=grids(plan);
+  require('./lamp-damage.cjs').attach(plan,grid,spec.lamps,encode);
+  const tags=damageTags(spec.id,plan,grid);
+  // Physics-only fixtures have no drawable. Full builds always have one.
   if(spec.draw!=null){
     check(spec.draw>=512&&spec.draw+260<=arena.used&&arena.view.getUint32(24,true)===0x50000000+spec.draw);
     arena.word(spec.draw+258,tags.draw);

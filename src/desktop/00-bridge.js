@@ -53,6 +53,18 @@
       at+=size;controller.enqueue(data);
     }});
  }
+ async function chooseGlb(){
+   const selected=await call('model.choose');
+   if(!selected)return;
+   const {key,name,size}=selected;
+   try{
+     if(!/^[a-f0-9]{32}$/.test(key)||typeof name!=='string'||!/^[^/\\\x00-\x1f]+\.glb$/i.test(name)||
+       !Number.isSafeInteger(size)||size<24||size>210*V.io.MiB)
+       throw Error(V.i18n.locale==='en'?'Choose a GLB model up to 210 MiB.':'请选择不超过 210 MiB 的 GLB 模型。');
+     const blob=await new Response(read('model.read',0,size,key)).blob();
+     return new File([blob],name,{type:'model/gltf-binary'});
+   }finally{await call('model.finish',{key})}
+ }
  // The desktop exposes one readback slot. Complete a thumbnail before
  // opening a package stream, including when leaving the garage mid-read.
  let tail=Promise.resolve();
@@ -89,9 +101,7 @@
  const independentModel=({id,previewKey,detailKey},alive)=>garageAsset('independentPreview',{id,previewKey,detailKey},alive,detailKey||previewKey);
  const packageModel=({id,previewKey,modelKey},alive)=>garageAsset('packagePreview',{id,previewKey,kind:'model'},alive,modelKey);
  const packageAtlas=({id,previewKey,badges},alive)=>badges?garageAsset('packagePreview',{id,previewKey,kind:'atlas'},alive):undefined;
- const originalPreview=(id,alive)=>garageAsset('originalPreview',{id,kind:'model'},alive);
- const independentAtlas=({id,previewKey,original},alive)=>original?
-   (id==='roma'?garageAsset('originalPreview',{id,kind:'atlas'},alive):undefined):
+ const independentAtlas=({id,previewKey},alive)=>
    garageAsset('independentAtlas',{id,previewKey},alive);
  const independentPaint=({id,previewKey},alive)=>garageAsset('independentPaint',{id,previewKey},alive);
  function resource(key,size,stamp){
@@ -101,7 +111,7 @@
      return {stream,size:end-start,arrayBuffer:()=>new Response(stream()).arrayBuffer()};
    }});
  }
- const D=V.desktop={available,call,from64,to64,upload,retrieve,independentModel,originalPreview,independentAtlas,independentPaint,packageModel,packageAtlas,resources:{},
+ const D=V.desktop={available,call,from64,to64,upload,retrieve,chooseGlb,independentModel,independentAtlas,independentPaint,packageModel,packageAtlas,resources:{},
    async geometry(sha256,context){
      const candidate=D.candidate;
      const receive=badge=>exclusive(async()=>{

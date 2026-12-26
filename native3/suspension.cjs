@@ -122,7 +122,7 @@ function verifySuspension(buffer,bones,expected){
     branch(root,'CMN_suspension_hinge_lower','deform_skinbone_002','deform_skinbone_003',
       'drive_shaft_end_cap','shock_01_male_target',spacer);
     branch('shock_01_male_target','shock_01_female_lookat');
-    branch(spacer,'deform_skinbone_001','driveshaft_lookat','link_lwr_lookat','link_upr_lookat',
+    branch(spacer,'driveshaft_lookat','link_lwr_lookat','link_upr_lookat',
       'spacer_driveshaft','wheel_drive');
     branch('link_lwr_lookat','link_mid_lookat','shock_01_female_target');
     branch('shock_01_female_target','shock_01_male_lookat');
@@ -134,7 +134,20 @@ function verifySuspension(buffer,bones,expected){
       branch('link_mid_lookat','wheel_turn');
       branch('wheel_turn','steer_male_lookat');
     }
-    branch(pivot,'camber','driveshaft_target');
+    branch(pivot,'driveshaft_target');
+    // A replacement can keep the arm motion and put its camber control in
+    // the vehicle's native local frame. Standalone cars keep the old branch.
+    if(!front&&bones[get('camber')?.parent]?.name===identify('mount',k)){
+      branch(pivot,'mount');
+      branch('mount','camber');
+      assert(near(pos('mount'),pos('wheel')),'后轮外倾支座偏离轮心 '+k);
+      const axle=row(get('camber').local,0);
+      assert(near(axle,[1,0,0])||near(axle,[0,1,0]),'后轮外倾基准错误 '+k);
+      assert(near(row(get('wheel').world,0),[1,0,0]),'后轮转轴错误 '+k);
+    }else{
+      branch(spacer,'deform_skinbone_001');
+      branch(pivot,'camber');
+    }
     branch('camber','hub','caliper','wheel','spacer_wheel');
     branch('hub','brakedisc');
     for(const role of [root,spacer,'camber','spacer_wheel','wheel_drive'])

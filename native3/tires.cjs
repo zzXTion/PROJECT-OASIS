@@ -3,6 +3,8 @@ const assert=require('node:assert/strict');
 const V=require('./workshop.cjs');
 const {bounds}=require('./vehicle.cjs');
 const fit=require('./wheel-fit.cjs');
+const brakes=require('./wheel-brakes.cjs');
+const openings=require('./wheel-openings.cjs');
 const corners=['lf','rf','lr','rr'];
 // A GLB primitive can hold tread, two sidewalls, a rim and brakes. Preserve
 // the author's seams: welding equal positions here would join rim and bead.
@@ -85,7 +87,10 @@ function separate(parts,wheel,changes){
 function prepare(m,spec){
   const requested=spec.tires??'native';
   assert(['native','source'].includes(requested),'未知的轮胎来源');
-  if(requested==='source')return {requested,mode:'source'};
+  assert(spec.protectSpokes===undefined||typeof spec.protectSpokes==='boolean','invalid spoke protection');
+  const originals=m.parts,mounts=brakes.bind(m,corners,sample);
+  const complete={requested,mode:'source',...(Object.keys(mounts).length?{brakes:mounts}:{})};
+  if(requested==='source')return complete;
   const changes=new Map(),result={},failed=[];
   const options=fit.axles(m,components,sample),resolved={};
   for(const key of corners){
@@ -108,17 +113,40 @@ function prepare(m,spec){
       if(!resolved[key]){failed.push(key);continue}
     }
     info.fit=resolved[key].fit;
+    brakes.record(info,mounts[key]);
     result[key]=info;
   }
   if(failed.length){
     m.warnings.push('无法可靠分离 '+failed.join('、')+' 的轮胎与轮毂，四轮均保留 GLB 原件。可拆分轮胎后重新生成。');
-    return {requested,mode:'source',failed};
+    return {...complete,failed};
+  }
+  if(spec.protectSpokes){
+    // Inspect the original assembly including the GLB tyre. A hole left
+    // solely by the separation step is not an opening in the source wheel.
+    const variants=options&&new Map(Object.values(options).map(o=>[o.original,o.part]));
+    const selected=variants?m.parts.map(p=>variants.get(p)??p):m.parts;
+    const views=Object.fromEntries(corners.map(k=>[k,openings.inspect(selected,resolved[k].wheel,k)]));
+    if(corners.some(k=>openings.atRisk(views[k]))){
+      // Do not commit the swaps or the narrower proxy. In a double assembly
+      // keep only the correct complete axle variant, never both tread sets.
+      if(options){
+        m.parts=selected;
+        m.physicalParts=selected;
+        for(const k of corners){
+          const {wheel,fit}=options[k];
+          m.wheels[k]={...m.wheels[k],radius:wheel.radius,width:fit.sidewallWidth};
+        }
+      }
+      const protection=Object.fromEntries(corners.map(k=>[k,{...views[k],rimRadius:result[k].rimRadius,
+        selected:result[k].fit.selected}]));
+      return {...complete,protection};
+    }
   }
   // Commit all four at once. Physics sees one undrawn cylinder per wheel,
   // never extra calipers, discarded rubber or a protruding decorative cap.
   const bodies=new Map(corners.map(k=>['wheel_'+k,resolved[k].collider]));
   m.physicalParts=[];
-  for(const p of m.parts){
+  for(const p of originals){
     if(!bodies.has(p.link))m.physicalParts.push(p);
     else if(bodies.get(p.link)){
       m.physicalParts.push(bodies.get(p.link));bodies.set(p.link,null);
@@ -131,6 +159,14 @@ function prepare(m,spec){
 // Anchor the simplification grid at the outside of the tyre. A rim face
 // must never collapse into the barrel behind it, even on the far LOD.
 function reductionParts(parts,wheels,tires){
+  // Only consider a closed, outer tyre band. Spokes, brake hardware
+  // and mixed rim/tread primitives still use the ordinary spatial grid.
+  if(tires?.mode==='source')return parts.map(p=>{
+    if(!/^wheel_[lr][fr]$/.test(p.link)||p.indices.length<72)return p;
+    const wheel=wheels[p.link.slice(6)],b=sample(p,wheel);
+    return b.arc.size===24&&b.hi>.97&&b.lo>.5&&b.inboard<0&&b.outboard>0?
+      {...p,tyreProfile:wheel}:p;
+  });
   if(tires?.mode!=='native')return parts;
   return parts.map(p=>{
     if(!/^wheel_(lf|rf|lr|rr)$/.test(p.link))return p;
@@ -156,7 +192,7 @@ function scales(wheels,tires){
       if(single)assert(rimWidth===width&&width<=data.fit.sourceWidth&&data.fit.sourceWidth<=data.sidewallWidth&&
         data.fit.face-width/2>=.025*r-1e-7,'invalid fitted tyre width');
       assert((single?data.fit.excludedTriangles===0:data.fit.excludedTriangles>0)&&data.fit.sourceTriangles===
-        data.fit.excludedTriangles+data.retainedTriangles+data.removedTriangles,'wheel choice mismatch');
+        data.fit.excludedTriangles+data.retainedTriangles+data.removedTriangles+brakes.count(data,key),'wheel choice mismatch');
     }
     assert(tires.requested==='native'&&data.outerRadius===r&&data.rimRadius>=.5*r&&data.rimRadius<=.9*r,
       'invalid native tyre dimensions');
@@ -169,6 +205,33 @@ function scales(wheels,tires){
 // Inspect the final draw and physics separately. A streamed tyre must not
 // have a second GLB tread, and the collision cylinder must keep its size.
 function checkDraws({buffer,gpu,levels},bones,wheels,tires,rightMount='game',level){
+  if(tires?.mode==='source'&&tires.brakes)
+    for(const draws of levels)brakes.verify(draws,gpu,bones,tires,level);
+  if(tires?.mode==='source'&&tires.protection&&level==='hi'){
+    const turns=require('./wheel-mount.cjs').previewTurns({bones,wheels,rightMount});
+    const result={};
+    for(const k of corners){
+      const before=tires.protection[k],wheel=wheels[k];
+      const projection=openings.view({...wheel,rimRadius:before.rimRadius},true);
+      let outer=0;
+      for(const draw of levels[0]){
+        const {vb}=draw,name=bones[gpu.getUint16(vb.fields[8].offset,true)].name;
+        const brake=name==='caliper_'+k||name==='brakedisc_'+k;
+        if(!brake&&name!=='wheel_'+k)continue;
+        const {positions:p}=V.native._preview.geometry(gpu,vb,turns),ids=V.native.fragment.indices(gpu,draw);
+        projection.add(p,ids,brake);
+        if(!brake)for(const i of ids)outer=Math.max(outer,Math.hypot(-p[3*i+2]-wheel.center[1],p[3*i+1]-wheel.center[2]));
+      }
+      const after=projection.measure();
+      assert(outer>.92*wheel.radius,'protected tyre missing '+k);
+      if(openings.atRisk(before)){
+        assert(after.exposed+after.open>=(before.exposed+before.open)*.5,'spoke openings lost '+k);
+        if(before.exposed>.05*before.samples)assert(after.exposed>=before.exposed*.5,'brakes covered '+k);
+      }
+      result[k]={...after,outer};
+    }
+    return [result];
+  }
   if(tires?.mode!=='native')return;
   const turns=require('./wheel-mount.cjs').previewTurns({bones,wheels,rightMount});
   const clearance=[];
@@ -182,6 +245,7 @@ function checkDraws({buffer,gpu,levels},bones,wheels,tires,rightMount='game',lev
     }
   }
   for(const draws of levels){
+    brakes.verify(draws,gpu,bones,tires,level);
     const radii={lf:0,rf:0,lr:0,rr:0};
     const depths=Object.fromEntries(corners.map(k=>[k,fit.profile()]));
     for(const {vb} of draws){

@@ -2,10 +2,15 @@
 const assert=require('node:assert/strict');
 const V=require('./workshop.cjs'),mesh=V.compiler._drawable;
 const effects=require('./effects.cjs');
+const diode=require('./diode-strip.cjs');
+const led=require('./lamp-led.cjs');
 const glassShader=require('./glass-shader.cjs');
 const paint=require('./paint.cjs');
 const lamps=require('./lamps.cjs');
 const lens=require('./lamp-lenses.cjs');
+const optics=require('./lamp-optics-material.cjs');
+const instrument=require('./interior-pane.cjs');
+const surfaceTable=require('./lamp-surface-table.cjs');
 // CPU declaration slot, GPU attribute, stride, GPU and CPU format.
 const lanes=[
   [0,0,8,66,16],[4,2,4,33,41],[9,11,4,39,24],[20,8,2,0,57],
@@ -21,6 +26,7 @@ lanes.forEach(([,ch,width,format],i)=>{
   if(ch===13)initial.setUint32(offset,0x0300ffff,true);
 });
 const vertexFormat={vb:{off:0,fields}};
+const stripFormat={vb:{off:0,fields:Object.fromEntries(Object.entries(fields).filter(([ch])=>Object.hasOwn(diode.channels,ch)))}};
 const paintFormat={vb:{off:0,fields:Object.fromEntries(Object.entries(fields).filter(([ch])=>ch!=='13'))}};
 const trim=new DataView(initial.buffer.slice(0));
 for(const [ch,value] of [[1,0xffffff3f],[12,2],[13,0x00808000]])trim.setUint32(fields[ch].offset,value,true);
@@ -32,15 +38,24 @@ function storage(a,bytes,isVertex){
   a.link(p+40,desc);a.dword(desc+16,0xffff0214);a.dword(desc+20,0xffffffff);
   return p;
 }
-function drawItem(a,part,level,n,seen,layer,projections,paintFrame){
-  const {index,effect}=effects.material(part,level);
+function drawItem(a,part,level,n,seen,layer,projections,cfg,surfaces,passes,atlasStart){
+  const {index,effect:ordinary}=effects.material(part,level);
+  const interior=require('./interior-plan.cjs'),materialKey=part.interiorKey,screen=materialKey===interior.displayKey;
+  const pane=instrument.is(materialKey),effect=screen?led.effect:pane?instrument.effect:ordinary;
   const vb=mesh.vertices(part,effect===effects.types.trim?trim:initial,
-    effect===effects.types.paint?paintFormat:vertexFormat);
-  if(part.badgeUV)require('./atlas-shader.cjs').applyUV(vb,part);
+    part.diodeStrip||screen?stripFormat:effect===effects.types.paint?paintFormat:vertexFormat);
+  if(screen)require('./interior-display.cjs').applyVB(vb,part);
+  else if(pane)instrument.applyVB(vb,part);
+  else if(materialKey)require('./interior-render.cjs').apply(vb,part,cfg.appearance,cfg.level,layer);
+  else if(part.badgeUV)require('./atlas-shader.cjs').applyUV(vb,part,cfg.appearance);
   if(part.pane)glassShader.apply(vb,part,projections);
-  if(part.lampU)lamps.apply(vb,part,level);
+  if(part.ledFloor)led.apply(vb,part);
+  else if(part.diodeStrip)diode.apply(vb,part);
+  else if(part.lampU)lamps.apply(vb,part,level,cfg.lamps?.ribbon?.[part.lampName]);
   else if(part.lampLens||part.lampHousing&&!part.badgeUV)lamps.applySurface(vb,part);
-  if(part.nativePaint)paint.apply(vb,part,paintFrame);
+  if(part.tubeCover)optics.applyCover(vb,part);
+  if(part.nativePaint)paint.apply(vb,part,cfg.paintFrame);
+  if(surfaces)surfaceTable.collect(surfaces,part,vb,effect);
   const ib=mesh.bindClusters(mesh.meshlets(part),vb,effect,part.bone);
   const obj=a.alloc(80),decl=a.alloc(320),meta=a.alloc(32),vert=storage(a,vb.bytes,true);
   const joined=new Uint8Array(vb.bytes.length+ib.bytes.length);
@@ -63,19 +78,42 @@ function drawItem(a,part,level,n,seen,layer,projections,paintFrame){
   a.word(meta+8,ib.clusters);a.word(meta+10,ib.faces);
   // GPU index blocks carry the per-cluster joint stream (bit 30).
   a.dword(meta+12,(0x80000080|(ib.refs<<8)|(ib.faces>>>16))>>>0);
-  return {obj,index:part.badgeUV?5+layer:index};
+  const {cover,ledIndex,dynamicIndex}=cfg.floorSlots;
+  if(part.tubeCover)return {obj,index:cover};
+  if(part.diodeStrip)return {obj,index:part.ledFloor?ledIndex:dynamicIndex};
+  if(!part.badgeUV)return {obj,index};
+  if(materialKey){
+    const list=interior.passes(cfg.appearance,cfg.level),i=list.indexOf(materialKey);
+    assert(i>=0,'unplanned cabin material');
+    return {obj,index:atlasStart-interior.extra(cfg.appearance,cfg.level)+layer*list.length+i};
+  }
+  const pass=passes.indexOf(require('./cabin-native.cjs').material(cfg.appearance,mesh.surfaceSelector(part)));
+  assert(pass>=0,'missing atlas material for this draw');
+  return {obj,index:atlasStart+layer*passes.length+pass};
 }
 const asBox=(lo,hi)=>[...lo,0,...hi,0];
 const groupBox=b=>[b[0],b[1],b[2],b[0],b[4],b[5],b[6],b[4]];
 // Keep each rigid owner and surface selector separate. Do not emit a draw
 // for every imported scene node sharing the same material and bone.
+function groupKey(part){
+    const {index}=effects.material(part,'hi');
+    return part.pane?['pane',part.bone,part.pane,part.paneSide].join('/'):
+      part.nativePaint?'paint/'+part.bone:part.sourceAtlas?'atlas/'+part.bone+'/'+(part.cabinFinish||'enamel')+'/'+(part.interiorKey||''):
+      part.diodeStrip||part.lampU||part.lampLens||part.sourceLens||part.lampHousing||part.badgeUV||part.mirrorLens?Symbol():[part.bone,index,!!part.paintable].join('/');
+}
+// mesh.split uses 16-bit index batches, including when many GLB primitives share a bone.
+function drawCount(sections){
+  const groups=new Map();
+  for(const part of sections){
+    const key=groupKey(part);
+    groups.set(key,(groups.get(key)||0)+part.indices.length);
+  }
+  return [...groups.values()].reduce((sum,n)=>sum+Math.ceil(n/65535),0);
+}
 function combine(sections){
   const groups=new Map();
   for(const part of sections){
-    const {index}=effects.material(part,'hi');
-    const key=part.pane?['pane',part.bone,part.pane,part.paneSide].join('/'):
-      part.nativePaint?'paint/'+part.bone:part.sourceAtlas?'atlas/'+part.bone:
-      part.lampU||part.lampLens||part.sourceLens||part.lampHousing||part.badgeUV||part.mirrorLens?Symbol():[part.bone,index,!!part.paintable].join('/');
+    const key=groupKey(part);
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(part);
   }
@@ -86,22 +124,31 @@ function combine(sections){
     const positions=new Float32Array(size),normals=new Float32Array(size);
     const indices=new Uint32Array(list.reduce((n,p)=>n+p.indices.length,0));
     const atlas=list[0].sourceAtlas?new Float32Array(size/3*2):null;
+    // Track input spans without increasing draw count or changing geometry.
+    const cabinRanges=list[0].cabinFinish?[]:null;
     let base=0,off=0;
     for(const p of list){
       assert(p.positions.length===p.normals.length&&p.positions.length%3===0);
+      if(cabinRanges)cabinRanges.push({id:p.id,first:off,end:off+p.indices.length,...(p.cabinZone==null?{}:{zone:p.cabinZone})});
       if(atlas)atlas.set(p.badgeUV,base/3*2);
       positions.set(p.positions,base);normals.set(p.normals,base);
       for(const j of p.indices){assert(j>=0&&j<p.positions.length/3);indices[off++]=base/3+j}
       base+=p.positions.length;
     }
-    rows.push({...list[0],positions,normals,indices,...(atlas?{badgeUV:atlas}:{})});
+    rows.push({...list[0],positions,normals,indices,cabinRanges,...(atlas?{badgeUV:atlas}:{})});
   }
   return rows.sort((x,y)=>effects.material(x,'hi').index-effects.material(y,'hi').index);
 }
 function batch(a,cfg,sections,bind){
   const {draw,bones,level,bounds}=cfg,n=bones.length,layerCount=level==='mid'?2:1;
   const items=mesh.split(combine(sections),layerCount,n),count=items.length,seen=new Set();
+  assert.equal(items.some(item=>item.diodeStrip),!!cfg.diodeStrip,'strip material and sections disagree');
+  assert.equal(items.some(item=>item.ledFloor),cfg.floorSlots.led,'LED material and sections disagree');
+  assert.equal(items.some(item=>item.tubeCover),!!cfg.tubeCover,'channel glazing and sections disagree');
+  const passes=require('./atlas-shader.cjs').passes(cfg.appearance,cfg.parts,level);
+  const atlasStart=cfg.floorSlots.cover+Number(!!cfg.tubeCover)+require('./interior-plan.cjs').extra(cfg.appearance,level);
   const projections=glassShader.projections(items);
+  const surfaces=level!=='base'&&cfg.lamps?new Map():null;
   assert(n<=1152&&count>0&&count<=1024);
   let bound=0,rigid=0,vertices=0;
   for(const item of items){
@@ -138,7 +185,7 @@ function batch(a,cfg,sections,bind){
     a.floats(bb,groupBox(full));
     let flags=0;
     for(const [i,item] of items.entries()){
-      const {obj,index}=drawItem(a,item,layer?'base':level,n,seen,layer,projections,cfg.paintFrame),slot=layer*count+i;
+      const {obj,index}=drawItem(a,item,layer?'base':level,n,seen,layer,projections,cfg,surfaces,passes,atlasStart),slot=layer*count+i;
       const ref=p=>a.view.getUint32(p,true)-0x50000000;
       const shader=ref(ref(ref(draw+16)+16)+index*8);
       flags|=a.view.getUint32(shader+60,true);
@@ -150,9 +197,13 @@ function batch(a,cfg,sections,bind){
     }
     a.dword(draw+128+layer*4,flags);
   }
-  return {items,bound,rigid};
+  return {items,bound,rigid,surfaces};
 }
 function begin(a,cfg,rules){
+  // Export and replacement must allocate exactly the same optical materials.
+  const ribbons=Object.values(cfg.lamps?.ribbon??{});
+  if(cfg.level!=='base'&&ribbons.some(r=>r.emitter==='diode'||diode.separateFloor(r)))cfg.diodeStrip=true;
+  if(ribbons.some(r=>r.emitter==='tube'&&r.coverFaces))cfg.tubeCover=true;
   const {id,level,bounds:b}=cfg,draw=a.alloc(272);
   const label=id+({base:'',mid:'_mid',hi:'_hi'})[level];
   a.link(24,draw);a.link(168,a.string(label));a.link(draw+168,a.string(label+'.#ft'));
@@ -165,16 +216,22 @@ function begin(a,cfg,rules){
   a.dword(draw+200,1);
   a.word(draw+256,1);
   effects.emit(a,draw,rules,cfg);
-  return {draw,label};
+  return {draw,label,floorSlots:diode.slotsFor(cfg)};
 }
 // Read back the final draw's effect and joint stream, not the GLB role
 // guesses. This also protects registration of previously exported bundles.
-function checkSurfaces({levels,gpu,buffer},bones,level,items,atlas=false,glassBones=[],paintFrame){
+function checkSurfaces({levels,gpu,buffer},bones,level,items,atlas=false,glassBones=[],paintFrame,lamps,appearance){
   assert.equal(levels.length,level==='mid'?2:1);
   const projections=items&&glassShader.projections(items);
   const required=new Set(glassBones);
   if(required.size)glassShader.verifyMaterial(buffer,gpu.byteOffset);
   return levels.map((draws,i)=>{
+    const slots=diode.slotsIn(draws,lamps,level),tubeSlot=slots.cover;
+    const isPane=d=>d.effect===instrument.effect&&instrument.is(require('./interior-render.cjs').binding(buffer,appearance,level,i,d.shader));
+    const hasCover=draws.some(d=>d.effect===effects.types.trim&&d.shader===tubeSlot&&!isPane(d));
+    if(hasCover)optics.verifyMaterial(buffer,gpu.byteOffset,tubeSlot,'trim');
+    if((slots.dynamic||slots.led||lamps?.drlSurface==='switched')&&draws.some(d=>d.effect===effects.types.lamp))
+      optics.verifyMaterial(buffer,gpu.byteOffset,2,'lamp');
     const wheelNames=new Set(),body=i===1||level==='base'?effects.types.low:effects.types.paint;
     const sides=new Map();
     let glass=0,opaque=0;
@@ -184,11 +241,35 @@ function checkSurfaces({levels,gpu,buffer},bones,level,items,atlas=false,glassBo
       assert(vb.n>0&&joint.width===2&&color.width===4,'模型顶点通道不完整');
       const bone=gpu.getUint16(joint.offset,true),name=bones[bone]?.name;
       assert(name,'找不到绘制分组对应的骨骼');
-      const sourceLens=effect===effects.types.trim&&!bones[bone].lampLens;
-      assert(effect===body||effect===effects.types.glass||effect===effects.types.trim&&draws[j].shader===3||
-        (body===effects.types.paint&&effect===effects.types.lamp),'请重新生成模型，检测到旧版的透光材质或无效材质');
+      const pane=isPane(draws[j]),sourceLens=effect===effects.types.trim&&!bones[bone].lampLens&&!pane;
+      if(items)assert.equal(pane,instrument.is(items[j].interiorKey),'wrong instrument glazing');
+      if(pane)instrument.verifyDraw(gpu,draws[j],bones[bone]);
+      if(sourceLens)assert(!/^wheel_(lf|rf|lr|rr)$/.test(name),'车轮不能使用灯罩透光材质');
+      const screen=effect===led.effect&&require('./interior-render.cjs').screenShader(buffer,appearance,level,i,draws[j].shader);
+      const strip=effect===diode.effect||effect===led.effect&&!screen;
+      if(items)assert.equal(strip,!!items[j].diodeStrip,'wrong daytime strip effect');
+      if(screen){
+        assert(!bones[bone].lampLens&&!bones[bone].lampControl,'screen bound to an exterior lamp');
+        require('./interior-display.cjs').verifyDraw(gpu,draws[j]);
+      }else if(effect===led.effect){
+        assert(level!=='base'&&/^drlight_[lr]f$/.test(name)&&draws[j].shader===slots.ledIndex&&
+          (!items||items[j].ledFloor),'wrong emissive floor binding');
+        led.verifyMaterial(buffer,gpu.byteOffset,draws[j].shader,lamps);
+        led.verifyDraw(gpu,vb);
+      }else if(strip){
+        diode.verifyMaterial(buffer,gpu.byteOffset,draws[j].shader,level,hasCover,slots.led,slots.dynamicIndex,require('./interior-plan.cjs').extra(appearance,level));
+        diode.verifyDraw(gpu,vb,name);
+      }
+      const tubeCover=effect===effects.types.trim&&draws[j].shader===tubeSlot&&!pane;
+      if(items)assert.equal(tubeCover,!!items[j].tubeCover,'wrong tube cover assignment');
+      if(tubeCover)optics.verifyCover(gpu,vb,bones[bone]);
+      assert(effect===body||effect===effects.types.glass||sourceLens||pane||effect===effects.types.trim&&(draws[j].shader===3||tubeCover)||
+        screen||strip||(body===effects.types.paint&&effect===effects.types.lamp),'请重新生成模型，检测到旧版的透光材质或无效材质');
       if(items)assert.equal(sourceLens,!!items[j].sourceLens,'wrong transparent lamp cover');
-      if(sourceLens)lens.checkDraw(gpu,draws[j],bones[bone]);
+      if(sourceLens){
+        lens.checkDraw(gpu,draws[j],bones[bone]);
+        if(items)assert.equal(draws[j].shader,items[j].lensShader??3,'wrong lamp cover tint');
+      }
       if(required.has(bone)){
         assert(effect===effects.types.glass&&draws[j].shader===4,'wrong glass shader');
         const bit=1<<glassShader.verifyPane(gpu,vb,name),seen=sides.get(bone)||0;
@@ -197,6 +278,9 @@ function checkSurfaces({levels,gpu,buffer},bones,level,items,atlas=false,glassBo
       }
       if(items){
         assert.equal(bone,items[j].bone);
+        if(level==='hi'&&items[j].cellPower&&effect===effects.types.lamp)
+          require('./lamp-radiance.cjs').verifyDraw(gpu,vb,items[j]);
+        if(items[j].badgeUV&&!screen&&!pane)assert.equal(gpu.getUint8(color.offset+3),mesh.surfaceSelector(items[j]),'wrong atlas finish');
         if(items[j].nativePaint){
           assert.equal(draws[j].shader,body===effects.types.paint?0:1);
           paint.verify(gpu,vb,items[j],paintFrame);
@@ -289,4 +373,4 @@ function checkMotion({buffer,gpu,levels},assignments,cache={}){
   }
   return result;
 }
-module.exports={begin,batch,checkSurfaces,checkMotion};
+module.exports={drawCount,begin,batch,checkSurfaces,checkMotion};

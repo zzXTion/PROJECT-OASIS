@@ -14,11 +14,7 @@ extern "C" IMAGE_DOS_HEADER __ImageBase;
 namespace badges {
 using U=uint32_t;
 using K=uint64_t;
-#ifdef WORKSHOP_COMBINED
-constexpr U maxCars=33, maxRows=maxCars*3, section4=80, maxBytes=4096;
-#else
 constexpr U maxCars=32, maxRows=maxCars*3, section4=80, maxBytes=4096;
-#endif
 constexpr K reserved=0xffff56e7c92d3d03ULL;
 struct Table {
     alignas(8) unsigned char data[maxBytes]{};
@@ -149,11 +145,6 @@ inline bool readFile(const std::wstring& path,unsigned char* buf,U capacity,U& l
 }
 inline bool texture(const std::wstring& dir,K key,U dxgi){
     wchar_t file[32]{};
-#ifdef WORKSHOP_COMBINED
-    if(key==0xfffee626878db74cULL)std::wcscpy(file,L"\\790-roma-color.dgtex");
-    else if(key==reserved)std::wcscpy(file,L"\\791-roma-normal.dgtex");
-    else
-#endif
     if(std::swprintf(file,32,L"\\%016llx.dgtex",static_cast<unsigned long long>(key))!=23)return false;
     unsigned char bytes[512]{};
     U length=0;
@@ -187,9 +178,6 @@ inline bool single(const std::wstring& directory,const wchar_t* raw){
     count+=3;
     return true;
 }
-#ifdef WORKSHOP_COMBINED
-#include "roma.hpp"
-#endif
 inline bool load(){
     count=0;
     wchar_t path[32768]{};
@@ -205,28 +193,12 @@ inline bool load(){
     if(GetModuleHandleW(L"roma-deps.asi")||GetFileAttributesW(conflict.c_str())!=INVALID_FILE_ATTRIBUTES)return false;
     if(GetLastError()!=ERROR_FILE_NOT_FOUND)return false;
     std::wstring directory=plugin.substr(0,slash);
-#ifdef WORKSHOP_COMBINED
-    auto old=plugin+L"\\workshop-badges.asi";
-    if(GetModuleHandleW(L"workshop-badges.asi")||GetFileAttributesW(old.c_str())!=INVALID_FILE_ATTRIBUTES||
-       GetLastError()!=ERROR_FILE_NOT_FOUND)return false;
-    for(auto segment:{L"\\mods",L"\\textures"}){
-        directory+=segment;
-        if(!regularDirectory(directory))return false;
-    }
-    if(!roma(directory))return false;
-    directory+=L"\\VI-Workshop";
-    if(!regularDirectory(directory)){count=0;return false;}
-#else
     for(auto segment:{L"\\mods",L"\\textures",L"\\VI-Workshop"}){
         directory+=segment;
         if(!regularDirectory(directory))return false;
     }
-#endif
     WIN32_FIND_DATAW item{};
     auto h=FindFirstFileW((directory+L"\\*.vibadge").c_str(),&item);
-#ifdef WORKSHOP_COMBINED
-    if(h==INVALID_HANDLE_VALUE)count=0;
-#endif
     if(h==INVALID_HANDLE_VALUE)return false;
     bool ok=true;
     do {

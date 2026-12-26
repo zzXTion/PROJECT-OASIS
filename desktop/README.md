@@ -1,16 +1,59 @@
-# PROJECT OASIS
+# PROJECT OASIS 1.1.0 · Windows x64
 
-**Mod Your Way**
+[中英图文指南](https://zzxtion.github.io/PROJECT-OASIS/guide/) · [网页版工坊](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) · [Windows 下载](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) · [更新公告](https://github.com/zzXTion/PROJECT-OASIS/releases/latest) · [English](README-en.md)
 
-[Explore OASIS](https://zzxtion.github.io/PROJECT-OASIS/) · [Open the vehicle editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) · [Fluxer community](https://fluxer.gg/tcIoCmYG) · [Download for Windows x64](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) · [Release notes](https://github.com/zzXTion/PROJECT-OASIS/releases/latest)
+## 安装和升级
 
-PROJECT OASIS helps you make your own game mods. Start with vehicles. You can edit a model in your browser, then use the Windows app to manage your garage and test your creation in the game.
+完整解压到可写入的文件夹，保留所有附带文件，运行 `PROJECT OASIS.exe`。需要 .NET Framework 4.8 和 [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。Windows 程序未签名。可以在发布页下载 [SHA256SUMS.txt](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/SHA256SUMS.txt) 核对压缩包，并在 `00-START-HERE.txt` 查看程序校验值。
+
+使用 1.0.3 的玩家，先保存作品并回到首页，选择「查看公告 → 检查更新 → 一键更新」。软件会验证更新清单的签名和安装包的校验值，再重启工坊。手动更新请将整个新包解压到新文件夹。网页版没有桌面安装功能。
+
+升级工坊不会重做车库里的车。旧作品可能保留原分组和手动设置。先另存一份，再按需恢复自动，或重新导入原始 GLB 使用新版分组。退出游戏和启动器，按原 ID 重新生成并入库即可更新那辆车。使用新版日行灯的车库请用 1.1.0 或更新版本管理。
+
+## 从 AEON E 开始制作
+
+1. 首页点「编辑样车」，或导入一辆内嵌贴图的四轮车 GLB。新车可以沿用默认 ID 或自定义 ID。可选填 F4 菜单名称。想保留旧车和新车，请使用两个不同的 ID。
+2. 在「整车」确认车头、长宽高、座舱和驾驶侧。尺寸明显不对时展开「调整比例与车型」，再点「确认并查看分件」。
+3. 在「分件」核对高亮区域，试开车门，调整轮位和车漆。在「座舱」用「第一人称」检查头顶余量和视野。人物坐高是预览估值，进游戏后请核对手脚、方向盘和上下车动作。
+4. 点「检查与生成 → 开始生成」。核对模型、内饰和三档成品。点「保存作品」把原模型和设置保存在 `.oasis` 里，方便再次修改。
+5. 「独立新增」会创建独立车辆。「替换原车」为实验功能，沿用目标车辆的身份、操控和灯光控制。生成完成后还需确认入库或启用替换。
+
+## 点一下却选中了一大片
+
+自动分件会参考接缝、车窗、车身位置和材质。只有贴图的门缝、焊在一起的面、共用灯罩或内衬都可能造成漏选和误选。
+
+- **内衬没随门打开。** 在「车门」点「开门选内衬和饰条」，再点留在车内的部分。只有高亮范围正确时才让它随门移动。关门再打开检查。四门车可分别试开后门。门边有缺口时可以逐处预览补边，默认不补。
+- **整片车身都高亮。** 先保存副本，去「分件 → 选中了一整块，能拆开吗？→ 检查选中的网格」。互不相连的部分可以拆开。撤销整理会回到整理前的状态。若仍共用网格且无法沿轮廓拆开，请用建模软件分件后重新导入。
+- **车尾灯带像玻璃。** 在「分件」对比玻璃和尾灯带的高亮范围，再到「灯光」逐组试灯。同一材质或同一张贴图可以覆盖多种零件。给一整块重新指定用途前请先确认选中范围。
+
+## 车灯、车漆和排气
+
+「灯光 → 全车试灯」里先选「全部熄灭」，保持同一视角，依次打开日行灯、近光、远光、转向、尾灯、倒车和刹车。可切换透明灯罩、隐藏车身或显示灯点。灯点标记只说明控制位置。用投影墙核对朝向，再到游戏里检查实际亮度、照射距离和开关联动。
+
+- 独立新增车辆可从 147 款原车的灯组中选取参考。工坊会比较灯罩、排列和单个灯室。评分表示外形相似程度。多颗灯芯可以共用一束道路照明。没有可靠位置时，工坊可能跳过该项。
+- 自动分离日行灯需要足够清晰的区域。远近光可能共用透镜。若选区不对，请在「灯光」里选对应功能，用「圈选填充」指定灯面或编辑光源。旧作品的手动设置会保留，按需恢复自动。
+- 整条增亮模式下，刹车时尾灯增亮，可同时点亮已识别的高位刹车灯。选「分开点亮」可使用单独刹车灯面。记得检查松开刹车后的变化。
+- 「灯罩颜色」可分别设置前后灯罩的颜色和透明度。同一端左右同步，发光颜色保持不变。若没有可用灯罩，请点「检查灯罩识别」。自动补上的灯罩无法调色。
+- 「外观」中想给车身改色，请检查是否启用了「原色图集」和「游戏主漆 + 保留其他原色」。主漆只影响对应区域，带涂装的面可能保留原贴图。
+- 自动排气参考管壁估算出口和朝向。正后视只能看清左右与高低，转到侧面核对深度，确保喷射方向朝向车外。重新生成后再看检查结果。
+
+## 车轮和车损
+
+「车轮」可以分别按毫米调整前后轮拱间隙。自动轮胎模式在轮辐开孔明显或能看到刹车时尽量保留模型整轮。重新生成后，比较原模型和近景成品，确认开孔、刹车盘和卡钳的位置。替换车的轮位还受目标车轴影响。
+
+日常驾驶先试「标准」碰撞。外形复杂时可试「精细轮廓」。检查模型后仍需进游戏低速轻碰、开关车门并转动前轮，确认变形、车损及穿插情况。
+
+## 内饰太暗或材质不合适
+
+独立新增车辆在「外观」选择「原色图集」后，工坊会结合区域位置和材质特征匹配游戏里的皮革、碳纤维、织物等表面，尽量保留 GLB 独有的缝线、文字和屏幕图案。仪表图案为静态内容。
+
+生成期间可以采用推荐方案，或展开「逐项调整内饰」。想保留特有图案可选原贴图，想采用游戏材质的颜色可选可用的原车配色，也可指定纯色。修改后应用、重新生成并保存。缺少贴图、共用贴图坐标或多个表面合成一件时，可能还需修改原始模型。亮度、反光和细节请在游戏里核实。
 
 ## 选择独立车辆的动力和操控
 
 打开「性能 → 套用原车」，按名称、车型 ID 或类别查找 170 款四轮陆地载具。预览时仍使用当前设置。点「应用参数」后，车辆继承所选原车的基础动力、变速箱、悬挂和操控，使用原车车重，同时保留自己的 ID、模型和轮位。默认联动声浪。动力类型匹配时，取消「随原车声浪」可以沿用手动选择的声音。
 
-试车台的转速、车速和峰值功率都是估算。原车模式保留游戏的原始曲线和齿比。切回「手动调教」会恢复先前的手动参数。两套选择都可随作品保存。含原车继承记录的车库请用 1.0.3 或更新版本管理。替换原车时仍沿用替换目标的操控。
+试车台的转速、车速和峰值功率都是估算。原车模式保留游戏的原始曲线和齿比。切回「手动调教」会恢复先前的手动参数。两套选择都可随作品保存。替换原车时仍沿用替换目标的操控。
 
 ## 手动调教和模拟试车
 
@@ -24,62 +67,34 @@ Windows 版选好原车声浪后，点「试听原车」即可试听本机 1.0.2
 
 新建独立燃油车默认使用「运动原色」火焰和「高性能」整车特效组。火焰可改为蓝、红或白色，须有排气口才会写入。旧工程保留原选择。要改用新组合，在「性能 → 回火火焰」点「应用推荐」，沿用原 ID 重新生成并入库。纯电车关闭回火。实际效果由游戏决定。
 
-## Stock handling for independent cars
+## 将车辆装入游戏
 
-In **Power → Use stock car**, search 170 four-wheel land vehicles by name, ID or class. Select **Apply settings** to inherit the original drivetrain, mass, suspension and handling. Your model, wheel positions and ID stay intact. Matching audio is on by default. Clear **Use stock sound** to keep a compatible manual sound. The bench estimates speed, rpm and power.
+我们只在 VODKA 上做过实机测试。LARP 等其他启动器仅用模拟目录检查识别逻辑。识别到文件后，仍需在游戏中确认 VISE 和车辆是否已加载。
 
-Choose **Manual** to restore your own settings. Projects retain both choices. Use 1.0.3 or later to manage garages containing stock setups. Replacements keep the target vehicle’s handling.
+退出游戏并备份存档和模组。在「游戏环境」点「一键配置」，按需选择以下一种方式。
 
-## Manual tuning and test drive
+### 使用已有 VISE
 
-Choose **Combustion** or **Electric** and select a sound. In **Test drive**, hold **W** to accelerate and **S** to brake.
+如有多个匹配项，请先按路径选择平时一起使用的启动器、VISE 和游戏目录。未识别时，点「使用已有 VISE」，选择含 vise_core.dll 和 plugins\vise-vfs.asi 的目录。安装普通模型替换包只需启用 VISE 0.9.0 的流式加载，无需指定启动器。独立新增和原色贴图还需完整的 1.0.2.1 游戏目录。
 
-On Windows, choose **Listen to car** to preview a supported engine clip or a Neon or Raiden motor sample from your local 1.0.2.1 game files. The clip follows simulated rpm. Listen in game for the full dynamic mix. On the web or for unsupported vehicles, import a local WAV or MP3 recorded at steady rpm. Pitch and volume follow the simulation. Exported projects exclude the recording.
+LARP 可识别主目录或 bin 下的 LARP Launcher.exe、LarpLauncher.exe 和 larp-launcher.exe。VISE 通常与 larp.exe 同在 bin 目录。工坊会读取 game-dir.txt 中的游戏路径。若路径缺失或已失效，请手动选择游戏目录。
 
-For combustion add-ons, **Shift tuning** writes the full-throttle upshift ratio, gearbox maximum speed and shift delays to the car. Multiply the last rpm on the torque curve by that ratio to estimate the upshift rpm. Electric uses one forward gear.
+AmericasLauncher 可识别常规配置、便携配置和 LinkedRunners 中关联的运行程序。请在启动器和工坊中选择同一个运行程序。
 
-For combustion cars, open **Shift tuning**. **Downshift RPM** affects only the preview and is independent of **Downshift candidate (experimental)**. Choose 0.34, 0.53 or 0.70 to write that value to the car. If unset, new cars use 0.53 and existing cars with the same ID keep their value. The candidate’s effect on downshifts and its conversion to rpm are unconfirmed. Rebuild, install and test in game.
+保留「自动同步 VISE 菜单」勾选并保存后，照常生成车辆，点「将成品加入车库」。如有 VISE Menu，工坊会在保存配置、入库、启停或删除后合并当前用户的 `%LOCALAPPDATA%\VehicleForge\addons.tsv`，备份已有文件并保留其他条目。冲突时保留车辆和原菜单，按提示处理后可在车库重试。如果宿主为游戏单独设置了 LOCALAPPDATA，请在「更改目录」中选择它使用的本地应用数据目录或其中的 VehicleForge 文件夹，核对显示路径后保存。
 
-New combustion add-ons default to **Sport** flames and the **Performance** VFX set. Flames require an outlet. You can also choose blue, red or white. Existing projects keep their choices. To switch, go to **Power → Exhaust flame**, click **Use recommended**, then rebuild with the same ID and add the car to your garage. Electric cars have backfire disabled. The game controls the actual effect.
+在「我的车库」打开选定的启动器，再自行点击 Play。工坊会保留原启动器设置、存档和缓存。通过工坊打开启动器后，可在车库查看本次 VISE 日志。如果依赖快捷方式的参数，请继续用原快捷方式。在 VISE Menu 按 Insert 或你配置的按键，打开车辆生成器，在 Installed Add-ons 中先检查注册，再生成车辆。其他菜单可以按车型编号找车。替换车按原车名查找。独立车暂时避开改装店，已有闪退记录。
 
-## Make your first vehicle
+### 配置独立车库（可选）
 
-1. Extract the entire Windows ZIP to a folder you can write to. Keep the DLLs together with `PROJECT OASIS.exe` and run it. The app requires .NET Framework 4.8 and Microsoft Edge WebView2.
-2. Choose **Edit sample** to try the showroom car or **Import vehicle** to open your own GLB. Check the wheels, doors and seats, then save your project as an `.oasis` file.
-3. Open **Check and deliver** to inspect your build. For help with parts, lighting, physics and garage setup, see the [vehicle guide](README-en.md).
+已有独立车库可以继续使用。若需新建，请关闭启动器并核对运行程序和游戏路径。工坊可在副本中补齐游戏设置及已核验的 VISE 0.9.0 组件。可选装 Direct3D 12，也可复制已识别的存档和预热缓存。运行程序支持原生模组时，还可选装 ViceHook 和工坊 F4 菜单。
 
-## Install through your existing VISE setup
+工坊能验证匹配关系时，可将便携启动器一并复制。其他情况请在启动器中关联副本 bin 目录下的运行程序，并核对它实际使用的数据和缓存目录。副本有匹配的游戏资源、工坊菜单且已关联启动器时，可使用自定义录音和运行时观察。从车库打开启动器，自行点击 Play，保持工坊运行。若已安装工坊菜单，进游戏按 F4 或自定义快捷键检查「新增载具」。
 
-**We have tested only VODKA on a real installation.** For LARP and other launchers, detection checks use simulated folders. Finding files does not confirm that the game loads VISE or your vehicles.
+升级 F4 菜单时会保留已启用的独立车辆。若旧版升级后出现入库登记不一致，请退出游戏和启动器后重新加入车库。工坊会先核对原登记和车辆文件。仍有冲突时请保留备份并检查已启用的其他模组。
 
-1. Close the game and back up saves and mods. Choose **Game setup → Quick setup**. If several configurations appear, select the launcher, VISE and game paths you use together. If detection misses yours, choose **Use existing VISE** and select the folder containing `vise_core.dll` and `plugins/vise-vfs.asi`. You can install vehicles without linking a launcher.
-   - **LARP** — Quick setup checks for `LARP Launcher.exe`, `LarpLauncher.exe` or `larp-launcher.exe` in the package folder or `bin`. VISE usually sits beside `bin\larp.exe`. Confirm the game path from `game-dir.txt` or select the game folder manually.
-   - **AmericasLauncher** — Quick setup checks standard and portable profiles, including `LinkedRunners`. Choose the same runner in the launcher and in OASIS.
-2. For basic replacement ZIPs, use **Import package**. For independent vehicles or original textures, also select your **1.0.2.1** game folder. Choose **Save and open garage**. Open your GLB or `.oasis`, build, and choose **Add this build to garage**. The offline ZIP alone does not contain the shared game tables.
-3. With VISE Menu installed, leave **Auto-sync VISE menu** selected to update the displayed Windows index on save and after vehicle changes. OASIS backs up an existing index before replacing it and preserves other entries. If a conflict blocks sync, resolve it and retry in **My Garage**. You can turn off automatic sync and sync manually.
-4. In **My Garage**, open the selected launcher and press **Play** there. OASIS starts it in its own folder and preserves your settings, saves and caches. You can check the VISE log for this session in the garage. If you need a shortcut with custom arguments or skipped launcher selection, start the game as usual.
-5. Find replacements by stock name. In VISE Menu, use Insert or your configured key, then **Vehicle Menu → Installed Add-ons → Check registration** before spawning. A different menu may use the model ID. Check visibility, driving and collision in the game. Avoid mod shops with independent vehicles due to a known crash.
+## 反馈和授权
 
-This mode targets [VISE 0.9.0 streaming](https://github.com/letilav0/VISE/blob/v0.9.0/docs/vfs-modding-guide.md). A missing bundle manifest leaves the version unverified. OASIS cannot tell from the files whether your host loads the plugins. If the host overrides `LOCALAPPDATA`, its [menu index](https://github.com/letilav0/VISE/blob/v0.9.0/docs/vehicle-addons.md) may differ from the path shown in setup. Choose **Change folder**, select the local application data folder used by that host or its VehicleForge subfolder, review the displayed path and save. See [the Windows guide](README-en.md) for layout and texture requirements.
+加入 [Fluxer 社区](https://fluxer.gg/tcIoCmYG) 或到 [GitHub](https://github.com/zzXTion/PROJECT-OASIS/issues) 提交问题。请说明工坊版本、操作步骤和现象，隐藏个人路径，不要上传游戏文件和存档。
 
-## Optional separate garage
-
-When switching VODKA versions, choose **Copy progress from another garage** in **Quick setup**. Check the version, timestamp and source folder first. OASIS offers the latest story save from active save folders in other independent garages for the same game folder. The copy is independent and excludes the other garage's launcher files, mods and shader cache. Existing progress is kept by default. To change it later, open game settings and select a save in the test drive section.
-
-You can keep using your existing garage. To prepare a separate copy, close the game and launcher, then open **Quick setup**. OASIS can fill in missing game settings and add verified VISE 0.9.0 components to the copy. You can also add Direct3D 12, copy recognised saves and warm-up caches, and install ViceHook with the workshop F4 menu if your runner supports native mods.
-
-OASIS can include a portable launcher when it can verify the match. Otherwise, point your launcher to the runner in the copy’s `bin` folder. Confirm the data and cache paths used by the launcher before playing.
-
-For custom audio and runtime observation, the copy needs matching game files, a working workshop menu and a linked launcher. From **My Garage**, enable the vehicle and open that launcher. Press **Play** yourself and keep OASIS running. In the game, press **F4** or your configured key to find **Add-on vehicles**.
-
-## Keep OASIS up to date
-
-If your copy predates the repository rename, [download the current Windows build](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) once and extract it to a new folder. Older versions cannot follow the update feed to its new address.
-
-After that, open **Release notes** under **Import vehicle** and choose **Check now**. Save your work before choosing **Update now**. OASIS verifies the package and restarts.
-
-## Feedback
-
-Join the [PROJECT OASIS community on Fluxer](https://fluxer.gg/tcIoCmYG) to contact the team, ask for help or share your vehicle.
-
-[Report a bug](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=bug.yml) or [suggest a feature](https://github.com/zzXTion/PROJECT-OASIS/issues/new?template=idea.yml). GitHub issues are public. Leave out personal details, game files and saves.
+样车 [2025 Tushek AEON E](https://sketchfab.com/3d-models/2025-tushek-aeon-e-55526da30c4d40adbfbc0f17a66f4e10) 由 Ddiaz Design 以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布。作者另致谢 Asphalt Legends、3D Models Destination 和 @amogusstrikesback2。工坊将模型转为 GLB 并调整尺寸、表面、分件、灯光和车辆设置。

@@ -214,11 +214,6 @@
        case 'trial-save':return V.desktop.saveTrial(c);
        case 'screen':return tab(key);
        case 'gallery':return V.ui.gallery(c);
-       case 'suggest':{
-         const id=V.discovery.describe(c.store.data.sourceName).preset?.slot;
-         if(id&&!c.store.data.id&&c.store.data.route==='replace')c.change(q=>{q.id=id});
-         return;
-       }
        case 'demo':return V.demo.sample.open();
        case 'import':return pick('.glb',c.importFile);
        case 'native':return pick('.zft,.zmt,.tsv,.json,.dgtex,.vibadge',c.updateFiles,true);

@@ -7,10 +7,10 @@
     return {report,model:V.model.parse(report.glb)};
   }});
   register('route',{api:1,id:'replace',label:'替换原车',icon:'arrow-left-right',
-    summary:'保留原车身份，替换指定车型的外观。',target:'原车型内部名',hint:'thrax',
+    summary:'保留原车身份，替换指定车型的外观。',target:'原车型内部名',
     note:'所有使用该槽位的原车都会受影响。若要保留原车，请使用添加路线。',required:id=>V.vise.required('replace',id)});
   register('route',{api:1,id:'addon',label:'添加新车',icon:'plus',
-    summary:'使用独立车型身份，与原车同时存在。',target:'新增车型内部名',hint:'roma',
+    summary:'使用独立车型身份，与原车同时存在。',target:'新增车型内部名',
     note:'新车需要自己的车型定义及启动注册。模型和索引都不能代替车辆定义。',required:id=>V.vise.required('addon',id)});
   register('tuning',{api:1,id:'phoenix',label:'Phoenix · 五项操控',fields:[
     ['fMass','车重',1660,1200,2100,1,'影响碰撞和惯性表现'],

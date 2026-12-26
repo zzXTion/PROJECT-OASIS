@@ -20,8 +20,8 @@
         <button style="margin-top:10px" class="drop" data-do="import">${icon('upload',22)}${esc(p.sourceName||'导入源模型')}<span class="tiny">${model?'点击更换模型':'支持内嵌资源的静态 GLB 2.0'}</span></button>
         <label class="field">显示名称<input id="name" maxlength="120" value="${esc(p.name)}"></label>
         ${btn('gallery',add?'分类选择参考车':'按分类选择替换目标','car','primary block')}
-        <label class="field">${r.target}<input id="id" maxlength="48" autocomplete="off" spellcheck="false" placeholder="例如 ${r.hint}" ${add?'':'list="stock"'} value="${esc(p.id)}"></label>
-        ${add?`<label class="field">参考车内部名<input id="donor" list="stock" maxlength="48" placeholder="例如 carbonizzare" value="${esc(p.donor)}"></label>`:''}
+        <label class="field">${r.target}<input id="id" maxlength="48" autocomplete="off" spellcheck="false" ${add?'placeholder="例如 my_car"':'list="stock"'} value="${esc(p.id)}"></label>
+        ${add?`<label class="field">参考车内部名<input id="donor" list="stock" maxlength="48" value="${esc(p.donor)}"></label>`:''}
         <datalist id="stock">${V.stock.ids.map(n=>oz(n,n)).join('')}</datalist>
         <p>按车名、品牌或原型查找，也可直接填写内部名。</p>
         ${V.desktop?.available&&model?btn('make','制作并检查安装','package','primary block'):''}
@@ -30,13 +30,9 @@
         ${btn('native','已有原生资源','layers','light block')}
         ${!model?btn('demo','载入练习车','box','plain block'):''}`;
       function inspect(){
-        const state=c.store.data,info=V.discovery.describe(state.sourceName),s=info.preset;
-        const detected=model&&s?.slot&&state.route==='replace'?`<h3>已识别 · ${esc(s.title)}</h3>
-          ${kv('原型对应',s.stock)}
-          ${!state.id?btn('suggest','选用 '+s.stock,'circle-check','light block')+hint('根据文件名推荐。你也可以选择任意其他原车。'):hint('当前目标由你选择，原型仅供参考。')}
-          <hr>`:'';
+        const state=c.store.data;
         const target=V.vehicles.get(state.id),availability=V.targetStatus(state.id);
-        ins.innerHTML=detected+(!add&&target?kv('替换目标',target.name)+kv('分类',target.category)+hint(availability.message,availability.available?'good':'warn'):'')+identity(c.store.data)+`<hr><h3>模型信息</h3>`+(model?kv('分件',model.parts.length)+kv('三角面',model.triangles.toLocaleString())+
+        ins.innerHTML=(!add&&target?kv('替换目标',target.name)+kv('分类',target.category)+hint(availability.message,availability.available?'good':'warn'):'')+identity(state)+`<hr><h3>模型信息</h3>`+(model?kv('分件',model.parts.length)+kv('三角面',model.triangles.toLocaleString())+
           kv('材质',model.materialCount)+kv('纹理',model.textureCount)+kv('宽 × 高 × 长',[0,1,2].map(i=>(model.bounds[i+3]-model.bounds[i]).toFixed(2)).join(' × '))+
           hint('尺寸使用源模型坐标单位，按 X、Y、Z 计算。'):hint('可先创建工程，再导入源模型或原生文件。'))+
           '<hr><h3>制作路径</h3><p>替换路线读取所选原车的骨架与轮位。新增编译会读取所选参考车并单独注册车型。已有成品 ZFT 时，可从「原生」预检打包。</p>';

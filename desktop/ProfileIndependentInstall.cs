@@ -15,7 +15,7 @@ namespace Workshop {
                 readonly HashSet<string> used=new HashSet<string>(Same);
                 internal void Put(string name,byte[] bytes,byte[] original=null){
                     Require(used.Add(name),Rebuild);
-                    Require(bytes!=null||name==ParkedProvider,Changed);
+                    Require(bytes!=null,Changed);
                     var f=new Entry{Path=name,Filtered=Filtered,After=bytes==null?null:GarageFile.Hash(bytes),Before=original==null?null:GarageFile.Hash(original)};
                     if(bytes!=null)Save(Source(Dir,f,true),bytes);
                     if(original!=null)Save(Source(Dir,f,false),original);
@@ -77,7 +77,7 @@ namespace Workshop {
                 var all=CarsFor(p);
                 return IndependentUpload.ReadRoster(archive,sha,p.Action==null?p.Id:null,
                     all.Select(c=>c.Id).ToArray(),all.Where(c=>!c.Disabled).Select(c=>c.Id).ToArray(),
-                    p.Previous.Select(c=>c.Id).ToArray());
+                    p.Previous.Select(c=>c.Id).ToArray(),p.Tables);
             }
             static void TablesFor(InstallPlan p,Dictionary<string,byte[]> input,Writer writer,Car[] cars){
                 if(cars.Length==0)return;
@@ -128,7 +128,7 @@ namespace Workshop {
                 var lookup=writer.Files.ToDictionary(f=>f.Path);
                 foreach(var c in selected)subset.Files.AddRange(AssetsFor(dir,lookup,c));
                 if(subset.Files.Any(f=>f.Path.StartsWith(Textures,StringComparison.Ordinal)))
-                    subset.Files.AddRange(writer.Files.Where(f=>f.Path==ParkedProvider||f.Path==CombinedProvider||f.Path==SingleProvider));
+                    subset.Files.AddRange(writer.Files.Where(f=>f.Path==SingleProvider));
                 if(audio!=null&&audio.Active!=null)subset.Put(audio.Path,audio.Active,audio.Original);
                 TablesFor(p,input,subset,selected);
                 return writer.Finish(cars,subset.Files.ToArray());

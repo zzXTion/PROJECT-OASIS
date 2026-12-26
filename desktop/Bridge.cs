@@ -13,6 +13,7 @@ namespace Workshop
     {
         const int Block=768*1024;
         const long Limit=830L*1024*1024;
+        readonly GlbSelection model=new GlbSelection();
         readonly string home, work, input, output;
         readonly string initial;
         readonly SemaphoreSlim requests = new SemaphoreSlim(1,1);
@@ -176,11 +177,19 @@ namespace Workshop
                 await requests.WaitAsync();
                 exclusive=true;
                 if(RestartPending)return null;
-                Important=method=="profile.setupInstall"||method=="profile.setupDownload"||method.StartsWith("garage.")||method=="profile.isolate"||method=="profile.save"||method=="profile.restoreVice"
-                    ||method=="profile.changeOriginals"||method=="profile.mergePreferences"||method=="profile.launch"||method=="profile.openHost"||method=="profile.syncViseMenu"
-                    ||method=="profile.hostCopy"||method=="profile.hostMerge";
+                Important=method=="profile.setupInstall"||method=="profile.setupDownload"||method.StartsWith("garage.")||method=="profile.isolate"||method=="profile.save"
+                    ||method=="profile.mergePreferences"||method=="profile.launch"||method=="profile.openHost"||method=="profile.syncViseMenu"
+                    ||method=="profile.hostCopy"||method=="profile.hostMerge"||method=="profile.hostMenuUpgrade";
                 object result;
-                if(method=="profile.chooseGame"||method=="profile.chooseRunner"||method=="profile.chooseVise"||method=="profile.chooseHost"||method=="profile.hostSource"||
+                if(method=="model.choose"){
+                    Require(args.Count==0,"Unexpected model arguments.");
+                    Important=true;
+                    // Leave the WebView event stack before showing a modal
+                    // dialog on the WinForms STA.
+                    await Task.Yield();
+                    result=model.Choose();
+                }
+                else if(method=="profile.chooseGame"||method=="profile.chooseRunner"||method=="profile.chooseVise"||method=="profile.chooseHost"||method=="profile.hostSource"||
                     method=="profile.chooseViseMenu"||method=="profile.resetViseMenu"||method=="profile.shortcuts"||method=="profile.associate")
                     result=Profile.Handle(method.Substring(8),home,args);
                 else result=await Task.Run(()=>Dispatch(method,args));
@@ -190,23 +199,32 @@ namespace Workshop
             }finally{if(exclusive){Important=false;requests.Release();}}
         }
         object Dispatch(string method, Dictionary<string,object> a) {
+#if TEST_BUILD
+            if(method.StartsWith("profile.setup")||method=="profile.launch"||method=="profile.openHost"||method=="profile.isolate"
+                ||method=="profile.mergePreferences"||method=="profile.syncViseMenu"||method=="profile.hostMenuUpgrade")throw new Exception("No external actions in a test build");
+            if(method=="fixture.size")return new FileInfo(Smoke.Model).Length;
+            if(method=="fixture.read")return Read(Smoke.Model,a);
+#endif
             switch(method) {
                 case "app.start":
                     UiReady=Get(a,"ready")=="True";
-                    return new {mode=initial,updates=CheckUpdate!=null&&InstallUpdate!=null};
+                    return new {mode=initial,updates=CheckUpdate!=null&&InstallUpdate!=null,
+                        nativeGlb=true,elevated=GlbSelection.Elevated};
+                case "model.read":
+                    return model.Read(Get(a,"key"),Number(a,"offset",GlbSelection.Limit),(int)Number(a,"size",Block));
+                case "model.finish":model.Finish(Get(a,"key"));return true;
                 case "app.dirty": Dirty=Get(a,"dirty")=="True";return true;
                 case "profile.setupLink":case "profile.setupDownload":case "profile.clearHost":case "profile.hostTrial":
-                case "profile.current":case "profile.detect":case "profile.status":case "profile.trial":case "profile.originals":
+                case "profile.current":case "profile.detect":case "profile.status":case "profile.trial":
                     return Profile.Handle(method.Substring(8),home,a);
-                case "profile.setupInstall":case "profile.launch":case "profile.openHost":case "profile.restoreVice":case "profile.save":case "profile.isolate":
-                case "profile.changeOriginals":case "profile.mergePreferences":case "profile.syncViseMenu":case "profile.hostCopy":case "profile.hostMerge":
+                case "profile.setupInstall":case "profile.launch":case "profile.openHost":case "profile.save":case "profile.isolate":
+                case "profile.mergePreferences":case "profile.syncViseMenu":case "profile.hostCopy":case "profile.hostMerge":case "profile.hostMenuUpgrade":
                     return Exclusive(()=>{
                         Func<object> run=()=>Profile.Handle(method.Substring(8),home,a);
-                        if(method=="profile.changeOriginals"||method=="profile.launch"){
+                        if(method=="profile.launch"){
                             string runner=Profile.Runner(home);
                             Require(!Profile.IsDirectRoot(home,runner),"此模式只管理车辆。请用原来的方式启动游戏。");
-                            bool launch=method=="profile.launch";
-                            return Profile.Independent.Around(runner,launch,()=>launch?Profile.Joint.Launch(runner,run):Profile.Joint.Change(runner,run));
+                            return Profile.Independent.Around(runner,true,run);
                         }
                         return run();
                     });
@@ -220,12 +238,11 @@ namespace Workshop
                         if(method!="garage.independent")Profile.SyncAfterChange(home,Profile.Runner(home));
                         return Profile.Independent.WithPreviewKeys(Profile.Runner(home),result);
                     });
-                case "garage.packagePreview":case "garage.originalPreview":case "garage.independentAtlas":case "garage.independentPaint":
+                case "garage.packagePreview":case "garage.independentAtlas":case "garage.independentPaint":
                     return Exclusive(()=>{
                         Require(groupPreview==null&&!File.Exists(output),"请先完成当前文件读取。");
                         var id=Get(a,"id");
                         groupPreview=method=="garage.packagePreview"?GaragePackage.CardPreview(Profile.Runner(home),home,id,Get(a,"previewKey"),Get(a,"kind")):
-                            method=="garage.originalPreview"?Profile.OriginalPreview(home,id,Get(a,"kind")):
                             Profile.Independent.PreviewMaterial(Profile.Runner(home),id,Get(a,"previewKey"),method=="garage.independentPaint");
                         return groupPreview==null?0:groupPreview.Length;
                     });
@@ -326,7 +343,11 @@ namespace Workshop
                 case "garage.export":case "garage.project":case "garage.history":case "garage.record":
                     return Exclusive(()=>{
                         string action=method.Substring(7);
+#if TEST_BUILD
+                        var runner=Smoke.Fixture(home);
+#else
                         var runner=Profile.Runner(home);
+#endif
                         Require(!String.IsNullOrEmpty(runner),"请先确认 VISE 目录或启动配置。");
                         if(action=="install"||action=="inspect")Require(complete,"请重新选择车辆包。");
                         bool file=action=="export"||action=="project";
@@ -373,6 +394,7 @@ namespace Workshop
             return Convert.ToBase64String(data);
         }
         internal void DisconnectAi(){
+            model.Dispose();
             mcp.Dispose();
             AiChat.Cancel();
         }

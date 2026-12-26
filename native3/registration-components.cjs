@@ -10,10 +10,10 @@ const corners=['lf','rf','lr','rr'],lod=['_hi','_mid',''];
 const key=name=>parseInt(V.metaKey(name),16),owner=name=>BigInt('0x'+V.hashId(name));
 const geometryName=id=>'vg'+V.metaKey(id);
 const at=(t,i)=>t.blocks[t.tags[tags[i]]].data;
-const {lampTypes,validate,estimate}=require('./lamps.cjs');
+const {lampTypes,outputTypes,validate,estimate}=require('./lamps.cjs');
 function lampList(bounds,spec) {
   if(spec!==undefined){
-    validate(spec);
+    validate(spec,true);
     return Object.entries(spec).filter(([,points])=>points.length);
   }
   return lampTypes.map(name=>[name,[estimate(bounds,name)]]);
@@ -23,10 +23,23 @@ function lampList(bounds,spec) {
 // Preserve the exact flags of already installed siblings on a garage rebuild.
 const retainedFlags=Symbol('registered lamp flags');
 function controlFlag(summary,name,count){
-  if(summary[retainedFlags])return summary[retainedFlags][name]??0;
   const l=summary.lamps;
-  if(l?.controlMode==='plain'||l?.controlMode==='single')return 0;
-  const meta=l?.areas?.[name]??l?.strips?.[name];
+  // Only a recovered sibling is replayed without a fresh lamp recipe.
+  // A rebuild, even under an existing ID, follows the current output rules.
+  if(!l&&summary[retainedFlags])return summary[retainedFlags][name]??0;
+  if(l?.controlMode==='single'||l?.style==='dots')return 0;
+  // A native strip controls the final, exported stations. The source mesh
+  // may have many more samples. Older daytime surfaces have no such binding.
+  const ribbon=l?.ribbon?.[name];
+  if(ribbon?.mode==='strip'){
+    assert.equal(ribbon.stations,count,'wrong lamp ribbon station count');
+    // The locally interpolated, UV15-only DRLs use the ordinary directory
+    // entry. Keep the earlier 1.1.0 convention for untagged archives.
+    if(l.optics==='native'&&ribbon.emitter==='uv15')return 0;
+    return count>1?4:0;
+  }
+  if(name==='drlight_lf'||name==='drlight_rf'||l?.controlMode==='plain')return 0;
+  const meta=l?.areas?.[name]??l?.strips?.[name]??l?.sideIndicators?.[name];
   return l?.style==='surface'&&meta?.interpolated&&count>1&&count===meta.stations?4:0;
 }
 function lampRows(bounds,spec,summary) {
@@ -40,7 +53,13 @@ function lampRows(bounds,spec,summary) {
   let cursor=0;
   for(const [name,list] of lamps){
     const k=key(name),bank=(k>>>7)&1,index=slots[bank]++,p=bank*272+16+16*index;
-    assert(index<16);banks[bank*272+index]=k&127;
+    assert(index<16,'lamp directory bucket full '+name);banks[bank*272+index]=k&127;
+    const l=summary.lamps,r=l?.ribbon?.[name];
+    if(r?.emitter==='tube'){
+      assert.equal(controlFlag(summary,name,list.length),4,'missing continuous lamp flag '+name);
+      require('./lamp-loop.cjs').verify(list,r,require('./lamp-match.cjs').density(l,name,name.startsWith('drlight_')?l.drlDensity:100));
+      assert.deepEqual(list,l.points[name],'changed lamp path coordinates '+name);
+    }
     banks.writeUInt32LE(k,p);banks.writeUInt16LE(cursor,p+8);banks.writeUInt16LE(list.length,p+10);
     banks.writeUInt16LE(controlFlag(summary,name,list.length),p+14);
     for(const [i,point] of list.entries()){
@@ -50,6 +69,45 @@ function lampRows(bounds,spec,summary) {
     }
   }
   return {banks,coords,lamps,count};
+}
+// Decode from the two actual hash buckets, including the unused slots. A
+// scan for only the expected keys would miss stale names and overlapping
+// subarrays in a merged class. This is for workshop-owned rows only.
+function decodeLamps(v,banks,coords){
+  const n=v.readUInt32LE(112),count=v.readUInt32LE(164);
+  assert(n<=16384&&v.readBigUInt64LE(112)===T.pair(n)&&v.readUInt32LE(160)===2&&
+    (coords?.length??0)===16*n&&banks.length===544,'invalid lamp directory bounds');
+  const keys=new Map(outputTypes.map(name=>[key(name),name])),controls=[],flags={};
+  for(let bank=0;bank<2;bank++)for(let slot=0;slot<16;slot++){
+    const marker=banks[bank*272+slot],p=bank*272+16+16*slot;
+    if(marker===128){
+      assert(banks.subarray(p,p+16).every(x=>x===0),'stale lamp directory slot');continue;
+    }
+    const k=banks.readUInt32LE(p),name=keys.get(k);
+    assert(name&&((k>>>7)&1)===bank&&marker===(k&127),'unknown or duplicate lamp directory key');
+    keys.delete(k);
+    assert(!banks.readUInt32LE(p+4)&&!banks.readUInt16LE(p+12),'unexpected lamp metadata '+name);
+    const index=banks.readUInt16LE(p+8),length=banks.readUInt16LE(p+10),flag=banks.readUInt16LE(p+14);
+    assert(length>0&&length<=2048&&index+length<=n,'invalid lamp directory range '+name);
+    assert(flag===0||flag===4&&length>1,'unsupported lamp control flag');
+    if(flag)flags[name]=flag;
+    controls.push({name,index,length});
+  }
+  assert.equal(controls.length,count,'wrong lamp group count');
+  const lamps={};
+  let cursor=0;
+  for(const {name,index,length} of controls.sort((a,b)=>a.index-b.index)){
+    assert.equal(index,cursor,'overlapping or missing lamp range '+name);
+    lamps[name]=Array.from({length},(_,j)=>{
+      const q=(index+j)*16;
+      assert.equal(coords.readFloatLE(q+12),Math.fround((j+.5)/length),'wrong lamp position fraction '+name);
+      return [0,4,8].map(k=>coords.readFloatLE(q+k));
+    });
+    cursor+=length;
+  }
+  assert.equal(cursor,n,'unclaimed lamp positions');
+  validate(lamps,true);
+  return {lamps,flags};
 }
 // LSCH fa7cf588 contains wheelBone followed by six independent floats.
 // Keep the complete tyre envelope separate from the GLB rim. Old builds
@@ -105,23 +163,12 @@ function verifyComponents(before,after,summary,lamps){
   assert.equal(pos,at(after,2).length);
   const n=v.readUInt32LE(112),coords=n?read(v,120,13,n*16):null,banks=read(v,168,14,544);
   if(!n)assert.equal(v.readBigUInt64LE(120),0n);
-  assert.equal(v.readBigUInt64LE(112),T.pair(n));assert.equal(v.readUInt32LE(160),2);
-  assert.equal(v.readUInt32LE(164),lamps.length);
-  let cursor=0;
+  const decoded=decodeLamps(v,banks,coords);
+  assert.deepEqual(Object.keys(decoded.lamps),lamps.map(([name])=>name),'wrong lamp directory order');
   for(const [name,points] of lamps){
-    const k=key(name),start=((k>>>7)&1)*272;
-    const slots=Array.from({length:16},(_,j)=>j).filter(j=>banks.readUInt32LE(start+16+16*j)===k);
-    assert.equal(slots.length,1);assert.equal(banks[start+slots[0]],k&127);
-    const p=start+16+16*slots[0];
-    assert.equal(banks.readUInt16LE(p+8),cursor);assert.equal(banks.readUInt16LE(p+10),points.length);
-    assert.equal(banks.readUInt16LE(p+12),0);
-    assert.equal(banks.readUInt16LE(p+14),controlFlag(summary,name,points.length),'wrong lamp surface flag');
-    for(const [i,xyz] of points.entries()){
-      [...xyz,(i+.5)/points.length].forEach((v,j)=>assert.equal(coords.readFloatLE(cursor*16+j*4),Math.fround(v)));
-      cursor++;
-    }
+    assert.equal(decoded.flags[name]??0,controlFlag(summary,name,points.length),'wrong lamp surface flag');
+    assert.deepEqual(decoded.lamps[name],points.map(p=>p.map(Math.fround)),'wrong lamp coordinates '+name);
   }
-  assert.equal(cursor,n);
   assert.equal(at(after,7).readBigUInt64LE(40),T.pair(pointers.length/8));
   // Undo only additions, byte-compare every original record and PSIN section.
   const restored=after.blocks.map((block,i)=>block&&Buffer.from(block.data.subarray(0,before.blocks[i].length)));
@@ -214,24 +261,9 @@ function readClassRows(base,merged,ids,file){
     assert(n<=16384);
     if(!n)assert.equal(v.readBigUInt64LE(120),0n);
     const coords=n?link(v,120,13,n*16):null,banks=link(v,168,14,544);
-    const controls=[],flags={};
-    for(const name of lampTypes){
-      const k=key(name),offset=((k>>>7)&1)*272;
-      for(let j=0;j<16;j++){
-        const p=offset+16+j*16;
-        if(banks.readUInt32LE(p)!==k)continue;
-        const index=banks.readUInt16LE(p+8),length=banks.readUInt16LE(p+10);
-        assert(length>0&&length<=2048&&index+length<=n);
-        const flag=banks.readUInt16LE(p+14);
-        assert(flag===0||flag===4&&length>1,'unsupported lamp control flag');
-        if(flag)flags[name]=flag;
-        const points=Array.from({length},(_,a)=>[0,4,8].map(b=>coords.readFloatLE((index+a)*16+b)));
-        controls.push({name,index,points});
-      }
-    }
-    const lamps=Object.fromEntries(controls.sort((a,b)=>a.index-b.index).map(c=>[c.name,c.points]));
+    const {lamps,flags}=decodeLamps(v,banks,coords);
     const summary={id,bounds,wheels,definitions:{vehicleClass:cls}};
-    if(Object.keys(flags).length)summary[retainedFlags]=flags;
+    if(Object.keys(flags).length)Object.defineProperty(summary,retainedFlags,{value:Object.freeze(flags)});
     check=components(check,summary,lamps).bytes;
     rows.push({summary,lamps});
   }

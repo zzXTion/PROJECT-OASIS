@@ -1,0 +1,47 @@
+/* Prioritise the current decision in the same narrow, dark editor sidebar. */
+.os-editor .nv-config :is(details,section,.os-look,.os-feedback,.nv-two)>[hidden],
+.os-editor [hidden]{display:none!important}
+.os-editor .os-rail{padding-block:9px;gap:3px}
+.os-editor .os-tab,.os-editor .os-rail .os-tab[data-panel=fittings]{min-height:clamp(46px,calc((100dvh - 128px)/10),68px)}
+.os-editor .os-rail button:focus-visible,.os-editor .nv-config :is(button,summary,input,select):focus-visible{outline:2px solid var(--os-ring);outline-offset:2px}
+.os-editor .nv-config summary{line-height:1.55;padding-block:4px;overflow-wrap:anywhere}
+.os-editor .nv-config summary:focus-visible{border-radius:3px}
+.os-editor .nv-config details.os-ident{border:0;padding:0 0 14px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.os-editor .os-ident summary{font-size:13px;color:var(--os-sand);cursor:pointer;overflow-wrap:anywhere}
+.os-editor .os-ident-body{padding-top:14px}
+.os-editor .os-ident-body small{color:var(--os-muted);display:block;margin:-4px 0 16px;font-size:12px;line-height:1.6}
+.os-editor .os-ident-body .os-current-id{font:13px/1.6 Consolas,monospace;color:var(--os-cream);padding:11px 12px;background:var(--os-field);border-radius:6px;margin:0 0 20px;overflow-wrap:anywhere}
+.os-editor .nv-config .os-id-warning{margin:16px 0;color:var(--os-muted);font-size:12px}
+.os-editor .nv-config .os-attention,.os-editor .nv-config .os-build-error{color:var(--os-caution);overflow-wrap:anywhere}
+.os-editor .nv-config .os-dimensions{margin-bottom:16px;font-variant-numeric:tabular-nums}
+.os-editor.os-naming [data-section=setup]>:not(.os-ident),
+.os-editor.os-naming :is(.os-ident>summary,.os-rail,.os-commands,.preview-controls,.os-viewbar,.os-hud){display:none!important}
+.os-editor.os-naming .nv-layout{grid-template-columns:minmax(0,1fr) clamp(348px,30vw,466px)}
+.os-editor.os-naming .os-ident-body{padding-top:0}
+.os-editor.os-naming .nv-config details.os-ident{border:0}
+.os-editor .nv-config .os-ident-body input:user-invalid{border-color:var(--os-negative)}
+.os-editor .nv-config .os-engine-brand{margin-top:20px;max-width:215px}
+.os-editor .nv-config .os-build-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 20px;counter-reset:phase}
+.os-editor .os-build-steps li{counter-increment:phase;color:var(--os-quiet);font-size:13px;border-bottom:2px solid var(--os-edge);padding:0 0 9px}
+.os-editor .os-build-steps li:before{content:counter(phase);margin-right:7px;font-variant-numeric:tabular-nums}
+.os-editor .os-build-steps li[aria-current]{color:var(--os-sand);border-color:var(--os-orange);font-weight:650}
+.os-editor .os-build-steps li.is-done{color:var(--os-type);border-color:var(--os-sun)}
+.os-editor .nv-config .os-edit-name{font-size:13px;overflow-wrap:anywhere;color:var(--os-sand);padding-top:0}
+.os-editor .nv-config .os-material-step{font-size:13px;line-height:1.55;margin:12px 0}
+.os-editor .nv-config .os-material-note{color:var(--os-type)}
+.os-editor .nv-config .os-material-step .nv-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.os-editor .nv-config .os-material-step :is(label,button,select,input){min-width:0}
+.os-editor .nv-config .os-material-step summary{color:var(--os-sand);font-size:14px;font-weight:600;cursor:pointer}
+.os-editor .nv-config .os-material-step small{display:block;line-height:1.55;color:var(--os-muted);margin:8px 0}
+.os-editor .nv-config .os-material-step .os-location{border:0;padding:0;margin:6px 0 8px}
+.os-editor .nv-config .os-material-step .os-location summary{font-weight:400;font-size:13px}
+.os-editor #nv-cabin-choice-apply{color:var(--os-sand)}
+.os-editor .nv-config .os-report-view{max-width:100%;overflow-wrap:anywhere}
+.os-editor .nv-config .os-report-view input[type=search]{width:100%}
+.os-editor .nv-config [data-section=finish]:has(.os-results:not([hidden])) #nv-run{background:var(--os-raised);color:var(--os-type);border:1px solid var(--os-edge)}
+.os-editor .nv-config [data-section=finish]:has(.os-results:not([hidden])) #nv-run:hover{background:var(--os-hover)}
+@media(max-height:740px){
+ .os-editor .os-rail .os-tab{gap:2px;font-size:11px}
+ .os-editor .os-rail .os-tab svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){.os-editor .os-section{animation:none}}

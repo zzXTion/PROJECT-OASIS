@@ -7,9 +7,9 @@
     'lamp_lf','lamp_rf','lamp_front','lamp_lr','lamp_rr','lamp_rear','lights','wheel_lf','wheel_rf','wheel_lr','wheel_rr',
     'steering','interior','seat_l','seat_r','seat_rear'];
   function check(ok){if(!ok)throw Error('大件归类记录无效，请重新归类。')}
-  // One primitive can span every major bucket plus four optional door
-  // sections (roof, lower, side and trim) per door.
-  const maxSections=keys.length+4*keys.filter(k=>k.startsWith('door_')).length;
+  // Up to four extra sections per door and one mixed rotor per wheel.
+  const maxSections=keys.length+4*keys.filter(k=>k.startsWith('door_')).length+
+    keys.filter(k=>k.startsWith('wheel_')).length;
   function groupLink(key,right=false){
     check(keys.includes(key));
     if(key.startsWith('wheel_'))return key;
@@ -27,16 +27,22 @@
     const base=M.splitParts(original,splits);
     if(!grouping)return base;
     const {version,front,cabin,rightHandDrive,cuts,groups,islands}=grouping;
-    check(version===1&&['+Z','-Z','+X','-X'].includes(front)&&['coupe','sedan','suv'].includes(cabin)&&
+    check((version===1||version===2)&&['+Z','-Z','+X','-X'].includes(front)&&['coupe','sedan','suv'].includes(cabin)&&
       typeof rightHandDrive==='boolean'&&Number.isSafeInteger(islands)&&islands>0&&islands<=60000&&
       Array.isArray(cuts)&&cuts.length<=base.parts.length&&Array.isArray(groups)&&groups.length&&groups.length<=keys.length);
     const todo=new Map(),parts=[];
+    let crossings=0;
     let count=base.parts.length;
     for(const cut of cuts){
       check(cut&&typeof cut.id==='string'&&!todo.has(cut.id)&&Array.isArray(cut.spans)&&cut.spans.length>0&&
         cut.spans.length<maxSections&&(count+=cut.spans.length)<=30000);
+      if(cut.liners!==undefined){
+        check(version===2&&grouping.sideSeams===1&&Array.isArray(cut.liners)&&cut.liners.length>0&&
+          (crossings+=cut.liners.length)<=32768);
+      }
       todo.set(cut.id,cut);
     }
+    check((version===2)===(crossings>0));
     for(const p of base.parts){
       const cut=todo.get(p.id);
       if(!cut){parts.push(p);continue}
@@ -54,7 +60,8 @@
           for(let k=start;k<prev;k++){check(!labels[k]);labels[k]=i+1}
         }
       }
-      parts.push(...M.partitionFaces(p,labels,cut.spans.length+1));
+      const n=cut.spans.length+1;
+      parts.push(...(cut.liners?M.cuts.partitionLiners(p,labels,n,cut.liners):M.partitionFaces(p,labels,n)));
     }
     const ids=new Set(parts.map(p=>p.id)),seen=new Set();
     check(todo.size===0&&ids.size===count);
@@ -70,6 +77,17 @@
       return set;
     };
     const auxiliary=marked(grouping.auxiliaryDoorIds),roof=marked(grouping.doorRoofIds);
+    if(grouping.cabinSurfaceIds!==undefined){
+      const surfaces=marked(grouping.cabinSurfaceIds);
+      const split=new Set(cuts.flatMap(c=>[c.id,...c.spans.map((_,i)=>c.id+'g'+(i+1))]));
+      const interior=new Set(groups.filter(g=>g.key==='interior'||g.key==='steering').flatMap(g=>g.ids));
+      for(const p of parts)if(surfaces.delete(p.id)){
+        check(split.has(p.id)&&!auxiliary.has(p.id));
+        // Partitioned parts are fresh objects. A later manual regroup wins.
+        if(interior.has(p.id)){p.role='内饰';p.paintable=false;}
+      }
+      check(!surfaces.size);
+    }
     for(const [j,p] of parts.entries())if(auxiliary.delete(p.id)){
       // Preserve all non-enumerable source vertex maps; never annotate
       // a shared input primitive when a user undoes grouping.
@@ -80,8 +98,9 @@
     }
     check(!auxiliary.size&&!roof.size);
     const vertices=parts.reduce((n,p)=>n+p.vertices,0);
-    check(!ids.size&&vertices<=8000000);
-    const result={...base,parts,vertices};
+    const triangles=parts.reduce((n,p)=>n+p.triangles,0);
+    check(!ids.size&&vertices<=8000000&&triangles<=8000000);
+    const result={...base,parts,vertices,triangles};
     Object.defineProperties(result,{_original:{value:original},_source:{value:original._source}});
     return result;
   }
@@ -93,17 +112,24 @@
     const {front,cabin,rightHandDrive}=options;
     if(options.dim[1]<=options.dim[0])throw Error('请先核对车头方向，再归类大件。');
     const assigned=M.wheelGroups(items,options),extras=new Map();
-    const regions=M.panelGroups(items,options,assigned,extras);
+    const regular=M.panelGroups(items,options,assigned,extras);
+    // A prior crease cut or an explicit assignment takes precedence. Do not
+    // repartition a hand-bound source or reinterpret its child bindings.
+    const recovered=!Object.keys(manual).length&&regular.length===items.length&&regular.every((p,j)=>p===items[j])
+      ?M.sideSeamGroups?.(items,options,assigned,extras):null;
+    const regions=recovered||regular;
     const details=M.bodyGroups(regions,options,assigned);
+    const recoveredCabin=M.cabinStructure(regions,options,assigned,details,spec),cabinSurfaceIds=[];
     const byPart=new Map(),buckets=new Map(keys.map(k=>[k,[]]));
     const cuts=[],bindings={},reverse=new Set(reverseFaces),flips=[],auxiliaryDoorIds=[],doorRoofIds=[];
     for(const item of regions){
-      let key=assigned.get(item)||details.get(item)||'body';
+      let key=assigned.get(item)||recoveredCabin.get(item)||details.get(item)||'body';
       if(key==='lights')key=lamp(item);
       check(buckets.has(key));
       // One user-facing door can contain several distinct render parts:
       // main moving window, fixed roof insert, lower glazing and trim.
       if(extras.has(item))key+='/'+extras.get(item);
+      else if(options.rotorIslands?.has(item)&&!Object.hasOwn(manual,item.part.id))key+='/rotor';
       if(!byPart.has(item.part))byPart.set(item.part,new Map());
       const pieces=byPart.get(item.part);
       if(!pieces.has(key))pieces.set(key,[]);
@@ -119,7 +145,8 @@
         const [key,area]=section.split('/');
         const id=i?p.id+'g'+i:p.id;
         buckets.get(key).push(id);
-        if(area)auxiliaryDoorIds.push(id);
+        if(order.length>1&&byPart.get(p).get(section).some(item=>recoveredCabin.has(item)))cabinSurfaceIds.push(id);
+        if(area&&key.startsWith('door_'))auxiliaryDoorIds.push(id);
         if(area==='roof')doorRoofIds.push(id);
         bindings[id]=manual[p.id]||groupLink(key,rightHandDrive);
         if(reverse.has(p.id))flips.push(id);
@@ -133,10 +160,19 @@
         while(j<mask.length&&mask[j]===k)j++;
         if(k)spans[k-1].push(start,j-start);
       }
-      cuts.push({id:p.id,n:p.triangles,spans});
+      const cut={id:p.id,n:p.triangles,spans};
+      const plan=recovered&&options.linerCuts?.get(p);
+      if(plan?.length){
+        cut.liners=plan.map(([f,a,b,...d])=>[f,order.indexOf(a),order.indexOf(b),...d]).sort((a,b)=>a[0]-b[0]);
+      }
+      cuts.push(cut);
     }
     const groups=Array.from(buckets,([key,ids])=>({key,ids})).filter(g=>g.ids.length);
-    const grouping={version:1,front,cabin,rightHandDrive,cuts,groups,islands:items.length};
+    // Older readers must not silently render the reserved whole triangles.
+    const version=cuts.some(c=>c.liners)?2:1;
+    const grouping={version,front,cabin,rightHandDrive,cuts,groups,islands:items.length};
+    if(recovered)grouping.sideSeams=1;
+    if(cabinSurfaceIds.length)grouping.cabinSurfaceIds=cabinSurfaceIds;
     if(auxiliaryDoorIds.length)grouping.auxiliaryDoorIds=auxiliaryDoorIds;
     if(doorRoofIds.length)grouping.doorRoofIds=doorRoofIds;
     const model=restoreGroups(original,splits,grouping);

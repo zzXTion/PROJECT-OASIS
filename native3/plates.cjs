@@ -15,6 +15,12 @@ function frame(side,{position,tilt=0,yaw=0}){
   const a=Math.sin(y),b=Math.cos(y)*sign,c=Math.cos(t),d=Math.sin(t);
   return H.matrix([[b,-a,0],[a*c,b*c,d],[-a*d,-b*d,c]],position);
 }
+// The rear plate faces -Y. Its light uses the opposite local X/Y basis:
+// the shared action points along -Z, with -X as the lamp's up axis.
+function lightFrame(slot){
+  const m=frame('rear',slot);
+  return H.matrix([H.row(m,0).map(x=>-x),H.row(m,1).map(x=>-x),H.row(m,2)],H.apply([0,.002,.083],m));
+}
 function plateType(plates){
   // 1.0.2.1 VPT_FRONT_AND_BACK_PLATES / FRONT / BACK / NONE.
   const f=plates?.front?.mode==='game',r=plates?.rear?.mode==='game';
@@ -222,6 +228,7 @@ function prepare(damage,box,input,warnings=[],outlets=[]){
       slot.parent=edit.parent;
     }else if(!far&&legal.includes(owner)&&parents.has(owner))slot.parent=owner;
     if(mode==='game'){
+      if(side==='rear')slot.alignedLight=true;
       assert(slot.position.every(x=>Math.abs(x)<=4)&&sign*slot.position[1]>0,label+'安装点超出 ±4 米范围。');
       if(side==='rear'&&obstructs(slot,outlets))warnings.push('后牌可能遮挡排气口，请调整后牌位置或排气点。');
       if(far||manual&&depth<-.045)warnings.push(label+'附近未找到紧贴的安装面，请复核悬空距离。');
@@ -241,7 +248,7 @@ function append(plates,parent,bone){
     bone(configs[side].name,slot.position.slice(),parent,{rotation:H.quat(world),plateRole:side});
     if(side==='rear'){
       const pos=H.apply([0,.002,.083],world);
-      bone('platelight',pos,parent,{plateRole:'light'});
+      bone('platelight',pos,parent,{plateRole:'light',...(slot.alignedLight?{rotation:H.quat(lightFrame(slot))}:{})});
       bone('platelight_glass',pos.slice(),'platelight',{plateRole:'glass'});
     }
   }
@@ -306,7 +313,8 @@ function verify(buffer,plates,definitions){
       const light=map.get('platelight'),glass=map.get('platelight_glass');
       assert(light&&glass&&light.parent===b.parent&&glass.parent===light.index&&
         H.near(H.row(light.world,3),H.apply([0,.002,.083],b.world))&&H.near(glass.world,light.world),'牌照灯位置不一致。');
+      if(slot.alignedLight)assert(H.near(light.world,lightFrame(slot)),'牌照灯方向与牌面不一致。');
     }
   }
 }
-module.exports={prepare,append,frame,collision,verify,verifySettings,plateType,halfExtents:Object.freeze(ext.slice())};
+module.exports={prepare,append,frame,lightFrame,collision,verify,verifySettings,plateType,halfExtents:Object.freeze(ext.slice())};

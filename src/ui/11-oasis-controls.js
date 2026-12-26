@@ -158,7 +158,141 @@
     return sync;
   }
 
-  function accessories(el,locked){
+  // Keep the native lamp selector and the Paint panel's colour handlers.
+  // Choosing an end only changes the view, never the saved finish.
+  function lampControls({el,f,look,locked,updateInput,context,detail,groupLenses,get}){
+    const adaptive=f('adaptive'),title=adaptive.querySelector('.ol-title'),lamp=f('lamp');
+    const endOf=value=>/^(?:headlight|drlight|indicator_[lr]f)/.test(value)?'front':'rear';
+    const ends=['front','rear'],current=()=>endOf(lamp.value);
+    const options=Array.from(lamp.options),selected=lamp.value;
+    for(const end of ends){
+      const group=document.createElement('optgroup');
+      group.label=end==='front'?t('前灯','Front lights'):t('后灯','Rear lights');
+      group.append(...options.filter(o=>endOf(o.value)===end));
+      lamp.append(group);
+    }
+    lamp.value=selected;
+    title.firstElementChild.replaceWith(f('lampFunction'));
+    lamp.parentElement.firstChild.textContent=t('选择车灯','Choose a light');
+    f('bench').title=t('从所选灯组开始试灯，可切换其他灯光。','Start with the selected light, then try other combinations.');
+
+    const lenses=document.createElement('section');
+    lenses.id='nv-fit-lenses';
+    const palette=[
+      ['#ffffff',t('白色','White')],['#a6d9ff',t('冰蓝','Ice blue')],['#ffae41',t('琥珀','Amber')],
+      ['#d51a31',t('红色','Red')],['#35404b',t('烟灰','Smoke grey')]
+    ];
+    lenses.innerHTML='<div class="oa-lens-title"><strong>'+t('灯罩颜色','Lens colour')+'</strong>'+
+      button('fit-lensReset',t('恢复原色','Reset tint'))+button('fit-lensCheck',t('检查灯罩识别','Check detection'))+'</div>'+
+      '<div class="oa-fit-choices" role="group" aria-label="'+t('选择灯罩','Choose lenses')+'">'+
+        button('fit-lens-front','<i></i>'+t('前灯罩','Front lenses'))+
+        button('fit-lens-rear','<i></i>'+t('后灯罩','Rear lenses'))+'</div>'+
+      '<div id="nv-fit-lensEdit"><div class="oa-lens-palette">'+
+        palette.map(([hex,name])=>'<button type="button" data-tint="'+hex+'" title="'+name+'" aria-label="'+name+
+          '"><i style="background:'+hex+'"></i></button>').join('')+
+        '<label><input type="color" id="nv-fit-lensColor" aria-label="'+t('自定义灯罩颜色','Custom lens colour')+
+          '"><output for="nv-fit-lensColor"></output></label></div>'+
+        '<label class="oa-lens-opacity">'+t('不透明度','Opacity')+
+          '<input type="range" min="1" max="99" id="nv-fit-lensOpacity"><output for="nv-fit-lensOpacity"></output></label></div>'+
+      '<p id="nv-fit-lensTip" role="status"></p>';
+    title.after(f('pathWarning'),lenses,f('drlRibbon'),f('review'));
+    const swatches=Array.from(lenses.querySelectorAll('[data-tint]'));
+    const color=f('lensColor'),opacity=f('lensOpacity');
+    for(const end of ends)f('lens-'+end).onclick=()=>{
+      if(locked())return;
+      if(end===current())return f('focus').click();
+      const side=lamp.value.split('_').at(-1)[0];
+      updateInput(lamp,(end==='front'?'headlight_':'taillight_')+side);
+    };
+    function syncLenses(){
+      if(adaptive.hidden)return;
+      const tones=look.lensTones(),side=current(),tone=tones[side];
+      for(const end of ends){
+        const item=f('lens-'+end);
+        item.setAttribute('aria-pressed',String(end===side));
+        item.disabled=!tones[end];
+        item.querySelector('i').style.backgroundColor=tones[end]?.color||'';
+        item.title=tones[end]?tones[end].color.toUpperCase():t('未识别到可调色的原灯罩','No tintable source lenses found');
+      }
+      f('lensReset').hidden=f('lensEdit').hidden=!tone;
+      const canGroup=groupLenses&&!get().grouping&&f('coverMode').value!=='off';
+      f('lensCheck').hidden=!!tone;
+      f('lensCheck').textContent=canGroup?t('整理并查找灯罩','Group & find lenses'):t('检查灯罩识别','Check detection');
+      f('lensReset').disabled=!look.lensTint()?.[side];
+      f('lensTip').textContent=tone?
+        t('左右灯罩一起改色，发光颜色保持不变。','Both lenses change together. The light colour stays the same.'):
+        canGroup?t('灯罩可能和其他零件连在一起。确认车头和座舱后，点「整理并查找灯罩」。','A lens may share a part with other surfaces. Check the front and cabin, then group parts to look for lenses.'):
+        f('coverMode').value==='off'?
+          t('目前只使用手动指定的灯罩。可在灯罩识别中恢复自动识别。','Only manually assigned lenses are in use. Open detection to restore automatic lens selection.'):
+        tones.front||tones.rear?
+          t('这一端没有可单独调色的原灯罩。可选择另一端调色。','No tintable source lenses at this end. Choose the other end to change its tint.'):
+          t('未识别到可单独调色的原灯罩。自动补上的灯罩无法调色。','No separate source lenses found. Automatically added covers cannot be tinted.');
+      if(!tone)return;
+      color.disabled=opacity.disabled=false;
+      color.value=tone.color;
+      opacity.value=Math.round(tone.opacity*100);
+      color.nextElementSibling.textContent=color.value.toUpperCase();
+      opacity.nextElementSibling.textContent=opacity.value+'%';
+      for(const b of swatches)b.setAttribute('aria-pressed',String(color.value===b.dataset.tint));
+    }
+    function edit(field,value){
+      const side=current(),select=el('lens-side');
+      if(locked()||adaptive.hidden||!look.lensTones()[side])return;
+      if(select.value!==side)updateInput(select,side);
+      const input=el('lens-'+field);
+      if(field==='reset')input.click();
+      else{
+        input.value=value;
+        input.dispatchEvent(new Event('input'));
+      }
+      syncLenses();
+    }
+    for(const b of swatches)b.onclick=()=>edit('color',b.dataset.tint);
+    color.oninput=()=>edit('color',color.value);
+    opacity.oninput=()=>edit('opacity',opacity.value);
+    f('lensReset').onclick=()=>edit('reset');
+
+    // These controls also serve plates and exhausts. Return the same nodes
+    // to their original positions on other tabs, keeping all handlers intact.
+    const folder=(id,label)=>{
+      const box=document.createElement('details');
+      box.id='nv-fit-'+id;box.className='ol-detail oa-lamp-group';
+      box.innerHTML='<summary>'+label+'</summary><div class="ol-panel"></div>';
+      return box;
+    };
+    const position=folder('position',t('调整灯位与光束','Position lights and aim beams'));
+    const setup=folder('lightSetup',t('全车灯效与自动识别','Light styles and detection'));
+    adaptive.after(position,setup);
+    const editing=position.lastElementChild;
+    editing.append(f('author'),f('areaTools'),f('areaHistory'),f('sourceTools'),f('lampRows'));
+    setup.lastElementChild.append(f('lampStyle'),f('rearLampMode'),f('match'),f('frontLights'),f('coverOptions'),f('lightModes'));
+    f('coverOptions').querySelector('.ol-inside').prepend(f('lensInfo'));
+    f('lensCheck').onclick=()=>{
+      if(locked())return;
+      if(groupLenses&&!get().grouping&&f('coverMode').value!=='off')return groupLenses();
+      setup.open=f('coverOptions').open=true;
+      f('coverMode').focus();f('coverMode').scrollIntoView({block:'center'});
+    };
+    f('reviewPath').addEventListener('click',()=>{position.open=true},true);
+    const shared=[context,f('status'),f('actions'),f('placement'),detail,f('note')];
+    let active=false;
+    function sync(name){
+      if(active!==(name==='lamps')){
+        active=!active;
+        if(active){
+          f('reviewTitle').after(f('finding'));
+          editing.append(...shared);
+        }else{
+          f('drawing').before(f('finding'));
+          f('body').append(...shared);
+        }
+      }
+      if(active)syncLenses();
+    }
+    return {sync,syncLenses};
+  }
+
+  function accessories(el,locked,look,groupLenses,get){
     const f=k=>el('fit-'+k),root=el('fittings');
     root.classList.add('oa-fittings');
     const names=['lamps','outlets','plates'];
@@ -241,6 +375,7 @@
         input.value=slider.value;
         input.dispatchEvent(new Event('input',{bubbles:true}));
       };
+      if(group==='beam')slider.onchange=()=>{if(!locked())input.dispatchEvent(new Event('change',{bubbles:true}))};
       input.addEventListener('input',()=>reflectAngle(key));
     }
     f('mount').insertBefore(f('parent').parentElement,f('mount').firstChild);
@@ -262,9 +397,12 @@
     f('count').parentElement.classList.add('oa-exact');
     const adjust=()=>{if(root.classList.contains('oa-fit-exact'))detail.click()};
     const focus=()=>{if(!f('body').hidden)f('focus').click()};
+    const lights=lampControls({el,f,look,locked,updateInput,context,detail,groupLenses,get});
+    root.addEventListener('nv-fit-lenses',({detail})=>look.setLensReport(detail.model,detail.lamps));
     function sync(){
       const name=tab();
       if(!name)return;
+      lights.sync(name);
       refreshDensity();
       const canMove=!f('placement').hidden&&!f('pick').hidden;
       f('guide').hidden=f('drawing').hidden;
@@ -285,12 +423,18 @@
         root.dataset.lampStyle==='dots'&&root.dataset.lampMode==='strip'?
           t('橙色圆点沿灯带排列。拖动控制点可重新定位。','Orange dots follow the strip. Drag a control to reposition it.'):
         root.dataset.lampMode==='strip'?
-          t('橙色标出灯带范围。圆点用来定位，拖离灯带会切换为独立灯点。','Orange shows the light strip. Drag a control off it to use individual points.'):
+          t('橙色标出灯带。拖出灯带会切换为独立灯点。用「全车试灯」预览点亮范围。','Orange shows the strip. Drag a point off it to use individual lights. Choose Test lights to preview coverage.'):
         root.dataset.lampMode==='area'?
-          t('橙色标出已圈选的灯面。继续圈选可扩展范围。','Orange shows the area you drew. Add more to extend it.'):
+          t('橙色标出手动选定的灯面。继续圈选可扩大范围，用「全车试灯」检查效果。','Orange shows your selected surface. Draw more to extend it, then choose Test lights to preview it.'):
+        root.dataset.lampMode==='unplaced'?
+          t('证据不足，生成时将跳过这组灯。如有此灯，请圈选灯面或添加灯点。','This light will be skipped. Draw its surface or add a point if present.'):
+        root.dataset.lampMode==='off'&&f('lamp').value.startsWith('drlight_')?
+          t('此侧没有日行灯。可从模型识别，或用「圈选填充」指定灯面。','No daytime light on this side. Choose Find DRL on this side or select a surface with Draw area.'):
         root.dataset.lampMode==='off'?
           t('已关闭这组灯。添加灯点或恢复自动即可重新开启。','This light is off. Add a point or reset to turn it on.'):
-          t('选择灯组，拖动灯点。整片灯带可用圈选填充。','Pick a light. Drag a point or draw over the lens to fill it.')):
+        root.dataset.lampStyle==='surface'&&/^(headlight|drlight)_/.test(f('lamp').value)?
+          t('展开「日行灯与主灯」查看两侧的灯点数和分离结果。用「全车试灯」分别检查各组灯光。','Open DRL and headlights to check point counts and separation on each side. Preview each group in Test lights.'):
+          t('选择灯组后拖动灯点，或用「圈选填充」指定灯面。用「全车试灯」预览各组灯光。','Pick a light, then drag a point or use Draw area to select a surface. Choose Test lights to preview each group.')):
         name==='plates'?t('拖动车牌中心的圆点，或在车上点选位置。','Drag the plate marker or pick a spot on the car.'):
         t('拖到管口，对准喷射箭头。对称排气可镜像添加。','Drag to the tip and aim the arrow. Mirror it for a pair.');
       detail.hidden=!f('drawing').hidden||(!canMove&&name==='plates');
@@ -342,12 +486,13 @@
       }else selectOption(name==='plates'?f('side'):f('index'),choice);
       sync();
     }
-    return {open,adjust,selection,forPart};
+    return {open,adjust,selection,forPart,syncLenses:lights.syncLenses};
   }
 
-  V.ui.oasisControls=({el,power,change,locked=()=>false})=>{
-    const sync=tune({el,power,change,locked});
-    const {open,adjust,selection,forPart}=accessories(el,locked);
+  V.ui.oasisControls=({el,power,change,look,groupLenses,get,locked=()=>false})=>{
+    const syncTune=tune({el,power,change,locked});
+    const {open,adjust,selection,forPart,syncLenses}=accessories(el,locked,look,groupLenses,get);
+    const sync=()=>{syncTune();syncLenses()};
     return {sync,open,selection,forPart,reset(){adjust();sync()}};
   };
 })();

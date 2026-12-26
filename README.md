@@ -20,7 +20,7 @@
 
 PROJECT OASIS helps players make their own game mods. **Vehicles** are the first workshop. Bring a model, point to the parts you want to change, and watch your edits take shape in 3D.
 
-**New in [1.0.3](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.0.3)** · Open **Power → Use stock car** to try the handling and drivetrain of 170 vehicles. Choose **Apply settings** to keep your add-on’s ID, body and wheel positions while adopting the stock setup. Switch to **Manual** to restore your tuning, choose exhaust flames or adjust shifts. The [illustrated guide](https://zzxtion.github.io/PROJECT-OASIS/guide/#power) walks through both modes in English and Chinese.
+**New in [1.1.0](https://github.com/zzXTion/PROJECT-OASIS/releases/tag/v1.1.0)** · Pick trim with a door open, test each light, and choose cabin finishes by region. The [illustrated guide](https://zzxtion.github.io/PROJECT-OASIS/guide/) follows the Tushek AEON E in English and Chinese. You can also [download its editable project](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/Tushek-AEON-E-1.1.0.oasis).
 
 [![PROJECT OASIS vehicle workshop showing the Tushek AEON E on a rotating platform](site/guide/images/en/showroom.jpg)](https://zzxtion.github.io/PROJECT-OASIS/vehicles/)
 
@@ -34,17 +34,24 @@ PROJECT OASIS helps players make their own game mods. **Vehicles** are the first
 
 ## Make your first mod
 
-1. **Import.** Choose **Edit sample** in the [web editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) or drop in a four-wheel GLB with embedded textures.
-2. **Tune.** Check the wheels, doors and first-person view. In **Power**, try a launch using W / S, ↑ / ↓ or a controller’s RT / LT. For a manually tuned combustion car, check your exhaust outlets and open **Shift tuning**. **Preview · Downshift RPM** affects only the bench. The separate **Downshift candidate (experimental)** is saved to the vehicle. Its effect on in-game shifts remains unconfirmed.
-3. **Build.** In **Finish → Check & deliver**, choose a unique ID, run **Build & check** and review all three detail levels. Use **Save project** to keep the source and settings in an `.oasis` file.
-4. **Install.** Back up your saves and mods, close the game and run **Quick setup** in the Windows app. Reopen the project, build again and choose **Add new → Add this build to garage**.
-5. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Open **Add-on vehicles** in the workshop menu (F4) or **Vehicle Menu → Installed Add-ons** in VISE Menu (Insert). Select your car and confirm.
+1. **Import.** Choose **Edit sample** or drop in a four-wheel GLB with embedded textures. For a new add-on, keep the suggested vehicle ID or choose your own. The F4 menu name is optional. The same ID updates an existing garage entry.
+2. **Inspect.** Check the front, dimensions, cabin and driving side. Choose **Confirm & inspect parts**, then open each door to check the trim. In **Wheels**, adjust the front and rear gaps. Use **First person** to check the seat.
+3. **Try it.** In **Lights**, use **Test lights** to check each switch and **Lens colour** to tint the front and rear covers separately. Under **Power**, try a stock setup or your own tuning. For a launch, use W / S, ↑ / ↓ or a controller’s RT / LT.
+4. **Build.** Choose **Build & check**. For an add-on using **Paint → Source atlas**, review suggested cabin finishes when prompted. To change a region, open **Adjust cabin finishes**, apply edits and rebuild. Inspect the three detail levels. **Save project** keeps the model and settings together in an editable `.oasis` file.
+5. **Install.** Back up your saves and mods, close the game and launcher, and run **Quick setup** in the Windows app. Reopen the project, rebuild if necessary and choose **Add new → Add this build to garage**.
+6. **Spawn.** Check **Enabled** in **My Garage** and start the game through the selected launcher. Open **Add-on vehicles** in the workshop menu (F4) or **Vehicle Menu → Installed Add-ons** in VISE Menu (Insert). Select your car and confirm.
+
+### Where a GLB can need manual work
+
+- **Doors and glass.** A seam painted onto the body may look like a separate panel. If a liner stays behind, use **Pick liner or trim with door open**. Assign it only if the highlight covers the right area. In **Parts**, choose **Can I split this selection? → Check selected mesh**. Loose pieces can be separated. If the faces are still joined, split them in your modelling tool and reimport.
+- **Lighting.** A rear strip can end up in the glass group. One surface may carry several light functions. Compare each switch against **All off**, then correct missing or misplaced areas. Light markers show positions. Confirm brightness, road illumination and switching in game.
+- **Interior.** Shared textures and missing material maps can give the wrong finish. Review high-contrast details, dark trim, stitching and displays. Screen artwork stays static. A successful build checks the model data. Test the doors, seats, wheel clearance and damage in game.
 
 ## Windows setup and updates
 
 Extract the whole ZIP to a writable folder and run `PROJECT OASIS.exe`. Keep the included DLLs beside the app. Windows requires .NET Framework 4.8 and [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-**Updating OASIS?** On 0.16.8 or later, open **Release notes → Check now**. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting. For earlier versions, download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) and extract it into a new folder. Use 1.0.3 or later to manage garages containing add-ons with stock handling.
+**Updating OASIS?** On 0.16.8 or later, open **Release notes → Check now**. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting. For earlier versions, download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) and extract it into a new folder. Keep using 1.1.0 or later for garages with the new daytime running lights. Back up older projects before regrouping them. Reimport the original GLB for a fresh pass without saved assignments.
 
 The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the published checksums](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/SHA256SUMS.txt).
 
@@ -93,7 +100,7 @@ Start at the repository root with Node.js 24. The editor in [src](src/) and the 
 node build.cjs
 ```
 
-Open `dist/PROJECT-OASIS.html` and import your own GLB. The [hosted editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) includes a prebuilt sample. A clean source build omits the optional local sample files.
+Open `dist/PROJECT-OASIS.html` and import your own GLB. The [hosted editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) includes a prebuilt sample. Source builds reuse the AEON E sample from the published editor in this checkout. Windows builds require the complete matching sample.
 
 ### Website
 
@@ -109,7 +116,7 @@ The output is in `site/dist/client/`. [docs](docs/) contains the deployed GitHub
 
 ### Windows app
 
-Use Windows x64, .NET Framework 4.8 and PowerShell 7.2 or newer. Download the [v0.16.8 Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v0.16.8/PROJECT-OASIS-Windows-x64.zip) to the repository root. The [desktop host](desktop/) needs four precompiled components for ViceHook, the menu, badges and shared textures.
+Use Windows x64, .NET Framework 4.8 and PowerShell 7.2 or newer. Download the [v1.1.0 Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/download/v1.1.0/PROJECT-OASIS-Windows-x64.zip) to the repository root. The [desktop host](desktop/) uses three precompiled components for ViceHook, the menu and badges.
 
 ```powershell
 pwsh -NoProfile -File ./desktop/RestoreBuildDependencies.ps1 -Archive ./PROJECT-OASIS-Windows-x64.zip

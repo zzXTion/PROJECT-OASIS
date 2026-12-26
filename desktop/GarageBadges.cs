@@ -65,10 +65,10 @@ namespace Workshop {
                 if(a!=b)changes.Add(new Change{Name=name,Old=a,Next=b});
             }
             if(next.Count>0){
-                if(File.Exists(Path.Combine(root,@"plugins\roma-deps.asi")))
-                    Require(CheckProfile!=null,"无法核对 Roma 75 的贴图组件。");
+#if !TEST_BUILD
                 Require(CheckProfile!=null,"当前环境无法检查独立试车配置。");
                 CheckProfile(home,root,install);
+#endif
             }
             return changes;
         }

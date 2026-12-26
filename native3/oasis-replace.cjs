@@ -12,6 +12,7 @@ const {inspectDefinitions}=require('./definitions.cjs');
 const {inspectBinding}=require('./definitions-handling.cjs');
 const {geometry}=require('./definitions-geometry.cjs');
 const {verifyRig}=require('./rig.cjs'),{verifyPhysics}=require('./physics.cjs');
+const rearWheels=require('./wheel-replacement.cjs');
 const {verifyGlass,glassProfile}=require('./glass-break.cjs');
 const tiers=[['base',''],['mid','_mid'],['hi','_hi']];
 const definitions=['vehicleinfo','hullinfo','vehicleinfostr','handlinginfo','geometry'];
@@ -62,7 +63,8 @@ async function checkSource(files,s){
   }
   const raw=Object.fromEntries(definitions.map(k=>[k,Buffer.from(files[def(k)])]));
   const defs=inspectDefinitions({main:raw.vehicleinfo,hull:raw.hullinfo,stream:raw.vehicleinfostr},id,
-    {lamps:s.lamps,plates:s.plates,requireLights:!!s.definitions.lighting});
+    {lamps:s.lamps,plates:s.plates,bones:s.bones,cabinNative:s.appearance?.cabinNative,
+      sourceCabin:['1.2.4','1.2.5','1.1.0'].includes(s.tool),requireLights:!!s.definitions.lighting});
   const binding=inspectBinding(raw.handlinginfo,id);
   assert(defs.owner===defs.chassisOwner&&defs.owner===binding.owner&&defs.handlingKey===binding.handlingKey&&
     binding.key===s.handling.key&&s.handling.id===id,t('底盘或动力数据属于其他车辆。','Chassis or handling data belongs to another vehicle.'));
@@ -73,6 +75,8 @@ async function checkSource(files,s){
   assert.equal(!!defs.nativeTires,s.tires?.mode==='native',t('轮胎来源与成品不一致。','Tyre source mismatch.'));
   assert(Number.isFinite(s.wheelbase)&&s.wheelbase>0,t('请重新检查轮位。','Check the wheel positions.'));
   await appearance.validate(s,files);
+  if(['1.1.0','1.2.5'].includes(s.tool))require('./cabin-fidelity.cjs').validate(s,files);
+  require('./atlas-shader.cjs').validateFinishes(s.appearance,defs);
   return defs;
 }
 
@@ -80,8 +84,8 @@ async function checkSource(files,s){
 // keys. Using the old ID for this layout calculation keeps every reference to
 // subsequent rig, collision, draw and GPU blocks at its original offset.
 function shaders(s,level,artRefs){
-  const arena=new Arena(128*1024);
-  const {draw,label}=drawing.begin(arena,{id:s.id,bounds:s.bounds,level,artRefs},rules);
+  const arena=new Arena(512*1024+4096*require('./lens-shader.cjs').shades(s.lamps).length);
+  const {draw,label}=drawing.begin(arena,{id:s.id,bounds:s.bounds,level,artRefs,appearance:s.appearance,lamps:s.lamps},rules);
   const first=arena.view.getUint32(draw+16,true)-base;
   return {draw,label,first,body:arena.bytes.subarray(first,arena.used)};
 }
@@ -133,7 +137,7 @@ function mapTier(data,s,target,level,suffix,refs){
 
 function verifyTier(data,s,level,cache,refs){
   const {bones,glassBones}=s,record=s.layers[level],buf=data.buffer;
-  const rig=verifyRig(buf,{bones});
+  const rig=verifyRig(buf,{bones,lamps:s.lamps});
   const layout=V.native.fragment.layout(buf);
   const motion=drawing.checkMotion(layout,s.assignments,cache);
   assert.deepEqual(motion,record.motion,t('替换模型的活动部件发生变化。','Moving parts changed during conversion.'));
@@ -146,14 +150,19 @@ function verifyTier(data,s,level,cache,refs){
     record.damageDraws,t('替换模型车身形变绑定发生变化。','Body deformation bindings changed during conversion.'));
   assert.deepEqual(verifyGlass(layout,bones,physics.glassSlots,glassProfile(s.tool)),record.glass,
     t('替换模型的玻璃关联发生变化。','Glass bindings changed during conversion.'));
-  if(refs)C.badgeMaterials.surfaces(buf,layout,keys(refs.next));
-  if(s.lamps)assert.deepEqual(require('./lamps.cjs').verify(layout,bones,s.lamps),record.lights);
+  if(refs){
+    const bindings=C.badgeMaterials.surfaces(buf,layout,keys(refs.next),s.appearance?.cabinNative);
+    require('./cabin-native.cjs').verify(layout,s.appearance,level,bindings);
+    require('./interior-render.cjs').verify(layout,s.appearance,level,bindings,refs.next);
+    if(['1.1.0','1.2.5'].includes(s.tool))require('./cabin-fidelity.cjs').readback(s.appearance,layout,level,null,bindings);
+  }
+  if(s.lamps)assert.deepEqual(require('./lamps.cjs').verify(layout,bones,s.lamps,level,s.appearance),record.lights);
   if(s.plates)require('./plates.cjs').verify(buf,s.plates,s.definitions);
   if(s.outlets)require('./outlets.cjs').verify(buf,s.outlets,layout);
 }
 
 // Compare authored joint positions with the two existing stock indexes.
-// Wheelbase and tracks use the vehicle dimensions index. Cabin positions
+// Wheelbase and tracks follow tools/vehicle-dimensions.cjs. Cabin positions
 // use the four-wheel midpoint in each rig as a common reference, so a
 // different model origin does not masquerade as a seating error. A measured
 // stock seat or hinge is not evidence about the target's animation records.
@@ -223,6 +232,7 @@ async function oasisReplace({files,summary:s,target,occupied=[]}){
       'An atlas key is occupied. Check existing vehicle textures.'));
   }
   const resources=[],entries={},hashes={},mappings=[],cache={};
+  const rearFit=rearWheels.plan(s,target),model=rearFit?{...s,bones:rearFit.bones}:s;
   async function add(from,path,data){
     const name=path.split('/').pop();
     assert(!Object.hasOwn(entries,path));
@@ -233,7 +243,8 @@ async function oasisReplace({files,summary:s,target,occupied=[]}){
   for(const [level,suffix] of tiers){
     const from='models/'+source+suffix+'.zft',name=target+suffix+'.zft';
     const data=mapTier(files[from],s,target,level,suffix,refs);
-    verifyTier(data,s,level,cache,refs);
+    if(rearFit)rearWheels.apply(data,s,rearFit,level);
+    verifyTier(data,model,level,cache,refs);
     await add(from,'mods/stream/'+target+'/'+name,data);
   }
   if(art){
@@ -251,6 +262,11 @@ async function oasisReplace({files,summary:s,target,occupied=[]}){
   if(!checked.ok)throw Error(checked.checks.filter(c=>c.level==='error').map(c=>c.title+' '+c.detail).join('\n'));
   assert.equal(checked.resources.length,3);
   const fit=compareStock(entries['mods/stream/'+target+'/'+target+'_hi.zft'].buffer,s,target);
+  if(rearFit){
+    fit.rearCamber={basis:rearFit.mode,verifiedTiers:tiers.length};
+    fit.review.push(t('已匹配原车后轮外倾关节的局部轴向。请在静止、慢行和通过起伏路面时检查两侧轮面。',
+      'Matched the stock rear camber axes. Check both rear wheel faces at rest, at low speed and over bumps.'));
+  }
   const wheelbaseDeltaMm=fit.wheelbase.deltaMm;
   const frontTrackDeltaMm=fit.frontTrack.deltaMm,rearTrackDeltaMm=fit.rearTrack.deltaMm;
   const front=Math.abs(frontTrackDeltaMm),rear=Math.abs(rearTrackDeltaMm);

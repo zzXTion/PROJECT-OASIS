@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>内饰色卡对照 · PROJECT OASIS 1.2.4</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101417;--pane:#182025;--line:#354049;--txt:#f2f4f6;--dim:#a8b6bd;--hi:#bcf19c;--blue:#81d9ff;--warn:#ffc581}
+body{background:var(--bg);color:var(--txt);font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:auto;max-width:1600px;padding:clamp(12px,2.5vw,36px)}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.4vw,34px);letter-spacing:.02em}h2{font-size:17px;font-weight:600}p,small,summary,label{color:var(--dim)}small{font-size:12px}
+.brand{color:var(--hi);letter-spacing:.12em;font-size:12px}header,.bar,.row,.title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.bar,.title{justify-content:space-between}header{margin-bottom:8px}
+button,select,input{font:inherit;color:inherit;background:#222c32;border:1px solid var(--line);border-radius:7px;padding:7px 12px}
+button,select,summary{cursor:pointer}button:enabled:hover,select:hover{border-color:var(--hi)}button:disabled{opacity:.4;cursor:default}
+button.primary,button.active,button[aria-pressed=true]{color:#10200c;background:var(--hi);border-color:var(--hi);font-weight:600}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#status{color:var(--warn);white-space:pre-line;overflow-wrap:anywhere}#status:not(:empty){margin-top:8px}
+#shots{display:flex;gap:7px;overflow:auto;margin:14px 0}#shots:empty{margin:0;height:14px}
+#shots button{flex:0 0 auto;display:flex;align-items:center;gap:8px;max-width:230px;text-align:left;padding:5px 9px 5px 5px}
+#shots img{width:67px;height:46px;background:#0e1114;object-fit:contain;border-radius:3px}
+#shots span{display:flex;flex-direction:column;overflow:hidden}
+#shots small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shots .active small{color:#284023}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 358px;align-items:stretch;background:var(--pane);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.left{display:flex;flex-direction:column;min-width:0}.bar{padding:10px 12px;min-height:51px}.bar button,.slim button,.slim select{font-size:13px;padding:5px 9px}#zoom{display:inline-block;text-align:center;min-width:44px;color:var(--dim)}
+#stage{position:relative;min-height:360px;height:min(57vh,670px);flex:auto;background:#090d10;overflow:hidden}
+#empty{display:flex;position:absolute;inset:6%;border:1px dashed #43515b;border-radius:9px;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:15px}
+#empty p{max-width:29em}.workspace.over{outline:2px solid var(--hi)}[hidden]{display:none!important}
+#scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:flex}
+#plane{position:relative;flex:none;margin:auto;touch-action:none;cursor:crosshair;user-select:none}
+#plane img,#overlay{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#plane.enlarged img{image-rendering:pixelated}
+#overlay rect{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px #000)}#overlay .selected{stroke-width:2.4}
+#usage{padding:10px 14px;font-size:13px;min-height:42px}
+aside{display:flex;flex-direction:column;gap:10px;padding:14px;border-left:1px solid var(--line);min-width:0}#file{overflow-wrap:anywhere}
+aside .row button{flex:1 1 auto}.section{border-top:1px solid var(--line);padding-top:10px}#patches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.patch{display:flex;flex-direction:column;align-items:center;min-width:0;gap:3px;padding:3px;font-size:12px;position:relative}
+.patch span{height:22px;width:100%;border-radius:3px}.patch.marked span:after{content:"✓";display:block;color:white;text-shadow:0 1px 3px #000;font-weight:bold;text-align:center;padding:1px}
+#readout{min-height:74px;background:#10161a;border:1px solid #303c43;border-radius:7px;padding:9px;font-size:13px}
+#readout b{color:var(--hi);font-size:15px}#readout p{margin-top:4px}#alerts{font-size:13px;color:var(--warn);overflow-wrap:anywhere}
+#note{width:100%;min-width:0;padding:6px 8px;margin-top:4px}#ref[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.title{margin:21px 0 9px}.title select{max-width:100%}.tableBox{border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse}td,th{padding:9px 14px}th{background:#1a2329;color:#bfccd4;font-size:13px;font-weight:500}td{border-top:1px solid #2a343a}td:first-child,th:first-child{text-align:left}tbody tr:first-child td{border-top:0}
+tr.focus{background:#1a2a28}td button{font-size:13px;padding:4px 8px}td:last-child{color:var(--dim)}.chip{display:inline-block;width:14px;height:14px;border:1px solid #77868e;border-radius:4px;margin-right:6px;vertical-align:-2px}
+#hint{padding:9px 0;color:var(--dim)}details{margin:16px 0;border-top:1px solid var(--line);padding-top:12px}details p{margin-top:8px;max-width:92ch}
+#strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;width:min(370px,100%)}#strip span{height:24px;border-radius:3px}
+@media(max-width:960px){.workspace{grid-template-columns:100%}aside{border-left:0;border-top:1px solid var(--line)}#stage{height:47vh;min-height:300px}.patch{font-size:13px}}
+@media(max-width:520px){.bar .row{gap:5px}.bar button{padding:4px 6px}header button{font-size:13px}aside{padding:10px}#empty{inset:3%}#patches{gap:3px}.patch{font-size:11px}td,th{padding:7px 10px}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="brand">PROJECT OASIS　/　1.2.4　/　MAT</div><h1>内饰色卡对照</h1></div>
+<div class="row"><button id="add" class="primary">添加截图</button><button id="export" disabled>导出测量 JSON</button></div>
+</header>
+<p>本地离线测量，不上传图片。固定车位、朝向、镜头、时段和天气，等曝光稳定再截图。可多选文件、拖放或粘贴。</p>
+<input type="file" multiple accept="image/png,image/jpeg,image/webp" id="picker" hidden>
+<div id="status" role="status" aria-live="polite"></div>
+<nav id="shots" aria-label="已加载的截图"></nav>
+<div class="workspace">
+<div class="left">
+<div class="bar">
+<div class="row"><button id="fit">适应窗口</button><button id="one">1∶1</button><button id="less" aria-label="缩小">−</button><output id="zoom">—</output><button id="more" aria-label="放大">＋</button></div>
+<div class="row"><button id="pan" aria-pressed="false">平移</button><button id="undo">撤销</button><button id="clear">清除当前框</button></div>
+</div>
+<div id="stage">
+<div id="empty">
+<div id="strip" aria-hidden="true"></div>
+<h2>添加一张游戏原图</h2>
+<p>MAT E、F、G、I、K、P、Q 为色卡组。先找一块能辨认的完整色卡，也可单独测灰阶或其他组的内饰。</p>
+<button class="primary" id="choose">选择本地截图</button>
+<small>支持 PNG、JPEG 和 WebP，优先使用无损 PNG</small>
+</div>
+<div id="scroll" hidden><div id="plane"><svg id="overlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div></div>
+</div>
+<p id="usage"></p>
+</div>
+<aside>
+<div class="title" style="margin:0"><h2 id="current">待选截图</h2><button id="remove">移除</button></div>
+<small id="file"></small>
+<div class="row slim"><select id="group" aria-label="所属实验组"></select><button id="baseline">设为基准</button><button id="reuse">沿用基准框</button></div>
+<div class="section row"><button id="sample" aria-pressed="true">中性灰区域</button><button id="ref" aria-pressed="false">固定白色参照</button></div>
+<div class="row slim"><button id="grid" aria-pressed="false">框选整张 8 × 2</button><button id="grays" aria-pressed="false">只框一排灰阶</button></div>
+<div id="patches"></div>
+<small>点色块单独框选或修正。源值按图集顺序排列，贴到曲面后可能旋转、遮挡或重复。</small>
+<div id="readout"></div><div id="alerts" role="status"></div>
+<label>本图备注<input type="text" id="note" maxlength="240" placeholder="批次、光照、车位、取样部位"></label>
+</aside>
+</div>
+<div class="title"><h2>同位置读数</h2><div class="row slim"><label for="metric">比较区域</label><select id="metric"></select></div></div>
+<div class="tableBox"><table>
+<thead><tr><th>截图</th><th>平均 RGB</th><th>亮度 Y′</th><th>与基准差值</th><th>近黑占比</th><th>红色差值</th><th>白参照 Y′</th><th>相对读数</th><th>灰阶次序</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p id="hint"></p>
+<details><summary>怎样判断结果是否可信</summary>
+<p>分别对照 E 与 P、I 与 Q。每对使用相同色卡 RGB，前者的贴图 Alpha 为 255，后者为 0。这里测量的是游戏截图中的不透明像素。若色卡消失，请在备注中记录并框选原位置，避免将背景误作色卡。</p>
+<p>手动框选时只取色块中心，避开接缝、文字、反光和阴影边缘。整排或整张框选需水平、等宽、从左至右由暗到亮，自动取各格中央 50% 宽高。若色卡扭曲、镜像或只露出部分，请点色块单独取样。不要仅凭颜色猜测色块编号。</p>
+<p>白参照应选车外同一块稳定的哑光白物体，不能用发生变化的内饰白色格代替。零曝光、过曝、镜头变化和压缩都会影响读数。沿用基准框按图像宽高比例复制到本图未测区域，复制后要目视确认位置。</p>
+<p>数字来自浏览器解码后的 sRGB 画布。只统计完全不透明像素，在 0–255 上计算 Y′ = 0.2126 R + 0.7152 G + 0.0722 B。近黑为三个通道均不超过 5，剪切提示为任一通道达到 254，红色差值为平均 R − max(G,B)。彩色格本来有色，正差值本身不能证明泛红。</p>
+<p>相对读数是当前框 Y′ 除以白参照 Y′，仅供同一画面条件下比较。灰阶检查按八格均值统计上升的相邻对。测量值已受照明、曝光、色调映射和显示转换影响，不能推定游戏绝对亮度、光照公式或贴图乘数。导出文件包含原图文件名、尺寸、备注、像素框和数值，不含原始图片。</p>
+</details>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const plane=$('plane'),scrollArea=$('scroll'),overlay=$('overlay');
+const element=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—',pct=n=>Number.isFinite(n)?fmt(n)+'%':'—';
+const delta=n=>Number.isFinite(n)?(n>0?'+':'')+fmt(n):'—';
+const round=n=>Math.round(n*1000)/1000,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const gray=[32,64,96,128,160,192,224,255].map(k=>[k,k,k]);
+const color=[[192,64,64],[64,192,64],[64,64,192],[192,192,64],[64,192,192],[192,64,192],[128,128,128],[240,240,240]];
+const values=gray.concat(color),names=['红','绿','蓝','黄','青','品红','灰','白'];
+const labels={sample:'中性灰区域',ref:'固定白色参照'},patches=[];
+const styleColor=rgb=>'rgb('+rgb.join(',')+')';
+for(let i=0;i<16;i++){
+  const key='cell'+i,rgb=values[i],text=i<8?String(rgb[0]):names[i-8];
+  labels[key]=i<8?'灰阶 '+text:'彩色行 · '+text+' '+rgb.join('/');
+  const button=element('button',undefined,'patch'),chip=element('span');
+  chip.style.backgroundColor=styleColor(rgb);
+  $('strip').append(chip.cloneNode());button.append(chip,document.createTextNode(text));
+  button.title=labels[key];button.setAttribute('aria-label',labels[key]);button.id=key;
+  button.onclick=()=>setTool(key);
+  $('patches').append(button);patches.push(key);
+}
+for(const [key,title] of Object.entries(labels))$('metric').add(new Option(title,key));
+$('group').add(new Option('未分组',''));
+for(const g of 'ABCDEFGHIJKLMNOPQ')$('group').add(new Option('MAT '+g,g));
+const tools=['sample','ref','grid','grays',...patches];
+const shots=[];
+let current=null,base=null,tool='sample',drag=null,pan=false,serial=0,queue=Promise.resolve(),scale=1,fitted=true;
+function title(s){return (s===base?'基准 · ':'')+(s.group?'MAT '+s.group+' / ':'')+'图 '+s.seq}
+const rgbText=x=>x?x.rgb.map(v=>fmt(v)).join(' / '):'—';
+const valid=x=>x&&x.pixels>0;
+const ratio=(n,w)=>valid(n)&&valid(w)&&w.yPrime>5&&w.clippedPct<10?round(n.yPrime/w.yPrime):null;
+const cover=(a,b)=>a&&b&&a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+function grayOrder(s){
+  const t=patches.slice(0,8).map(k=>s.samples[k]);
+  if(!t.every(valid))return null;
+  return t.slice(1).filter((r,i)=>r.yPrime>t[i].yPrime).length;
+}
+function warnings(s){
+  const issues=[],v=s.samples,ref=v.ref;
+  if(!Object.keys(v).length)return ['请先选择区域并在图中拖框。'];
+  if(!valid(ref))issues.push('尚无白参照，不能比较相对读数。');
+  else if(ref.yPrime<=5||ref.clippedPct>=10)issues.push('参照太暗或有剪切，请换参照。');
+  else if(valid(base?.samples.ref)&&Math.abs(1-base.samples.ref.yPrime/ref.yPrime)>.12)issues.push('白参照变化超过 12%，请检查光线和曝光。');
+  if(Object.values(v).some(r=>r.pixels<25))issues.push('有框不足 25 个有效像素。');
+  if(Object.values(v).some(r=>r.pixels!==r.rect.w*r.rect.h))issues.push('有透明像素，已从统计中排除。');
+  if(Object.values(v).some(r=>r.spread>35))issues.push('有框明暗跨度较大，检查边缘和反射。');
+  if(Object.values(v).some(r=>r.origin==='copied'))issues.push('有框沿用基准位置，需目视核对。');
+  if(ref&&Object.entries(v).some(([k,r])=>k!=='ref'&&cover(ref.rect,r.rect)))issues.push('白参照与样本有重叠。');
+  if(grayOrder(s)!==null&&grayOrder(s)<7)issues.push('灰阶出现相同读数或反转，检查排列及黑白剪切。');
+  if(s.type!=='image/png')issues.push('压缩可能影响细微色差。');
+  if(s.group&&shots.some(i=>i!==s&&i.group===s.group))issues.push('该组有多张图，请在备注中区分。');
+  return issues;
+}
+// Read source pixels in bounded stripes. Zoom, overlays and the user's viewport
+// never enter the RGB statistics. The browser transforms decoded colour to sRGB.
+const scratch=element('canvas');
+const ctx=scratch.getContext('2d',{willReadFrequently:true,colorSpace:'srgb'});
+function measure(s,rect,origin){
+  const {x,y,w,h}=rect;
+  let r=0,g=0,b=0,n=0,black=0,clip=0;
+  const hist=new Uint32Array(256),stripe=Math.min(256,h);
+  scratch.width=w;scratch.height=stripe;
+  for(let q=0;q<h;q+=stripe){
+    const size=Math.min(stripe,h-q);
+    ctx.clearRect(0,0,w,size);ctx.drawImage(s.image,x,y+q,w,size,0,0,w,size);
+    const d=ctx.getImageData(0,0,w,size).data;
+    for(let i=0;i<d.length;i+=4){
+      if(d[i+3]!==255)continue;
+      const R=d[i],G=d[i+1],B=d[i+2],mx=Math.max(R,G,B);
+      n++;r+=R;g+=G;b+=B;black+=mx<=5;clip+=mx>=254;
+      hist[Math.round(.2126*R+.7152*G+.0722*B)]++;
+    }
+  }
+  const p=f=>{let acc=0;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=f*n)return i}};
+  const info={rect,origin,pixels:n};
+  if(!n)return info;
+  return {...info,rgb:[r,g,b].map(v=>round(v/n)),yPrime:round((.2126*r+.7152*g+.0722*b)/n),
+    redDelta:round((r-Math.max(g,b))/n),blackPct:round(100*black/n),clippedPct:round(100*clip/n),
+    p05:p(.05),p95:p(.95),spread:p(.95)-p(.05)};
+}
+function box(s,x,y,right,bottom){
+  x=clamp(Math.round(x),0,s.width-1);y=clamp(Math.round(y),0,s.height-1);
+  return {x,y,w:clamp(Math.round(right),x+1,s.width)-x,h:clamp(Math.round(bottom),y+1,s.height)-y};
+}
+function remember(){current.history.push({...current.samples});if(current.history.length>24)current.history.shift()}
+function commit(r){
+  const s=current,rows=tool==='grid'?2:tool==='grays'?1:0;
+  if(rows&&(r.w<16||r.h<rows*2)){$('status').textContent='范围太小，请放大后框选完整色卡。';render();return}
+  remember();
+  if(rows){
+    const w=r.w/8,h=r.h/rows;
+    for(let j=0;j<rows;j++)for(let i=0;i<8;i++){
+      s.samples['cell'+(j*8+i)]=measure(s,box(s,r.x+(i+.25)*w,r.y+(j+.25)*h,r.x+(i+.75)*w,r.y+(j+.75)*h),'grid');
+    }
+    $('metric').value='cell3';
+  }else{
+    s.samples[tool]=measure(s,r,'manual');
+    if(tool!=='ref')$('metric').value=tool;
+  }
+  $('status').textContent='';render();
+}
+function renderOverlay(temp){
+  overlay.replaceChildren();if(!current)return;
+  function draw(r,key,on){
+    const line=document.createElementNS(overlay.namespaceURI,'rect');
+    for(const [name,val] of Object.entries({x:r.x,y:r.y,width:r.w,height:r.h,stroke:key==='ref'?'#81d9ff':on?'#bcf19c':'#f5f7fa'}))line.setAttribute(name,val);
+    if(on)line.classList.add('selected');overlay.append(line);
+  }
+  for(const [k,v] of Object.entries(current.samples))if(k!==tool)draw(v.rect,k,false);
+  if(temp||current.samples[tool])draw(temp||current.samples[tool].rect,tool,true);
+}
+function zoom(factor,anchor){
+  if(!current)return;
+  const {width,height}=current,rect=scrollArea.getBoundingClientRect(),p=plane.getBoundingClientRect();
+  const [x,y]=anchor||[rect.left+rect.width/2,rect.top+rect.height/2];
+  const u=clamp((x-p.left)/(p.width||1),0,1),v=clamp((y-p.top)/(p.height||1),0,1);
+  fitted=!factor;
+  const fit=Math.min(1,scrollArea.clientWidth/width,scrollArea.clientHeight/height);
+  scale=fitted?fit:clamp(factor,Math.min(.05,fit),Math.min(32,65000/Math.max(width,height)));
+  plane.style.width=width*scale+'px';plane.style.height=height*scale+'px';
+  plane.classList.toggle('enlarged',scale>1.1);
+  $('zoom').textContent=Math.round(100*scale)+'%';
+  scrollArea.scrollLeft=fitted?0:u*width*scale-(x-rect.left);
+  scrollArea.scrollTop=fitted?0:v*height*scale-(y-rect.top);
+}
+function setTool(k){
+  tool=k;pan=false;drag=null;
+  if(labels[k]&&k!=='ref')$('metric').value=k;
+  render();
+}
+function select(s){
+  current=s;drag=null;
+  if(!s){$('zoom').textContent='—';$('scroll').hidden=true;$('empty').hidden=false;plane.replaceChildren(overlay)}
+  else{
+    $('scroll').hidden=false;$('empty').hidden=true;
+    plane.replaceChildren(s.image,overlay);
+    overlay.setAttribute('viewBox','0 0 '+s.width+' '+s.height);
+    overlay.setAttribute('preserveAspectRatio','none');
+    $('note').value=s.note;$('group').value=s.group;
+    zoom(0);
+  }
+  render();
+}
+function comparison(s,key){
+  const r=s.samples[key],v=s.samples.ref,b=base?.samples[key];
+  return {deltaY:valid(r)&&valid(b)?round(r.yPrime-b.yPrime):null,relativeY:key==='ref'||cover(r?.rect,v?.rect)?null:ratio(r,v)};
+}
+function renderTable(){
+  const key=$('metric').value,t=$('results');t.replaceChildren();
+  for(const s of shots){
+    const r=s.samples[key],row=element('tr'),first=element('td'),button=element('button',title(s));
+    const {deltaY,relativeY}=comparison(s,key),order=grayOrder(s);
+    button.onclick=()=>{select(s);setTool(key)};
+    if(s===current)row.className='focus';
+    first.append(button);row.append(first);
+    const cell=element('td');
+    if(valid(r)){const chip=element('span',undefined,'chip');chip.style.backgroundColor=styleColor(r.rgb);cell.append(chip)}
+    cell.append(valid(r)?rgbText(r):'—');row.append(cell);
+    for(const text of [fmt(r?.yPrime),delta(deltaY),pct(r?.blackPct),delta(r?.redDelta),fmt(s.samples.ref?.yPrime),
+      fmt(relativeY,3),order===null?'未测满':order+' / 7'])row.append(element('td',text));
+    t.append(row);
+  }
+  $('hint').textContent=shots.length?'亮度范围 0–255。差值取本图减基准。相对读数为样本 Y′ 除以白参照 Y′，参照太暗、过曝或重叠时留空。':'添加同一场景的截图后，在每张图上框选对应区域。';
+}
+function render(){
+  const s=current;
+  $('shots').replaceChildren(...shots.map(item=>{
+    const b=element('button',undefined,item===s?'active':''),span=element('span');
+    const img=item.image.cloneNode();img.alt='';
+    span.append(element('b',title(item)),element('small',item.filename));b.append(img,span);
+    b.onclick=()=>select(item);b.setAttribute('aria-pressed',String(item===s));return b;
+  }));
+  for(const k of tools){
+    $(k).setAttribute('aria-pressed',String(k===tool&&!pan));
+    if(patches.includes(k))$(k).classList.toggle('marked',valid(s?.samples[k]));
+  }
+  for(const k of ['note','remove','fit','one','less','more','pan','group'])$(k).disabled=!s;
+  $('baseline').disabled=!s||s===base;
+  $('reuse').disabled=!s||s===base||!Object.keys(base.samples).some(k=>!s.samples[k]);
+  $('undo').disabled=!s?.history.length;$('clear').disabled=!s?.samples[tool];
+  $('export').disabled=!shots.some(item=>Object.keys(item.samples).length);
+  $('pan').setAttribute('aria-pressed',String(pan));plane.style.cursor=pan?'grab':'crosshair';
+  $('current').textContent=s?title(s):'待选截图';
+  $('file').textContent=s?s.filename+' · '+s.width+' × '+s.height:'';
+  if(!s){$('note').value='';$('group').value=''}
+  const usage=pan?'拖动截图平移。点选取样工具返回框选。':
+    tool==='grid'?'框选一组完整的 8 列 2 行色卡，灰阶行在上，最暗格在左。':
+    tool==='grays'?'框选从深到浅的 8 个等宽灰格，不含彩色行。':
+    tool==='ref'?'在车外框选固定的白色物体，避开高光和过曝区域。':
+    '拖框取样 · '+labels[tool]+'。滚轮缩放，按住 Shift 拖动平移。';
+  $('usage').textContent=usage;
+  const read=$('readout'),key=labels[tool]?tool:$('metric').value,r=s?.samples[key];
+  read.replaceChildren(element('b',labels[key]));
+  if(valid(r)){
+    read.append(element('p','RGB '+rgbText(r)+'　Y′ '+fmt(r.yPrime)),
+      element('p','近黑 '+pct(r.blackPct)+'　红差 '+delta(r.redDelta)+'　剪切 '+pct(r.clippedPct)),
+      element('small',r.rect.w+' × '+r.rect.h+' px · P5–P95 '+r.p05+'–'+r.p95));
+  }else read.append(element('p',r?'没有完全不透明的像素。':'还未取样。框选后显示原图读数。'));
+  $('alerts').textContent=s?warnings(s).join(' '):'';
+  renderOverlay();renderTable();
+}
+function point(e){
+  const p=plane.getBoundingClientRect();
+  return [clamp((e.clientX-p.left)/p.width,0,1)*current.width,clamp((e.clientY-p.top)/p.height,0,1)*current.height];
+}
+function dragBox(e){
+  const [a,b]=drag.start,[x,y]=point(e);
+  return box(current,Math.min(a,x),Math.min(b,y),Math.max(a,x),Math.max(b,y));
+}
+plane.onpointerdown=e=>{
+  if(drag||!current||e.button>1)return;
+  e.preventDefault();plane.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:point(e),left:scrollArea.scrollLeft,top:scrollArea.scrollTop,pan:pan||e.button===1||e.shiftKey};
+};
+plane.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(drag.pan){
+    scrollArea.scrollLeft=drag.left+drag.x-e.clientX;
+    scrollArea.scrollTop=drag.top+drag.y-e.clientY;
+  }else renderOverlay(dragBox(e));
+};
+plane.onpointerup=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const p=drag,b=dragBox(e);drag=null;
+  if(!p.pan&&Math.abs(e.clientX-p.x)>=2&&Math.abs(e.clientY-p.y)>=2)commit(b);else renderOverlay();
+};
+plane.onlostpointercapture=plane.onpointercancel=()=>{drag=null;renderOverlay()};
+scrollArea.addEventListener('wheel',e=>{
+  if(drag||!current||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();zoom(scale*(e.deltaY>0?.8:1.25),[e.clientX,e.clientY]);
+},{passive:false});
+new ResizeObserver(()=>{if(fitted)zoom(0)}).observe(scrollArea);
+$('fit').onclick=()=>zoom(0);$('one').onclick=()=>zoom(1);$('less').onclick=()=>zoom(scale*.75);$('more').onclick=()=>zoom(scale*1.5);
+$('pan').onclick=()=>{pan=!pan;render()};
+for(const k of ['sample','ref','grid','grays'])$(k).onclick=()=>setTool(k);
+$('note').oninput=()=>{current.note=$('note').value};
+$('metric').onchange=()=>setTool($('metric').value);
+$('group').onchange=()=>{current.group=$('group').value;render()};
+$('baseline').onclick=()=>{base=current;render()};
+$('undo').onclick=()=>{current.samples=current.history.pop();render()};
+$('clear').onclick=()=>{remember();delete current.samples[tool];render()};
+$('reuse').onclick=()=>{
+  remember();const s=current;
+  for(const [k,v] of Object.entries(base.samples)){
+    if(s.samples[k])continue;
+    const a=s.width/base.width,b=s.height/base.height,{x,y,w,h}=v.rect;
+    s.samples[k]=measure(s,box(s,x*a,y*b,(x+w)*a,(y+h)*b),'copied');
+  }
+  render();
+};
+$('remove').onclick=()=>{
+  const i=shots.indexOf(current);
+  if(Object.keys(current.samples).length&&!confirm('移除本图和它的测量记录？原始截图会保留。'))return;
+  shots.splice(i,1);URL.revokeObjectURL(current.image.src);
+  if(current===base)base=shots[0]||null;
+  select(shots[Math.min(i,shots.length-1)]||null);$('status').textContent='';
+};
+async function load(files){
+  const errors=[];let first;
+  for(const file of files){
+    let url;
+    try{
+      if(shots.length>=20)throw Error('最多同时测量 20 张图。');
+      if(!/^image\/(png|webp|jpeg)$/.test(file.type)||file.size>90*1024*1024)throw Error('请选择 90 MB 内的 PNG、JPEG 或 WebP 截图。');
+      const image=new Image();url=URL.createObjectURL(file);image.src=url;await image.decode();
+      image.draggable=false;image.alt='正在测量的本地截图';
+      const width=image.naturalWidth,height=image.naturalHeight;
+      if(!width||!height||width*height>34000000||Math.max(width,height)>16384)throw Error('请选择 8K 或更小的截图。');
+      const pixels=shots.reduce((acc,s)=>acc+s.width*s.height,width*height);
+      if(pixels>144000000)throw Error('本组截图较大，请导出后分批测量。');
+      const group=(file.name.match(/^(?:mat[_ -](?:[a-f0-9]{8}[_ -])?)?([a-q])(?=[_. -])/i)?.[1]||'').toUpperCase();
+      const s={seq:++serial,image,width,height,filename:file.name,type:file.type,group,note:'',samples:{},history:[]};
+      shots.push(s);first??=s;base??=s;url=null;
+    }catch(e){if(url)URL.revokeObjectURL(url);errors.push(file.name+' · '+e.message)}
+  }
+  if(first)select(first);
+  $('status').textContent=errors.join('\n');
+}
+function enqueue(files){
+  const list=Array.from(files);if(!list.length)return;
+  queue=queue.then(()=>load(list)).catch(e=>{$('status').textContent=e.message});
+}
+$('add').onclick=$('choose').onclick=()=>{$('picker').value='';$('picker').click()};
+$('picker').onchange=()=>enqueue($('picker').files);
+window.ondragover=e=>{e.preventDefault();document.querySelector('.workspace').classList.add('over')};
+window.ondragleave=()=>document.querySelector('.workspace').classList.remove('over');
+window.ondrop=e=>{e.preventDefault();window.ondragleave();enqueue(e.dataTransfer.files)};
+window.onpaste=e=>{if(e.target!==$('note')&&e.clipboardData?.files.length){e.preventDefault();enqueue(e.clipboardData.files)}};
+window.onkeydown=e=>{if(e.key==='Escape'){drag=null;pan=false;render()}};
+function report(){
+  return {format:'oasis-cabin-measure/1',version:'1.2.4',created:new Date().toISOString(),baseline:base.seq,
+    coordinateSystem:'original image pixels, top left, x y w h, right and bottom exclusive',
+    method:{space:'sRGB encoded 0..255',yPrime:[.2126,.7152,.0722],blackMax:5,clippedAt:254,
+      redDelta:'meanR - max(meanG, meanB)',alpha:'255 only',relativeY:'Yprime / exterior white reference Yprime',
+      caution:'Screenshots only. Lighting, shadows, exposure and tone mapping affect results. No absolute luminance inferred.'},
+    sourceChart:[gray,color],labels,images:shots.map(s=>({
+      id:s.seq,group:s.group,sourceChartAlpha:({E:255,F:255,G:255,I:255,K:255,P:0,Q:0})[s.group]??null,
+      filename:s.filename,width:s.width,height:s.height,note:s.note,warnings:warnings(s),
+      grayAscendingPairs:grayOrder(s),regions:Object.fromEntries(Object.entries(s.samples).map(([k,r])=>
+        [k,{...r,...comparison(s,k),sourceRGB:k.startsWith('cell')?values[Number(k.slice(4))]:null}]))
+    }))};
+}
+$('export').onclick=()=>{
+  const file=new Blob([JSON.stringify(report(),null,2)],{type:'application/json'}),url=URL.createObjectURL(file);
+  const a=element('a');a.href=url;a.download='OASIS-MAT-'+new Date().toISOString().slice(0,19).replace(/\D/g,'')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+render();
+</script>
+</body>
+</html>
