@@ -59,6 +59,7 @@ async function tier(m,level,motionCache={},finishUsage=new Map()){
   for(let attempt=0;attempt<8;attempt++){
     lod=doorEdges.reduce(plan?.probe??raw,m.shells,m.doorEdges,...limits.map(n=>Math.floor(n*ratio)));
     sections=lamps.sections(m.lamps,m.bones,mountedSections(lod.sections,m.wheels,m.rightMount),cfg.diodeStrip);
+    sections=D.compactAtlasCorners(sections,plan?.changed);
     const count=sections.reduce((n,p)=>n+p.indices.length/3,0);
     const vertices=sections.reduce((n,p)=>n+p.positions.length/3,0);
     const scale=Math.min(budgets[level][0]/count,budgets[level][1]/vertices);
