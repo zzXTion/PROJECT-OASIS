@@ -8,6 +8,8 @@ import hero from '../guide/images/hero.jpg'
 import './guide.css'
 
 const shots=import.meta.glob('../guide/images/*/*.jpg',{eager:true,query:'?url',import:'default'})
+// Reserve the actual frame before lazy loading so direct links stay on the right step.
+const sizes={garage:[1434,1230],add:[2160,1395],setup:[1776,1302],ready:[1776,1302],repair:[1776,1302]}
 const zip=github+'/releases/latest/download/PROJECT-OASIS-Windows-x64.zip'
 const num=n=>String(n+1).padStart(2,'0')
 const tabs=['zh','en']
@@ -134,7 +136,10 @@ function Guide(){
           <div className="eyebrow"><Book/> {t('车辆工坊  /  图文教程','Vehicle workshop  /  Field guide')} · 1.1.0</div>
           <h1>{t('把你的车','Take your car')}<br/>{t('开进游戏','into the game')}<span>.</span></h1>
           <p>{t('第一次用？用内置的 AEON E 试换车漆，保留其他默认设置，生成后在 Windows 版入库。导入自己的车时，再按需检查分件、灯光和内饰。','New here? Repaint the built-in AEON E, keep the other defaults and build it. Install it on Windows. When you import your own car, check how the parts move, which lights come on and how the cabin looks.')}</p>
-          <div className="actions"><a className="start" href="#import">{t('开始制作','Start the guide')} <ArrowRight/></a></div>
+          <div className="actions">
+            <a className="start" href="#import">{t('开始制作','Start the guide')} <ArrowRight/></a>
+            <a className="quickUpdate" href="#update">{t('更新与修复','Update & repair')}</a>
+          </div>
         </div>
         <div className="credit">2025 TUSHEK AEON E <span>/</span> DDIAZ DESIGN</div>
       </div></div>
@@ -156,25 +161,31 @@ function Guide(){
               <h2>{t(...heading)}</h2>
               {id==='import'&&<>
                 <a {...editLink} className="inline">{t('打开网页版跟着做','Follow along in the web editor')} <ArrowUpRight/></a>
-                <p className="note">{t('已在使用 1.0.3？先看','Already on 1.0.3? Start with ')}<a href="#update">{t('一键更新','the Windows update steps')}</a>{t('。部分示意图沿用旧版，按钮名称和位置以本页 1.1.0 步骤为准。','. Some pictures show earlier versions. Follow the 1.1.0 steps here for current controls.')}</p>
+                <p className="note">{t('第一次做车？先试','New here? Try ')}<a href="#paint">{t('换车漆','a new paint colour')}</a>{t('，再去',' and then ')}<a href="#build">{t('检查与交付','build your car')}</a>{t('。已在使用 1.0.3？先看','. Using 1.0.3? Start with ')}<a href="#update">{t('一键更新','the update steps')}</a>{t('。','.')}</p>
               </>}
+              {id==='update'&&<a href={zip} className="inline">{t('下载 GitHub 完整包，手动更新','Get the full Windows ZIP from GitHub')} ↓</a>}
               {id==='garage'&&<a href={zip} className="inline">{t('下载 Windows x64 完整包','Download for Windows x64')} ↓</a>}
-              {['parts','lights','power','build'].includes(id)&&<div className="subnav">{panels.map(({name,sub})=>
+              {panels.length>1&&<div className="subnav">{panels.map(({name,sub})=>
                 <a key={name} href={'#tool-'+name}>{t(...sub)}</a>)}</div>}
               {panels.map(({name,sub,steps,caption})=>{
                 const url=shots['../guide/images/'+lang+'/'+name+'.jpg']
+                const [width,height]=sizes[name]??[1440,900]
                 return <div key={name} className="panel" id={'tool-'+name}>
                   {panels.length>1&&<h3>{t(...sub)}</h3>}
                   <ol className="instructions">{steps.map((pair,n)=><li key={n}>{t(...pair)}</li>)}</ol>
                   {url&&<figure>
                     <button onClick={()=>show({url,caption:t(...sub)})} aria-label={t('放大查看','Enlarge')+' · '+t(...sub)}>
-                      <img loading={i?'lazy':'eager'} src={url} width={name==='garage'?1434:name==='add'?1800:stage==='web'?1440:1776}
-                        height={name==='garage'?1230:name==='add'?1163:stage==='web'?900:1302} alt={t(...sub)+' · '+t(...caption)}/>
+                      <img key={lang} loading={i?'lazy':'eager'} src={url} width={width} height={height} alt={t(...sub)+' · '+t(...caption)}/>
                       <span className="expand"><ArrowUpRight/></span>
                     </button>
                     <figcaption>{t(...caption)}</figcaption>
                   </figure>}
                   {id==='garage'&&name==='setup'&&<p className="note">{t(...note)}</p>}
+                  {name==='setup'&&<details>
+                    <summary>{t('升级后还要复制几 GB 缓存吗？','Do I need to copy the shader cache again?')}</summary>
+                    <p>{t('升级软件或补齐程序文件时不用复制缓存。已有试车环境选「保留当前试车缓存」会继续使用原目录。如果出现「切回上一次的缓存」，也可切回旧目录。','Updating OASIS or restoring missing files leaves your shader cache alone. In an existing setup, Keep current cache reuses the same folder. Restore previous cache lets you switch back when available.')}</p>
+                    <p>{t('新建独立车库时，复制兼容缓存可以减少首次启动等待，但会另占空间。不想复制就取消勾选，或在「启动预热」里选「重新预热」。','For a new garage, copying compatible cache files can shorten the first launch but takes extra space. To skip the copy, clear the checkbox or select Warm up again under Shader warm-up.')}</p>
+                  </details>}
                 </div>
               })}
               {note&&id!=='garage'&&<p className="note">{t(...note)}</p>}
