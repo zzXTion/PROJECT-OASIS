@@ -142,13 +142,19 @@ namespace Workshop
                         Profile.VehiclePreviewAudio.Preview(home,Get(args,"id")));
                     return json.Serialize(new{id,ok=true,value=preview});
                 }
-                if(method=="update.check"||method=="update.install"){
+                if(method=="update.check"||method=="update.install"||method=="update.repair"){
                     const string busy="Please wait for the current operation to finish.";
                     Require(CheckUpdate!=null&&InstallUpdate!=null&&updates.Wait(0),Profile.LocalText("请等待当前操作完成。",busy));
                     try {
                         if(method=="update.check"){
                             var resultInfo=await CheckUpdate(Get(args,"manual")=="True");
                             return json.Serialize(new {id,ok=true,value=resultInfo});
+                        }
+                        if(method=="update.repair"){
+                            // No path, URL, filename or replacement payload comes from the page.
+                            Require(!Important&&!RestartPending,Profile.LocalText("请等待当前操作完成。",busy));
+                            int count=await Task.Run(()=>OasisRepair.Restore());
+                            return json.Serialize(new {id,ok=true,value=new {restored=count}});
                         }
                         // Serialize the hand-off with garage writes. Never discard an edit.
                         Require(!Important,Profile.LocalText("请等待车库操作完成。",busy));

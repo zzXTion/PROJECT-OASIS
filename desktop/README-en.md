@@ -8,6 +8,8 @@ Extract the entire ZIP to a writable folder and keep all files beside `PROJECT O
 
 **Updating from 1.0.3?** Save your work and return to Home. Choose **Release notes → Check now → Update now**. OASIS checks the signed manifest and package checksum, then restarts. For a manual install, extract the new ZIP to a separate folder. The browser editor supports offline creation and export. Garage installation requires the Windows app.
 
+**Missing app files?** In 1.1.0, choose **Home → Release notes → Restore missing files**. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
+
 Updating the app leaves garage vehicles unchanged. Make a copy of an older project before regrouping parts. The project can retain manual assignments. Import the original GLB for a fresh automatic pass. To update an installed car, close the game and launcher, rebuild and add it to the garage under the original ID. Keep using 1.1.0 or later to manage garages with the new daytime running lights.
 
 ## Make your first car

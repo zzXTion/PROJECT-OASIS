@@ -231,15 +231,21 @@ export const chapters=[
        'On the web, Export independent bundle produces a finished package. To keep editing, use Save project again and open the latest .oasis on Windows. A finished build in the Windows app can go straight into the garage.']
     ],['检查提示的数量取决于模型和设置。先处理阻止生成的问题，再核对可能影响驾驶和外观的项目。','The number of notes varies by model and settings. Fix anything blocking the build first, then review items that may affect driving or appearance.'])
   ]),
-  chapter('update',['更新软件','Update'],['从 Windows 1.0.3 升级到 1.1.0','Update the Windows app from 1.0.3 to 1.1.0'],[
+  chapter('update',['更新与修复','Update & repair'],['升级 Windows 版或补齐缺失文件','Update Windows builds or restore missing files'],[
     panel('update',['更新 Windows 版','Update the Windows app'],[
-      ['首次安装或已经是 1.1.0，可直接看下一节。升级前先保存作品，退出游戏和启动器。在 Windows 版首页点「查看公告」→「检查更新」。看到 1.1.0 后点「一键更新」，等待校验、安装和自动重启。',
-       'For a first install or if you already have 1.1.0, skip to the next section. Before updating, save your work and close the game and launcher. On the Windows home screen, choose Release notes → Check now. When 1.1.0 appears, choose Update now and wait for the app to verify, install and restart.'],
+      ['从 1.0.3 升级前先保存作品，退出游戏和启动器。在 Windows 版首页点「查看公告」→「检查更新」。看到 1.1.0 后点「一键更新」，等待校验、安装和自动重启。',
+       'Before updating from 1.0.3, save your work and close the game and launcher. On the Windows home screen, choose Release notes → Check now. When 1.1.0 appears, choose Update now and wait for the app to verify, install and restart.'],
       ['回到首页核对版本号。若下载或验证失败，稍后重试，或用下方完整包解压到新的可写文件夹，连同 DLL 一起保留。网页版不提供桌面更新。',
        'Check the version on the home screen. If downloading or verification fails, retry later or extract the full Windows ZIP below into a new writable folder. Keep all DLLs with the app. Desktop updates are available on Windows only.'],
       ['软件更新后，车库里的成品仍是原版本。要把新效果应用到已安装的车，打开原作品，检查设置，沿用原车型 ID 重新生成并入库，再完整重启游戏。',
        'Existing garage builds stay as installed. To update a car, open its project, review the settings and rebuild with the same vehicle ID. Add the new build to your garage and restart the game.']
-    ],['更新完成后，首页应显示 1.1.0。','Check for version 1.1.0 on the home screen after the update.'])
+    ],['更新完成后，首页应显示 1.1.0。','Check for version 1.1.0 on the home screen after the update.']),
+    panel('repair',['补齐缺失文件','Restore missing files'],[
+      ['在 1.1.0 首页点「查看公告 → 补齐缺失文件」。工坊可从 EXE 离线恢复同目录下缺少的文件，范围包括 3 个 DLL、说明文档和许可声明，共 11 个。已有文件不会被覆盖。',
+       'In 1.1.0, choose Home → Release notes → Restore missing files. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched.'],
+      ['缺少 WebView2 DLL 时，启动工坊就会提示补齐。若 EXE 缺失或任一文件损坏，请将完整 ZIP 解压到新文件夹。游戏资源和 WebView2 运行时需另行安装。',
+       'A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.']
+    ],['离线恢复仅补齐程序同目录下缺少的配套文件。','Offline recovery restores missing companion files beside the app.'])
   ],{stage:'windows'}),
   chapter('garage',['安装到车库','Install'],['把成品装进实际使用的车库','Install in the garage you launch from'],[
     panel('setup',['一键配置，核对目录和存档','Match the launcher, game and saves'],[

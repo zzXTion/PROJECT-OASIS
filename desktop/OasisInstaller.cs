@@ -23,6 +23,10 @@ namespace Workshop {
             "VISE-SDK-LICENSE.txt","WebView2-LICENSE.txt","WebView2-NOTICE.txt",
             "Microsoft.Web.WebView2.Core.dll","Microsoft.Web.WebView2.WinForms.dll","WebView2Loader.dll",App
         };
+        internal static IEnumerable<string> CompanionFiles {
+            get { foreach(var file in Files)if(file!=App)yield return file; }
+        }
+        internal static bool UpdateStartup {get{return ready!=null;}}
         static readonly string Self=Assembly.GetExecutingAssembly().Location;
         static readonly string Here=Path.GetDirectoryName(Self);
         static EventWaitHandle ready;
@@ -40,17 +44,17 @@ namespace Workshop {
         static string Hash(string path){
             using(var s=File.OpenRead(path))using(var sha=SHA256.Create())return Convert.ToBase64String(sha.ComputeHash(s));
         }
-        static string Gate(string root){
+        internal static string Gate(string root){
             using(var sha=SHA256.Create())return @"Local\OasisInstall-"+BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(root.ToUpperInvariant())));
         }
-        static void CheckFolder(string root){
+        internal static void CheckFolder(string root){
             Require(root.Length>3&&root[1]==':'&&root[2]=='\\'&&root.IndexOf(':',2)<0);
             var drive=new DriveInfo(root.Substring(0,3));
             Require(drive.DriveType==DriveType.Fixed||drive.DriveType==DriveType.Removable);
             for(var d=new DirectoryInfo(root);d!=null;d=d.Parent)
                 Require(d.Exists&&(d.Attributes&FileAttributes.ReparsePoint)==0);
         }
-        static bool Regular(string path){
+        internal static bool Regular(string path){
             try {
                 Require((File.GetAttributes(path)&(FileAttributes.Directory|FileAttributes.ReparsePoint))==0);
                 return true;

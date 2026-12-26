@@ -2535,6 +2535,9 @@ dialog::backdrop,#busy{background:#0a0705a3;backdrop-filter:blur(5px)}
 .os-updates .on-current p{white-space:pre-wrap;overflow-wrap:anywhere}
 .os-updates footer{position:sticky;bottom:0;border-top:1px solid var(--os-line);padding:14px 0 19px;background:var(--os-panel)}
 .os-updates .on-actions label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;margin-right:auto;color:var(--os-muted)}
+.os-updates .on-actions:has([data-news-install]:not([hidden])) label{flex-basis:100%}
+.os-updates .on-actions:has([data-news-install]:not([hidden])) [data-news-repair]{margin-right:auto}
+.os-updates [data-news-repair]{padding-inline:8px}
 .os-updates input{accent-color:var(--os-orange);width:15px;height:15px}
 .os-updates [role=status]:not(:empty){font-size:13px;color:var(--os-muted);margin-bottom:12px;overflow-wrap:anywhere}
 .os-updates [role=status].on-error{color:var(--os-caution)}
@@ -43161,10 +43164,11 @@ globalThis.VW.compiler.lampIndex={
    [t('内饰选材与交付','Cabin finishes and delivery'),
     t('独立新增时选择「外观 → 原色图集」。工坊按区域匹配原车材质，尽量保留缝线、车标和屏幕图案。生成时可以接受推荐，或展开「逐项调整内饰」，选择原贴图、原车配色或纯色。修改后请应用、重新生成并保存作品。','For add-ons, choose Paint → Source atlas. OASIS matches stock finishes by region and preserves stitching, badges and displays where possible. During Build & check, keep the recommendations or open Adjust cabin finishes to select a source texture, stock colour or solid colour. Apply edits, rebuild and save your project.')],
    [t('更新已有车辆','Update existing cars'),
-    t('升级 F4 菜单时会保留已启用的独立车。软件更新不会重做车库中的车辆。先另存旧作品，检查已有的手动设置，再退出游戏和启动器，按原 ID 重新生成并入库。','F4 menu upgrades keep enabled add-ons. Updating the app leaves existing builds in place. Save a copy of your project, review manual assignments, close the game and launcher, then rebuild and install using the original ID.')]
+    t('升级 F4 菜单时会保留已启用的独立车。软件更新不会重做车库中的车辆。先另存旧作品，检查已有的手动设置，再退出游戏和启动器，按原 ID 重新生成并入库。Windows 版可在公告底部点「补齐缺失文件」，离线补齐程序自带的 DLL、说明和许可文件，不覆盖已有文件。','F4 menu upgrades keep enabled add-ons. Updating the app leaves existing builds in place. Save a copy of your project, review manual assignments, close the game and launcher, then rebuild and install using the original ID. On Windows, use Restore missing files below to restore bundled DLLs, guides and licences offline without overwriting existing files.')]
  ];
- let host=false,checking=false,installing=false,status='',failure='',offer=null,percent=0;
- let read=false,auto=true;
+ let host=false,checking=false,installing=false,repairing=false,status='',failure='',offer=null,percent=0;
+ const busy=()=>checking||installing||repairing;
+ let read=false,auto=true,repairNote='';
  try{read=localStorage.getItem('oasis.news.read')===V.version;auto=localStorage.getItem('oasis.news.auto')!=='off'}catch{}
  function mount(root){
    root.innerHTML=`<div class="on-version"><b>NEW</b><span></span></div>
@@ -43187,7 +43191,7 @@ globalThis.VW.compiler.lampIndex={
      strip.querySelector('.on-version span').textContent='OASIS '+(offer?.version||V.version);
      const button=$('#os-update');
      if(button){
-       button.disabled=checking||installing||!host;
+       button.disabled=busy()||!host;
        button.innerHTML=offer?icon('download')+t('一键更新','Update now'):
          icon('refresh-cw')+ (checking?t('检查中','Checking'):t('检查更新','Check updates'));
        button.title=offer?t('下载并重启 OASIS','Download and restart OASIS'):t('检查正式版','Check for a stable release');
@@ -43196,12 +43200,13 @@ globalThis.VW.compiler.lampIndex={
    const panel=$('#dialog[open] .os-updates');
    if(!panel)return;
    const state=panel.querySelector('[role=status]'),action=panel.querySelector('[data-news-install]');
-   const label={empty:t('暂未发布可安装的正式版。','No signed release is available yet.'),
+   const label={repaired:repairNote,empty:t('暂未发布可安装的正式版。','No signed release is available yet.'),
      unavailable:t('无法获取或验证更新，请稍后重试。','Could not retrieve or verify the release. Please retry later.'),
      current:t('当前已是最新版本。','You’re up to date.'),
      available:t('安装后将自动重启 OASIS。','OASIS will restart after installation.')};
    if(state){
-     state.textContent=failure||(installing?progressText():checking?t('正在检查更新…','Checking for updates…'):label[status]||'');
+     state.textContent=failure||(installing?progressText():checking?t('正在检查更新…','Checking for updates…'):
+       repairing?t('正在离线补齐缺失文件…','Restoring missing files offline…'):label[status]||'');
      state.classList.toggle('on-error',!!failure||status==='unavailable');
    }
    const box=panel.querySelector('.on-offer');
@@ -43218,12 +43223,13 @@ globalThis.VW.compiler.lampIndex={
    }
    if(!action)return;
    action.hidden=!offer;
-   action.disabled=checking||installing;
+   action.disabled=busy();
    action.innerHTML=icon('download')+t('一键更新','Update now');
-   panel.querySelector('[data-news-check]').disabled=checking||installing||!host;
-   panel.querySelector('input').disabled=installing;
+   panel.querySelector('[data-news-check]').disabled=busy()||!host;
+   panel.querySelector('[data-news-repair]').disabled=busy()||!host;
+   panel.querySelector('input').disabled=installing||repairing;
    panel.querySelector('progress').hidden=!installing;
-   $('#dialog header button').disabled=installing;
+   $('#dialog header button').disabled=installing||repairing;
  }
  function show(){
    read=true;
@@ -43240,6 +43246,7 @@ globalThis.VW.compiler.lampIndex={
      <footer>${V.desktop.available?`<progress max="100" value="0" hidden></progress>
        <div role="status" aria-live="polite"></div>
        <div class="on-actions"><label><input type="checkbox" ${auto?'checked':''}> ${t('每天自动检查','Check daily')}</label>
+       <button class="button plain" data-news-repair type="button" title="${t('离线补齐缺少的 DLL、说明和许可文件，不覆盖已有文件。','Restore missing DLLs, guides and licences offline. Existing files stay unchanged.')}">${icon('plus',15)}${t('补齐缺失文件','Restore missing files')}</button>
        <button class="button light" data-news-check type="button">${icon('refresh-cw',15)}${t('检查更新','Check now')}</button>
        <button class="button primary" data-news-install type="button" hidden></button></div>`:
        `<div class="on-actions"><span>${t('离线网页版 · 一键更新仅限 Windows 版','Offline web app · One-click updates require Windows')}</span></div>`}</footer>
@@ -43247,6 +43254,7 @@ globalThis.VW.compiler.lampIndex={
    const d=$('#dialog'),checkBtn=d.querySelector('[data-news-check]');
    if(checkBtn){
      checkBtn.onclick=()=>check(true);
+     d.querySelector('[data-news-repair]').onclick=repair;
      d.querySelector('[data-news-install]').onclick=()=>install(offer);
      d.querySelector('input').onchange=e=>{
        auto=e.target.checked;
@@ -43256,7 +43264,7 @@ globalThis.VW.compiler.lampIndex={
    refresh();
  }
  async function check(manual){
-   if(!host||checking||installing)return;
+   if(!host||busy())return;
    checking=true;failure='';refresh();
    try{
      const r=await V.desktop.call('update.check',{manual});
@@ -43264,6 +43272,25 @@ globalThis.VW.compiler.lampIndex={
      offer=status==='available'?r:null;
    }catch{status='unavailable';offer=null}
    finally{checking=false;refresh()}
+ }
+ async function repair(){
+   if(!host||busy()||V.app.editing()||!$('#os-news'))return;
+   const d=$('#dialog'),prevent=e=>e.preventDefault();
+   d.addEventListener('cancel',prevent);
+   repairing=true;failure='';refresh();
+   try{
+     const {restored}=await V.desktop.call('update.repair',{});
+     if(!Number.isSafeInteger(restored)||restored<0)throw Error('Invalid restore count');
+     status='repaired';
+     repairNote=restored?t(`已补齐 ${restored} 个文件，已有文件未改动。`,`Restored ${restored} ${restored===1?'file':'files'}. Existing files were unchanged.`):
+       t('未发现缺失的程序文件。','No bundled files are missing.');
+   }catch{
+     failure=t('未能补齐文件，请确认程序目录可写后重试。','Could not restore files. Check permissions on the app folder and try again.');
+   }finally{
+     repairing=false;
+     d.removeEventListener('cancel',prevent);
+     refresh();
+   }
  }
  function progressText(){
    if(percent===100)return t('已验证更新包，正在重启…','Update verified. Restarting…');
@@ -43276,7 +43303,7 @@ globalThis.VW.compiler.lampIndex={
    if(bar){bar.value=percent;$('.os-updates [role=status]').textContent=progressText()}
  }
  async function install(next){
-   if(!host||!next||next!==offer||checking||installing||V.app.editing()||!$('#os-news'))return;
+   if(!host||!next||next!==offer||busy()||V.app.editing()||!$('#os-news'))return;
    const d=$('#dialog'),prevent=e=>e.preventDefault();
    d.addEventListener('cancel',prevent);
    installing=true;failure='';percent=0;refresh();progress(0);

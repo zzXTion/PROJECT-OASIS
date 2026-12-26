@@ -51,17 +51,28 @@ $opts += '/resource:desktop\Observe.lua,VI.Observe.lua'
 $opts += '/resource:desktop\vendor\workshop-badges.asi,VI.Badges.asi'
 $opts += @('/resource:desktop\vendor\ViceHook.dll,VI.Hook.dll','/resource:desktop\vendor\ViceMenu.asi,VI.Menu.asi')
 $opts += @($refs | ForEach-Object { "/reference:$_" })
-& "$PSScriptRoot\Icon.ps1" -Target "$vendor\VI.ico"
-$opts += "/win32icon:$vendor\VI.ico"
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" @opts 'desktop\*.cs'
-if ($LASTEXITCODE) { throw 'Windows build failed.' }
-& "$PSScriptRoot\SignRelease.ps1" -ReleaseDir $out @signing
 Copy-Item -LiteralPath 'desktop\README-en.md' -Destination "$out\README-en.md" -Force
 Copy-Item -LiteralPath 'desktop\README.md' -Destination "$out\README.md" -Force
 Copy-Item -LiteralPath 'desktop\badges\sdk\LICENSE' -Destination "$out\VISE-SDK-LICENSE.txt" -Force
 Copy-Item -LiteralPath 'desktop\menu\LICENSE' -Destination "$out\ViceHook-LICENSE.txt" -Force
 Copy-Item -LiteralPath 'desktop\menu\NOTICE.md' -Destination "$out\ViceHook-NOTICE.md" -Force
 $release=@('ViceHook-LICENSE.txt','ViceHook-NOTICE.md','PROJECT OASIS.exe','WebView2Loader.dll','WebView2-LICENSE.txt','WebView2-NOTICE.txt','VISE-SDK-LICENSE.txt','README.md','README-en.md') + $files
+# Carry the exact sidecars in the app so missing DLLs can be restored before
+# the WebView loads. The introductory sheet needs the final executable digest.
+foreach ($file in $release) {
+    if ($file -ne 'PROJECT OASIS.exe') { $opts += "/resource:$out\$file,VI.Restore.$file" }
+}
+$intro=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'StartHere.md'))
+$publisher=if ($SignThumbprint) { (Get-Item -LiteralPath "Cert:\CurrentUser\My\$SignThumbprint" -CodeSigningCert).Subject } else { '-' }
+$status=if ($SignThumbprint) { 'Valid' } else { 'NotSigned' }
+$intro=$intro.Replace('{STATUS}',$status).Replace('{PUBLISHER}',$publisher)
+[IO.File]::WriteAllText("$vendor\FirstRun.in",$intro,[Text.UTF8Encoding]::new($false))
+$opts += "/resource:$vendor\FirstRun.in,VI.Restore.00-START-HERE.txt"
+& "$PSScriptRoot\Icon.ps1" -Target "$vendor\VI.ico"
+$opts += "/win32icon:$vendor\VI.ico"
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" @opts 'desktop\*.cs'
+if ($LASTEXITCODE) { throw 'Windows build failed.' }
+& "$PSScriptRoot\SignRelease.ps1" -ReleaseDir $out @signing
 $release+='00-START-HERE.txt'
 # All previous one-click installers enforce the same flat twelve-file package.
 # Additional technical documentation belongs in the repository.

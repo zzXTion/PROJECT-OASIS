@@ -23,6 +23,11 @@ namespace Workshop
             AppContext.SetSwitch("Switch.System.IO.UseLegacyPathHandling",false);
             AppContext.SetSwitch("Switch.System.IO.BlockLongPaths",false);
             if(OasisInstaller.TryRun(args))return;
+            // Keep this entry point free of WebView types until its local DLLs exist.
+            if((args.Length==0||args[0]!="--mcp")&&!OasisRepair.Prepare()) {
+                Environment.ExitCode=1;
+                return;
+            }
             RunApp(args);
         }
         // The update helper runs from a private directory without WebView2.

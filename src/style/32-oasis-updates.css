@@ -47,6 +47,9 @@
 .os-updates .on-current p{white-space:pre-wrap;overflow-wrap:anywhere}
 .os-updates footer{position:sticky;bottom:0;border-top:1px solid var(--os-line);padding:14px 0 19px;background:var(--os-panel)}
 .os-updates .on-actions label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;margin-right:auto;color:var(--os-muted)}
+.os-updates .on-actions:has([data-news-install]:not([hidden])) label{flex-basis:100%}
+.os-updates .on-actions:has([data-news-install]:not([hidden])) [data-news-repair]{margin-right:auto}
+.os-updates [data-news-repair]{padding-inline:8px}
 .os-updates input{accent-color:var(--os-orange);width:15px;height:15px}
 .os-updates [role=status]:not(:empty){font-size:13px;color:var(--os-muted);margin-bottom:12px;overflow-wrap:anywhere}
 .os-updates [role=status].on-error{color:var(--os-caution)}

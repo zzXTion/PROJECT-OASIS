@@ -53,6 +53,8 @@ Extract the whole ZIP to a writable folder and run `PROJECT OASIS.exe`. Keep the
 
 **Updating OASIS?** On 0.16.8 or later, open **Release notes → Check now**. Save your work before choosing **Update now**. The app verifies the signed update manifest and the package checksum before restarting. For earlier versions, download the [latest Windows ZIP](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/PROJECT-OASIS-Windows-x64.zip) and extract it into a new folder. Keep using 1.1.0 or later for garages with the new daytime running lights. Back up older projects before regrouping them. Reimport the original GLB for a fresh pass without saved assignments.
 
+**Missing app files?** In 1.1.0, choose **Home → Release notes → Restore missing files**. OASIS can restore any of its 11 companion files (three DLLs, documentation and notices) offline from the EXE. Existing files stay untouched. A missing WebView2 DLL triggers a prompt at startup. If the EXE is missing or any file is damaged, extract the full ZIP into a new folder. Game files and the WebView2 Runtime require separate installation.
+
 The Windows executable is unsigned. You can compare the ZIP's SHA-256 with [the published checksums](https://github.com/zzXTion/PROJECT-OASIS/releases/latest/download/SHA256SUMS.txt).
 
 ### Install vehicles with VISE
