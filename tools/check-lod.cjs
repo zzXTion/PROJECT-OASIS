@@ -127,7 +127,7 @@ function audit(file,{samples=128}={}){
     layers:layers.map(l=>l.summary),comparisons:compare(layers,samples)};
 }
 
-module.exports={audit};
+module.exports={audit,readBundle};
 if(require.main===module)try{
   const [file,flag,count,...extra]=process.argv.slice(2);
   const usage='Usage: node tools/check-lod.cjs <built.zip> [--samples N]';
