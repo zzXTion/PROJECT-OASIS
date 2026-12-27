@@ -41,7 +41,7 @@ function measure(draws,layout){
   assert(error<=.00014,'成品顶点解码误差超过 0.14 mm。');
   return {maxVertexErrorMm:error*1000,triangles};
 }
-async function tier(m,level,motionCache={},finishUsage=new Map()){
+async function tier(m,level,motionCache={},finishUsage=new Map(),reportBudget=false){
   const a=new Arena(),cfg={...m,level};
   Object.assign(cfg,D.begin(a,cfg,effects));
   const rig=R.writeRig(a,cfg);assert(!rig.unaligned.length,'铰链轴不一致');
@@ -89,7 +89,7 @@ async function tier(m,level,motionCache={},finishUsage=new Map()){
     const retry=old.join('/')!==used.join('/')||initialPasses.join('/')!==interior.passes(m.appearance,level).join('/');
     assert(!retry||!planNative.tiers[level],'unstable cabin material selection');
     planNative.tiers[level]=used;
-    if(retry)return tier(m,level,motionCache,finishUsage);
+    if(retry)return tier(m,level,motionCache,finishUsage,reportBudget);
   }
   const draws=D.batch(a,cfg,sections,(k,p)=>P.damageUV(shape,k,p));
   glass.writeGlass(a,cfg,draws.items,shape.glassSlots);
@@ -119,6 +119,8 @@ async function tier(m,level,motionCache={},finishUsage=new Map()){
   if(m.appearance?.paint)verified.paintTriangles=paint.checkDraws(layout,m.bones,level,{appearance:m.appearance,assignments:m.parts,outlets:m.outlets,lamps:m.lamps});
   if(m.appearance?.emblems)verified.emblems=require('./emblem-verify.cjs').verifyEmblems(layout,m.bones,m.appearance,m.lamps,level);
   if(m.appearance?.paint?.ids.length)verified.paintDamage=paint.damageReport(layout);
+  if(reportBudget)verified.geometryBudget=require('./geometry-budget.cjs').report(
+    budgets[level],reserve,raw,sections,draws.items);
   verified.motion=D.checkMotion(layout,m.parts,motionCache);
   if(m.doorEdges)verified.doorEdges=doorEdges.verify(layout,m.bones,level,m.appearance,verified.motion,m.lamps);
   require('./lamp-damage.cjs').verify(layout,m.bones,motionCache.groups,m.lamps);
@@ -183,7 +185,7 @@ async function build(input,spec,update=()=>{}){
   m.covers=coverSections(m);
   for(const level of ['base','mid','hi']){
     await update('生成并回读 '+level+' 模型');
-    const t=await tier(m,level,motionCache,finishUsage);
+    const t=await tier(m,level,motionCache,finishUsage,spec.reportTierBudgets===true);
     if(signature)assert.equal(signature,t.key,'跨档骨架不一致');signature=t.key;
     files['models/'+t.file]=t.data;layers[level]=t.details;
   }
