@@ -192,6 +192,7 @@
     }
     return result;
   }
+  mesh.atlasTangents=tangents;
   mesh.badgeVertices=function badgeVertices(vb,part){
     const d=new DataView(vb.bytes.buffer),uv=part.badgeUV,selector=mesh.surfaceSelector(part);
     part.badgeTangents??=tangents(part);

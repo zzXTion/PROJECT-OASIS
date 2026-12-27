@@ -101,6 +101,24 @@ function groupKey(part){
       part.nativePaint?'paint/'+part.bone:part.sourceAtlas?'atlas/'+part.bone+'/'+(part.cabinFinish||'enamel')+'/'+(part.interiorKey||''):
       part.diodeStrip||part.lampU||part.lampLens||part.sourceLens||part.lampHousing||part.badgeUV||part.mirrorLens?Symbol():[part.bone,index,!!part.paintable].join('/');
 }
+function compactAtlasCorners(sections,refitted){
+  const indices=new Map();
+  const unstable=new Set();
+  for(const part of refitted?.values()??[])if(part.sourceAtlas)unstable.add(groupKey(part));
+  for(const part of sections)if(part.sourceAtlas){
+    const key=groupKey(part);
+    if(refitted?.has(part.id))unstable.add(key);
+    indices.set(key,(indices.get(key)||0)+part.indices.length);
+  }
+  const {compact}=require('./atlas-corners.cjs');
+  // Tangents are evaluated independently for each 16-bit index batch.
+  // A group that can grow during cabin fitting cannot use this proof either.
+  return sections.map(part=>{
+    if(!part.sourceAtlas)return part;
+    const key=groupKey(part);
+    return !unstable.has(key)&&indices.get(key)<=65535?compact(part):part;
+  });
+}
 // mesh.split uses 16-bit index batches, including when many GLB primitives share a bone.
 function drawCount(sections){
   const groups=new Map();
@@ -373,4 +391,4 @@ function checkMotion({buffer,gpu,levels},assignments,cache={}){
   }
   return result;
 }
-module.exports={drawCount,begin,batch,checkSurfaces,checkMotion};
+module.exports={drawCount,begin,batch,checkSurfaces,checkMotion,compactAtlasCorners};
