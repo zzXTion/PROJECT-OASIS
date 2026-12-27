@@ -23,6 +23,7 @@ const {geometry}=require('./definitions-geometry.cjs');
 const {checkCommonLayout}=require('./rig-layout.cjs');
 const surfaceTable=require('./lamp-surface-table.cjs');
 const lampFinishes=require('./lamp-finishes.cjs');
+const lodPanels=require('./lod-panels.cjs');
 const budgets={base:[29000,54000],mid:[98000,175000],hi:[420000,740000]};
 const utf8=s=>new TextEncoder().encode(s);
 function measure(draws,layout){
@@ -91,6 +92,14 @@ async function tier(m,level,motionCache={},finishUsage=new Map()){
     planNative.tiers[level]=used;
     if(retry)return tier(m,level,motionCache,finishUsage);
   }
+  // The normal reducer, generated surfaces and cabin pass decisions have
+  // finished. An authored panel either fits here or the build stops.
+  const authored=lodPanels.apply(m,level,raw,sections,budgets[level]);
+  sections=authored.sections;
+  if(authored.panels){
+    lod.triangles=authored.triangles;
+    lod.omittedSections=Math.max(0,lod.omittedSections-authored.restored);
+  }
   const draws=D.batch(a,cfg,sections,(k,p)=>P.damageUV(shape,k,p));
   glass.writeGlass(a,cfg,draws.items,shape.glassSlots);
   if(draws.surfaces)surfaceTable.write(a,rig.sk,draws.surfaces);
@@ -137,10 +146,12 @@ async function tier(m,level,motionCache={},finishUsage=new Map()){
   assert.equal(verified.triangles,lod.triangles*probe.levels);
   return {level,file,data:new Uint8Array(buf),key:probe.skeletonKey,details:{layers:probe.levels,draws:probe.draws,
     trianglesPerLayer:lod.triangles,shells:lod.shells,verticesPerLayer:draws.items.reduce((n,p)=>n+p.positions.length/3,0),omitted:lod.omittedSections,...verified,
-    skeleton,physics,center:shape.center,inertia:shape.inertia,damageCells:shape.damageCells,deformable:draws.bound,rigid:draws.rigid}};
+    skeleton,physics,center:shape.center,inertia:shape.inertia,damageCells:shape.damageCells,deformable:draws.bound,rigid:draws.rigid,
+    ...(authored.panels?{authoredPanels:authored.panels}:{})}};
 }
 async function build(input,spec,update=()=>{}){
   await update('读取源模型与分件');
+  const authored=await lodPanels.prepare(input,budgets);
   if(spec.stockHandlingId!==undefined){
     const stock=require('./stock-power.cjs');
     spec={...stock.settings(spec.stockHandlingId),...spec};
@@ -159,6 +170,7 @@ async function build(input,spec,update=()=>{}){
   const audioName=spec.audioName??'';
   assert(audioName===''||audioName==='default_car'||V.stock.ids.includes(audioName),'请选择原车目录中的声浪。');
   const tune=recipe(spec),m=vehicle(input,spec);
+  if(authored)m.lodPanels=authored;
   // The stock Sport preset is the editor default. A car without sockets is
   // still valid. Record what was actually emitted in the installable settings.
   if(spec.exhaustEffect==='sport'&&!m.outlets?.items.length){
@@ -232,6 +244,7 @@ async function build(input,spec,update=()=>{}){
     Object.values(layers).some(layer=>!layer.motion[name]?.follows));
   const summary={format:'vishva-standalone/1',tool:V.version,id,front:m.front,cabin:m.cabin,cabinCheck,motion:{missing},
     ...(appearance?{appearance}:{}),wheelDirections,repairedWheels:m.repairedWheels,rightMount:m.rightMount,
+    ...(authored?{authoredLodSource:input.lodPanels.sourceSha256}:{}),
     wheelCovers:m.covers.map(p=>({id:p.id.slice(0,-6),link:p.link,triangles:p.indices.length/3})),
     installable:false,inGameVerified:false,donor:null,physicsProfile:m.physicsProfile,
     units:'metres',bounds:m.bounds,dimensions:m.dimensions,wheelbase:m.wheelbase,wheels:m.wheels,

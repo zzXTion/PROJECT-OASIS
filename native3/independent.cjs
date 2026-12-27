@@ -32,8 +32,8 @@ function loadBundle(filename){
   return {files,summary};
 }
 async function run(args){
-  const {values:v}=parseArgs({args,options:Object.fromEntries(['input','out','game','id','config'].map(k=>[k,{type:'string'}]))});
-  assert(v.input&&v.out&&/\.zip$/i.test(v.out),'Usage: node native3/independent.cjs --input source.glb --id new_id --out result.zip [--config settings.json] [--game game_dir]');
+  const {values:v}=parseArgs({args,options:Object.fromEntries(['input','out','game','id','config','lod-panels'].map(k=>[k,{type:'string'}]))});
+  assert(v.input&&v.out&&/\.zip$/i.test(v.out),'Usage: node native3/independent.cjs --input source.glb --id new_id --out result.zip [--config settings.json] [--lod-panels panels.json] [--game game_dir]');
   const parent=fs.realpathSync(path.dirname(path.resolve(v.out)));
   if(v.game){
     const rel=path.relative(fs.realpathSync(v.game),parent);
@@ -42,10 +42,15 @@ async function run(args){
   assert(!fs.existsSync(v.out),'Output already exists. Choose a new ZIP name.');
   let job;
   if(/\.zip$/i.test(v.input)){
-    assert(v.game&&!v.id&&!v.config,'Check an existing bundle with --game, without --config or --id');
+    assert(v.game&&!v.id&&!v.config&&!v['lod-panels'],'Check an existing bundle with --game and without authoring options');
     job=loadBundle(v.input);
   }else{
     const src=readInput(v.input),spec=loadConfig(v.config);
+    if(v['lod-panels']){
+      assert(fs.statSync(v['lod-panels']).size<=8*1024*1024,'LOD panel manifest exceeds 8 MiB');
+      src.lodPanels=JSON.parse(fs.readFileSync(v['lod-panels'],'utf8').replace(/^\uFEFF/,''));
+      assert(src.lodPanels!==null,'Invalid LOD panel manifest');
+    }
     if(v.id)spec.id=v.id;
     if(spec.splits){
       assert(/\.glb$/i.test(v.input)&&Array.isArray(spec.splits),'Explicit splits need the original GLB');

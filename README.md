@@ -109,6 +109,8 @@ node build.cjs
 
 Open `dist/PROJECT-OASIS.html` and import your own GLB. The [hosted editor](https://zzxtion.github.io/PROJECT-OASIS/vehicles/) includes a prebuilt sample. Source builds reuse the AEON E sample from the published editor in this checkout. Windows builds require the complete matching sample.
 
+The standalone compiler can keep [authored exterior panels](tools/authored-lod.md) at explicitly selected detail levels.
+
 ### Website
 
 After building the editor, use pnpm 11 to build the [3D lobby](site/), the bilingual guide at `/guide/` and the editor at `/vehicles/`.
